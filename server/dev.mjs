@@ -25,7 +25,7 @@ function start() {
     const r = run('initdb', ['-D', pg, '-U', 'strata', '-E', 'UTF8', '--locale=C', '-A', 'scram-sha-256', `--pwfile=${secret}`])
     if (r.status) { console.error(r.stderr); process.exit(1) }
   }
-  if (!up()) { const r = run('pg_ctl', ['-D', pg, '-l', join(data, 'pg.log'), '-o', `-p ${port} -c listen_addresses=127.0.0.1`, '-w', 'start'], { stdio: 'ignore' }); if (r.status || !up()) { console.error('The database did not start. See server/.data/pg.log'); process.exit(1) } }
+  if (!up()) { const r = run('pg_ctl', ['-D', pg, '-l', join(data, 'pg.log'), '-o', `-p ${port} -c listen_addresses=127.0.0.1${exe ? '' : ' -c unix_socket_directories='}`, '-w', 'start'], { stdio: 'ignore' }); if (r.status || !up()) { console.error('The database did not start. See server/.data/pg.log'); process.exit(1) } }
   const q = run('psql', ['-h', '127.0.0.1', '-p', port, '-U', 'strata', '-d', 'postgres', '-tAc', "select 1 from pg_database where datname = 'strata'"], { env })
   if (q.status) { console.error(q.stderr); process.exit(1) }
   if (!q.stdout.trim()) run('createdb', ['-h', '127.0.0.1', '-p', port, '-U', 'strata', 'strata'], { env })
@@ -37,6 +37,7 @@ if (cmd === 'stop') { run('pg_ctl', ['-D', pg, '-m', 'fast', '-w', 'stop'], { st
 start()
 if (cmd !== 'db') {
   const a = cmd === 'test' ? ['test', ...args] : ['run', '--release', '-q', ...(cmd === 'role' ? ['--', 'role', ...args] : [])]
-  const p = spawn('cargo', a, { cwd: here, stdio: 'inherit', env: { ...process.env, DATABASE_URL: url, STRATA_MAIL_DIR: join(data, trying ? 'mail-try' : 'mail'), ...(trying ? { STRATA_ADDR: '127.0.0.1:5191' } : {}) } })
+  // a server that is built already, for machines that only run the browser tests
+  const made = cmd !== 'test' && process.env.STRATA_BIN, p = spawn(made || 'cargo', made ? (cmd === 'role' ? ['role', ...args] : []) : a, { cwd: here, stdio: 'inherit', env: { ...process.env, DATABASE_URL: url, STRATA_MAIL_DIR: join(data, trying ? 'mail-try' : 'mail'), ...(trying ? { STRATA_ADDR: '127.0.0.1:5191' } : {}) } })
   p.on('exit', (c) => process.exit(c ?? 1))
 }
