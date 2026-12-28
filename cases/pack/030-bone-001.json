@@ -151,9 +151,13 @@
    "any": [
     "extra articular",
     "extraarticular",
-    "extra-articular",
     "no intra",
     "no step",
+    "no clear step",
+    "no articular step",
+    "no visible step",
+    "no joint involvement",
+    "no extension into the joint",
     "joint surface",
     "does not reach the joint",
     "articular surface"
@@ -223,7 +227,7 @@
   {
    "t": "Check the nerves and the blood supply, then straighten and support the wrist, and check with new films",
    "ok": true,
-   "why": "The median nerve can be pressed. Position decides the function later, so the fracture is reduced and the result is checked on film. The orthopaedic team decides if surgery is needed."
+   "why": "Give appropriate analgesia and anaesthesia for reduction. Check the median nerve and circulation before and after reduction, then review alignment on repeat films. Orthopaedics can assess the need for surgery."
   },
   {
    "t": "Bandage and send home without follow-up",

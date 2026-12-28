@@ -177,13 +177,12 @@
   },
   {
    "t": "Nutrient canal",
-   "why": "A nutrient canal is short, has smooth edges and shows on one place of the cortex only.",
+   "why": "A nutrient canal usually follows a short, smooth oblique course in one cortex. This much longer line winds across the shaft.",
    "for": [
     "Slanted line"
    ],
    "against": [
-    "Seen on both views",
-    "Crosses the bone"
+    "Long spiral course across the shaft"
    ],
    "keep": true
   },

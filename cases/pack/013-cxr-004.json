@@ -113,7 +113,7 @@
    "ok": false
   }
  ],
- "describe": "There are hazy, ill-defined opacities in both lungs, mostly in the outer middle and lower zones. No pleural effusion. No pneumothorax. This pattern fits viral pneumonia, such as COVID-19, in the right setting.",
+ "describe": "There are hazy, ill-defined opacities in both lungs, mostly in the outer middle and lower zones. No pleural effusion or pneumothorax is visible. A thin line projects over the left upper chest and may be external. The lung changes fit viral pneumonia such as COVID-19 in this setting.",
  "words": [
   {
    "t": "Opacities in both lungs",
@@ -158,8 +158,8 @@
    "any": [
     "viral",
     "covid",
-    "atypical pneumonia",
-    "sars cov 2"
+    "sars cov 2",
+    "virus"
    ]
   }
  ],

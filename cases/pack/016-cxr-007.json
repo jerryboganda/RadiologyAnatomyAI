@@ -86,10 +86,10 @@
    "ok": false
   }
  ],
- "describe": "The left side of the chest is completely white. The trachea and the mediastinum are pushed to the right. This means that something is adding volume on the left: a very large left pleural effusion. Fluid may hide a tumour or collapse behind it.",
+ "describe": "The left side of the chest is completely white. The trachea and mediastinum are pushed to the right, suggesting a very large left pleural effusion. It may hide a tumour or lung collapse. A catheter projects over the right chest.",
  "words": [
   {
-   "t": "The left side is white",
+   "t": "One side is white",
    "any": [
     "white",
     "opacif",
@@ -102,11 +102,13 @@
   {
    "t": "The trachea or mediastinum is pushed away",
    "any": [
-    "trachea",
-    "mediastin",
     "shift",
     "pushed",
-    "displace"
+    "displaced",
+    "deviat",
+    "displacement",
+    "moves to",
+    "moved to"
    ]
   },
   {
@@ -122,7 +124,13 @@
    "any": [
     "effusion",
     "pleural fluid",
-    "fluid"
+    "fluid in the pleural"
+   ]
+  },
+  {
+   "t": "On the left",
+   "any": [
+    "left"
    ]
   }
  ],
@@ -149,7 +157,7 @@
   },
   {
    "t": "Pneumonia of the whole left lung",
-   "why": "Consolidation keeps the volume, so the trachea stays in the middle. Air-filled bronchi are often seen.",
+   "why": "Consolidation alone usually causes little shift. Air-filled bronchi may be visible. Marked displacement away from the white side favours an effusion.",
    "for": [
     "White left side"
    ],
@@ -166,16 +174,15 @@
     "White left side"
    ],
    "against": [
-    "Trachea pushed away",
-    "No operation in the history"
+    "Marked shift away from the white side"
    ]
   }
  ],
  "next": [
   {
-   "t": "Ultrasound of the pleura, take a sample, and drain the fluid slowly",
+   "t": "Assess urgently, confirm fluid with ultrasound and arrange ultrasound-guided sampling and slow drainage for breathlessness",
    "ok": true,
-   "why": "Ultrasound proves the fluid and makes the needle safe. The sample goes for protein, cells, germs and tumour cells. CT follows to look for the cause."
+   "why": "Ultrasound reduces procedural risk. Send fluid for protein, LDH, cell count, culture and cytology, with paired blood protein and LDH. Stop aspiration for chest pain, tightness, persistent cough or worsening breathlessness. Investigate the cause with CT."
   },
   {
    "t": "Bronchoscopy to pull out a mucus plug",
@@ -195,7 +202,7 @@
  "teach": [
   "White side: pushed away means fluid or mass, pulled in means collapse, in the middle means consolidation or a mix.",
   "An effusion with no push at all, although it is huge, suggests a blocked bronchus behind it.",
-  "Use ultrasound before every needle in the chest."
+  "Use thoracic ultrasound to choose a safe site immediately before pleural fluid aspiration."
  ],
  "links": [
   {
@@ -215,6 +222,10 @@
   {
    "text": "British Thoracic Society guideline for pleural disease. Thorax 2023;78:s1–s42",
    "url": "https://thorax.bmj.com/content/78/Suppl_3/s1"
+  },
+  {
+   "text": "British Thoracic Society Clinical Statement on pleural procedures. Thorax 2023",
+   "url": "https://www.brit-thoracic.org.uk/document-library/clinical-statements/pleural-procedures/clinical-statement-on-pleural-procedures"
   }
  ]
 }

@@ -125,8 +125,16 @@
    "t": "Several fragments",
    "any": [
     "comminut",
-    "fragment",
-    "multi"
+    "fragmented",
+    "multiple fragments",
+    "several fragments",
+    "separate fragment",
+    "additional fragment",
+    "butterfly fragment",
+    "lateral fragment",
+    "long fragment",
+    "multifragment",
+    "multiple pieces"
    ]
   },
   {
@@ -195,7 +203,7 @@
   },
   {
    "t": "Pull the shoulder to put it back in place",
-   "why": "The joint is not dislocated. Pulling can move the fragments."
+   "why": "Neither front view shows a clear dislocation. Pulling on the arm could move the fragments. Confirm alignment with another projection."
   },
   {
    "t": "Start full movement today",

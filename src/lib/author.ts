@@ -6,7 +6,7 @@ import type { FilmMeta, P2, Win } from './film'
 import type { ScanLabel } from '../engine/scan'
 
 export const MODALITIES = ['X-ray', 'CT', 'MRI', 'Ultrasound', 'Mammography', 'Fluoroscopy', 'Nuclear medicine', 'PET-CT'], SPECIALTIES = ['Chest', 'Bones and joints', 'Abdomen', 'Brain and spine', 'Head and neck', 'Breast', 'Heart', 'Vessels', 'Children', 'Emergency', 'Women', 'Urinary tract']
-export const LEVELS = ['Core', 'Advanced', 'Expert'], AGES = ['Baby', 'Child', 'Young adult', 'Adult', 'Older adult'], LICENCES = ['CC0 1.0', 'Public domain', 'CC BY 4.0', 'CC BY 3.0', 'CC BY 2.5', 'CC BY 2.0', 'CC BY-SA 4.0', 'CC BY-SA 3.0', 'CC BY-SA 2.5', 'CC BY-SA 2.0', 'Own work', 'Written permission']
+export const LEVELS = ['Core', 'Advanced', 'Expert'], AGES = ['Baby', 'Child', 'Adolescent', 'Young adult', 'Adult', 'Older adult'], LICENCES = ['CC0 1.0', 'Public domain', 'CC BY 4.0', 'CC BY 3.0', 'CC BY 2.5', 'CC BY 2.0', 'CC BY-SA 4.0', 'CC BY-SA 3.0', 'CC BY-SA 2.5', 'CC BY-SA 2.0', 'Own work', 'Written permission']
 export type DStudy = { title: string; when: string; prior: boolean; scan?: string | null; media?: string | null; plane: string; preset: string; second: string; win?: Win | null; keys: { t: string; f: number; win?: Win | null }[] }
 export type DFind = { n: string; study: number; near: number; p: P2[]; f?: [number, number] | null; labels: number[]; z?: [number, number] | null; at?: [number, number, number] | null }
 export type DChoice = { t: string; ok: boolean; why: string; for: string[]; against: string[]; keep: boolean }

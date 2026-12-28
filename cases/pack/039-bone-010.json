@@ -121,14 +121,22 @@
     "congruent",
     "talar shift",
     "medial clear space",
-    "joint space"
+    "joint space",
+    "no talar shift",
+    "no shift of the talus",
+    "no widening of the medial clear space",
+    "no medial widening",
+    "no mortise widening"
    ]
   },
   {
    "t": "The medial malleolus",
    "any": [
     "medial malleol",
-    "inner malleol"
+    "inner malleol",
+    "no medial malleol",
+    "no fracture of the medial malleolus",
+    "no inner malleol"
    ]
   },
   {

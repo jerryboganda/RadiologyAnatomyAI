@@ -126,7 +126,12 @@
    "any": [
     "radial head",
     "radiocapitellar",
-    "capitell"
+    "radio capitellar",
+    "radial neck",
+    "radius points at",
+    "radius aligns with",
+    "no radial head dislocation",
+    "no radiocapitellar dislocation"
    ]
   },
   {
@@ -169,7 +174,7 @@
   },
   {
    "t": "Normal growth centres",
-   "why": "Growth centres have smooth edges and a fixed order. This line has a sharp edge and breaks the cortex.",
+   "why": "Growth centres usually have smooth margins and appear in a typical sequence. Here a sharp line interrupts the cortex.",
    "against": [
     "Broken cortex"
    ]

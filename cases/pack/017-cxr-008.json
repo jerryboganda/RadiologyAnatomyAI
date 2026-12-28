@@ -22,32 +22,28 @@
    "near": 45,
    "p": [
     [
-     110,
-     905
+     104,
+     903
     ],
     [
-     400,
-     910
+     316,
+     900
     ],
     [
-     640,
-     920
+     550,
+     896
     ],
     [
-     660,
-     1060
+     556,
+     932
     ],
     [
-     560,
-     1300
+     320,
+     942
     ],
     [
-     300,
-     1400
-    ],
-    [
-     130,
-     1350
+     105,
+     941
     ]
    ]
   },
@@ -57,52 +53,56 @@
    "near": 35,
    "p": [
     [
-     130,
-     880
+     100,
+     890
     ],
     [
-     110,
+     101,
      700
     ],
     [
-     150,
-     420
+     138,
+     485
+    ],
+    [
+     211,
+     310
+    ],
+    [
+     316,
+     192
+    ],
+    [
+     462,
+     99
+    ],
+    [
+     548,
+     86
+    ],
+    [
+     489,
+     163
+    ],
+    [
+     362,
+     223
     ],
     [
      260,
-     230
+     328
     ],
     [
-     420,
-     100
-    ],
-    [
-     560,
-     80
-    ],
-    [
-     600,
-     130
-    ],
-    [
-     440,
-     170
-    ],
-    [
-     300,
-     300
-    ],
-    [
-     200,
+     182,
      480
     ],
     [
-     170,
-     700
+     143,
+     681
     ],
     [
-     250,
-     880
+     149,
+     890
     ]
    ]
   }
@@ -132,8 +132,10 @@
    "any": [
     "fluid level",
     "air fluid",
-    "horizontal",
-    "straight line"
+    "fluid air",
+    "hydropneumothorax",
+    "horizontal level",
+    "liquid level"
    ]
   },
   {
@@ -156,9 +158,13 @@
    "any": [
     "lung edge",
     "collapse",
-    "visceral",
-    "partly",
-    "edge of the"
+    "visceral pleur",
+    "edge of the lung",
+    "edge of the right lung",
+    "pleural line",
+    "lung margin",
+    "edge of the partly collapsed",
+    "partial compression"
    ]
   },
   {
@@ -195,7 +201,7 @@
   },
   {
    "t": "Lung abscess",
-   "why": "The level lies inside a round cavity with a wall and has similar length on front and side views.",
+   "why": "An abscess usually gives a localised air-fluid level within a thick-walled lung cavity. Here the level extends to the chest wall and a separate lung edge is visible.",
    "for": [
     "Fluid level"
    ],
@@ -214,9 +220,9 @@
  ],
  "next": [
   {
-   "t": "Assess the person, then ask the chest team about a drain, and send the fluid for tests if there is fever",
+   "t": "Assess breathing and circulation urgently and ask the pleural team whether drainage is needed. Test the fluid if infection is suspected",
    "ok": true,
-   "why": "After a needle, air can enter through the needle or from a small tear in the lung. Pus with air (empyema) has to be excluded when there is fever."
+   "why": "Air can enter during aspiration or leak from the lung. The lung may also fail to expand after fluid removal. In that case a drain may not help. Check for pleural infection, especially if there is fever."
   },
   {
    "t": "No action, because fluid levels are normal after a needle",
@@ -229,7 +235,7 @@
  ],
  "reveal": [
   {
-   "t": "The line is straight because air presses on the fluid from above.",
+   "t": "Gravity makes the surface of free pleural fluid horizontal when there is air above it and the person is upright.",
    "find": 0
   },
   {
@@ -264,6 +270,10 @@
   {
    "text": "British Thoracic Society guideline for pleural disease. Thorax 2023;78:s1–s42",
    "url": "https://thorax.bmj.com/content/78/Suppl_3/s1"
+  },
+  {
+   "text": "British Thoracic Society Clinical Statement on pleural procedures. Thorax 2023",
+   "url": "https://www.brit-thoracic.org.uk/document-library/clinical-statements/pleural-procedures/clinical-statement-on-pleural-procedures"
   }
  ]
 }

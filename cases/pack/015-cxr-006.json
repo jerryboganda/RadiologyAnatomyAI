@@ -29,52 +29,64 @@
    "near": 30,
    "p": [
     [
-     120,
-     110
+     89,
+     197
     ],
     [
-     250,
-     70
+     174,
+     117
     ],
     [
-     380,
-     120
+     310,
+     39
     ],
     [
-     400,
-     330
+     393,
+     104
     ],
     [
-     300,
-     440
+     402,
+     352
     ],
     [
-     275,
-     520
+     291,
+     470
     ],
     [
-     320,
-     620
+     281,
+     533
     ],
     [
-     260,
-     740
+     319,
+     621
     ],
     [
-     120,
-     900
+     261,
+     772
     ],
     [
-     50,
-     880
+     158,
+     819
     ],
     [
-     35,
-     600
+     98,
+     889
     ],
     [
-     60,
-     300
+     73,
+     953
+    ],
+    [
+     52,
+     945
+    ],
+    [
+     36,
+     727
+    ],
+    [
+     44,
+     400
     ]
    ]
   },
@@ -84,44 +96,60 @@
    "near": 30,
    "p": [
     [
-     520,
-     120
+     505,
+     103
     ],
     [
-     650,
-     80
+     570,
+     39
     ],
     [
-     760,
-     220
+     673,
+     81
     ],
     [
-     830,
-     450
+     769,
+     189
     ],
     [
-     845,
-     800
+     823,
+     356
     ],
     [
-     760,
-     700
+     833,
+     630
     ],
     [
-     710,
+     817,
+     807
+    ],
+    [
+     771,
+     758
+    ],
+    [
+     734,
+     644
+    ],
+    [
+     704,
      560
     ],
     [
-     730,
-     400
+     732,
+     423
     ],
     [
-     640,
-     350
+     699,
+     340
     ],
     [
-     520,
-     300
+     599,
+     321
+    ],
+    [
+     501,
+     348
     ]
    ]
   }
@@ -150,7 +178,9 @@
    "t": "Pneumothorax",
    "any": [
     "pneumothorax",
-    "air in the pleural"
+    "air in the pleural",
+    "pleural air",
+    "hydropneumothorax"
    ]
   },
   {
@@ -196,9 +226,9 @@
    "ok": true,
    "why": "The right lung is collapsed today. The earlier film shows the same illness on the other side.",
    "for": [
-    "No lung markings on the right",
-    "Lung mass at the hilum",
-    "Left side on the earlier film"
+    "No peripheral lung markings on the right",
+    "Collapsed lung at the right hilum",
+    "Left pneumothorax on the earlier film"
    ]
   },
   {
@@ -225,16 +255,16 @@
     "Dense area at the hilum"
    ],
    "against": [
-    "The rest of the lung is missing"
+    "Air surrounds the collapsed lung"
    ],
    "keep": true
   }
  ],
  "next": [
   {
-   "t": "Drain the air, admit, and refer to a chest surgeon because both sides have now been affected",
+   "t": "Assess immediately for tension, treat the symptomatic right pneumothorax and refer to a thoracic surgeon to discuss preventing recurrence",
    "ok": true,
-   "why": "After a pneumothorax on each side the risk is high, so guidelines advise surgery to prevent the next one. CT looks for bullae and lung disease."
+   "why": "If tension is suspected, decompress immediately and insert a chest drain. If stable, consider aspiration or drainage for significant symptoms. A first pneumothorax on the opposite side warrants discussion of preventive surgery."
   },
   {
    "t": "Send home with no follow-up",
@@ -251,7 +281,7 @@
    "find": 0
   },
   {
-   "t": "On the earlier film the edge of the left lung is seen half way across, with a small fluid level at the base.",
+   "t": "On the earlier film, air surrounds the partly collapsed left lung. There is a small fluid level at the left base.",
    "find": 1
   }
  ],

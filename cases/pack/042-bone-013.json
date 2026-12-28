@@ -8,7 +8,7 @@
  "minutes": 4,
  "age": "Young adult",
  "history": "A 23-year-old goalkeeper was hit on the tip of the left thumb by a ball. The base of the thumb is swollen and pinching hurts.",
- "ask": "Find the break. Then answer the question that decides the treatment: does it enter the joint?",
+ "ask": "Mark the break. Is there visible extension into the joint, and what further views would help?",
  "studies": [
   {
    "title": "Left hand X-ray, front view",
@@ -50,7 +50,7 @@
    "ok": true
   },
   {
-   "t": "On this view the line does not reach the joint at the base of the thumb",
+   "t": "No extension into the joint at the base of the thumb is visible on this view",
    "ok": true
   },
   {
@@ -100,7 +100,9 @@
    "any": [
     "angulat",
     "tilt",
-    "displace"
+    "bent",
+    "apex dorsal",
+    "apex lateral"
    ]
   }
  ],
@@ -122,7 +124,7 @@
     "Same injury"
    ],
    "against": [
-    "No clear split of the joint surface and no shift of the shaft"
+    "No clear joint split or thumb carpometacarpal subluxation"
    ],
    "keep": true
   },
@@ -141,7 +143,7 @@
    "t": "Tear of the ligament on the inner side of the thumb (ulnar collateral ligament) alone",
    "why": "It hurts on the ulnar side of the metacarpophalangeal joint of the thumb. A small chip may show at the base of the proximal phalanx.",
    "against": [
-    "Break is at the base"
+    "Fracture at the metacarpal base, away from the injured ligament’s usual attachment on the proximal phalanx"
    ]
   }
  ],
@@ -167,7 +169,7 @@
   }
  ],
  "teach": [
-  "At the base of the thumb ask one question: is the joint involved?",
+  "At the base of the thumb, check joint involvement, alignment and stability.",
   "Bennett has two parts, Rolando has three or more.",
   "The long abductor tendon pulls the shaft up and out. That is why a Bennett fracture slips."
  ],

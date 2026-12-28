@@ -162,8 +162,14 @@
    "any": [
     "wrist",
     "distal radioulnar",
-    "distal radio-ulnar",
-    "druj"
+    "distal radio ulnar",
+    "druj",
+    "no wrist dislocation",
+    "no dislocation at the wrist",
+    "no obvious wrist dislocation",
+    "no obvious malalignment at the wrist",
+    "no druj",
+    "no distal radioulnar"
    ]
   }
  ],

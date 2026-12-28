@@ -118,7 +118,9 @@
     "both lungs",
     "both hila",
     "both sides",
-    "perihilar"
+    "both perihilar",
+    "right and left",
+    "both lung fields"
    ]
   },
   {
@@ -136,16 +138,19 @@
    "t": "Blurred vessels or septal lines",
    "any": [
     "blur",
-    "vessel",
-    "vascular",
     "kerley",
-    "septal",
+    "septal line",
     "indistinct",
-    "congestion"
+    "congestion",
+    "hazy vessels",
+    "poorly defined vessels",
+    "vascular haziness",
+    "vessels are hazy",
+    "vascular engorgement"
    ]
   },
   {
-   "t": "Heart size and how the film was taken",
+   "t": "Heart size or the projection",
    "any": [
     "heart",
     "cardiac",
@@ -184,8 +189,8 @@
     "Haze on both sides"
    ],
    "against": [
-    "Sudden start after a heart attack",
-    "No fever"
+    "Sudden breathlessness after a heart attack",
+    "Breathlessness when lying flat"
    ],
    "keep": true
   },
@@ -207,7 +212,7 @@
  ],
  "next": [
   {
-   "t": "Sit the person up, give oxygen if it is low, start diuretics as the team decides, and ask for an ECG and a heart ultrasound",
+   "t": "Call for urgent help, assess breathing and circulation, sit up as tolerated and give oxygen for hypoxaemia. Arrange an ECG, urgent echocardiography and intravenous diuretics for congestion",
    "ok": true,
    "why": "Treatment starts from the bedside findings. The heart ultrasound looks for a torn valve muscle or a weak ventricle after the heart attack."
   },
@@ -253,6 +258,10 @@
   {
    "text": "Heart Failure (Congestive Heart Failure). StatPearls, NCBI Bookshelf",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/"
+  },
+  {
+   "text": "Acute heart failure: diagnosis and management. NICE guideline CG187",
+   "url": "https://www.nice.org.uk/guidance/cg187/chapter/Recommendations"
   }
  ]
 }

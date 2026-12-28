@@ -7,15 +7,15 @@
  "level": "Core",
  "minutes": 4,
  "age": "Child",
- "history": "A 5-year-old fell while running and landed on the right hand. The wrist is a little sore. There is no deformity and the fingers move well.",
+ "history": "A young child fell while running and landed on one hand. The wrist is a little sore. There is no deformity and the fingers move well.",
  "ask": "Trace the cortex on both sides of each bone, on each view. Mark what is abnormal and say where it lies in relation to the growth plate.",
  "studies": [
   {
-   "title": "Right wrist X-ray, front view",
+   "title": "Wrist X-ray, front view",
    "media": "bone-012-ap"
   },
   {
-   "title": "Right wrist X-ray, side view",
+   "title": "Wrist X-ray, side view",
    "media": "bone-012-lat"
   }
  ],

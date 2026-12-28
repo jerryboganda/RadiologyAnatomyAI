@@ -165,7 +165,11 @@
     "subtrochanteric",
     "pertrochanteric",
     "proximal femur",
-    "trochanter"
+    "proximal right femur",
+    "proximal femoral",
+    "trochanter",
+    "upper femur",
+    "upper right femur"
    ]
   },
   {
@@ -222,12 +226,13 @@
   },
   {
    "t": "Femoral neck fracture",
-   "why": "The break would lie between head and trochanters. The neck here is whole.",
+   "why": "A femoral neck fracture lies between the head and the trochanters. No separate neck fracture is obvious here, but overlap may hide one.",
    "for": [
     "Short, turned leg"
    ],
    "against": [
-    "Neck is whole"
+    "Main fracture runs down and out from the lesser trochanter region",
+    "No separate neck fracture visible"
    ]
   },
   {
@@ -245,7 +250,7 @@
   {
    "t": "Call orthopaedics for fixation with a nail, check for other injuries, and give pain relief",
    "ok": true,
-   "why": "In this pattern a sliding screw lets the shaft slide further inwards. A nail inside the bone holds it better."
+   "why": "This unstable pattern allows the shaft to move inwards with a sliding hip screw. An intramedullary nail helps control it. Check specifically for an associated femoral neck fracture after this high-energy injury."
   },
   {
    "t": "Traction for twelve weeks",
