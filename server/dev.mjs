@@ -38,6 +38,6 @@ start()
 if (cmd !== 'db') {
   const a = cmd === 'test' ? ['test', ...args] : ['run', '--release', '-q', ...(cmd === 'role' ? ['--', 'role', ...args] : [])]
   // a server that is built already, for machines that only run the browser tests
-  const made = cmd !== 'test' && process.env.STRATA_BIN, p = spawn(made || 'cargo', made ? (cmd === 'role' ? ['role', ...args] : []) : a, { cwd: here, stdio: 'inherit', env: { ...process.env, DATABASE_URL: url, STRATA_MAIL_DIR: join(data, trying ? 'mail-try' : 'mail'), ...(trying ? { STRATA_ADDR: '127.0.0.1:5191' } : {}) } })
+  const made = cmd !== 'test' && process.env.STRATA_BIN, p = spawn(made || 'cargo', made ? (cmd === 'role' ? ['role', ...args] : []) : a, { cwd: here, stdio: 'inherit', env: { ...process.env, DATABASE_URL: url, STRATA_MAIL_DIR: join(data, trying ? 'mail-try' : 'mail'), STRATA_FILES: join(data, trying ? 'files-try' : 'files'), ...(trying ? { STRATA_ADDR: '127.0.0.1:5191' } : {}) } })
   p.on('exit', (c) => process.exit(c ?? 1))
 }

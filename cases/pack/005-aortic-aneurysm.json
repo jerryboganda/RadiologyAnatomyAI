@@ -1,0 +1,110 @@
+{
+ "id": "aortic-aneurysm",
+ "title": "A pulsing lump, found by chance",
+ "region": "abdomen",
+ "modality": "CT",
+ "specialty": "Vessels",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "A 72-year-old smoker with high blood pressure mentions a pulse in the abdomen when lying in bed. There is no pain.",
+ "ask": "Follow the aorta below the renal arteries and tap the dilated abdominal segment.",
+ "studies": [
+  {
+   "title": "CT angiogram",
+   "scan": "aorta",
+   "plane": "axial",
+   "preset": "Vessels"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Dilated abdominal aorta",
+   "study": 0,
+   "near": 14,
+   "labels": [
+    3
+   ],
+   "z": [
+    77,
+    157
+   ],
+   "at": [
+    131,
+    118,
+    117
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Aorta wider than 3 cm",
+   "ok": true
+  },
+  {
+   "t": "Dark clot lining the wall",
+   "ok": true
+  },
+  {
+   "t": "A thin flap dividing the lumen",
+   "ok": false
+  },
+  {
+   "t": "Contrast leaking behind the peritoneum",
+   "ok": false
+  }
+ ],
+ "dx": [
+  {
+   "t": "Aortic aneurysm with thrombus",
+   "ok": true,
+   "why": "The outer wall is far wider than normal and part of the lumen is filled with clot that does not enhance."
+  },
+  {
+   "t": "Aortic dissection",
+   "why": "An intimal flap separating true and false lumens favours dissection. The false lumen may contain thrombus."
+  },
+  {
+   "t": "Ruptured aneurysm",
+   "why": "Look for periaortic or retroperitoneal blood and signs of contained rupture. Absence of active contrast leakage does not exclude rupture."
+  },
+  {
+   "t": "Normal ageing aorta",
+   "why": "Some enlargement occurs with age. An abdominal aortic diameter of 3 cm or more usually meets the definition of aneurysm."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The bright channel contains contrast-enhanced blood. The darker crescent inside the aneurysm suggests mural thrombus."
+  }
+ ],
+ "teach": [
+  "On CT measure outer wall to outer wall perpendicular to the local aortic centreline. Include mural thrombus and state the method.",
+  "This aneurysm looks large. Confirm its maximum diameter on orthogonal CT reformats before using a repair threshold.",
+  "Arrange prompt vascular review. ACC/AHA recommends repair at 55 mm in men or 50 mm in women, or for attributable symptoms. NICE uses 55 mm inner-to-inner on ultrasound and also considers symptoms or rapid growth. Assess operative risk and preferences. New severe pain or collapse needs emergency care."
+ ],
+ "links": [
+  {
+   "t": "Abdominal aorta",
+   "href": "/library/abdominal-aorta"
+  },
+  {
+   "t": "Blood flow in vessels",
+   "href": "/physiology/vessel-flow"
+  }
+ ],
+ "sources": [
+  {
+   "text": "ACC/AHA aortic disease guidance",
+   "url": "https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2022/11/01/12/21/2022-guideline-on-aortic-disease-2-gl-ad"
+  },
+  {
+   "text": "NICE NG156 on abdominal aortic aneurysm",
+   "url": "https://www.nice.org.uk/guidance/ng156/resources/abdominal-aortic-aneurysm-diagnosis-and-management-pdf-66141843642565#page=26"
+  },
+  {
+   "text": "Brazilian Abdominal Aortic Aneurysm Guidelines",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10648059/pdf/#page=8"
+  }
+ ]
+}

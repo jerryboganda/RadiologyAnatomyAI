@@ -1,0 +1,110 @@
+{
+ "id": "liver-lesions",
+ "title": "Raised liver enzymes",
+ "region": "abdomen",
+ "modality": "CT",
+ "specialty": "Abdomen",
+ "level": "Advanced",
+ "minutes": 6,
+ "age": "Adult",
+ "history": "A 61-year-old had colorectal cancer resected two years ago. Routine tests now show raised liver enzymes. There is no pain or jaundice.",
+ "ask": "Use the liver window and tap a lesion inside the liver.",
+ "studies": [
+  {
+   "title": "Abdomen CT",
+   "scan": "case-liver",
+   "plane": "axial",
+   "preset": "Liver"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Liver lesions",
+   "study": 0,
+   "near": 12,
+   "labels": [
+    2
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Darker than the liver around it",
+   "ok": true
+  },
+  {
+   "t": "Several separate low-attenuation foci in the liver",
+   "ok": true
+  },
+  {
+   "t": "As dark as water throughout",
+   "ok": false
+  },
+  {
+   "t": "Gas inside the lesion",
+   "ok": false
+  }
+ ],
+ "dx": [
+  {
+   "t": "Liver metastases",
+   "ok": true,
+   "why": "Multiple low-attenuation liver lesions after colorectal cancer raise suspicion of metastases. Compare prior scans and characterise uncertain lesions with liver MRI."
+  },
+  {
+   "t": "Simple cysts",
+   "why": "A simple cyst is sharply defined, homogeneous and close to water density, with no enhancement or visible solid component."
+  },
+  {
+   "t": "Fatty liver",
+   "why": "Fat can be diffuse or focal. Vessels often pass through focal fat without displacement."
+  },
+  {
+   "t": "Pyogenic abscess",
+   "why": "An abscess can show rim enhancement and surrounding inflammation. Fever supports infection. Gas may occur but is often absent."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Colorectal metastases are often relatively hypovascular. They usually look darker than enhanced liver in the portal venous phase.",
+   "label": 2
+  },
+  {
+   "t": "Normal liver usually enhances strongly in the portal venous phase.",
+   "label": 1
+  }
+ ],
+ "teach": [
+  "Most venous blood from the bowel reaches the liver through the portal vein.",
+  "Report the involved segments and their relation to major vessels and bile ducts.",
+  "Below 20 HU supports simple fluid only in a homogeneous, sharply defined, non-enhancing lesion. Measure on calibrated CT and beware of partial volume in small lesions."
+ ],
+ "links": [
+  {
+   "t": "Liver",
+   "href": "/library/liver"
+  },
+  {
+   "t": "Hepatic portal vein",
+   "href": "/library/hepatic-portal-vein"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Liver Metastasis",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553118/?report=classic"
+  },
+  {
+   "text": "Practical approach to benign liver masses",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524743/pdf/#page=10"
+  },
+  {
+   "text": "Colorectal liver metastases: Current management and future perspective",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7643190/pdf/#page=4"
+  },
+  {
+   "text": "Imaging colorectal liver metastases",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3397633/"
+  }
+ ]
+}

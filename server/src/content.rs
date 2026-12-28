@@ -1,5 +1,5 @@
 //! Review and publishing. Reviewers work on a copy; learners get only what was published, and never the comments.
-use crate::{App, admin::{self, note}, auth::Me, fail::{Fail, Res}, shape::Region};
+use crate::{App, admin::{self, note}, auth::Me, cases, fail::{Fail, Res}, shape::Region};
 use axum::{Json, extract::{Query, State}};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -13,7 +13,7 @@ const FIELDS: [&str; 10] = ["is", "about", "from", "to", "nerve", "root", "does"
 
 #[derive(Deserialize)] #[serde(deny_unknown_fields)] struct About { kind: String, #[serde(rename = "ref")] to: String, title: String, region: Region, #[serde(default)] label: Option<i32> }
 #[derive(Deserialize, Serialize)] #[serde(deny_unknown_fields)] struct Pin { n: String, x: f64, y: f64 }
-#[derive(Deserialize, Serialize)] #[serde(deny_unknown_fields)] struct Cite { text: String, #[serde(default)] url: String }
+#[derive(Deserialize, Serialize, Clone, Default, Debug)] #[serde(deny_unknown_fields)] pub struct Cite { pub text: String, #[serde(default)] pub url: String }
 /// `base` is the version the reviewer had in front of them.
 #[derive(Deserialize)] #[serde(deny_unknown_fields)] struct Draft { about: About, #[serde(default)] base: Option<i64>, #[serde(default)] cites: Option<BTreeMap<String, Vec<Cite>>>, #[serde(default)] pins: Option<Vec<Pin>>, #[serde(default)] text: Option<BTreeMap<String, String>>, #[serde(default)] checks: Option<BTreeMap<String, bool>> }
 #[derive(Deserialize)] #[serde(deny_unknown_fields)] struct Said { about: About, text: String, #[serde(default)] vox: Option<[f64; 3]>, #[serde(default, rename = "where")] place: Option<String> }
@@ -139,7 +139,7 @@ pub async fn content(db: &mut PgConnection, have: Option<i64>) -> Res<Option<Val
     let l: Vec<(String, String, String, Value)> = sqlx::query_as("select id, kind, ref, live from reviews where status = 'published' and live is not null").fetch_all(&mut *db).await?;
     let (mut pins, mut text, mut lessons, mut cites, mut changed) = (Map::new(), Map::new(), Map::new(), Map::new(), vec![]);
     let signed: Vec<(String, String, i64)> = sqlx::query_as("select s.item, u.name, (extract(epoch from s.at) * 1000)::bigint from signed s join users u on u.id = s.user_id and u.radiologist join reviews r on r.id = s.item and r.status = 'published'").fetch_all(&mut *db).await?;
-    let hidden: Vec<String> = sqlx::query_scalar("select scan from hidden order by 1").fetch_all(db).await?;
+    let hidden: Vec<String> = sqlx::query_scalar("select scan from hidden order by 1").fetch_all(&mut *db).await?; let cases = cases::list(db).await?;
     for (id, kind, to, mut v) in l {
         if v["cites"].is_object() { cites.insert(id.clone(), v["cites"].take()); }
         if v["pins"].is_array() || v["text"].as_object().is_some_and(|t| !t.is_empty()) { changed.push(id) }
@@ -147,7 +147,7 @@ pub async fn content(db: &mut PgConnection, have: Option<i64>) -> Res<Option<Val
     }
     // `changed` tells the app that a check made on the words it shipped with no longer covers these items
     let checked: Map<String, Value> = signed.into_iter().map(|(id, name, at)| (id, json!({ "name": name, "at": at }))).collect();
-    Ok(Some(json!({ "rev": rev, "pins": pins, "text": text, "lessons": lessons, "cites": cites, "changed": changed, "checked": checked, "hidden": hidden })))
+    Ok(Some(json!({ "rev": rev, "pins": pins, "text": text, "lessons": lessons, "cites": cites, "changed": changed, "checked": checked, "hidden": hidden, "cases": cases })))
 }
 /// Everything reviewers have worked on, with comments and history.
 pub async fn list(State(app): State<App>, me: Me) -> Res<Json<Value>> {

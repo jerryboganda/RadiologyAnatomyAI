@@ -1,10 +1,16 @@
 //! The Strata server: accounts, each person's data, and the built web app, all from one address.
 pub mod admin;
 pub mod auth;
+pub mod author;
+pub mod casedoc;
+pub mod cases;
 pub mod classes;
 pub mod content;
+pub mod convert;
 pub mod fail;
 pub mod mail;
+pub mod media;
+pub mod pack;
 pub mod shape;
 pub mod state;
 
@@ -12,17 +18,19 @@ use axum::{Router, extract::{DefaultBodyLimit, Request, State}, http::{HeaderVal
 use base64::{Engine, prelude::BASE64_STANDARD};
 use sha2::{Digest, Sha256};
 use sqlx::PgPool;
+use tokio::sync::Notify;
 use std::{path::{Path, PathBuf}, sync::Arc, time::Duration};
 use tower_http::{compression::{CompressionLayer, DefaultPredicate, Predicate, predicate::NotForContentType}, services::{ServeDir, ServeFile}};
 
-pub struct Config { pub dist: PathBuf, pub origin: String, pub secure: bool, pub behind_proxy: bool, pub mail_dir: Option<PathBuf> }
+/// `pack` holds the cases that ship with the app, `files` what reviewers upload. `bell` wakes the job that prepares pictures.
+pub struct Config { pub dist: PathBuf, pub origin: String, pub secure: bool, pub behind_proxy: bool, pub mail_dir: Option<PathBuf>, pub pack: PathBuf, pub files: PathBuf, pub bell: Notify }
 #[derive(Clone)] pub struct App { pub db: PgPool, pub cfg: Arc<Config> }
 
 /// Browsers will not add this header for another site without asking first, and this server never says yes.
 async fn same_site(r: Request, next: Next) -> Response {
     if r.method() != Method::GET && r.method() != Method::HEAD && !r.headers().contains_key("x-strata") { return fail::Fail::denied("This request did not come from Strata.").into_response() }
     let mut a = next.run(r).await;
-    a.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store")); a
+    a.headers_mut().entry(header::CACHE_CONTROL).or_insert(HeaderValue::from_static("no-store")); a
 }
 /// The page may run its own files and the small inline theme script, nothing else.
 fn policy(dist: &Path) -> HeaderValue {
@@ -51,6 +59,10 @@ pub fn router(app: App) -> Router {
         .route("/auth/password", post(auth::change_password)).route("/auth/email", post(auth::change_email)).route("/auth/forgot", post(auth::forgot)).route("/auth/reset", post(auth::reset)).route("/auth/delete", post(auth::delete))
         .route("/classes/join", post(classes::join)).route("/classes/accept", post(classes::accept)).route("/classes/leave", post(classes::leave)).route("/classes/nudge", post(classes::nudge))
         .route("/reviews", get(content::list)).route("/reviews/versions", get(content::versions)).route("/admin/people", get(admin::people)).route("/admin/log", get(admin::log)).route("/admin/invite", post(admin::invite)).route("/admin/invite-again", post(admin::invite_again))
+        .route("/cases/{id}/start", post(cases::start)).route("/attempts/claim", post(cases::claim)).route("/attempts/{id}", get(cases::read)).route("/attempts/{id}/look", post(cases::look)).route("/attempts/{id}/decide", post(cases::decide)).route("/attempts/{id}/labels/{study}", get(cases::labels))
+        .route("/author/cases", get(author::list).post(author::create)).route("/author/cases/{id}", get(author::read).post(author::save)).route("/author/cases/{id}/step", post(author::step)).route("/author/cases/{id}/say", post(author::say)).route("/author/cases/{id}/versions", get(author::versions))
+        .route("/author/media", get(media::list).post(media::create)).route("/author/media/{id}", get(media::read).post(media::change)).route("/author/media/{id}/file", post(media::upload).layer(DefaultBodyLimit::max(media::FILE))).route("/author/media/{id}/finish", post(media::finish)).route("/author/media/{id}/remove", post(media::remove))
+        .route("/media/{id}/{file}", get(media::file))
         .fallback(|| async { fail::Fail::missing() }).layer(DefaultBodyLimit::max(4 << 20)).layer(from_fn(same_site));
     let d = &app.cfg.dist;
     // scans and models are packed already; squeezing them again only costs time
@@ -65,7 +77,7 @@ pub async fn sweep(db: PgPool) {
     loop {
         every.tick().await;
         for q in ["delete from logins where expires_at < now()", "delete from resets where expires_at < now()", "delete from throttle where ends < now()", "delete from applied where at < now() - interval '3 days'", "delete from outbox where created_at < now() - interval '30 days'",
-            "delete from classes where gone_at < now() - interval '1 day'", "delete from tasks where gone_at < now() - interval '1 day'", "delete from members where gone_at < now() - interval '1 day'", "delete from notices where at < now() - interval '120 days'"] {
+            "delete from classes where gone_at < now() - interval '1 day'", "delete from tasks where gone_at < now() - interval '1 day'", "delete from members where gone_at < now() - interval '1 day'", "delete from notices where at < now() - interval '120 days'", "delete from attempts where user_id is null and started_at < now() - interval '14 days'"] {
             if let Err(e) = sqlx::query(q).execute(&db).await { tracing::warn!(error = %e, "sweep") }
         }
     }

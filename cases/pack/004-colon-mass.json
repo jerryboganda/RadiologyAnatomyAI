@@ -1,0 +1,98 @@
+{
+ "id": "colon-mass",
+ "title": "Tired, pale and constipated",
+ "region": "pelvis",
+ "modality": "CT",
+ "specialty": "Abdomen",
+ "level": "Advanced",
+ "minutes": 6,
+ "age": "Older adult",
+ "history": "A 70-year-old has been tired for months. Bowel habit has changed and the haemoglobin is 84 g/L with small red cells.",
+ "ask": "Follow the large bowel and tap where its wall is abnormal.",
+ "studies": [
+  {
+   "title": "Pelvis CT",
+   "scan": "case-colon",
+   "plane": "axial",
+   "preset": "Soft tissue"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Thickened segment of colon",
+   "study": 0,
+   "near": 16,
+   "labels": [
+    1
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Bowel wall much thicker on one side",
+   "ok": true
+  },
+  {
+   "t": "Narrowed lumen at that level",
+   "ok": true
+  },
+  {
+   "t": "Free gas under the diaphragm",
+   "ok": false
+  },
+  {
+   "t": "Swirled mesenteric vessels",
+   "ok": false
+  }
+ ],
+ "dx": [
+  {
+   "t": "Colorectal cancer",
+   "ok": true,
+   "why": "Focal irregular bowel thickening with altered bowel habit and microcytic anaemia raises concern for colorectal cancer. Check iron studies and arrange urgent investigation."
+  },
+  {
+   "t": "Diverticulitis",
+   "why": "Inflamed diverticula and marked surrounding fat stranding favour diverticulitis. A longer segment and acute pain support it."
+  },
+  {
+   "t": "Sigmoid volvulus",
+   "why": "Sigmoid volvulus usually gives a very dilated loop with tapering at the twist and sometimes a whirl of mesenteric vessels."
+  },
+  {
+   "t": "Crohn disease",
+   "why": "Crohn disease can affect the colon at any age. Skip lesions, ileal inflammation or fistulas would support it."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "This thickened segment is suspicious for tumour. Biopsy establishes the diagnosis.",
+   "label": 1
+  }
+ ],
+ "teach": [
+  "New unexplained iron-deficiency anaemia in an older adult warrants prompt gastrointestinal investigation.",
+  "Routine CT can miss small cancers. Colonoscopy usually provides tissue. Suspected acute obstruction or perforation needs urgent surgical assessment first.",
+  "Next, check the liver, the nodes along the vessels and the lungs."
+ ],
+ "links": [
+  {
+   "t": "Normal pelvis CT",
+   "href": "/scans/pelvis"
+  },
+  {
+   "t": "Liver",
+   "href": "/library/liver"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Colon Cancer",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470380/?report=reader"
+  },
+  {
+   "text": "Colorectal carcinoma on routine CT",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4447925/"
+  }
+ ]
+}

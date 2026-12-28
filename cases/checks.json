@@ -1,0 +1,25 @@
+{
+ "name": "GPT-6.3 Astra",
+ "items": {
+  "glioma": {
+   "sum": "fe2469e55a02240c",
+   "at": "2026-12-29"
+  },
+  "lung-nodule": {
+   "sum": "9644bae57423b36d",
+   "at": "2026-12-29"
+  },
+  "liver-lesions": {
+   "sum": "4dfd6cf57ccd668b",
+   "at": "2026-12-29"
+  },
+  "colon-mass": {
+   "sum": "0c8e111d165b33b3",
+   "at": "2026-12-29"
+  },
+  "aortic-aneurysm": {
+   "sum": "65e5454216b27532",
+   "at": "2026-12-29"
+  }
+ }
+}

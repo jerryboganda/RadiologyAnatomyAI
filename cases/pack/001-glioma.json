@@ -1,0 +1,113 @@
+{
+ "id": "glioma",
+ "title": "New headaches and a clumsy hand",
+ "region": "head",
+ "modality": "MRI",
+ "specialty": "Brain and spine",
+ "level": "Core",
+ "minutes": 6,
+ "age": "Adult",
+ "history": "A 58-year-old teacher has had morning headaches for six weeks. Two days ago one hand became clumsy, and last night there was a first seizure. No fever. No cancer in the past.",
+ "ask": "Scroll through the brain and tap the abnormality. Slide between T1 with contrast and FLAIR.",
+ "studies": [
+  {
+   "title": "Brain MRI, T1 with contrast",
+   "scan": "case-glioma",
+   "plane": "axial",
+   "preset": "Standard",
+   "second": "FLAIR"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Enhancing tumour with a non-enhancing centre and surrounding oedema",
+   "study": 0,
+   "near": 12,
+   "labels": [
+    2,
+    3,
+    1
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Thick, irregular ring of enhancement",
+   "ok": true
+  },
+  {
+   "t": "Dark, non-enhancing centre",
+   "ok": true
+  },
+  {
+   "t": "Swelling of the white matter around it on FLAIR",
+   "ok": true
+  },
+  {
+   "t": "Smooth broad base against the dura",
+   "ok": false
+  }
+ ],
+ "dx": [
+  {
+   "t": "High-grade glioma",
+   "ok": true,
+   "why": "An irregular enhancing mass with a non-enhancing centre and surrounding signal change favours high-grade glioma. Tissue and molecular testing establish the diagnosis."
+  },
+  {
+   "t": "Meningioma",
+   "why": "Most meningiomas are extra-axial with a broad dural attachment and fairly uniform enhancement. This lesion looks intra-axial."
+  },
+  {
+   "t": "Acute middle cerebral artery infarct",
+   "why": "An acute MCA infarct usually causes sudden deficits with an arterial distribution. This irregular ring is less typical."
+  },
+  {
+   "t": "Multiple sclerosis plaque",
+   "why": "Most plaques are smaller. A tumefactive plaque can mimic a mass and may have an incomplete enhancing ring."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The rim enhances where the blood–brain barrier leaks. It may contain active tumour.",
+   "label": 3
+  },
+  {
+   "t": "The dark centre may contain necrosis or non-enhancing tumour.",
+   "label": 2
+  },
+  {
+   "t": "The surrounding FLAIR signal may reflect oedema, infiltrating tumour or both.",
+   "label": 1
+  }
+ ],
+ "teach": [
+  "Contrast shows where the barrier between blood and brain has failed, not where the tumour ends.",
+  "A pyogenic abscess often has a thin smooth rim and a bright centre on DWI with low ADC. Exceptions occur. These sequences are not shown here.",
+  "A first seizure with new weakness needs emergency assessment. The precentral hand knob helps locate motor cortex. Specialist planning may require functional mapping."
+ ],
+ "links": [
+  {
+   "t": "Precentral gyrus",
+   "href": "/library/precentral-gyrus"
+  },
+  {
+   "t": "Normal brain MRI",
+   "href": "/scans/brain-lobes"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Glioblastoma Multiforme",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK558954/"
+  },
+  {
+   "text": "Clinical applications of diffusion weighted imaging in neuroradiology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6108979/pdf/#page=7"
+  },
+  {
+   "text": "Clinical brain tumour imaging",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5581219/"
+  }
+ ]
+}

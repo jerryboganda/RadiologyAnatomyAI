@@ -1,0 +1,102 @@
+{
+ "id": "lung-nodule",
+ "title": "A cough that will not leave",
+ "region": "thorax",
+ "modality": "CT",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "A 66-year-old who smoked for forty years has coughed for three months and lost five kilograms. Twice there was a streak of blood.",
+ "ask": "Use the lung window. Tap the abnormality.",
+ "studies": [
+  {
+   "title": "Chest CT",
+   "scan": "case-lung",
+   "plane": "axial",
+   "preset": "Lung"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Solid lung nodule",
+   "study": 0,
+   "near": 14,
+   "labels": [
+    1
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Solid soft tissue inside the lung",
+   "ok": true
+  },
+  {
+   "t": "Edges that are not smooth",
+   "ok": true
+  },
+  {
+   "t": "A fluid level inside a cavity",
+   "ok": false
+  },
+  {
+   "t": "Many tiny nodules in both lungs",
+   "ok": false
+  }
+ ],
+ "dx": [
+  {
+   "t": "Primary lung cancer",
+   "ok": true,
+   "why": "A solid nodule with haemoptysis and weight loss in a long-term smoker raises concern for primary lung cancer. Arrange urgent assessment."
+  },
+  {
+   "t": "Lobar pneumonia",
+   "why": "Lobar pneumonia usually gives airspace consolidation, sometimes with air bronchograms. A discrete solid nodule is less typical."
+  },
+  {
+   "t": "Pulmonary embolism",
+   "why": "An acute embolus usually appears as an arterial filling defect on CT pulmonary angiography. This nodule is not that sign. Routine CT cannot exclude embolism."
+  },
+  {
+   "t": "Miliary tuberculosis",
+   "why": "Miliary tuberculosis usually produces numerous tiny nodules scattered randomly through both lungs."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The solid nodule looks bright against air-filled lung.",
+   "label": 1
+  }
+ ],
+ "teach": [
+  "Always look twice: once on the lung window and once on soft tissue, for nodes and the chest wall.",
+  "Risk rises with size. BTS uses 8 mm or 300 mm³ to trigger formal risk assessment in relevant patients. Unexplained haemoptysis needs urgent investigation regardless of size.",
+  "Name the lobe. Treatment also depends on stage, pathology, fitness, lung function and patient preference."
+ ],
+ "links": [
+  {
+   "t": "Right lung, upper lobe",
+   "href": "/library/superior-lobe-of-right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "ACCP initial assessment of suspected lung cancer",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4694609/"
+  },
+  {
+   "text": "BTS pulmonary nodule guideline",
+   "url": "https://thorax.bmj.com/content/70/Suppl_2/ii1.full.pdf#page=2"
+  },
+  {
+   "text": "BTS pulmonary nodule quality standards",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5905770/"
+  }
+ ]
+}

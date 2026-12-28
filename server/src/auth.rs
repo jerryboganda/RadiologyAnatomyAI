@@ -29,7 +29,7 @@ impl FromRequestParts<App> for Me {
     }
 }
 /// Where the request came from, for limits. Behind a proxy the address it reports is used only when told to.
-pub struct From(String);
+pub struct From(pub String);
 impl FromRequestParts<App> for From {
     type Rejection = Fail;
     async fn from_request_parts(p: &mut Parts, app: &App) -> Res<Self> {

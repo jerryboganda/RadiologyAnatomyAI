@@ -1,6 +1,7 @@
-//! The real router against a real, throwaway PostgreSQL database per test.
+//! Accounts, classes, reviews and administration.
+mod common;
+use common::*;
 use axum::{Router, body::Body, http::{Request, StatusCode, header}};
-use http_body_util::BodyExt;
 use serde_json::{Value, json};
 use sqlx::PgPool;
 use std::sync::Arc;
@@ -8,24 +9,6 @@ use strata_server::{App, Config, router};
 use tower::ServiceExt;
 use uuid::Uuid;
 
-const PASS: &str = "a quiet anatomy room";
-fn app(db: &PgPool) -> Router { router(App { db: db.clone(), cfg: Arc::new(Config { dist: "tests/site".into(), origin: "http://strata.test".into(), secure: false, behind_proxy: false, mail_dir: Some(std::env::temp_dir().join("strata-test-mail")) }) }) }
-
-struct Got { status: StatusCode, body: Value, cookie: Option<String>, raw: String }
-async fn call(a: &Router, method: &str, path: &str, cookie: Option<&str>, body: Option<Value>) -> Got {
-    let mut r = Request::builder().method(method).uri(path).header("x-strata", "1").header(header::CONTENT_TYPE, "application/json");
-    if let Some(c) = cookie { r = r.header(header::COOKIE, format!("other=1; strata_sid={c}")) }
-    let res = a.clone().oneshot(r.body(body.map_or(Body::empty(), |b| Body::from(b.to_string()))).unwrap()).await.unwrap();
-    let raw = res.headers().get(header::SET_COOKIE).map(|v| v.to_str().unwrap().to_owned()).unwrap_or_default();
-    let cookie = raw.strip_prefix("strata_sid=").and_then(|s| s.split(';').next()).filter(|s| !s.is_empty()).map(str::to_owned);
-    let status = res.status(); let b = res.into_body().collect().await.unwrap().to_bytes();
-    Got { status, body: serde_json::from_slice(&b).unwrap_or(Value::Null), cookie, raw }
-}
-async fn post(a: &Router, p: &str, c: Option<&str>, b: Value) -> Got { call(a, "POST", p, c, Some(b)).await }
-async fn join(a: &Router, mail: &str) -> String { let g = post(a, "/api/auth/sign-up", None, json!({ "name": "Sara Lind", "mail": mail, "pass": PASS })).await; assert_eq!(g.status, 201, "{}", g.body); g.cookie.unwrap() }
-async fn enter(a: &Router, mail: &str, pass: &str) -> Got { post(a, "/api/auth/sign-in", None, json!({ "mail": mail, "pass": pass })).await }
-async fn state(a: &Router, c: &str) -> Value { let g = call(a, "GET", "/api/state", Some(c), None).await; assert_eq!(g.status, 200); g.body }
-async fn change(a: &Router, c: &str, l: Value) -> Got { post(a, "/api/changes", Some(c), json!({ "key": Uuid::now_v7(), "changes": l })).await }
 fn card(id: &str, back: &str) -> Value { json!({ "t": "cards", "id": id, "v": { "id": id, "kind": "structure", "ref": "talus", "front": "Name this bone", "back": back, "region": "lower-limb", "added": 1_798_000_000_000u64 } }) }
 fn note(id: &str) -> Value { json!({ "t": "notes", "id": id, "v": { "id": id, "ref": "talus", "title": "Talus", "text": "No muscle attaches here", "at": 1_798_000_000_000u64 } }) }
 fn result(total: u32, correct: u32, oks: &[bool]) -> Value { json!({ "t": "sessions", "id": "s1", "v": { "id": "s1", "at": 1_798_000_000_000u64, "mode": "3d", "title": "Lower limb", "total": total, "correct": correct, "seconds": 60, "items": oks.iter().map(|o| json!({ "prompt": "Find the talus", "ref": "talus", "answer": "Talus", "given": "Talus", "ok": o, "kind": "3d", "region": "lower-limb" })).collect::<Vec<_>>() } }) }
@@ -101,7 +84,7 @@ async fn a_new_address_needs_the_password_and_tells_the_old_one(db: PgPool) {
 
 #[sqlx::test]
 async fn without_a_way_to_send_email_no_link_is_promised(db: PgPool) {
-    let a = router(App { db: db.clone(), cfg: Arc::new(Config { dist: "tests/site".into(), origin: "http://strata.test".into(), secure: true, behind_proxy: false, mail_dir: None }) });
+    let a = router(App { db: db.clone(), cfg: Arc::new(Config { secure: true, mail_dir: None, ..cfg() }) });
     let g = post(&a, "/api/auth/sign-up", None, json!({ "name": "Sara Lind", "mail": "sara@example.edu", "pass": PASS })).await; assert!(g.raw.contains("; Secure"));
     assert_eq!(post(&a, "/api/auth/forgot", None, json!({ "mail": "sara@example.edu" })).await.status, 422); assert_eq!(post(&a, "/api/auth/forgot", None, json!({ "mail": "nobody@example.edu" })).await.status, 422);
 }
@@ -183,7 +166,6 @@ async fn the_web_app_and_its_limits_are_served_together(db: PgPool) {
 }
 
 // ---- classes
-async fn as_role(db: &PgPool, a: &Router, mail: &str, role: &'static str) -> String { let c = join(a, mail).await; sqlx::query("update users set role = $2, onboarded = true where email = $1").bind(mail).bind(role).execute(db).await.unwrap(); c }
 fn class(id: &str, code: &str) -> Value { json!({ "t": "class", "id": id, "v": { "name": "Gross anatomy 1A", "term": "Spring 2027", "code": code } }) }
 fn work(at: &str, status: &str) -> Value { json!({ "t": "task", "id": at, "v": { "title": "Lower limb", "mode": "3d", "regions": ["lower-limb"], "count": 2, "due": "2027-01-04", "status": status } }) }
 fn pupil(at: &str, mail: &str) -> Value { json!({ "t": "student", "id": at, "v": { "name": "Invited Name", "email": mail } }) }
@@ -270,8 +252,6 @@ fn talus() -> Value { json!({ "kind": "text", "ref": "talus", "title": "Talus", 
 fn pins(n: usize) -> Value { (0..n).map(|i| json!({ "n": format!("Part {i}"), "x": 10.5 + i as f64, "y": 20 })).collect() }
 fn step(t: &str, id: &str, about: Value, more: Value) -> Value { let mut v = more; v["about"] = about; json!({ "t": t, "id": id, "v": v }) }
 fn decide(id: &str, about: Value, from: &str, to: &str) -> Value { step("decide", id, about, json!({ "from": from, "to": to })) }
-async fn content(a: &Router) -> Value { call(a, "GET", "/api/session", None, None).await.body["content"].clone() }
-async fn user_id(db: &PgPool, mail: &str) -> String { sqlx::query_scalar::<_, Uuid>("select id from users where email = $1").bind(mail).fetch_one(db).await.unwrap().to_string() }
 
 #[sqlx::test]
 async fn landmarks_reach_everybody_only_once_published(db: PgPool) {
