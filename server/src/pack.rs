@@ -1,5 +1,5 @@
 //! Cases that ship with the app. They are read when the server starts, so a new case needs no change to the program. What staff changed since is left alone.
-use crate::{author, casedoc, media::Source};
+use crate::{author, casedoc, exams, media::{self, Source}};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -22,6 +22,9 @@ pub async fn load(db: &PgPool, dir: &Path) -> Result<(usize, usize), Any> {
         if !casedoc::key(&id) || !m.source.whole() { return Err(bad(&id, &"a picture needs an author, an address and a licence")) }
         sqlx::query("insert into media (id, name, state, pack, meta, source) values ($1, $2, 'ready', true, $3, $4) on conflict (id) do update set name = excluded.name, meta = excluded.meta, source = excluded.source where media.pack").bind(&id).bind(m.name).bind(m.meta).bind(json!(m.source)).execute(db).await?;
     }
+    // pictures of the anatomy questions the second reader has passed
+    let shown: Vec<String> = exams::spots(dir).into_values().map(|s| s.media).collect(); let mut tx = db.begin().await?;
+    if sqlx::query("update media set spot = (id = any($1)) where pack and spot <> (id = any($1))").bind(&shown).execute(&mut *tx).await?.rows_affected() > 0 { media::reopen(&mut tx).await.map_err(|e| bad("spots.json", &e.message))?; } tx.commit().await?;
     let checks: Checks = match fs::read_to_string(dir.join("checks.json")) { Ok(t) => serde_json::from_str(&t).map_err(|e| bad("checks.json", &e))?, Err(_) => Checks::default() }; let (mut all, mut open) = (0, 0);
     for p in inside("pack") {
         let text = fs::read_to_string(&p)?; let name = p.file_name().and_then(|n| n.to_str()).unwrap_or_default(); if !name.ends_with(".json") { continue } let (origin, mut v): (String, Value) = (sum(&text), serde_json::from_str(&text).map_err(|e| bad(name, &e))?);

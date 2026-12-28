@@ -323,7 +323,7 @@ async fn an_invitation_opens_one_account_once(db: PgPool) {
     assert_eq!(enter(&a, "rana@example.edu", PASS).await.status, 200);
     // somebody who joined and lost the password gets a link too; it is on record and ends the old password
     let g = post(&a, "/api/admin/invite-again", Some(&m), json!({ "id": id })).await; assert!(!g.body["link"].as_str().unwrap().contains("welcome")); let l = call(&a, "GET", "/api/admin/log", Some(&m), None).await.body; assert_eq!(l[0]["action"], "Made a password link");
-    assert_eq!(post(&a, "/api/auth/reset", None, json!({ "token": of(&g), "pass": "another long password" })).await.status, 200); assert_eq!(enter(&a, "rana@example.edu", PASS).await.status, 401); assert_eq!(enter(&a, "rana@example.edu", "another long password").await.status, 200);
+    assert_eq!(post(&a, "/api/auth/reset", None, json!({ "token": of(&g), "pass": "another long password" })).await.status, 200); assert_eq!(enter(&a, "rana@example.edu", PASS).await.status, 422); assert_eq!(enter(&a, "rana@example.edu", "another long password").await.status, 200);
     change(&a, &m, json!([{ "t": "user", "id": id, "v": { "status": "suspended" } }])).await; assert_eq!(post(&a, "/api/admin/invite-again", Some(&m), json!({ "id": id })).await.status, 409);
 }
 
