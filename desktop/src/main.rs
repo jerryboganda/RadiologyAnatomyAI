@@ -31,7 +31,7 @@ fn main() {
                 .on_new_window(|u, _| { outside(&u); NewWindowResponse::Deny })
                 .on_page_load(|w, p| if matches!(p.event(), PageLoadEvent::Finished) { let _ = w.show(); });
             // a build for a server on this computer is a test build, and only that one lets a test look inside. New Windows web views ignore the same wish from outside.
-            let w = match std::env::var("STRATA_TEST_PORT") { Ok(p) if SERVER.starts_with("http://127.0.0.1:") && p.parse::<u16>().is_ok() => w.additional_browser_args(&format!("--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --remote-debugging-port={p}")), _ => w };
+            let w = match std::env::var("STRATA_TEST_PORT") { Ok(p) if SERVER.starts_with("http://127.0.0.1:") && p.parse::<u16>().is_ok() => w.additional_browser_args(&format!("--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --remote-debugging-port={p}{}", if std::env::var_os("SOFT_GL").is_some() { " --use-angle=swiftshader --enable-unsafe-swiftshader" } else { "" })), _ => w };
             // Windows has its own download list; a Mac window saves files only when told to
             #[cfg(target_os = "macos")] let w = w.on_download(|_, _| true);
             w.build()?; Ok(())

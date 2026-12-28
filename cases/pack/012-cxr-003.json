@@ -1,0 +1,312 @@
+{
+ "id": "cxr-003",
+ "title": "Sore shins and a tired month",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 6,
+ "age": "Young adult",
+ "history": "A 28-year-old has been tired for a month. Both ankles ache and there are tender red lumps on the shins. No cough, no fever, no weight loss.",
+ "ask": "Read both views. Pay attention to the hila and the edge of the mediastinum.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-003-pa"
+  },
+  {
+   "title": "Chest X-ray, side view",
+   "media": "cxr-003-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Enlarged right hilar lymph nodes",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     235,
+     330
+    ],
+    [
+     300,
+     320
+    ],
+    [
+     345,
+     370
+    ],
+    [
+     345,
+     470
+    ],
+    [
+     300,
+     510
+    ],
+    [
+     245,
+     480
+    ],
+    [
+     225,
+     400
+    ]
+   ]
+  },
+  {
+   "n": "Enlarged left hilar lymph nodes",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     470,
+     310
+    ],
+    [
+     540,
+     300
+    ],
+    [
+     585,
+     345
+    ],
+    [
+     575,
+     410
+    ],
+    [
+     520,
+     430
+    ],
+    [
+     470,
+     390
+    ]
+   ]
+  },
+  {
+   "n": "Wide right paratracheal stripe",
+   "study": 0,
+   "near": 15,
+   "p": [
+    [
+     305,
+     200
+    ],
+    [
+     350,
+     200
+    ],
+    [
+     355,
+     310
+    ],
+    [
+     310,
+     315
+    ]
+   ]
+  },
+  {
+   "n": "Hilar nodes on the side view",
+   "study": 1,
+   "near": 25,
+   "p": [
+    [
+     270,
+     290
+    ],
+    [
+     330,
+     275
+    ],
+    [
+     375,
+     330
+    ],
+    [
+     375,
+     430
+    ],
+    [
+     330,
+     485
+    ],
+    [
+     275,
+     460
+    ],
+    [
+     255,
+     370
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Both hila are enlarged and lumpy",
+   "ok": true
+  },
+  {
+   "t": "The right paratracheal stripe is wide",
+   "ok": true
+  },
+  {
+   "t": "The lungs themselves are clear",
+   "ok": true
+  },
+  {
+   "t": "The heart is enlarged",
+   "ok": false
+  }
+ ],
+ "describe": "Both hila are enlarged with lobulated outlines, about the same on each side. The right paratracheal stripe is also wide. The lungs are clear and there is no pleural effusion. This pattern of bilateral hilar and right paratracheal lymph node enlargement fits sarcoidosis.",
+ "words": [
+  {
+   "t": "Both hila are enlarged",
+   "any": [
+    "bilateral hilar",
+    "both hila",
+    "bihilar",
+    "hila are enlarged",
+    "hilar enlargement",
+    "hilar lymph",
+    "hilar aden"
+   ]
+  },
+  {
+   "t": "The nodes beside the trachea are enlarged too",
+   "any": [
+    "paratracheal",
+    "mediastinal lymph",
+    "mediastinal aden"
+   ]
+  },
+  {
+   "t": "The lungs are clear",
+   "any": [
+    "lungs are clear",
+    "clear lungs",
+    "no consolidation",
+    "no parenchymal",
+    "lungs clear",
+    "no lung"
+   ]
+  },
+  {
+   "t": "What it most likely means",
+   "any": [
+    "sarcoid"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Sarcoidosis",
+   "ok": true,
+   "why": "Symmetrical hilar nodes with right paratracheal nodes, sore ankles and tender red lumps on the shins (erythema nodosum) in a young adult: this group of signs is called Löfgren syndrome.",
+   "for": [
+    "Both sides, about equal",
+    "Right paratracheal nodes",
+    "Erythema nodosum and ankle pain"
+   ]
+  },
+  {
+   "t": "Lymphoma",
+   "why": "Lymphoma often enlarges the front mediastinal nodes and is more often uneven. Fever, sweats and weight loss are warning signs.",
+   "for": [
+    "Age",
+    "Large nodes in the chest"
+   ],
+   "against": [
+    "Symmetrical hila",
+    "No fever, sweats or weight loss"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Tuberculosis",
+   "why": "Tuberculous nodes are more often on one side, and there may be a lung focus or an effusion. It has to be thought of before steroids are given.",
+   "for": [
+    "Hilar nodes"
+   ],
+   "against": [
+    "Both sides equal",
+    "Clear lungs"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Pulmonary arterial hypertension",
+   "why": "Large central arteries also widen both hila, but their outline is smooth and tapers quickly, and the paratracheal stripe stays thin.",
+   "for": [
+    "Both hila look big"
+   ],
+   "against": [
+    "Lobulated outline",
+    "Wide paratracheal stripe"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Refer to a chest physician, with blood tests including calcium and an eye check",
+   "ok": true,
+   "why": "A typical picture often settles without treatment. The specialist decides about a biopsy. Calcium, the heart and the eyes need a check because sarcoidosis can harm them."
+  },
+  {
+   "t": "Start antibiotics for pneumonia",
+   "why": "There is no consolidation and no fever."
+  },
+  {
+   "t": "Tell the person the film is normal",
+   "why": "The hila are clearly enlarged on both views."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The right hilum is lumpy and too dense. Compare it with a normal film.",
+   "find": 0
+  },
+  {
+   "t": "The left hilum is enlarged as well. It normally sits a little higher than the right.",
+   "find": 1
+  },
+  {
+   "t": "Beside the trachea the soft tissue stripe should be thin, not more than about 4 mm.",
+   "find": 2
+  },
+  {
+   "t": "On the side view the nodes make a dense, lumpy ring around the central airways.",
+   "find": 3
+  }
+ ],
+ "teach": [
+  "Garland’s triad: right hilar, left hilar and right paratracheal nodes. It is typical of sarcoidosis.",
+  "Nodes are lumpy. Arteries are smooth and branch.",
+  "Uneven or front mediastinal nodes, or weight loss and sweats, should make you think of lymphoma."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Trachea",
+   "href": "/library/trachea"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Sarcoidosis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK430687/"
+  }
+ ]
+}

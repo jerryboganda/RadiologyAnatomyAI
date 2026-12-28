@@ -1,0 +1,207 @@
+{
+ "id": "bone-004",
+ "title": "Knee pain after a motorbike crash",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 24-year-old fell from a motorbike an hour ago. The left leg hurts just below the knee and cannot bear weight.",
+ "ask": "The joint line catches the eye. Look below it as well.",
+ "studies": [
+  {
+   "title": "Left knee X-ray, front view",
+   "media": "bone-004-ap"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fracture of the proximal tibia, on the inner side",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     402,
+     990
+    ],
+    [
+     492,
+     947
+    ],
+    [
+     591,
+     895
+    ],
+    [
+     599,
+     810
+    ],
+    [
+     561,
+     763
+    ],
+    [
+     537,
+     858
+    ],
+    [
+     431,
+     869
+    ],
+    [
+     360,
+     900
+    ],
+    [
+     364,
+     959
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A dark line crosses the inner side of the proximal tibia",
+   "ok": true
+  },
+  {
+   "t": "The inner cortex is broken",
+   "ok": true
+  },
+  {
+   "t": "The joint surface has sunk",
+   "ok": false
+  },
+  {
+   "t": "The patella is broken",
+   "ok": false
+  }
+ ],
+ "describe": "There is a fracture of the proximal tibial metaphysis. The line starts at the inner cortex below the joint and runs across the bone. Little displacement. No depression of the joint surface can be seen on this view.",
+ "words": [
+  {
+   "t": "Fracture of the proximal tibia",
+   "any": [
+    "proximal tibia",
+    "tibial metaphys",
+    "upper tibia",
+    "tibial plateau",
+    "fracture of the tibia",
+    "tibia fracture"
+   ]
+  },
+  {
+   "t": "On the inner side",
+   "any": [
+    "medial",
+    "inner"
+   ]
+  },
+  {
+   "t": "Little displacement",
+   "any": [
+    "undisplaced",
+    "minimally displaced",
+    "non displaced",
+    "nondisplaced",
+    "no displacement",
+    "little displacement",
+    "not displaced"
+   ]
+  },
+  {
+   "t": "The joint surface",
+   "any": [
+    "joint surface",
+    "articular",
+    "depression",
+    "plateau"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Fracture of the proximal tibia",
+   "ok": true,
+   "why": "A fresh dark line with a broken inner cortex after a crash is a fracture.",
+   "for": [
+    "Broken cortex",
+    "Crash an hour ago"
+   ]
+  },
+  {
+   "t": "Stress fracture",
+   "why": "It builds up over weeks and shows a dense band or new bone. This line is sharp and dark after one event.",
+   "for": [
+    "Same place is typical"
+   ],
+   "against": [
+    "One recent injury",
+    "No dense band"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Normal growth plate",
+   "why": "The growth plates here are closed. The line does not follow a plate and it breaks the cortex.",
+   "against": [
+    "Closed growth plates"
+   ]
+  },
+  {
+   "t": "Osteochondral injury of the femur",
+   "why": "The femoral condyles have a smooth outline."
+  }
+ ],
+ "next": [
+  {
+   "t": "CT to see if the break reaches the joint, and a check of pulses and calf pressure",
+   "ok": true,
+   "why": "The front view can hide a split into the joint. A crash can injure the popliteal artery or raise the pressure in the calf (compartment syndrome)."
+  },
+  {
+   "t": "Physiotherapy at once",
+   "why": "Weight on a fresh fracture can move it."
+  },
+  {
+   "t": "Repeat the same film in six weeks only",
+   "why": "The extent has to be known now."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The line begins at a small step in the inner cortex and runs up and out through the bone.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "Look at the whole film, also 5 cm above and below the joint.",
+  "Fat and blood in the joint make a level on a side view taken lying down. It means a break into the joint.",
+  "After a high-energy crash think of the popliteal artery and the calf muscles."
+ ],
+ "links": [
+  {
+   "t": "Tibia",
+   "href": "/library/tibia"
+  },
+  {
+   "t": "Popliteal artery",
+   "href": "/library/popliteal-artery"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Tibial Plateau Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470593/"
+  },
+  {
+   "text": "Fractures (non-complex): assessment and management. NICE guideline NG38",
+   "url": "https://www.nice.org.uk/guidance/ng38"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}

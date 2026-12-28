@@ -1,0 +1,237 @@
+{
+ "id": "bone-007",
+ "title": "A child will not move the elbow",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Children",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Child",
+ "history": "A 6-year-old fell off a slide onto the left hand with the elbow straight. The elbow is swollen and they will not bend it.",
+ "ask": "On the side view, draw a line along the front of the humerus in your mind. Where does it meet the capitellum?",
+ "studies": [
+  {
+   "title": "Left elbow X-ray, front view",
+   "media": "bone-007-ap"
+  },
+  {
+   "title": "Left elbow X-ray, side view",
+   "media": "bone-007-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fracture line above the inner condyle",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     356,
+     496
+    ],
+    [
+     366,
+     415
+    ],
+    [
+     432,
+     321
+    ],
+    [
+     399,
+     278
+    ],
+    [
+     321,
+     384
+    ],
+    [
+     297,
+     479
+    ]
+   ]
+  },
+  {
+   "n": "Supracondylar fracture on the side view",
+   "study": 1,
+   "near": 25,
+   "p": [
+    [
+     372,
+     394
+    ],
+    [
+     433,
+     408
+    ],
+    [
+     523,
+     394
+    ],
+    [
+     405,
+     285
+    ],
+    [
+     348,
+     283
+    ],
+    [
+     405,
+     366
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A break through the thin bone above the elbow",
+   "ok": true
+  },
+  {
+   "t": "The lower fragment is tilted back",
+   "ok": true
+  },
+  {
+   "t": "The radial head has left the capitellum",
+   "ok": false
+  },
+  {
+   "t": "The olecranon is broken",
+   "ok": false
+  }
+ ],
+ "describe": "There is a supracondylar fracture of the left distal humerus with slight backward tilt of the lower fragment. The radial head points at the capitellum. The olecranon is intact.",
+ "words": [
+  {
+   "t": "Supracondylar fracture",
+   "any": [
+    "supracondylar",
+    "distal humer",
+    "above the condyles",
+    "lower humerus"
+   ]
+  },
+  {
+   "t": "Tilted or displaced backwards",
+   "any": [
+    "posterior",
+    "backward",
+    "tilt",
+    "angulat",
+    "extension"
+   ]
+  },
+  {
+   "t": "The radial head is in line",
+   "any": [
+    "radial head",
+    "radiocapitellar",
+    "capitell"
+   ]
+  },
+  {
+   "t": "Swelling or fluid in the joint",
+   "any": [
+    "effusion",
+    "fat pad",
+    "swelling",
+    "joint fluid"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Supracondylar fracture of the humerus",
+   "ok": true,
+   "why": "The break crosses the thin bone above the condyles and the lower part leans back.",
+   "for": [
+    "Fall on a straight arm",
+    "Break above the condyles"
+   ]
+  },
+  {
+   "t": "Lateral condyle fracture",
+   "why": "It starts at the outer side and runs down into the joint. It is the second most common elbow fracture in children.",
+   "for": [
+    "Age and fall"
+   ],
+   "against": [
+    "The line crosses above both condyles"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Dislocated radial head",
+   "why": "The line along the radial neck would miss the capitellum. Here it hits it.",
+   "against": [
+    "Radial head in line"
+   ]
+  },
+  {
+   "t": "Normal growth centres",
+   "why": "Growth centres have smooth edges and a fixed order. This line has a sharp edge and breaks the cortex.",
+   "against": [
+    "Broken cortex"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Check pulse, hand colour, and the median, radial and ulnar nerves, then splint and call orthopaedics",
+   "ok": true,
+   "why": "The brachial artery and the median nerve lie just in front of the break. The amount of tilt decides between a cast and pins."
+  },
+  {
+   "t": "Bend the elbow fully and wait a week",
+   "why": "Strong bending can stop the blood flow in a swollen elbow."
+  },
+  {
+   "t": "CT of the elbow",
+   "why": "Two good films are enough for this decision."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The break runs up from the inner side towards the thin centre of the bone.",
+   "find": 0
+  },
+  {
+   "t": "The front line of the humerus should pass through the middle third of the capitellum. When the fragment tilts back, the line passes in front of it.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "Three checks for a child’s elbow: fat pads, the line along the front of the humerus, the line along the radial neck.",
+  "A raised fat pad at the back means blood in the joint, even when no line is seen.",
+  "Growth centres appear in the order: capitellum, radial head, inner epicondyle, trochlea, olecranon, outer epicondyle."
+ ],
+ "links": [
+  {
+   "t": "Humerus",
+   "href": "/library/humerus"
+  },
+  {
+   "t": "Brachial artery",
+   "href": "/library/brachial-artery"
+  },
+  {
+   "t": "Median nerve",
+   "href": "/library/median-nerve"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Supracondylar Humerus Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560933/"
+  },
+  {
+   "text": "Elbow Fractures Overview. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441976/"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}

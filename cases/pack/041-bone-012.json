@@ -1,0 +1,229 @@
+{
+ "id": "bone-012",
+ "title": "A sore wrist after a playground fall",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Children",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Child",
+ "history": "A 5-year-old fell while running and landed on the right hand. The wrist is a little sore. There is no deformity and the fingers move well.",
+ "ask": "There is no dark line here. Look at the shape of the cortex.",
+ "studies": [
+  {
+   "title": "Right wrist X-ray, front view",
+   "media": "bone-012-ap"
+  },
+  {
+   "title": "Right wrist X-ray, side view",
+   "media": "bone-012-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Buckle of the outer cortex of the distal radius",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     286,
+     577
+    ],
+    [
+     288,
+     634
+    ],
+    [
+     371,
+     624
+    ],
+    [
+     381,
+     572
+    ],
+    [
+     302,
+     546
+    ]
+   ]
+  },
+  {
+   "n": "The same buckle on the side view",
+   "study": 1,
+   "near": 25,
+   "p": [
+    [
+     291,
+     406
+    ],
+    [
+     367,
+     406
+    ],
+    [
+     386,
+     352
+    ],
+    [
+     338,
+     325
+    ],
+    [
+     303,
+     344
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A small bulge in the cortex of the radius",
+   "ok": true
+  },
+  {
+   "t": "No line goes through the whole bone",
+   "ok": true
+  },
+  {
+   "t": "The growth plate is wide",
+   "ok": false
+  },
+  {
+   "t": "The ulna is broken",
+   "ok": false
+  }
+ ],
+ "describe": "There is a small bulge of the cortex of the distal radius, a few centimetres above the growth plate, on both views. No line crosses the whole bone and there is no displacement. The ulna and the growth plate look normal. This is a buckle fracture.",
+ "words": [
+  {
+   "t": "A bulge or buckle of the cortex",
+   "any": [
+    "buckle",
+    "torus",
+    "bulge",
+    "bump",
+    "cortical irregularity",
+    "kink"
+   ]
+  },
+  {
+   "t": "Distal radius",
+   "any": [
+    "radius",
+    "radial"
+   ]
+  },
+  {
+   "t": "No displacement",
+   "any": [
+    "undisplaced",
+    "non displaced",
+    "nondisplaced",
+    "no displacement",
+    "not displaced",
+    "no angulation"
+   ]
+  },
+  {
+   "t": "The growth plate is normal",
+   "any": [
+    "growth plate",
+    "physis",
+    "physeal"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Buckle (torus) fracture of the distal radius",
+   "ok": true,
+   "why": "Soft young bone is pressed together and the cortex bulges instead of breaking through.",
+   "for": [
+    "Bulge of the cortex",
+    "Child",
+    "Fall on the hand"
+   ]
+  },
+  {
+   "t": "Greenstick fracture",
+   "why": "One cortex breaks open while the other bends. It can lose position later.",
+   "for": [
+    "Child",
+    "Same place"
+   ],
+   "against": [
+    "No open cortex"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Growth plate fracture",
+   "why": "It passes through or starts from the growth plate. The bulge here lies higher up.",
+   "for": [
+    "Child"
+   ],
+   "against": [
+    "Away from the growth plate"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Normal wrist",
+   "why": "The cortex should run in a smooth curve. Here it has a kink on both views."
+  }
+ ],
+ "next": [
+  {
+   "t": "A removable splint or soft bandage for about three weeks, with advice, and usually no repeat film",
+   "ok": true,
+   "why": "The fracture is stable. Studies show that a full cast and clinic visits add nothing."
+  },
+  {
+   "t": "Manipulation under anaesthesia",
+   "why": "Nothing is out of place."
+  },
+  {
+   "t": "MRI to prove the fracture",
+   "why": "The film is enough."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Run your eye along the outer cortex. The smooth curve is interrupted by a small bump.",
+   "find": 0
+  },
+  {
+   "t": "The side view shows a small kink at the same height.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "In children look for a change of curve, not only for a dark line.",
+  "Buckle: both cortices whole, one bulges. Greenstick: one cortex broken. The second may slip, so it needs follow-up.",
+  "Say clearly that the growth plate is not involved."
+ ],
+ "links": [
+  {
+   "t": "Radius",
+   "href": "/library/radius"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Pediatric Torus Buckle Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560634/"
+  },
+  {
+   "text": "Greenstick Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK513279/"
+  },
+  {
+   "text": "Fractures (non-complex): assessment and management. NICE guideline NG38",
+   "url": "https://www.nice.org.uk/guidance/ng38"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}

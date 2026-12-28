@@ -1,0 +1,196 @@
+{
+ "id": "bone-013",
+ "title": "A goalkeeper’s thumb",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 23-year-old goalkeeper was hit on the tip of the left thumb by a ball. The base of the thumb is swollen and pinching hurts.",
+ "ask": "Find the break. Then answer the question that decides the treatment: does it enter the joint?",
+ "studies": [
+  {
+   "title": "Left hand X-ray, front view",
+   "media": "bone-013"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fracture at the base of the first metacarpal",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     292,
+     454
+    ],
+    [
+     389,
+     487
+    ],
+    [
+     482,
+     480
+    ],
+    [
+     422,
+     425
+    ],
+    [
+     330,
+     406
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A break across the base of the first metacarpal",
+   "ok": true
+  },
+  {
+   "t": "The joint surface is spared",
+   "ok": true
+  },
+  {
+   "t": "A small corner piece stays with the trapezium",
+   "ok": false
+  },
+  {
+   "t": "The scaphoid is broken",
+   "ok": false
+  }
+ ],
+ "describe": "There is a transverse fracture through the base of the first metacarpal, just beyond the joint. The shaft is tilted. The line does not reach the joint with the trapezium on this view.",
+ "words": [
+  {
+   "t": "Fracture of the first metacarpal",
+   "any": [
+    "first metacarpal",
+    "1st metacarpal",
+    "thumb metacarpal"
+   ]
+  },
+  {
+   "t": "At its base",
+   "any": [
+    "base",
+    "proximal"
+   ]
+  },
+  {
+   "t": "The joint is spared",
+   "any": [
+    "extra articular",
+    "extraarticular",
+    "extra-articular",
+    "does not reach",
+    "not intra",
+    "no intra",
+    "joint is spared",
+    "joint surface",
+    "does not enter"
+   ]
+  },
+  {
+   "t": "Angulation",
+   "any": [
+    "angulat",
+    "tilt",
+    "displace"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Fracture of the base of the first metacarpal outside the joint",
+   "ok": true,
+   "why": "The line runs straight across below the joint surface.",
+   "for": [
+    "Line across the base",
+    "Joint surface whole"
+   ]
+  },
+  {
+   "t": "Bennett fracture",
+   "why": "A two-part break into the joint. A small corner stays in place while the shaft slides away.",
+   "for": [
+    "Same place",
+    "Same injury"
+   ],
+   "against": [
+    "Joint surface whole"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Rolando fracture",
+   "why": "A break into the joint with three or more pieces, often shaped like a T or Y.",
+   "for": [
+    "Same place"
+   ],
+   "against": [
+    "One line, joint whole"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Tear of the inner thumb ligament",
+   "why": "It hurts at the middle joint of the thumb and the film may show a small chip there.",
+   "against": [
+    "Break is at the base"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Straighten if needed, then a thumb cast, and take a true thumb view to make sure that the joint is spared",
+   "ok": true,
+   "why": "Breaks outside the joint do well in a cast. Breaks into the joint are unstable and often need pins or screws."
+  },
+  {
+   "t": "Surgery without more views",
+   "why": "First show whether the joint is involved."
+  },
+  {
+   "t": "Tape and play on",
+   "why": "The break can shift and shorten the thumb."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "A line crosses the base of the thumb metacarpal and the outer cortex has a step.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "At the base of the thumb ask one question: is the joint involved?",
+  "Bennett has two parts, Rolando has three or more.",
+  "The long abductor tendon pulls the shaft up and out. That is why a Bennett fracture slips."
+ ],
+ "links": [
+  {
+   "t": "Scaphoid",
+   "href": "/library/scaphoid"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Bennett Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK500035/"
+  },
+  {
+   "text": "Rolando Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK542207/"
+  },
+  {
+   "text": "Metacarpal Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK551532/"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}

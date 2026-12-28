@@ -1,0 +1,276 @@
+{
+ "id": "bone-001",
+ "title": "A fall on an outstretched hand",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 52-year-old slipped on ice and landed on the right palm. The wrist is swollen and bent like a fork. The fingers move and feel normal.",
+ "ask": "Look at both views. Mark the injury on each. Then say which way the hand side has moved.",
+ "studies": [
+  {
+   "title": "Right wrist X-ray, front view",
+   "media": "bone-001-pa"
+  },
+  {
+   "title": "Right wrist X-ray, side view",
+   "media": "bone-001-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fracture of the distal radius",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     275,
+     415
+    ],
+    [
+     335,
+     410
+    ],
+    [
+     398,
+     418
+    ],
+    [
+     436,
+     446
+    ],
+    [
+     472,
+     432
+    ],
+    [
+     474,
+     339
+    ],
+    [
+     429,
+     276
+    ],
+    [
+     375,
+     287
+    ],
+    [
+     292,
+     287
+    ],
+    [
+     235,
+     344
+    ]
+   ]
+  },
+  {
+   "n": "The distal fragment lies towards the back of the hand",
+   "study": 1,
+   "near": 25,
+   "p": [
+    [
+     193,
+     410
+    ],
+    [
+     221,
+     422
+    ],
+    [
+     271,
+     413
+    ],
+    [
+     318,
+     432
+    ],
+    [
+     351,
+     306
+    ],
+    [
+     295,
+     261
+    ],
+    [
+     209,
+     264
+    ],
+    [
+     150,
+     332
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A break across the distal radius",
+   "ok": true
+  },
+  {
+   "t": "On the side view the hand side of the radius has moved backwards",
+   "ok": true
+  },
+  {
+   "t": "The break runs into the wrist joint with a step",
+   "ok": false
+  },
+  {
+   "t": "The scaphoid is broken",
+   "ok": false
+  }
+ ],
+ "describe": "There is a transverse fracture of the distal radial metaphysis with small fragments at its edges. The distal fragment is displaced towards the back of the hand. No clear step in the joint surface. The carpal bones keep their line with the radius. This is a dorsally displaced distal radius fracture, often called a Colles fracture.",
+ "words": [
+  {
+   "t": "Fracture of the distal radius",
+   "any": [
+    "distal radius",
+    "distal radial",
+    "radius fracture",
+    "radial metaphys",
+    "fracture of the radius"
+   ]
+  },
+  {
+   "t": "Displaced towards the back of the hand",
+   "any": [
+    "dorsal",
+    "backward",
+    "posterior",
+    "towards the back"
+   ]
+  },
+  {
+   "t": "The joint surface",
+   "any": [
+    "extra articular",
+    "extraarticular",
+    "extra-articular",
+    "no intra",
+    "no step",
+    "joint surface",
+    "does not reach the joint",
+    "articular surface"
+   ]
+  },
+  {
+   "t": "Small fragments",
+   "any": [
+    "comminut",
+    "fragment"
+   ]
+  },
+  {
+   "t": "The carpal bones",
+   "any": [
+    "carpal",
+    "carpus",
+    "scaphoid",
+    "lunate"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Distal radius fracture displaced to the back (Colles type)",
+   "ok": true,
+   "why": "The break is just above the wrist joint and the distal fragment lies towards the back of the hand. This is the usual result of a fall on the outstretched palm.",
+   "for": [
+    "Break in the distal radius",
+    "Backward displacement on the side view"
+   ]
+  },
+  {
+   "t": "Distal radius fracture displaced to the palm (Smith type)",
+   "why": "In a Smith fracture the distal fragment moves towards the palm. The side view decides, not the front view.",
+   "for": [
+    "Break in the distal radius"
+   ],
+   "against": [
+    "The fragment lies on the back side"
+   ]
+  },
+  {
+   "t": "Scaphoid fracture",
+   "why": "It happens with the same fall, so always look for it. Here the scaphoid outline is whole.",
+   "for": [
+    "Same way of falling"
+   ],
+   "against": [
+    "Scaphoid outline is whole"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Perilunate dislocation",
+   "why": "The capitate would lie off the lunate on the side view. Here radius, lunate and capitate stay in line.",
+   "against": [
+    "Radius, lunate and capitate are in line"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Check the nerves and the blood supply, then straighten and support the wrist, and check with new films",
+   "ok": true,
+   "why": "The median nerve can be pressed. Position decides the function later, so the fracture is reduced and the result is checked on film. The orthopaedic team decides if surgery is needed."
+  },
+  {
+   "t": "Bandage and send home without follow-up",
+   "why": "A displaced fracture needs a decision about reduction."
+  },
+  {
+   "t": "MRI of the wrist first",
+   "why": "The films show the injury. MRI is for a suspected break that films do not show."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The outline of the distal radius is broken all the way across, with small pieces at the thumb side.",
+   "find": 0
+  },
+  {
+   "t": "From the side: the palm is where the thumb points. The distal piece sits further back than the shaft.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "Say three things about a distal radius fracture: does it reach the joint, which way did it move, how short is the radius.",
+  "The front view shows the break. The side view gives it its direction.",
+  "After you find one break, look for the second: ulnar styloid, scaphoid and the line of the carpal bones."
+ ],
+ "links": [
+  {
+   "t": "Radius",
+   "href": "/library/radius"
+  },
+  {
+   "t": "Scaphoid",
+   "href": "/library/scaphoid"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Colles Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK553071/"
+  },
+  {
+   "text": "Distal Radius Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK536916/"
+  },
+  {
+   "text": "Fractures (non-complex): assessment and management. NICE guideline NG38",
+   "url": "https://www.nice.org.uk/guidance/ng38"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}

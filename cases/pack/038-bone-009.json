@@ -1,0 +1,315 @@
+{
+ "id": "bone-009",
+ "title": "A short leg after a motorbike crash",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Advanced",
+ "minutes": 6,
+ "age": "Adult",
+ "history": "A 40-year-old was hit by a car while riding a motorbike. The right leg is short and turned, and cannot be lifted.",
+ "ask": "Follow the fracture line from the inner side to the outer side. Its direction matters for the operation.",
+ "studies": [
+  {
+   "title": "Right hip X-ray, front view",
+   "media": "bone-009-ap"
+  },
+  {
+   "title": "Right hip X-ray, leg turned out",
+   "media": "bone-009-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fracture between the lesser trochanter and the outer cortex",
+   "study": 0,
+   "near": 40,
+   "p": [
+    [
+     391,
+     647
+    ],
+    [
+     425,
+     651
+    ],
+    [
+     481,
+     594
+    ],
+    [
+     564,
+     495
+    ],
+    [
+     604,
+     360
+    ],
+    [
+     727,
+     254
+    ],
+    [
+     699,
+     166
+    ],
+    [
+     612,
+     140
+    ],
+    [
+     538,
+     244
+    ],
+    [
+     439,
+     351
+    ],
+    [
+     373,
+     403
+    ],
+    [
+     287,
+     684
+    ]
+   ]
+  },
+  {
+   "n": "The upper edge of the shaft",
+   "study": 1,
+   "near": 40,
+   "p": [
+    [
+     247,
+     674
+    ],
+    [
+     401,
+     670
+    ],
+    [
+     592,
+     629
+    ],
+    [
+     725,
+     587
+    ],
+    [
+     590,
+     573
+    ],
+    [
+     292,
+     625
+    ]
+   ]
+  },
+  {
+   "n": "The long spike of the outer fragment",
+   "study": 1,
+   "near": 40,
+   "p": [
+    [
+     573,
+     267
+    ],
+    [
+     550,
+     424
+    ],
+    [
+     550,
+     509
+    ],
+    [
+     540,
+     570
+    ],
+    [
+     644,
+     495
+    ],
+    [
+     744,
+     412
+    ],
+    [
+     838,
+     374
+    ],
+    [
+     670,
+     168
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The line runs from the lesser trochanter down to the outer cortex",
+   "ok": true
+  },
+  {
+   "t": "The shaft has moved up and inwards",
+   "ok": true
+  },
+  {
+   "t": "The femoral neck is broken inside the capsule",
+   "ok": false
+  },
+  {
+   "t": "The femoral head has left the socket",
+   "ok": false
+  }
+ ],
+ "describe": "There is a displaced fracture of the proximal right femur. The line runs from the region of the lesser trochanter downwards and outwards through the outer cortex, a reverse oblique pattern. The shaft has moved up and inwards. The femoral neck and the hip joint are intact.",
+ "words": [
+  {
+   "t": "Fracture of the proximal femur",
+   "any": [
+    "intertrochanteric",
+    "subtrochanteric",
+    "pertrochanteric",
+    "proximal femur",
+    "trochanter"
+   ]
+  },
+  {
+   "t": "Reverse oblique direction",
+   "any": [
+    "reverse",
+    "oblique",
+    "downwards and outwards",
+    "inferolateral",
+    "lateral cortex",
+    "outer cortex"
+   ]
+  },
+  {
+   "t": "The shaft is displaced",
+   "any": [
+    "displace",
+    "medial",
+    "shorten",
+    "moved",
+    "inwards"
+   ]
+  },
+  {
+   "t": "The neck and the joint",
+   "any": [
+    "femoral neck",
+    "neck is intact",
+    "no dislocation",
+    "hip joint",
+    "femoral head"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Reverse oblique trochanteric fracture",
+   "ok": true,
+   "why": "The line goes from the inner side above to the outer side below. This is the opposite of the common pattern.",
+   "for": [
+    "Line ends in the outer cortex",
+    "Shaft has moved inwards"
+   ]
+  },
+  {
+   "t": "Common intertrochanteric fracture",
+   "why": "Its line runs from the greater trochanter at the top outside to the lesser trochanter at the bottom inside.",
+   "for": [
+    "Same region"
+   ],
+   "against": [
+    "Opposite direction of the line"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Femoral neck fracture",
+   "why": "The break would lie between head and trochanters. The neck here is whole.",
+   "for": [
+    "Short, turned leg"
+   ],
+   "against": [
+    "Neck is whole"
+   ]
+  },
+  {
+   "t": "Posterior hip dislocation",
+   "why": "The femoral head would lie above and behind the socket.",
+   "for": [
+    "High energy"
+   ],
+   "against": [
+    "Head in the socket"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Call orthopaedics for fixation with a nail, check for other injuries, and give pain relief",
+   "ok": true,
+   "why": "In this pattern a sliding screw lets the shaft slide further inwards. A nail inside the bone holds it better."
+  },
+  {
+   "t": "Traction for twelve weeks",
+   "why": "Long bed rest brings clots, pneumonia and pressure sores."
+  },
+  {
+   "t": "Walk with crutches",
+   "why": "The break is displaced and unstable."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The outer fragment ends in a long spike. The shaft lies on its inner side, pulled there by the adductor muscles.",
+   "find": 0
+  },
+  {
+   "t": "With the leg turned out the shaft passes in front of the upper fragment.",
+   "find": 1
+  },
+  {
+   "t": "The spike belongs to the upper, outer fragment.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Give the direction of the line in every trochanteric fracture. It changes the implant.",
+  "Inside the capsule: danger for the blood supply of the head. Outside the capsule: danger of bleeding and poor position.",
+  "In a young person this break means high energy. Look for more injuries. After a small fall, look for a tumour or long treatment with bisphosphonates."
+ ],
+ "links": [
+  {
+   "t": "Femur",
+   "href": "/library/femur"
+  },
+  {
+   "t": "Hip bone",
+   "href": "/library/hip-bone"
+  },
+  {
+   "t": "Normal pelvis CT",
+   "href": "/scans/pelvis"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Intertrochanteric Femur Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK493161/"
+  },
+  {
+   "text": "Subtrochanteric Femur Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK507803/"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}

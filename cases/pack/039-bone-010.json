@@ -1,0 +1,238 @@
+{
+ "id": "bone-010",
+ "title": "A twisted ankle on the stairs",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 38-year-old missed a step and twisted the left ankle. It is swollen on the outer side and they could not take four steps.",
+ "ask": "Look at the fibula first. Then check that the space around the talus is even.",
+ "studies": [
+  {
+   "title": "Left ankle X-ray, front view",
+   "media": "bone-010-ap"
+  },
+  {
+   "title": "Left ankle X-ray, side view",
+   "media": "bone-010-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Oblique fracture of the lateral malleolus",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     411,
+     250
+    ],
+    [
+     512,
+     373
+    ],
+    [
+     524,
+     328
+    ],
+    [
+     498,
+     257
+    ],
+    [
+     415,
+     184
+    ]
+   ]
+  },
+  {
+   "n": "The same fracture on the side view",
+   "study": 1,
+   "near": 25,
+   "p": [
+    [
+     510,
+     392
+    ],
+    [
+     515,
+     510
+    ],
+    [
+     579,
+     546
+    ],
+    [
+     574,
+     286
+    ],
+    [
+     520,
+     314
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "An oblique line through the lower fibula at the level of the joint",
+   "ok": true
+  },
+  {
+   "t": "Swelling over the lateral malleolus",
+   "ok": true
+  },
+  {
+   "t": "The space on the inner side of the talus is wide",
+   "ok": false
+  },
+  {
+   "t": "The medial malleolus is broken",
+   "ok": false
+  }
+ ],
+ "describe": "There is an oblique fracture of the lateral malleolus at the level of the ankle joint, best seen on the side view. Little displacement. The medial malleolus looks intact and the talus sits evenly under the tibia. There is swelling on the outer side.",
+ "words": [
+  {
+   "t": "Fracture of the lateral malleolus",
+   "any": [
+    "lateral malleol",
+    "distal fibula",
+    "fibula"
+   ]
+  },
+  {
+   "t": "Its level",
+   "any": [
+    "level of the",
+    "syndesmosis",
+    "weber b",
+    "joint line",
+    "plafond"
+   ]
+  },
+  {
+   "t": "The talus sits evenly",
+   "any": [
+    "talus",
+    "mortise",
+    "congruent",
+    "talar shift",
+    "medial clear space",
+    "joint space"
+   ]
+  },
+  {
+   "t": "The medial malleolus",
+   "any": [
+    "medial malleol",
+    "inner malleol"
+   ]
+  },
+  {
+   "t": "Swelling",
+   "any": [
+    "swelling",
+    "soft tissue"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Lateral malleolus fracture at the level of the joint (Weber B)",
+   "ok": true,
+   "why": "An oblique line through the fibula that starts at the joint level is type B. The ligaments between tibia and fibula may be hurt or not.",
+   "for": [
+    "Oblique line at the joint level",
+    "Talus not shifted"
+   ]
+  },
+  {
+   "t": "Weber A fracture",
+   "why": "It lies below the joint line and usually runs across.",
+   "for": [
+    "Lateral malleolus"
+   ],
+   "against": [
+    "The line reaches above the joint"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Weber C fracture",
+   "why": "It lies above the ligaments between the bones, which are then torn.",
+   "against": [
+    "The line starts at the joint, not above it"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Ligament sprain only",
+   "why": "The cortex is broken on both views."
+  }
+ ],
+ "next": [
+  {
+   "t": "Examine the inner side, and take a film under load or stress if it is unclear whether the joint is stable",
+   "ok": true,
+   "why": "If the talus does not shift, a boot or cast is enough. If it shifts, the ankle is unstable and may need a plate."
+  },
+  {
+   "t": "Operate on every fracture of the fibula",
+   "why": "Stable type B fractures heal well without surgery."
+  },
+  {
+   "t": "Bandage and no follow-up",
+   "why": "Stability has to be proved first."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The line climbs from the joint level on the inner side to the outer cortex.",
+   "find": 0
+  },
+  {
+   "t": "The side view shows the slanted line and the small spike at the back.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "Weber A is below, B is at, C is above the syndesmosis.",
+  "Stability is the main question. The space between talus and medial malleolus should be the same as the space above the talus.",
+  "Ottawa rules: film the ankle when bone is tender at the back edge or tip of a malleolus, or when four steps are impossible."
+ ],
+ "links": [
+  {
+   "t": "Fibula",
+   "href": "/library/fibula"
+  },
+  {
+   "t": "Talus",
+   "href": "/library/talus"
+  },
+  {
+   "t": "Tibia",
+   "href": "/library/tibia"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Fibula Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK556139/"
+  },
+  {
+   "text": "Ankle Radiographic Evaluation. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557462/"
+  },
+  {
+   "text": "Fractures (non-complex): assessment and management. NICE guideline NG38",
+   "url": "https://www.nice.org.uk/guidance/ng38"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}
