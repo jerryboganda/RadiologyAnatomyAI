@@ -3,6 +3,7 @@ import { Check, ChevronLeft, MessageCircle, Pause, Play, RotateCcw, Search } fro
 import { batch, createEffect, createMemo, createSignal, For, on, onCleanup, Show } from 'solid-js'
 import { createStore, reconcile, unwrap } from 'solid-js/store'
 import { lesson, LESSONS } from '../content/lessons'
+import { said, titled } from '../content/words'
 import { defaults, MODELS, type P, type Param } from '../content/models'
 import { api } from '../lib/api'
 import { db } from '../lib/db'
@@ -11,6 +12,7 @@ import { isReduced } from '../lib/settings'
 import { askTutor, setContext, setTitle } from '../lib/ui'
 import { visited } from '../lib/view'
 import { attempt, Btn, Empty, Glide, IconBtn, Slider } from '../ui/kit'
+import { Checked, Sources } from '../ui/checked'
 import { Figure } from '../ui/figures'
 import { Plot } from '../ui/plot'
 import { ProGate } from '../ui/pro'
@@ -18,7 +20,7 @@ import { ProGate } from '../ui/pro'
 const show = (p: Param, v: number) => { const a = Math.abs(v), t = (p.step ?? 1) >= 1 || a >= 100 ? Math.round(v).toLocaleString('en-GB') : a >= 10 ? v.toFixed(1) : v.toFixed(2).replace(/0$/, ''); return p.unit ? `${t}${p.unit === '%' || p.unit === '×' ? '' : ' '}${p.unit}` : t }
 
 function Bench(p: { id: string }) {
-  const m = MODELS[p.id]!, info = lesson(p.id)!, base = defaults(m)
+  const m = MODELS[p.id]!, info = { ...lesson(p.id)!, title: titled(p.id) }, t = (k: string, was: string) => said(p.id, k, was), base = defaults(m)
   const [v, setV] = createStore<P>({ ...base }), [say, setSay] = createSignal(''), [f, setF] = createSignal(1), [playing, setPlaying] = createSignal(false), [on1, setStep] = createSignal(0)
   const out = createMemo(() => { for (const k in base) void v[k]; return m.run({ ...unwrap(v) }) })
   const done = () => db.physio[p.id]?.done ?? [], all = () => m.steps.every((_, i) => done().includes(i))
@@ -47,16 +49,16 @@ function Bench(p: { id: string }) {
         <Show when={out().grid}>{(g) => <div class="ecg-g"><For each={g()}>{(s) => <div class="paper"><Plot spec={s} h={104} table={false} /></div>}</For></div>}</Show>
         <div class="bench-r"><Show when={m.seconds}><Btn onClick={() => (playing() ? pause() : play())}>{playing() ? <Pause /> : <Play />}{playing() ? 'Pause' : 'Play'}</Btn></Show><dl class="reads" aria-live="polite"><For each={out().reads}>{(r) => <div><dt>{r.label}</dt><dd class={`num ${r.tone ?? ''}`}>{r.value}<Show when={r.unit}><small> {r.unit}</small></Show></dd></div>}</For></dl></div>
       </div>
-      <p class="tiny faint basis">{m.basis}</p>
+      <p class="tiny faint basis">{t('basis', m.basis)}</p><Checked id={`lesson-${p.id}`} /><Sources id={`lesson-${p.id}`} />
     </section>
     <aside class="bench-s">
       <section class="panel pad col gap4" aria-label="Controls"><div class="row between"><h2>Controls</h2><IconBtn sm label="Back to normal" onClick={reset}><RotateCcw /></IconBtn></div>
         <For each={m.params}>{(q) => <Show when={q.opts} fallback={<div class="par"><div class="row between"><span class="small">{q.label}</span><span class="num small par-v">{show(q, v[q.id]!)}</span></div><Slider label={q.label} text={show(q, v[q.id]!)} min={lg(q) ? Math.log(q.min) : q.min} max={lg(q) ? Math.log(q.max) : q.max} step={lg(q) ? 0.005 : q.step} value={lg(q) ? Math.log(v[q.id]!) : v[q.id]!} onInput={(x) => set(q.id, lg(q) ? Math.exp(x) : x)} /></div>}>
           <div class="par col gap1"><span class="small">{q.label}</span><Glide soft block scroll={(q.opts?.length ?? 0) > 4} label={q.label} value={String(v[q.id])} onChange={(x) => set(q.id, +x)} items={q.opts!.map((o, i) => ({ value: String(i), label: o }))} /></div></Show>}</For>
-        <div class="col"><h3>Try</h3><div class="chips" style={{ 'margin-top': 0 }}><For each={m.presets}>{(x) => <button type="button" class="chip" aria-pressed={say() === x.say} onClick={() => preset(x.set, x.say)}>{x.label}</button>}</For></div><Show when={say()}><p class="small muted" aria-live="polite">{say()}</p></Show></div>
+        <div class="col"><h3>Try</h3><div class="chips" style={{ 'margin-top': 0 }}><For each={m.presets}>{(x, i) => <button type="button" class="chip" aria-pressed={say() === t(`try-${i() + 1}`, x.say)} onClick={() => preset(x.set, t(`try-${i() + 1}`, x.say))}>{x.label}</button>}</For></div><Show when={say()}><p class="small muted" aria-live="polite">{say()}</p></Show></div>
       </section>
-      <ol class="steps"><For each={m.steps}>{(s, i) => <li class="step" classList={{ on: on1() === i(), done: done().includes(i()) }}><button type="button" class="step-h" aria-expanded={on1() === i()} onClick={() => setStep(i())}><span class="step-n num"><Show when={done().includes(i())} fallback={i() + 1}><Check /></Show></span><b>{s.title}</b></button>
-        <div class="step-b" inert={on1() !== i()}><div><p class="small">{s.text}</p><Show when={s.task} fallback={<Show when={!done().includes(i())}><Btn sm onClick={() => { mark(i()); setStep(Math.min(m.steps.length - 1, i() + 1)) }}>Got it</Btn></Show>}><p class="small task-t"><Show when={done().includes(i())} fallback={s.task}><span class="tag good"><Check />Solved</span> {s.task}</Show></p></Show>
+      <ol class="steps"><For each={m.steps}>{(s, i) => <li class="step" classList={{ on: on1() === i(), done: done().includes(i()) }}><button type="button" class="step-h" aria-expanded={on1() === i()} onClick={() => setStep(i())}><span class="step-n num"><Show when={done().includes(i())} fallback={i() + 1}><Check /></Show></span><b>{t(`step-${i() + 1}-title`, s.title)}</b></button>
+        <div class="step-b" inert={on1() !== i()}><div><p class="small">{t(`step-${i() + 1}`, s.text)}</p><Show when={s.task && t(`step-${i() + 1}-task`, s.task)} fallback={<Show when={!done().includes(i())}><Btn sm onClick={() => { mark(i()); setStep(Math.min(m.steps.length - 1, i() + 1)) }}>Got it</Btn></Show>}><p class="small task-t"><Show when={done().includes(i())} fallback={t(`step-${i() + 1}-task`, s.task!)}><span class="tag good"><Check />Solved</span> {t(`step-${i() + 1}-task`, s.task!)}</Show></p></Show>
           <Show when={done().includes(i()) && i() < m.steps.length - 1}><Btn sm onClick={() => setStep(i() + 1)}>Next step</Btn></Show></div></div></li>}</For></ol>
       <Show when={all()}><div class="note good"><Check /><span class="grow">Lesson complete. Next: <A class="link" href={`/physiology/${next().id}`}>{next().title}</A></span></div></Show>
     </aside>

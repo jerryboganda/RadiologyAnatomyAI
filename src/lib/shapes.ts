@@ -1,5 +1,6 @@
 /** What Strata keeps for a person, and the plan made from it. */
 import type { Region } from './body'
+import type { Cite } from './checked'
 import { addDays, buildPlan, type PlanDay } from './plan'
 import { DAY, type Memory } from './srs'
 
@@ -11,11 +12,11 @@ export type Upload = { id: string; name: string; size: number; at: number; statu
 export type Note = { id: string; ref: string; title: string; text: string; at: number }
 export type SavedView = { id: string; title: string; at: number; query: string; view: string }
 export type Notice = { id: string; at: number; title: string; body: string; href: string; read: boolean; to?: Role }
-export type ReviewItem = { id: string; type: 'plate' | 'labels' | 'text'; ref: string; title: string; region: Region; by: string; at: number; status: 'waiting' | 'changes' | 'approved' | 'published'; priority: 'high' | 'normal'; comments: { by: string; at: number; text: string; vox?: [number, number, number]; where?: string }[]; history: { by: string; at: number; text: string }[]; pins?: { n: string; x: number; y: number }[]; label?: number; checks?: Record<string, boolean>; text?: Record<string, string> }
+export type ReviewItem = { id: string; type: 'plate' | 'labels' | 'text' | 'lesson'; /** the version on screen, so that nobody writes over somebody else */ ver?: number; cites?: Record<string, Cite[]>; ref: string; title: string; region: Region; by: string; at: number; status: 'waiting' | 'changes' | 'approved' | 'published'; priority: 'high' | 'normal'; comments: { by: string; at: number; text: string; vox?: [number, number, number]; where?: string }[]; history: { by: string; at: number; text: string }[]; pins?: { n: string; x: number; y: number }[]; label?: number; checks?: Record<string, boolean>; text?: Record<string, string> }
 export type Student = { id: string; name: string; email: string; mastery: Record<Region, number>; last: number; streak: number }
 export type Assignment = { id: string; title: string; mode: string; regions: Region[]; count: number; due: string; status: 'draft' | 'open' | 'closed'; ref?: string; results: Record<string, { score: number; at: number } | undefined>; /** what the class got wrong most, share of the answers */ hard?: { n: string; v: number }[] }
 export type Klass = { id: string; name: string; term: string; code: string; students: Student[]; assignments: Assignment[] }
-export type User = { id: string; name: string; email: string; role: Role; plan: 'Free' | 'Pro' | 'Campus'; status: 'active' | 'invited' | 'suspended'; joined: number; last: number; country: string }
+export type User = { id: string; name: string; email: string; role: Role; plan: 'Free' | 'Pro' | 'Campus'; status: 'active' | 'invited' | 'suspended'; joined: number; last: number; country: string; radiologist?: boolean }
 export type Audit = { id: string; at: number; who: string; action: string; target: string }
 export type Payment = { id: string; user: string; at: number; amount: number; cycle: 'month' | 'year'; status: 'Paid' | 'Failed' | 'Refunded' }
 export type DB = {

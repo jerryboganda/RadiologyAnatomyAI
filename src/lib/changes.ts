@@ -1,5 +1,6 @@
 /** Turns "what a screen did to the store" into the short list of records the server has to save, and back again. */
 import { produce, setAutoFreeze } from 'immer'
+import type { Cite } from './checked'
 import { ApiError } from './fault'
 import { scanInfo } from './scans'
 import type { Assignment, Audit, DB, Klass, Notice, ReviewItem, User } from './shapes'
@@ -47,9 +48,9 @@ function checked(a: ReviewItem[], b: ReviewItem[]): Change[] {
   const was = new Map(a.map((r) => [r.id, r]))
   return b.flatMap((r) => {
     const o = was.get(r.id), out: Change[] = []; if (o === r) return out; if (!o) throw lost()
-    const it = about(r), work = Object.fromEntries((['pins', 'text', 'checks'] as const).filter((k) => r[k] && differs(o[k], r[k])).map((k) => [k, r[k]]))
+    const it = about(r), work = Object.fromEntries((['pins', 'text', 'checks', 'cites'] as const).filter((k) => r[k] && differs(o[k], r[k])).map((k) => [k, r[k]]))
     for (const c of r.comments.slice(o.comments.length)) out.push({ t: 'comment', id: r.id, v: plain({ about: it, text: c.text, vox: c.vox, where: c.where }) })
-    if (Object.keys(work).length) out.push({ t: 'draft', id: r.id, v: plain({ about: it, ...work }) })
+    if (Object.keys(work).length) out.push({ t: 'draft', id: r.id, v: plain({ about: it, base: o.ver, ...work }) })
     if (o.status !== r.status) out.push({ t: 'decide', id: r.id, v: { about: it, from: o.status, to: r.status, ...(r.history.at(-1)?.text === 'Decision undone' ? { undo: true } : {}) } })
     return out
   })
@@ -57,7 +58,7 @@ function checked(a: ReviewItem[], b: ReviewItem[]): Change[] {
 /** An administrator changes role, plan and status. New people come in by invitation, and nobody is edited otherwise. */
 function people(a: User[], b: User[]): Change[] {
   const was = new Map(a.map((u) => [u.id, u]))
-  return b.flatMap((u) => { const o = was.get(u.id); if (o === u) return []; const k = (Object.keys(u) as (keyof User)[]).filter((i) => o?.[i] !== u[i]); if (!o || k.some((i) => i !== 'role' && i !== 'plan' && i !== 'status')) throw lost(); return k.length ? [{ t: 'user', id: u.id, v: Object.fromEntries(k.map((i) => [i, u[i]])) }] : [] })
+  return b.flatMap((u) => { const o = was.get(u.id); if (o === u) return []; const k = (Object.keys(u) as (keyof User)[]).filter((i) => o?.[i] !== u[i]); if (!o || k.some((i) => i !== 'role' && i !== 'plan' && i !== 'status' && i !== 'radiologist')) throw lost(); return k.length ? [{ t: 'user', id: u.id, v: Object.fromEntries(k.map((i) => [i, u[i]])) }] : [] })
 }
 const hides = (a: string[], b: string[]): Change[] => [...new Set([...a, ...b])].filter((s) => a.includes(s) !== b.includes(s)).map((s) => ({ t: 'hide', id: s, v: { off: b.includes(s), title: scanInfo(s)?.title ?? s } }))
 /** The server writes the log itself. Only a step that changes nothing else has to be reported. */
@@ -95,7 +96,7 @@ export function put(d: DB, list: Change[]) {
   for (const c of list) {
     const v = plain(c.v) as Row | null, l = LISTS[c.t]
     if (/^(class|student|task|handin|comment|decide|hide|user|log)$/.test(c.t)) continue // the lists these change arrive whole
-    if (c.t === 'draft') { const r = d.reviews.find((x) => x.id === c.id), { about: _, ...work } = v!; if (r) Object.assign(r, work); continue }
+    if (c.t === 'draft') { const r = d.reviews.find((x) => x.id === c.id), { about: _, base: _b, ...work } = v!; if (r) Object.assign(r, work); continue }
     if (c.t === 'notice') { const n = d.notices.find((x) => x.id === c.id); if (n) n.read = true }
     else if (c.t === 'onboarded') s[c.t] = v
     else if (PARTS.includes(c.t)) Object.assign(s[c.t] as Row, v)
@@ -111,7 +112,7 @@ export function stack(queue: Map<string, Change>, list: Change[]) {
 }
 export type Saved = { id: string; rev: number; role: DB['role']; onboarded: boolean; me: DB['me']; study: DB['study']; prefs: DB['prefs']; own: Record<string, Record<string, Row>>; classes: Klass[]; invites: NonNullable<DB['invites']>; notices: Notice[]; plan: User['plan']; content: Content | null }
 /** What reviewers and administrators changed for everybody, on top of the files that ship with the app. */
-export type Content = { rev: number; pins: Record<string, { n: string; x: number; y: number }[]>; text: Record<string, Record<string, string>>; hidden: string[] }
+export type Content = { rev: number; pins: Record<string, { n: string; x: number; y: number }[]>; text: Record<string, Record<string, string>>; lessons: Record<string, Record<string, string>>; cites: Record<string, Record<string, Cite[]>>; /** published with other words than the app ships */ changed: string[]; /** signed by a radiologist */ checked: Record<string, { name: string; at: number }>; hidden: string[] }
 /** Records arrive by id; screens expect them in order. */
 export const rowsOf = (s: Saved, t: string) => Object.values(s.own[t] ?? {}).sort(LISTS[t]!.order)
 export const LISTED = Object.keys(LISTS), MAPPED = MAPS

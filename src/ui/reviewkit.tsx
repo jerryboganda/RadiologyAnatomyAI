@@ -3,9 +3,10 @@ import { Box, Check, CircleAlert, Crosshair, Link2, Maximize, Minus, Pencil, Plu
 import { createEffect, createMemo, createSignal, For, type JSX, on, onCleanup, onMount, Show } from 'solid-js'
 import { createStore, unwrap } from 'solid-js/store'
 import type { Plate } from '../content/plates'
-import { ENTRIES, type Entry } from '../content/structures'
+import { entryWords, lessonWords } from '../content/words'
 import type { ScanEngine } from '../engine/scan'
 import { api } from '../lib/api'
+import { type Cite, clash } from '../lib/checked'
 import { bodyReady, byName, searchTopics } from '../lib/body'
 import { type DB, flush, type ReviewItem, write } from '../lib/db'
 import { diff } from '../lib/diff'
@@ -15,16 +16,16 @@ import { type PlateApi, PlateStage } from './platestage'
 import { ScanHost } from './scanhost'
 
 type Pin = { n: string; x: number; y: number }
-export type Work = { stage: () => JSX.Element; tools: () => JSX.Element; panel: () => JSX.Element; tab: string; blocks: () => string[]; hints: () => string[]; state: () => 'saved' | 'saving' | 'failed' | ''; retry: () => void; place?: () => { vox: [number, number, number]; text: string } | undefined; jump?: (v: [number, number, number]) => void }
+export type Work = { stage: () => JSX.Element; tools: () => JSX.Element; panel: () => JSX.Element; tab: string; blocks: () => string[]; hints: () => string[]; state: () => 'saved' | 'saving' | 'failed' | ''; retry: () => void; /** let go of what has not been saved */ drop: () => void; place?: () => { vox: [number, number, number]; text: string } | undefined; jump?: (v: [number, number, number]) => void }
 const at = (d: DB, id: string) => d.reviews.find((r) => r.id === id)!
 
 /** Saves a moment after the last change, says when it could not, and never drops an edit on the way out. */
 function autosave(id: string, apply: (r: ReviewItem) => void) {
   const [state, setState] = createSignal<'saved' | 'saving' | 'failed' | ''>(''); let t = 0, dirty = false, open = false
-  const save = async () => { clearTimeout(t); if (!dirty) return; dirty = false; setState('saving'); try { await api.commit('review', (d) => apply(at(d, id))); if (!dirty) { open = false; setState('saved') } } catch { dirty = true; setState('failed') } }
+  const save = async (again = false) => { clearTimeout(t); if (again) dirty = open = true; if (!dirty || (clash()[id] && !again)) return; dirty = false; setState('saving'); try { await api.commit('review', (d) => apply(at(d, id))); if (!dirty) { open = false; setState('saved') } } catch { dirty = true; setState('failed') } }
   const leave = () => { if (open) { write((d) => apply(at(d, id))); flush() } }; addEventListener('pagehide', leave)
   onCleanup(() => { removeEventListener('pagehide', leave); clearTimeout(t); if (dirty) write((d) => apply(at(d, id))) })
-  return { state, touch: () => { dirty = open = true; setState('saving'); clearTimeout(t); t = window.setTimeout(() => void save(), 700) }, save }
+  return { state, drop: () => { dirty = open = false; clearTimeout(t) }, touch: () => { dirty = open = true; setState('saving'); clearTimeout(t); t = window.setTimeout(() => void save(), 700) }, save }
 }
 
 const match = (n: string) => (bodyReady() && n.trim() ? byName(n) ?? byName(n.replace(/,? (right|left)$/i, '')) : undefined)
@@ -62,7 +63,7 @@ export function usePlate(r: ReviewItem, plate: Plate): Work {
   const twice = createMemo(() => { const s = new Set<string>(); return pins.map((p) => p.n.trim().toLowerCase()).filter((n) => n && (s.has(n) || !s.add(n))) })
   const close = createMemo(() => { for (let i = 0; i < pins.length; i++) for (let j = i + 1; j < pins.length; j++) if (Math.hypot((pins[i]!.x - pins[j]!.x) * plate.w, (pins[i]!.y - pins[j]!.y) * plate.h) / 100 < 26) return [pins[i]!.n, pins[j]!.n]; return undefined })
   return {
-    tab: 'Landmarks', state: auto.state, retry: () => void auto.save(),
+    tab: 'Landmarks', state: auto.state, retry: () => void auto.save(true), drop: auto.drop,
     blocks: () => [...(pins.length < 5 ? [`Place at least 5 landmarks. There ${pins.length === 1 ? 'is' : 'are'} ${pins.length || 'none'} so far.`] : []), ...(pins.some((p) => !p.n.trim()) ? ['One landmark has no name.'] : []), ...(twice().length ? [`${twice()[0]!.replace(/^./, (c) => c.toUpperCase())} is on the plate twice.`] : []), ...(close() ? [`${close()![0]} and ${close()![1]} sit on top of each other.`] : [])],
     hints: () => { const n = bodyReady() ? pins.filter((p) => p.n.trim() && !match(p.n)).length : 0; return n ? [`${n} ${n === 1 ? 'name has' : 'names have'} no match on the 3D body, so ${n === 1 ? 'it gets' : 'they get'} no "See in 3D" button.`] : [] },
     stage: () => <><PlateStage plate={plate} pins={pins} mode="flat" names="all" sel={sel()} onSel={pick} onMove={move} onAdd={mode() === 'add' ? add : undefined} api={(a) => (ctl = a)} label={`${plate.title}. Drag a dot to move it. With a dot focused, the arrow keys nudge it.`} /><Show when={mode() === 'add'}><p class="pl-how" role="status">Tap the structure to place a landmark. Escape stops.</p></Show></>,
@@ -82,7 +83,7 @@ export function useLabels(r: ReviewItem): Work {
   createEffect(on(() => st.view, (v) => { if (!e) return; e.layout = v; e.reset(); e.goLabel(r.label!); read() }, { defer: true })); createEffect(on(() => st.near, solo, { defer: true }))
   onMount(() => { const key = (k: KeyboardEvent) => { if (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test((k.target as HTMLElement).tagName) || document.querySelector('dialog[open]')) return; const n = k.shiftKey ? 5 : 1; if (k.key === 'ArrowUp') { k.preventDefault(); e?.slice(plane(), n) } else if (k.key === 'ArrowDown') { k.preventDefault(); e?.slice(plane(), -n) } }; addEventListener('keydown', key); onCleanup(() => removeEventListener('keydown', key)) })
   return {
-    tab: 'Checks', state: auto.state, retry: () => void auto.save(), hints: () => [], blocks: () => VIEWS.filter(([k]) => !st.checks[k]).map(([, t]) => `The ${t.toLowerCase()} plane has not been checked.`),
+    tab: 'Checks', state: auto.state, retry: () => void auto.save(true), drop: auto.drop, hints: () => [], blocks: () => VIEWS.filter(([k]) => !st.checks[k]).map(([, t]) => `The ${t.toLowerCase()} plane has not been checked.`),
     place: () => (e?.data ? { vox: [...e.cur] as [number, number, number], text: `${plane()[0]!.toUpperCase()}${plane().slice(1)} slice ${st.at + 1}` } : undefined), jump: (v) => e?.go(v),
     stage: () => <ScanHost id={r.ref} onReady={ready} />,
     tools: () => <><Glide soft label="View" value={st.view} onChange={(v) => set('view', v)} items={[{ value: 'quad', label: 'All' }, { value: 'axial', label: 'Axial' }, { value: 'coronal', label: 'Coronal' }, { value: 'sagittal', label: 'Sagittal' }]} /><span class="row slice-r grow"><Slider label={`${plane()} slice`} text={`${st.at + 1} of ${st.max + 1}`} value={st.at} min={0} max={st.max} step={1} onInput={(v) => e?.setSlice(plane(), v)} /><span class="small num slice-n">{st.at + 1} / {st.max + 1}</span></span><Btn sm aria-pressed={st.near} onClick={() => set('near', !st.near)}><Box />Neighbours</Btn></>,
@@ -91,22 +92,28 @@ export function useLabels(r: ReviewItem): Work {
   }
 }
 
-const NAMES: [keyof Entry, string][] = [['is', 'In one line'], ['about', 'About'], ['from', 'Origin'], ['to', 'Insertion'], ['nerve', 'Nerve supply'], ['does', 'Action'], ['clinic', 'In the clinic'], ['scan', 'On a scan'], ...(__PREVIEW__ ? [] : [['root', 'Roots'], ['joins', 'Joins']] as [keyof Entry, string][])]
+/** Where one statement comes from. A link has to be one a learner can open. */
+function Cites(p: { of: string; list: Cite[]; set: (l: Cite[]) => void }) {
+  const [on, setOn] = createSignal(false), [t, setT] = createSignal(''), [u, setU] = createSignal(''), [err, setErr] = createSignal('')
+  const add = (e: Event) => { e.preventDefault(); const text = t().trim(), url = u().trim(); if (!text) { setErr('Name the source.'); return } if (url && !/^https:\/\/\S+$/.test(url)) { setErr('The link has to start with https://'); return } p.set([...p.list, { text, url }]); setT(''); setU(''); setErr(''); setOn(false) }
+  return <div class="cites col gap1"><Show when={p.list.length}><ul class="col gap1 small"><For each={p.list}>{(c, i) => <li class="row"><Link2 /><span class="grow trunc">{c.url ? <a class="link" href={c.url} target="_blank" rel="noreferrer">{c.text}</a> : c.text}</span><IconBtn sm label={`Remove the source ${c.text}`} onClick={() => p.set(p.list.filter((_, k) => k !== i()))}><Trash2 /></IconBtn></li>}</For></ul></Show>
+    <Show when={on()} fallback={<div class="row"><Btn sm kind="plain" onClick={() => setOn(true)}><Link2 />Add a source</Btn></div>}><form class="col gap1" onSubmit={add}><input class="input" aria-label={`Source for ${p.of}`} placeholder="Name of the source" value={t()} ref={(x) => queueMicrotask(() => x.focus())} onInput={(e) => setT(e.currentTarget.value)} /><input class="input" type="url" aria-label="Link to the source" placeholder="https://" value={u()} onInput={(e) => setU(e.currentTarget.value)} /><Show when={err()}><p class="err" role="alert">{err()}</p></Show><div class="row"><Btn sm type="submit" kind="primary">Add</Btn><Btn sm kind="plain" onClick={() => { setOn(false); setErr('') }}>Cancel</Btn></div></form></Show></div>
+}
 export function useText(r: ReviewItem): Work {
-  const base = ENTRIES.find((e) => e.id === r.ref)!, keys = NAMES.filter(([k]) => base[k] || r.text?.[k])
-  const [st, set] = createStore({ text: { ...(r.text ?? {}) } as Record<string, string>, take: { ...(r.checks ?? {}) } as Record<string, boolean | undefined>, edit: '' })
+  const words = (r.type === 'lesson' ? lessonWords : entryWords)(r.ref)!, base = words.base, keys = words.keys.filter(([k]) => base[k] || r.text?.[k])
+  const [st, set] = createStore({ text: { ...(r.text ?? {}) } as Record<string, string>, take: { ...(r.checks ?? {}) } as Record<string, boolean | undefined>, cites: { ...(r.cites ?? {}) } as Record<string, Cite[]>, edit: '' })
   const fixed = keys.filter(([k]) => r.text?.[k] !== undefined && r.text[k] !== base[k]), empty = (k: string) => st.text[k] !== undefined && !st.text[k]!.trim()
   /** Samples arrive with their changes. In the live app the reviewer writes them, so the list grows while they type. */
   const changed = () => (__PREVIEW__ ? fixed : keys.filter(([k]) => st.text[k] !== undefined && st.text[k] !== base[k]))
-  const auto = autosave(r.id, (x) => { x.text = { ...unwrap(st.text) }; x.checks = { ...unwrap(st.take) } as Record<string, boolean>; if (!__PREVIEW__) for (const k of Object.keys(x.text)) if (empty(k) || x.text[k] === base[k as 'is']) { delete x.text[k]; delete x.checks[k] } })
+  const auto = autosave(r.id, (x) => { x.text = { ...unwrap(st.text) }; x.checks = { ...unwrap(st.take) } as Record<string, boolean>; if (!__PREVIEW__ && (r.cites || Object.values(st.cites).some((l) => l.length))) x.cites = Object.fromEntries(Object.entries(unwrap(st.cites)).filter(([, l]) => l.length)); if (!__PREVIEW__) for (const k of Object.keys(x.text)) if (empty(k) || x.text[k] === base[k]) { delete x.text[k]; delete x.checks[k] } })
   const type = (k: string, v: string) => { set('text', k, v); if (!__PREVIEW__) set('take', k, true); auto.touch() }
   const say = (k: string, v: boolean) => { set('take', k, st.take[k] === v ? undefined : v); auto.touch() }
   return {
-    tab: 'Changes', state: auto.state, retry: () => void auto.save(), hints: () => (changed().length && changed().every(([k]) => st.take[k] === false) ? ['You turned every change down, so publishing leaves the text as it is.'] : []), blocks: () => [...changed().filter(([k]) => st.take[k] === undefined).map(([, t]) => `"${t}" still needs a yes or a no.`), ...(__PREVIEW__ ? [] : changed().filter(([k]) => empty(k)).map(([, t]) => `"${t}" is empty.`))],
-    stage: () => <article class="txt"><h2>{base.title}</h2><For each={keys}>{([k, t]) => { const is = () => changed().some(([c]) => c === k) || (!__PREVIEW__ && st.edit === k)
-      return <section classList={{ ch: is(), no: is() && st.take[k] === false, yes: is() && st.take[k] === true }}><h3>{t}</h3><Show when={is()} fallback={<><p>{base[k] as string}</p><Show when={!__PREVIEW__}><div class="row"><Btn sm kind="plain" onClick={() => set('edit', k)}><Pencil />Edit</Btn></div></Show></>}>
-        <Show when={st.edit === k} fallback={<p><For each={diff((base[k] as string) ?? '', st.text[k] ?? '')}>{(b) => b.k === 'in' ? <ins>{b.t}</ins> : b.k === 'out' ? <del>{b.t}</del> : b.t}</For></p>}><textarea class="input" rows="4" aria-label={`New text for ${t}`} value={st.text[k] ?? (base[k] as string)} ref={(x) => queueMicrotask(() => x.focus())} onInput={(e) => type(k, e.currentTarget.value)} /></Show>
-        <div class="row wrap"><Btn sm aria-pressed={st.take[k] === true} onClick={() => say(k, true)}><Check />Take it</Btn><Btn sm aria-pressed={st.take[k] === false} onClick={() => say(k, false)}><X />Keep the old text</Btn><Btn sm kind="plain" onClick={() => set('edit', st.edit === k ? '' : k)}><Pencil />{st.edit === k ? 'Done' : 'Edit'}</Btn></div></Show></section> }}</For></article>,
+    tab: 'Changes', state: auto.state, retry: () => void auto.save(true), drop: auto.drop, hints: () => (changed().length && changed().every(([k]) => st.take[k] === false) ? ['You turned every change down, so publishing leaves the text as it is.'] : []), blocks: () => [...changed().filter(([k]) => st.take[k] === undefined).map(([, t]) => `"${t}" still needs a yes or a no.`), ...(__PREVIEW__ ? [] : changed().filter(([k]) => empty(k)).map(([, t]) => `"${t}" is empty.`))],
+    stage: () => <article class="txt"><h2>{words.title}</h2><For each={keys}>{([k, t]) => { const is = () => changed().some(([c]) => c === k) || (!__PREVIEW__ && st.edit === k)
+      return <section classList={{ ch: is(), no: is() && st.take[k] === false, yes: is() && st.take[k] === true }}><h3>{t}</h3><Show when={is()} fallback={<><p>{base[k]}</p><Show when={!__PREVIEW__}><div class="row"><Btn sm kind="plain" onClick={() => set('edit', k)}><Pencil />Edit</Btn></div></Show></>}>
+        <Show when={st.edit === k} fallback={<p><For each={diff(base[k] ?? '', st.text[k] ?? '')}>{(b) => b.k === 'in' ? <ins>{b.t}</ins> : b.k === 'out' ? <del>{b.t}</del> : b.t}</For></p>}><textarea class="input" rows="4" aria-label={`New text for ${t}`} value={st.text[k] ?? base[k]} ref={(x) => queueMicrotask(() => x.focus())} onInput={(e) => type(k, e.currentTarget.value)} /></Show>
+        <div class="row wrap"><Btn sm aria-pressed={st.take[k] === true} onClick={() => say(k, true)}><Check />Take it</Btn><Btn sm aria-pressed={st.take[k] === false} onClick={() => say(k, false)}><X />Keep the old text</Btn><Btn sm kind="plain" onClick={() => set('edit', st.edit === k ? '' : k)}><Pencil />{st.edit === k ? 'Done' : 'Edit'}</Btn></div></Show><Show when={!__PREVIEW__}><Cites of={t} list={st.cites[k] ?? []} set={(l) => { set('cites', k, l); auto.touch() }} /></Show></section> }}</For></article>,
     tools: () => <span class="small muted">Green words are new, struck words go away.</span>,
     panel: () => <Show when={__PREVIEW__ || changed().length} fallback={<div class="state"><Pencil /><h3>No changes</h3><p class="muted">Read the text. Edit what is wrong, or approve it as it is.</p></div>}><ul class="lm"><For each={changed()}>{([k, t]) => <li><span class="lrow">{st.take[k] === undefined ? <CircleAlert /> : st.take[k] ? <Check class="ok" /> : <Minus />}<span class="grow">{t}</span><span class="small muted">{st.take[k] === undefined ? 'Undecided' : st.take[k] ? 'New text' : 'Old text'}</span></span></li>}</For></ul></Show>,
   }

@@ -10,6 +10,7 @@ import { settings } from '../lib/settings'
 import { askTutor, go, open, setContext, setTitle } from '../lib/ui'
 import { idsOf, setView, useStage, visited } from '../lib/view'
 import { Btn, Empty, Load, SkelRows } from '../ui/kit'
+import { Checked, Sources } from '../ui/checked'
 import { About, CardBtn, Note, OnScans, Relations } from '../ui/inspector'
 import { reviews } from '../ui/pro'
 
@@ -22,7 +23,7 @@ function Body(p: { t: Topic }) {
   return <>
     <header class="str-h"><div class="row"><A href="/library" class="icon-btn" aria-label="Back to the library" style={{ 'margin-left': '-8px' }}><ChevronLeft /></A><span class="small muted">{SYS_LABEL[p.t.sys]} of the {regionLabel(p.t.reg).toLowerCase()}</span></div><h1>{name()}</h1><Show when={settings.latin && p.t.latin && p.t.latin.toLowerCase() !== name().toLowerCase()}><span class="latin str-n">{p.t.latin}</span></Show>
       <div class="row wrap"><Btn kind="primary" onClick={() => void open(`/atlas?s=${p.t.slug}`)}><PersonStanding />Explore in 3D</Btn><CardBtn slug={p.t.slug} name={name()} /><Btn onClick={() => askTutor(`Explain the ${name().toLowerCase()}`)}><MessageCircle />Ask</Btn><Show when={reviews() && e()}>{(x) => <Btn href={`/review/text-${x().id}`}><ListChecks />Check the text</Btn>}</Show></div></header>
-    <section class="str-s"><About t={p.t} full /></section>
+    <section class="str-s"><About t={p.t} full /><Show when={e()}>{(x) => <><Sources id={`text-${x().id}`} /><Checked id={`text-${x().id}`} /></>}</Show></section>
     <section class="str-s"><h2>On scans</h2><OnScans t={p.t} /></section>
     <Show when={on().length}><section class="str-s"><h2>In a real dissection</h2><div class="str-p"><For each={on()}>{(x) => <A href={`/plates/${x.id}`} onClick={(ev) => { ev.preventDefault(); void open(`/plates/${x.id}`, ev.currentTarget.querySelector('img')) }}><img src={plateSrc(x.id, 't')} alt="" loading="lazy" /><span class="small">{x.title}</span></A>}</For></div></section></Show>
     <section class="str-s"><h2>Around it</h2><Relations t={p.t} onPick={(s) => go(`/library/${s}`)} /></section>

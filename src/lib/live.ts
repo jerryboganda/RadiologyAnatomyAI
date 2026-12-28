@@ -3,9 +3,12 @@ import { batch, createSignal } from 'solid-js'
 import { produce, reconcile, unwrap } from 'solid-js/store'
 import { raw, setFixed } from '../content/plates'
 import { ENTRIES, setPatches } from '../content/structures'
+import { type Area, LESSONS } from '../content/lessons'
+import { setLessons } from '../content/words'
 import { type Change, changesOf, type Content, LISTED, MAPPED, put, rowsOf, type Saved, stack } from './changes'
 import { blank, db, type DB, freshDays, setDb, through } from './db'
 import { loadBody, topics } from './body'
+import { AI, type Clash, seals, setClash } from './checked'
 import { ApiError, DOWN, OFFLINE } from './fault'
 import { addDays, iso } from './plan'
 import { labelTitle, scanInfo } from './scans'
@@ -32,11 +35,24 @@ const soft = (e: unknown) => e instanceof ApiError && (e.code === 'offline' || e
 // One request at a time, in the order things were done.
 let line: Promise<unknown> = Promise.resolve()
 const turn = <T>(f: () => Promise<T>) => { const p = line.then(f, f); line = p.catch(() => {}); return p }
+type Answer = { rev: number; vers?: Record<string, number>; aside?: Record<string, Clash> }
+/** Drafts of ours that were saved: the version they were written on, and the one they made. */
+const moved = new Map<string, number>()
 /** The key lets a lost answer be asked for again without saving twice. */
-async function send(changes: Change[], key = crypto.randomUUID() as string) {
-  const go = () => call<{ rev: number }>('/changes', { key, changes }); let a: { rev: number } | undefined
+async function send(list: Change[], key = crypto.randomUUID() as string) {
+  // a draft written while an earlier one was still on its way continues from that one
+  const changes = list.map((c) => { if (c.t !== 'draft') return c; let b = (c.v as { base?: number }).base; while (b !== undefined && moved.has(`${c.id}:${b}`)) b = moved.get(`${c.id}:${b}`); return { ...c, v: { ...(c.v as object), base: b } } })
+  const go = () => call<Answer>('/changes', { key, changes }); let a: Answer | undefined
   try { a = await go() } catch (e) { if (!soft(e)) throw e; await new Promise((r) => setTimeout(r, 500)); a = await go() }
   if (a?.rev === rev + 1) rev = a.rev // a bigger step means another device saved too, and the next read fetches that
+  for (const [id, v] of Object.entries(a?.vers ?? {})) if (!a?.aside?.[id]) { const b = (changes.find((c) => c.t === 'draft' && c.id === id)?.v as { base?: number } | undefined)?.base; if (b !== undefined && b !== v) moved.set(`${id}:${b}`, v) }
+  return a
+}
+/** After the screen has its changes: the versions they became, and the drafts that were set aside. */
+function settle(a: Answer | undefined) {
+  if (!a?.vers) return
+  setDb('reviews', (r) => a.vers![r.id] !== undefined && !a.aside?.[r.id], produce((r) => { r.ver = a.vers![r.id]! }))
+  if (a.aside) setClash((c) => ({ ...c, ...a.aside }))
 }
 /** Lists that screens hold on to are updated in place. */
 const KEYED = ['classes', 'notices', 'reviews', 'users', 'audit'] as const
@@ -51,7 +67,7 @@ function drain() {
   clearTimeout(timer); if (!later.size || guest() || !who) return
   void turn(async () => {
     const l = [...later.values()], k = laterKey; if (!l.length) return
-    try { await send(l, k); for (const c of l) if (later.get(`${c.t}:${c.id}`) === c) later.delete(`${c.t}:${c.id}`) } catch (e) { if (soft(e)) { timer = window.setTimeout(drain, 15_000); return } later.clear() }
+    try { settle(await send(l, k)); for (const c of l) if (later.get(`${c.t}:${c.id}`) === c) later.delete(`${c.t}:${c.id}`) } catch (e) { if (soft(e)) { timer = window.setTimeout(drain, 15_000); return } later.clear() }
     store()
   })
 }
@@ -62,7 +78,7 @@ if (!__PREVIEW__) {
 }
 
 /** What reviewers published and administrators hid, for everybody including visitors. */
-function show(c: Content | null | undefined) { if (!c) return; seen = c.rev; setDb('hidden', c.hidden); setFixed(c.pins); setPatches(c.text) }
+function show(c: Content | null | undefined) { if (!c) return; seen = c.rev; setDb('hidden', c.hidden); setFixed(c.pins); setPatches(c.text); setLessons(c.lessons); seals(c.checked, c.changed, c.cites) }
 function fill(s: Saved) {
   who = s.id; rev = s.rev; fresh = performance.now(); keyed({ classes: s.classes, notices: s.notices }); show(s.content); setDb('invites', reconcile(s.invites, { key: 'id' }))
   setDb('me', reconcile(s.me)); setDb('study', reconcile(s.study)); setDb('prefs', reconcile(s.prefs))
@@ -94,12 +110,14 @@ const STAFF: Record<string, (id?: string) => Promise<unknown>> = {
   reviews: () => queue(), review: (id) => queue(id), content: () => pull(), audit: () => list<Audit>('audit', '/admin/log'), payments: async () => {},
   users: () => Promise.all([list<User>('users', '/admin/people'), list<Audit>('audit', '/admin/log')]), admin: () => Promise.all([list<User>('users', '/admin/people'), list<Audit>('audit', '/admin/log'), queue()]),
 }
+const PLACE: Record<Area, ReviewItem['region']> = { 'Nerve and muscle': 'upper-limb', 'Heart and vessels': 'thorax', Breathing: 'thorax', 'Kidney and acids': 'abdomen', Senses: 'head', Hormones: 'abdomen' }
+const made = (id: string) => (AI.items[id] ? `Text written by AI, reviewed by ${AI.name}, not by a radiologist` : 'Text written by AI, not checked yet')
 const list = <T,>(t: 'users' | 'audit', path: string) => turn(async () => { const l = await call<T[]>(path); if (l) keyed({ [t]: l }) })
 /** Everything there is to check: the library as it ships, with what reviewers have done so far on top. A scan outline joins when somebody opens it. */
 async function queue(id?: string) {
   const [plates] = await Promise.all([raw(), loadBody()]), at = Date.UTC(2026, 11, 28)
-  const item = (type: ReviewItem['type'], to: string, title: string, region: ReviewItem['region'], was: string, label?: number): ReviewItem => ({ id: `${type}-${to}${label === undefined ? '' : `-${label}`}`, type, ref: to, title, region, by: 'Strata', at, status: 'waiting', priority: 'normal', comments: [], history: [{ by: 'Strata', at, text: was }], ...(label === undefined ? {} : { label }) })
-  const all = [...plates.map((p) => item('plate', p.id, p.title, p.region, p.pins.length ? 'Landmarks placed by AI, not checked yet' : 'Plate without landmarks')), ...ENTRIES.map((e) => item('text', e.id, e.title, e.parts.map((p) => topics.get(p)?.reg).find(Boolean) ?? 'thorax', 'Text written by AI, not checked yet'))], outline = 'Outline from the source study, not checked yet'
+  const item = (type: ReviewItem['type'], to: string, title: string, region: ReviewItem['region'], was: string, label?: number): ReviewItem => ({ id: `${type}-${to}${label === undefined ? '' : `-${label}`}`, type, ref: to, title, region, by: 'Strata', at, status: 'waiting', priority: 'normal', ver: 0, comments: [], history: [{ by: 'Strata', at, text: was }], ...(label === undefined ? {} : { label }) })
+  const all = [...plates.map((p) => item('plate', p.id, p.title, p.region, p.pins.length ? 'Landmarks placed by AI, not checked yet' : 'Plate without landmarks')), ...ENTRIES.map((e) => item('text', e.id, e.title, e.parts.map((p) => topics.get(p)?.reg).find(Boolean) ?? 'thorax', made(`text-${e.id}`))), ...LESSONS.map((l) => item('lesson', l.id, l.title, PLACE[l.area], made(`lesson-${l.id}`)))], outline = 'Outline from the source study, not checked yet'
   const m = /^labels-(.+)-(\d+)$/.exec(id ?? ''), scan = m && scanInfo(m[1]!)
   if (scan) { const r = await fetch(`/data/scans/${scan.id}/scan.json`); if (!r.ok) throw new ApiError(DOWN, 'server'); const l = ((await r.json()) as { labels: { l: number; n: string }[] }).labels.find((x) => x.l === +m[2]!); if (l) all.push(item('labels', scan.id, `${labelTitle(l.n)}, ${scan.title}`, scan.region, outline, l.l)) }
   await turn(async () => {
@@ -116,11 +134,12 @@ const pull = (): Promise<void> => turn(async () => { if (!who) return; const s =
 const refresh = () => (guest() || !who || performance.now() - fresh < 3000 ? Promise.resolve() : pull())
 if (!__PREVIEW__) document.addEventListener('visibilitychange', () => { if (!document.hidden && who && performance.now() - fresh > 30_000) void refresh().catch(() => {}) })
 
+export type Version = { id: string; ver: number; by: string; at: number; aside: boolean; work: Pick<ReviewItem, 'pins' | 'text' | 'checks' | 'cites'> }
 export const live = {
   /** `id` names one item, for lists that do not hold everything. */
   async read<T>(label: string, pick: (d: DB) => T, _empty?: T, id?: string): Promise<T> { if (STAFF[label]) await STAFF[label](id); else if (OWN.has(label)) await refresh(); return pick(db) },
-  async optimistic(_label: string, f: (d: DB) => void, undo: (d: DB) => void) { const c = diff(f); apply(c); if (guest() || !c.send.length) return; flying++; try { await turn(() => send(c.send)); if (publishes(c.send)) missed = true } catch (e) { if (who) apply(diff(undo)); throw e } finally { if (!--flying && missed) { missed = false; void pull().catch(() => {}) } } },
-  async commit(_label: string, f: (d: DB) => void) { await turn(async () => { const c = diff(f); if (!guest() && c.send.length) await send(c.send); const out = publishes(c.send); apply(c); if (out) void pull().catch(() => {}) }) },
+  async optimistic(_label: string, f: (d: DB) => void, undo: (d: DB) => void) { const c = diff(f); apply(c); if (guest() || !c.send.length) return; flying++; try { settle(await turn(() => send(c.send))); if (publishes(c.send)) missed = true } catch (e) { if (who) apply(diff(undo)); throw e } finally { if (!--flying && missed) { missed = false; void pull().catch(() => {}) } } },
+  async commit(_label: string, f: (d: DB) => void) { await turn(async () => { const c = diff(f), a = !guest() && c.send.length ? await send(c.send) : undefined; const out = publishes(c.send); apply(c); settle(a); if (out) void pull().catch(() => {}) }) },
   /** Actions with nothing to store. The tutor still answers from the app itself; the rest waits for its journey. */
   async ping(label: string) { if (label !== 'tutor') throw new ApiError('This part of Strata is not connected yet.', 'invalid') },
   /** Joining is the learner's own step. Reminders reach people who joined, inside Strata, once an hour. */
@@ -130,6 +149,8 @@ export const live = {
     async leave(id: string) { await turn(() => call('/classes/leave', { id })); await pull() },
     async nudge(id: string, students: string[], task?: string) { return (await turn(() => call<{ sent: number }>('/classes/nudge', { class: id, students, task })))!.sent },
   },
+  /** Earlier work on an item, and drafts that were set aside. */
+  async versions(id: string) { return (await turn(() => call<Version[]>(`/reviews/versions?id=${encodeURIComponent(id)}`))) ?? [] },
   /** Who is signed in, so that a list can tell which row is theirs. */
   id: () => who,
   people: {

@@ -8,6 +8,7 @@ import { bodyReady, byName, loadBody, regionLabel } from '../lib/body'
 import { db, newId } from '../lib/db'
 import { askTutor, open, setContext, setTitle } from '../lib/ui'
 import { visited } from '../lib/view'
+import { Checked } from '../ui/checked'
 import { attempt, Btn, Empty, Glide, IconBtn, Load } from '../ui/kit'
 import { type PlateApi, type PlateMode, PlateStage } from '../ui/platestage'
 import { reviews } from '../ui/pro'
@@ -30,7 +31,7 @@ export default function PlateView() {
   const key = (e: KeyboardEvent) => { if ((e.target as HTMLElement).closest('input,textarea,dialog')) return; const n = q.data()?.pins.length ?? 0; if (!n) return; if (e.key === 'n') setNames((v) => (v === 'all' ? 'none' : 'all')); else if (e.key === '[' || e.key === ']') pick((sel() + (e.key === ']' ? 1 : n - 1) + (sel() < 0 && e.key === '[' ? 1 : 0)) % n) }
   onMount(() => { addEventListener('keydown', key); onCleanup(() => removeEventListener('keydown', key)) })
   return <main class="scanv plv" classList={{ list: list() && !!q.data()?.pins.length }}>
-    <header class="scanv-h"><A href="/plates" class="icon-btn" aria-label="All plates"><ChevronLeft /></A><div class="grow col" style={{ gap: 0 }}><h1 class="trunc">{q.data()?.title ?? 'Plate'}</h1><Show when={q.data()}>{(p) => <span class="small muted">{regionLabel(p().region)}</span>}</Show></div>
+    <header class="scanv-h"><A href="/plates" class="icon-btn" aria-label="All plates"><ChevronLeft /></A><div class="grow col" style={{ gap: 0 }}><h1 class="trunc">{q.data()?.title ?? 'Plate'}</h1><Show when={q.data()}>{(p) => <Show when={!__PREVIEW__ && p().pins.length} fallback={<span class="small muted">{regionLabel(p().region)}</span>}><Checked id={`plate-${p().id}`} none="Landmarks placed by AI, not checked yet" /></Show>}</Show></div>
       <Show when={!small}><Glide soft label="Depth" value={mode()} onChange={setMode} items={[{ value: 'flat', label: 'Flat' }, { value: 'tilt', label: 'Tilt' }, { value: 'side', label: 'Two eyes' }, { value: 'red', label: 'Red and cyan' }]} /></Show>
       <Show when={reviews() && q.data()}><Btn sm href={`/review/plate-${par.id}`}><ListChecks />Check</Btn></Show>
       <Show when={q.data()?.pins.length}><IconBtn label="Names list" on={list()} onClick={() => setList(!list())}><List /></IconBtn></Show></header>

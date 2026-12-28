@@ -78,6 +78,10 @@ describe('review and administration', () => {
     expect(sent((d) => { d.hidden = ['thorax'] })).toEqual([{ t: 'hide', id: 'aorta', v: { off: false, title: 'CT angiogram of the trunk' } }, { t: 'hide', id: 'thorax', v: { off: true, title: 'Chest CT with contrast' } }])
     expect(sent((d) => { d.audit.unshift({ id: 'a1', at: 1, who: 'me', action: 'Exported user list', target: '2 accounts' }) })).toEqual([{ t: 'log', id: 'a1', v: { action: 'Exported user list', target: '2 accounts' } }])
   })
+  it('says which version a draft was written on, and never puts that into the item', () => {
+    const d = desk(); d.reviews[0]!.ver = 4; const c = changesOf(d, (x) => { x.reviews[0]!.text = { is: 'New' }; x.reviews[0]!.cites = { is: [{ text: 'A textbook', url: 'https://example.org/a' }] } }).send
+    expect(c).toEqual([{ t: 'draft', id: 'text-talus', v: { about: talus, base: 4, text: { is: 'New' }, cites: { is: [{ text: 'A textbook', url: 'https://example.org/a' }] } } }]); put(d, c); expect(d.reviews[0]).toMatchObject({ ver: 4, text: { is: 'New' } }); expect('base' in d.reviews[0]!).toBe(false)
+  })
   it('keeps a draft that is still on its way over what the server had', () => {
     const q = new Map<string, Change>(); stack(q, sent((d) => { d.reviews[0]!.text = { is: 'New' } })); stack(q, sent((d) => { d.reviews[0]!.checks = { is: true } })); const d = desk(); put(d, [...q.values()]); expect(q.size).toBe(1); expect(d.reviews[0]).toMatchObject({ text: { is: 'New' }, checks: { is: true }, title: 'Talus' }); expect('about' in d.reviews[0]!).toBe(false)
   })

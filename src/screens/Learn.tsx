@@ -3,6 +3,7 @@ import { Search } from 'lucide-solid'
 import { createMemo, createSignal, For, onMount, Show } from 'solid-js'
 import { CASES } from '../content/cases'
 import { LESSONS } from '../content/lessons'
+import { said, titled } from '../content/words'
 import { MODELS } from '../content/models'
 import { loadPlates, type Plate, plateSrc } from '../content/plates'
 import { ENTRIES } from '../content/structures'
@@ -27,7 +28,7 @@ export default function Learn() {
     <section><div class="shelf-h"><h2>Look at the real thing</h2><All href="/plates" n="All plates" /></div>
       <Load q={q} what="The plates" skeleton={<div class="reel"><For each={[300, 210, 340, 260]}>{(w) => <Skel h={230} w={`${w}px`} r={18} />}</For></div>} empty={(l) => !l.length && <p class="muted">No plates published yet.</p>}>{(l) => <div class="reel" tabIndex={0} role="group" aria-label="Dissection plates"><For each={l().slice(0, 9)}>{(p) => <A href={`/plates/${p.id}`} class="reel-i" onClick={(e) => { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); void open(`/plates/${p.id}`, e.currentTarget.querySelector('img')) }}><img src={plateSrc(p.id, 't')} alt="" width={p.w} height={p.h} style={{ 'aspect-ratio': `${p.w} / ${p.h}` }} loading="lazy" /><span>{p.title}</span></A>}</For></div>}</Load></section>
     <section class="learn-2"><div><div class="shelf-h"><h2>Watch the body work</h2><All href="/physiology" n={`All ${LESSONS.length} lessons`} /></div>
-      <ul class="phy-l">{<For each={lessons()}>{(l) => <li><A href={`/physiology/${l.id}`} class="phy-i"><Spark id={l.id} /><span class="grow col gap1"><b>{l.title}</b><span class="small muted trunc">{l.about}</span></span><Show when={l.pro}><ProTag /></Show><Show when={db.physio[l.id]?.done.length}><span class="small faint num">{db.physio[l.id]!.done.length} of {MODELS[l.id]!.steps.length}</span></Show></A></li>}</For>}</ul></div>
+      <ul class="phy-l">{<For each={lessons()}>{(l) => <li><A href={`/physiology/${l.id}`} class="phy-i"><Spark id={l.id} /><span class="grow col gap1"><b>{titled(l.id)}</b><span class="small muted trunc">{said(l.id, 'about', l.about)}</span></span><Show when={l.pro}><ProTag /></Show><Show when={db.physio[l.id]?.done.length}><span class="small faint num">{db.physio[l.id]!.done.length} of {MODELS[l.id]!.steps.length}</span></Show></A></li>}</For>}</ul></div>
       <div><div class="shelf-h"><h2>Read a scan like a doctor</h2><All href="/cases" n="All cases" /></div>
         <ul class="col gap3">{<For each={CASES.slice(0, 4)}>{(c) => <li><A href={`/cases/${c.id}`} class="shot case-s"><img src={thumb(c.scan, 'a')} alt="" width="84" height="64" loading="lazy" /><span class="col gap1 grow"><b>{c.title}</b><span class="small muted">{c.level}, {c.minutes} minutes</span></span><Show when={db.cases[c.id]}>{(r) => <span class="small num faint">{r().score}%</span>}</Show></A></li>}</For>}</ul></div></section>
     <A href="/voxel" class="vox-band"><img src="/img/voxel.webp" alt="" loading="lazy" /><span class="col gap1"><h2>Dig through a real torso</h2><span class="muted">A CT scan turned into blocks. Remove skin, fat and muscle by hand and see what each one was hiding.</span></span></A>

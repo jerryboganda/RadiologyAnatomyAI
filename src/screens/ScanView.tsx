@@ -10,6 +10,7 @@ import { db, newId } from '../lib/db'
 import { isBackdrop, labelColour, labelTitle, inAtlas, nameLabel, PRESETS, scanInfo, thumb } from '../lib/scans'
 import { askTutor, open, setContext, setTitle } from '../lib/ui'
 import { visited } from '../lib/view'
+import { Checked } from '../ui/checked'
 import { attempt, Btn, Empty, Glide, IconBtn, Menu, Slider, Switch, toast } from '../ui/kit'
 import { ProGate, reviews } from '../ui/pro'
 import { ScanHost } from '../ui/scanhost'
@@ -106,7 +107,7 @@ export default function ScanView() {
         </section>
         <aside class="scanv-l" aria-label="Structures" inert={!st.list && !cur()}>
           <Show when={cur()}>{(c) => <section class="scan-sel"><div class="row top"><span class="swatch lg" style={{ '--sw': css(labelColour(c().n)) }} /><div class="grow col gap1"><h2>{c().title}</h2><span class="small muted num">{c().ml >= 10 ? Math.round(c().ml).toLocaleString('en-GB') : c().ml.toFixed(1)} mL in this person</span></div><IconBtn sm label="Clear selection" onClick={() => pick(0)}><X /></IconBtn></div>
-            <Show when={entryFor(named()?.slug ?? '')}>{(x) => <p class="small">{x().scan ?? x().is}</p>}</Show>
+            <Show when={entryFor(named()?.slug ?? '')}>{(x) => <p class="small">{x().scan ?? x().is}</p>}</Show><Show when={info()}><Checked id={`labels-${sid()}-${c().l}`} none="Outline from the source study, not checked yet" /></Show>
             <div class="row wrap"><Show when={named()?.slug}>{(s) => <Btn sm kind="primary" onClick={(ev) => void open(`/atlas?s=${s()}`, (ev.currentTarget.closest('main') as HTMLElement).querySelector<HTMLElement>('.scanv-c'))}><PersonStanding />See in 3D</Btn>}</Show><Btn sm onClick={only}>{others() ? <Eye /> : <EyeOff />}{others() ? 'Show the rest' : 'Only this'}</Btn><Btn sm aria-pressed={inCards()} onClick={card}><Layers2 />{inCards() ? 'In your cards' : 'Add to cards'}</Btn><Btn sm onClick={() => askTutor(`How do I recognise the ${c().title.toLowerCase()} on this scan?`)}><MessageCircle />Ask</Btn><Show when={reviews() && info()}><Btn sm href={`/review/labels-${sid()}-${c().l}`}><ListChecks />Check this outline</Btn></Show></div></section>}</Show>
           <div class="scan-list"><div class="row"><label class="find grow"><Search /><input value={st.q} onInput={(ev) => set('q', ev.currentTarget.value)} placeholder={`Search ${labels().length || ''} structures`} aria-label="Search structures" /></label><Show when={small}><IconBtn label="Close" onClick={() => { set('list', false); pick(0) }}><X /></IconBtn></Show></div>
             <ul class="scan-ul"><For each={shown()} fallback={<li class="muted small pad0">{st.ready ? `Nothing on this scan matches "${st.q}".` : 'Names appear when the scan is loaded.'}</li>}>{(l) => <li class="sl" classList={{ off: st.hid.includes(l.l) }}><button type="button" class="lrow" aria-current={st.sel === l.l} onClick={() => { pick(l.l, true); if (small) set('list', false) }} onPointerEnter={() => upd((x) => { x.hov = l.l })} onPointerLeave={() => upd((x) => { x.hov = 0 })}><span class="swatch" style={{ '--sw': css(labelColour(l.n)) }} /><span class="grow trunc">{l.title}</span></button><IconBtn sm label={st.hid.includes(l.l) ? `Show ${l.title}` : `Hide ${l.title}`} onClick={() => eye(l.l)}>{st.hid.includes(l.l) ? <EyeOff /> : <Eye />}</IconBtn></li>}</For></ul></div>

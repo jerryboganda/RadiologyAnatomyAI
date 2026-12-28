@@ -11,6 +11,7 @@ import { caseScore, nearest } from '../lib/score'
 import { askTutor, setContext, setTitle } from '../lib/ui'
 import { visited } from '../lib/view'
 import { attempt, Btn, Empty, Glide, IconBtn, Menu, Slider } from '../ui/kit'
+import { Checked, Sources } from '../ui/checked'
 import { ScanHost } from '../ui/scanhost'
 
 type Stage = 'look' | 'think' | 'answer'
@@ -64,6 +65,7 @@ function Play(p: { c: Case }) {
         <section class="col"><h2>Take away</h2><ul class="case-t"><For each={c.teach}>{(t) => <li>{t}</li>}</For></ul></section>
         <div class="chips" style={{ 'margin-top': 0 }}><For each={c.links}>{(l) => <A class="chip" href={l.href}>{l.t}</A>}</For></div>
         <div class="row wrap"><Btn kind="primary" href={`/cases/${next().id}`}>Next case</Btn><Btn onClick={again}><RotateCcw />Try again</Btn><IconBtn label="Ask about this case" onClick={() => askTutor(`Why is this ${c.options.find((o) => o.ok)!.t.toLowerCase()}?`)}><MessageCircle /></IconBtn></div>
+        <Sources id={`case-${c.id}`} /><Checked id={`case-${c.id}`} />
         <p class="tiny faint">For learning only. The story is fiction and the scan belongs to someone else.</p></div></Show>
     </aside>
   </main>
