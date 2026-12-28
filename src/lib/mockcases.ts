@@ -7,8 +7,9 @@ import { caseScore, nearest } from './score'
 import type { ScanLabel, ScanMeta } from '../engine/scan'
 
 type File = Omit<CaseRow, 'n' | 'at' | 'seal' | 'scan' | 'media'> & { ask: string; normal?: boolean; studies: (Omit<Study, 'media'> & { media?: string })[]; finds: (Find & { near: number; z?: [number, number] })[]; signs: { t: string; ok?: boolean }[]; dx: Choice[]; next?: Choice[]; describe?: string; words?: { t: string; any: string[] }[]; reveal: { t: string; label?: number; find?: number }[]; teach: string[]; links: { t: string; href: string }[]; sources: { text: string; url: string }[] }
-const files = Object.values(import.meta.glob<File>('../../cases/pack/*.json', { eager: true, import: 'default' }))
-export const rows = (): CaseRow[] => files.map((f) => ({ id: f.id, n: 1, title: f.title, region: f.region, modality: f.modality, specialty: f.specialty, level: f.level, minutes: f.minutes, pro: f.pro, age: f.age, history: f.history, scan: f.studies[0]?.scan, media: f.studies[0]?.media, at: Date.UTC(2026, 11, 29) }))
+/** Asked for and not made at the start, so that a build without the preview can drop all of it. */
+const files = () => Object.values(import.meta.glob<File>('../../cases/pack/*.json', { eager: true, import: 'default' }))
+export const rows = (): CaseRow[] => files().map((f) => ({ id: f.id, n: 1, title: f.title, region: f.region, modality: f.modality, specialty: f.specialty, level: f.level, minutes: f.minutes, pro: f.pro, age: f.age, history: f.history, scan: f.studies[0]?.scan, media: f.studies[0]?.media, at: Date.UTC(2026, 11, 29) }))
 const gunzip = async (url: string) => new Uint8Array(await new Response((await fetch(url)).body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
 const own = (scan: string) => scan.startsWith('case-'), base = (scan: string) => (own(scan) ? `/cases/scans/${scan}` : `/data/scans/${scan}`), go = new Map<string, { file: File; room: Room }>()
 const about = async (id: string) => ((await (await fetch(`/api/media/${id}/meta.json`)).json()) as { meta: FilmMeta }).meta
@@ -21,7 +22,7 @@ export const mockCases = (trip: (kind: 'read' | 'write', label: string) => Promi
     g.room = { ...g.room, stage: 'think', think: { signs: f.signs.map((s) => s.t), dx: f.dx.map((d) => d.t), next: (f.next ?? []).map((d) => d.t), finds: f.finds.map((x) => ({ ...x, p: x.p ?? [] })), labels, write: !!f.words?.length, normal: false } }
   }
   return {
-    async start(id) { await trip('read', 'case'); const file = files.find((f) => f.id === id); if (!file) throw new ApiError('There is no case at this address. It may have been withdrawn for correction.', 'invalid'); const attempt = crypto.randomUUID(), studies = await Promise.all(file.studies.map(async (s): Promise<Study> => ({ ...s, media: s.media ? { id: s.media, meta: await about(s.media) } : undefined }))), room: Room = { ...file, n: 1, attempt, stage: 'look', tries: 0, found: false, counts: true, marks: [], studies }; go.set(attempt, { file, room }); return room },
+    async start(id) { await trip('read', 'case'); const file = files().find((f) => f.id === id); if (!file) throw new ApiError('There is no case at this address. It may have been withdrawn for correction.', 'invalid'); const attempt = crypto.randomUUID(), studies = await Promise.all(file.studies.map(async (s): Promise<Study> => ({ ...s, media: s.media ? { id: s.media, meta: await about(s.media) } : undefined }))), room: Room = { ...file, n: 1, attempt, stage: 'look', tries: 0, found: false, counts: true, marks: [], studies }; go.set(attempt, { file, room }); return room },
     async look(r, a) {
       await trip('write', 'case'); const g = at(r), f = g.file; let room = g.room, end = 'show' in a
       if ('none' in a) { room = { ...room, tries: room.tries + 1, found: !!f.normal, marks: [...room.marks, { study: 0, none: true, ok: !!f.normal }] }; end = true }

@@ -38,7 +38,7 @@ const mock: typeof live = {
     async leave(id) { await trip('write', 'join'); write((d) => { d.invites = d.invites?.filter((x) => x.id !== id); const k = d.classes.find((x) => x.id === id); if (k) k.students = k.students.filter((s) => s.id !== 'me') }) },
     async nudge(_id, students) { await trip('write', 'nudge'); return students.length },
   },
-  cases: mockCases(trip),
+  cases: /* @__PURE__ */ mockCases(trip),
   async versions() { return [] },
   id: () => 'u40',
   people: {

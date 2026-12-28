@@ -118,8 +118,12 @@ jobs:
         working-directory: desktop
       - name: Try the Windows app
         if: env.STRATA_SERVER == 'http://127.0.0.1:5191'
-        run: node tests/desktop.mjs desktop/target/release/strata.exe
+        # through the installer, as people get it: that also brings the Windows web view when it is not there yet
+        run: |
+          setup=$(ls desktop/target/release/bundle/nsis/*-setup.exe); time MSYS_NO_PATHCONV=1 "$setup" /S; ls "$LOCALAPPDATA/Strata"
+          node tests/desktop.mjs "$LOCALAPPDATA/Strata/strata.exe"
       - uses: actions/upload-artifact@v7
+        if: always()
         with: { name: strata-windows, path: desktop/target/release/bundle/nsis/*.exe, retention-days: 14 }
 
   mac:
