@@ -2,16 +2,14 @@
  * Viewer for single pictures and series: X-rays, mammograms, ultrasound clips and stacks without an outline volume.
  * Grey values keep their 16 bits up to the graphics card, so brightness and contrast lose nothing. When a picture is larger than the screen every pixel shows the mean of what it covers, so a thin line fades but does not vanish.
  */
-import { angleOf, fileOf, type FilmMeta, inOval, lengthOf, middle, ovalOf, type P2, undelta, type Win } from '../lib/film'
+import { angleOf, big, fileOf, type FilmMeta, inOval, lengthOf, measures, middle, NEED, ovalOf, type P2, type Ruler, spread, undelta, wide, type Win } from '../lib/film'
 import { clamp, run } from '../lib/motion'
 import { onTheme, token } from '../lib/settings'
 
-export type FilmTool = 'browse' | 'window' | 'pan' | 'length' | 'angle' | 'area'
-export type Measure = { kind: 'length' | 'angle' | 'area'; f: number; p: P2[] }
+export type FilmTool = 'browse' | 'window' | 'pan' | Ruler
+export type Measure = { kind: Ruler; f: number; p: P2[] }
 export type Outline = { p: P2[]; f?: [number, number] | null; n?: string; lit?: boolean }
 export type Spot = { f: number; x: number; y: number; ok?: boolean }
-const NEED = { length: 2, angle: 3, area: 2 } as const
-const measures = (t: FilmTool): t is Measure['kind'] => t in NEED
 
 const VERT = `#version 300 es
 void main() { gl_Position = vec4(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1., 0., 1.); }`
@@ -171,10 +169,10 @@ export class FilmEngine {
   }
   /** The words a measurement carries. */
   say(t: Measure): string {
-    const m = this.meta!, mm = m.mm, [a, b, c] = t.p as [P2, P2, P2?], big = (v: number, u: string) => `${v >= 100 ? Math.round(v) : v.toFixed(1)} ${u}`
+    const m = this.meta!, mm = m.mm, [a, b, c] = t.p as [P2, P2, P2?]
     if (t.kind === 'length') return big(lengthOf(a, b, mm), mm ? 'mm' : 'points')
     if (t.kind === 'angle') return c ? `${angleOf(a, b, c, mm).toFixed(1)}°` : ''
-    const v = ovalOf(a, b, mm), s = m.ch === 1 && t.f === this.f ? inOval(a, b, m.w, m.h, (x, y) => this.valueAt(x, y)?.[0] ?? 0) : undefined; return `${mm ? (v >= 100 ? `${(v / 100).toFixed(2)} cm²` : `${v.toFixed(1)} mm²`) : `${Math.round(v)} points²`}${s ? `, mean ${Math.round(s.mean)}${m.mod === 'CT' ? ' HU' : ''}, spread ${Math.round(s.sd)}` : ''}`
+    const s = m.ch === 1 && t.f === this.f ? inOval(a, b, m.w, m.h, (x, y) => this.valueAt(x, y)?.[0] ?? 0) : undefined; return wide(ovalOf(a, b, mm), !!mm) + spread(s, m.mod === 'CT')
   }
   private drawOver() {
     const g = this.g2, q = this.dpr, m = this.meta!, font = getComputedStyle(document.body).fontFamily; g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, this.w, this.h); g.textBaseline = 'middle'; g.lineJoin = 'round'

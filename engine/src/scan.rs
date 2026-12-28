@@ -44,13 +44,13 @@ impl Scan {
         self.gl.tex_sub_image_3d_with_opt_u8_array(Gl::TEXTURE_3D, 0, o[0], o[1], o[2], s[0], s[1], s[2], Gl::RG, Gl::UNSIGNED_BYTE, Some(&self.buf))
     }
     pub fn clear(&self, w: i32, h: i32) { let (gl, b) = (&self.gl, self.bg); gl.bind_framebuffer(Gl::FRAMEBUFFER, None); gl.viewport(0, 0, w, h); gl.clear_color(b[0], b[1], b[2], 1.); gl.clear(Gl::COLOR_BUFFER_BIT) }
-    /// `at` is the pane on the canvas; `corner`, `across` and `up` place it in the volume, in voxels.
+    /// `at` is the pane on the canvas; `corner`, `across` and `up` place it in the volume, in voxels. `slab` voxels on each side are looked through, by `mip`.
     #[allow(clippy::too_many_arguments)]
-    pub fn plane(&self, at: &[i32], corner: &[f32], across: &[f32], up: &[f32], axis: i32, level: f32, width: f32, sel: i32, hover: i32, colours: f32, swipe: f32, soft: f32) {
+    pub fn plane(&self, at: &[i32], corner: &[f32], across: &[f32], up: &[f32], axis: i32, level: f32, width: f32, sel: i32, hover: i32, colours: f32, swipe: f32, soft: f32, slab: i32, mip: i32) {
         let (Some(d), [x, y, w, h]) = (&self.d, at) else { return }; let gl = &self.gl; gl.viewport(*x, *y, *w, *h);
         self.slice.bind(gl).textures(&[("uV", Gl::TEXTURE_3D, Some(&d.image)), ("uL", Gl::TEXTURE_3D, Some(&d.labels)), ("uPal", Gl::TEXTURE_2D, Some(&self.palette)), ("uV2", Gl::TEXTURE_3D, d.second.as_ref().or(Some(&d.image)))])
             .three("uDim", &d.v.dim.map(|v| v as f32)).three("uO", corner).three("uU", across).three("uW", up).two("uWin", level, width.max(1.)).int("uSel", sel).int("uHov", hover).int("uAx", axis).num("uAll", colours)
-            .int("uTwo", (d.second.is_some() && swipe < 1.) as i32).num("uSwipe", swipe).num("uPxv", soft).three("uAccent", &self.accent).three("uBg", &self.bg).num("uCT", d.ct as u8 as f32);
+            .int("uTwo", (d.second.is_some() && swipe < 1.) as i32).num("uSwipe", swipe).num("uPxv", soft).int("uSlab", slab).int("uMip", mip).three("uAccent", &self.accent).three("uBg", &self.bg).num("uCT", d.ct as u8 as f32);
         gl.draw_arrays(Gl::TRIANGLES, 0, 3);
     }
     /// The 3D pane, drawn at `quality` times its size and stretched. `cut` below zero means whole.

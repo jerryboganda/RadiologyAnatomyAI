@@ -11,6 +11,7 @@ pub mod fail;
 pub mod mail;
 pub mod media;
 pub mod pack;
+pub mod reports;
 pub mod shape;
 pub mod state;
 
@@ -60,6 +61,7 @@ pub fn router(app: App) -> Router {
         .route("/auth/password", post(auth::change_password)).route("/auth/email", post(auth::change_email)).route("/auth/forgot", post(auth::forgot)).route("/auth/reset", post(auth::reset)).route("/auth/delete", post(auth::delete))
         .route("/classes/join", post(classes::join)).route("/classes/accept", post(classes::accept)).route("/classes/leave", post(classes::leave)).route("/classes/nudge", post(classes::nudge))
         .route("/reviews", get(content::list)).route("/reviews/versions", get(content::versions)).route("/admin/people", get(admin::people)).route("/admin/log", get(admin::log)).route("/admin/invite", post(admin::invite)).route("/admin/invite-again", post(admin::invite_again))
+        .route("/reports", get(reports::list).post(reports::send)).route("/reports/{id}/close", post(reports::close))
         .route("/cases/{id}/start", post(cases::start)).route("/attempts/claim", post(cases::claim)).route("/attempts/{id}", get(cases::read)).route("/attempts/{id}/look", post(cases::look)).route("/attempts/{id}/decide", post(cases::decide)).route("/attempts/{id}/labels/{study}", get(cases::labels))
         .route("/author/cases", get(author::list).post(author::create)).route("/author/cases/{id}", get(author::read).post(author::save)).route("/author/cases/{id}/step", post(author::step)).route("/author/cases/{id}/say", post(author::say)).route("/author/cases/{id}/versions", get(author::versions)).route("/author/scans/{id}/{what}", get(author::scan))
         .route("/author/media", get(media::list).post(media::create)).route("/author/media/{id}", get(media::read).post(media::change)).route("/author/media/{id}/file", post(media::upload).layer(DefaultBodyLimit::max(media::FILE))).route("/author/media/{id}/finish", post(media::finish)).route("/author/media/{id}/remove", post(media::remove))
@@ -78,7 +80,7 @@ pub async fn sweep(db: PgPool) {
     loop {
         every.tick().await;
         for q in ["delete from logins where expires_at < now()", "delete from resets where expires_at < now()", "delete from throttle where ends < now()", "delete from applied where at < now() - interval '3 days'", "delete from outbox where created_at < now() - interval '30 days'",
-            "delete from classes where gone_at < now() - interval '1 day'", "delete from tasks where gone_at < now() - interval '1 day'", "delete from members where gone_at < now() - interval '1 day'", "delete from notices where at < now() - interval '120 days'", "delete from attempts where user_id is null and started_at < now() - interval '14 days'"] {
+            "delete from classes where gone_at < now() - interval '1 day'", "delete from tasks where gone_at < now() - interval '1 day'", "delete from members where gone_at < now() - interval '1 day'", "delete from notices where at < now() - interval '120 days'", "delete from attempts where user_id is null and started_at < now() - interval '14 days'", "delete from reports where done_at < now() - interval '1 year'"] {
             if let Err(e) = sqlx::query(q).execute(&db).await { tracing::warn!(error = %e, "sweep") }
         }
     }

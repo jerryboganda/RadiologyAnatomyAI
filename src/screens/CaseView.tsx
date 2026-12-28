@@ -11,6 +11,7 @@ import { Cites, Stamp } from '../ui/checked'
 import { attempt, Btn, Empty, Glide, IconBtn, Load } from '../ui/kit'
 import { ProGate } from '../ui/pro'
 import { type Lit, Reader } from '../ui/reader'
+import { ReportLink } from '../ui/report'
 
 const SURE = [{ value: '1', label: 'A guess' }, { value: '2', label: 'Fairly sure' }, { value: '3', label: 'Certain' }]
 /** What the last look came to, in words. */
@@ -74,7 +75,7 @@ function Play(p: { first: Room; preview: boolean; again: () => void }) {
         <Show when={d().links.length}><div class="chips" style={{ 'margin-top': 0 }}><For each={d().links}>{(l) => <A class="chip" href={l.href}>{l.t}</A>}</For></div></Show>
         <div class="row wrap"><Show when={!p.preview && next()} fallback={<Btn kind="primary" href={p.preview ? `/author/cases/${id}` : '/cases'}>{p.preview ? 'Back to the draft' : 'All cases'}</Btn>}>{(n) => <Btn kind="primary" href={`/cases/${n().id}`}>Next case</Btn>}</Show><Btn onClick={p.again}><RotateCcw />Try again</Btn><IconBtn label="Ask about this case" onClick={() => askTutor(`Why is this ${d().dx.find((o) => o.ok)!.t.toLowerCase()}?`)}><MessageCircle /></IconBtn></div>
         <Cites list={d().sources} /><Show when={films().length}><section class="col gap1 src"><h4>Pictures</h4><ul class="col gap1 small"><For each={films()}>{(f) => <li>{f.t}: {f.author}, <Show when={f.url} fallback={f.licence}><a class="link" href={f.url} target="_blank" rel="noreferrer">{f.licence}<ExternalLink /></a></Show><Show when={f.note}>. {f.note}</Show></li>}</For></ul></section></Show>
-        <Stamp seal={seal()} /><p class="tiny faint">For learning only. The story is fiction and the {r().studies.some((s) => s.media) ? 'pictures belong' : 'scan belongs'} to someone else.</p></div> }}</Show>
+        <Stamp seal={seal()} /><Show when={!p.preview}><ReportLink id={`case-${id}`} /></Show><p class="tiny faint">For learning only. The story is fiction and the {r().studies.some((s) => s.media) ? 'pictures belong' : 'scan belongs'} to someone else.</p></div> }}</Show>
     </aside>
   </main>
 }

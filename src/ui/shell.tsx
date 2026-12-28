@@ -1,5 +1,5 @@
 import { A, useBeforeLeave, useLocation } from '@solidjs/router'
-import { Activity, BarChart3, Bell, BookCheck, Boxes, ClipboardList, Compass, CreditCard, FileClock, GraduationCap, Images, LogOut, Moon, PersonStanding, ScanLine, Search, Settings2, Sun, Target, UserPlus, UserRound, Users } from 'lucide-solid'
+import { Activity, BarChart3, Bell, BookCheck, Boxes, ClipboardList, Compass, CreditCard, FileClock, GraduationCap, Images, LifeBuoy, LogOut, Moon, PersonStanding, ScanLine, Search, Settings2, Sun, Target, UserPlus, UserRound, Users } from 'lucide-solid'
 import { createEffect, createMemo, ErrorBoundary, lazy, onCleanup, onMount, type ParentProps, Show, Suspense } from 'solid-js'
 import { atlas } from '../engine/atlas'
 import { api, guest } from '../lib/api'
@@ -9,6 +9,7 @@ import { lens, watchFps } from '../lib/glass'
 import { isDark, setSettings } from '../lib/settings'
 import { bindRouter, go, HOME, palette, setPalette, setTutorOpen, setVoiceOpen, tutorOpen, voiceOpen } from '../lib/ui'
 import { engine, stageHost, startAtlas } from '../lib/view'
+import { here, report, ReportDialog } from './report'
 import { ago, attempt, Avatar, Btn, Glide, type GlideItem, IconBtn, Menu, Tips, Toasts } from './kit'
 
 const Palette = lazy(() => import('./palette')), Tutor = lazy(() => import('../tutor/Tutor'))
@@ -72,7 +73,7 @@ function Bar() {
         ...(myNotices().length ? ['line' as const, { label: 'Mark all as read', disabled: !unread(), on: () => write((d) => { for (const n of myNotices(d)) n.read = true }) }] : []), { label: 'Notification settings', icon: () => <Settings2 />, href: '/account/notifications' },
       ]} />
       <Menu label="Account" trigger={(t) => <button type="button" {...t} class="icon-btn" aria-label={`Account, ${db.me.name}`}><Avatar name={db.me.name} size={30} color={db.me.avatar} /></button>} items={() => [
-        ...(guest() ? [{ label: 'Create a free account', icon: () => <UserPlus />, href: '/signin?new=1' }] : []), { label: 'Profile', icon: () => <UserRound />, href: '/account/profile' }, ...(db.role === 'learner' && !guest() ? [{ label: 'Plan and billing', icon: () => <CreditCard />, href: '/account/plan' }] : []), { label: 'Settings', icon: () => <Settings2 />, href: '/account/settings' }, 'line',
+        ...(guest() ? [{ label: 'Create a free account', icon: () => <UserPlus />, href: '/signin?new=1' }] : []), { label: 'Profile', icon: () => <UserRound />, href: '/account/profile' }, ...(db.role === 'learner' && !guest() ? [{ label: 'Plan and billing', icon: () => <CreditCard />, href: '/account/plan' }] : []), { label: 'Settings', icon: () => <Settings2 />, href: '/account/settings' }, ...(__PREVIEW__ ? [] : [{ label: 'Write to us', icon: () => <LifeBuoy />, on: () => report('help', here()) }]), 'line',
         { label: isDark() ? 'Use light look' : 'Use dark look', icon: () => (isDark() ? <Sun /> : <Moon />), on: () => setSettings('theme', isDark() ? 'light' : 'dark') }, 'line',
         { label: guest() ? 'Leave' : 'Sign out', icon: () => <LogOut />, on: () => void attempt(() => api.account.signOut()).then((ok) => ok && go('/welcome')) },
       ]} />
@@ -113,6 +114,6 @@ export function Shell(p: ParentProps) {
     <Suspense><Show when={db.signedIn && !bare()}><Tutor /></Show></Suspense>
     <Suspense><Show when={__PREVIEW__ && voiceOpen()}><Voice /></Show></Suspense>
     <Suspense><Preview /></Suspense>
-    <Toasts /><Tips /><Keys />
+    <Show when={!__PREVIEW__}><ReportDialog /></Show><Toasts /><Tips /><Keys />
   </div>
 }

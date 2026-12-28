@@ -150,7 +150,7 @@ async fn record(db: &mut PgConnection, g: &Go, again: bool) -> Res<()> {
     sqlx::query("update users set rev = rev + 1 where id = $1").bind(me).execute(db).await?; Ok(())
 }
 /// Somebody who is not signed in is a visitor here, not a mistake.
-fn maybe(me: Res<Me>) -> Res<Option<Me>> { match me { Ok(m) => Ok(Some(m)), Err(f) if f.code == "auth" => Ok(None), Err(f) => Err(f) } }
+pub fn maybe(me: Res<Me>) -> Res<Option<Me>> { match me { Ok(m) => Ok(Some(m)), Err(f) if f.code == "auth" => Ok(None), Err(f) => Err(f) } }
 
 #[derive(Deserialize, Default)] #[serde(deny_unknown_fields, default)] pub struct Start { resume: Option<Uuid>, again: bool, preview: bool }
 /// Opens a case, or goes on where this person left it.

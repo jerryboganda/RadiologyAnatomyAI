@@ -1,5 +1,5 @@
 import { A, useParams } from '@solidjs/router'
-import { ArrowLeftRight, ChevronLeft, Eye, EyeOff, Layers2, List, ListChecks, Maximize, MessageCircle, PersonStanding, Search, Target, X, ZoomIn, ZoomOut } from 'lucide-solid'
+import { ArrowLeftRight, ChevronLeft, Eye, EyeOff, Flag, Layers2, List, ListChecks, Maximize, MessageCircle, PersonStanding, Search, Target, X, ZoomIn, ZoomOut } from 'lucide-solid'
 import { createEffect, createMemo, createSignal, For, on, onCleanup, onMount, Show } from 'solid-js'
 import { loadPlates, type Plate } from '../content/plates'
 import { entryFor } from '../content/structures'
@@ -12,6 +12,7 @@ import { Checked } from '../ui/checked'
 import { attempt, Btn, Empty, Glide, IconBtn, Load } from '../ui/kit'
 import { type PlateApi, type PlateMode, PlateStage } from '../ui/platestage'
 import { reviews } from '../ui/pro'
+import { report } from '../ui/report'
 
 const HOW: Record<PlateMode, string> = { flat: '', tilt: 'Move across the picture. Each step shows it from the other eye.', side: 'Look through the screen until the two pictures join into one.', red: 'Needs red and cyan glasses, red on the left eye.' }
 export default function PlateView() {
@@ -31,14 +32,14 @@ export default function PlateView() {
   const key = (e: KeyboardEvent) => { if ((e.target as HTMLElement).closest('input,textarea,dialog')) return; const n = q.data()?.pins.length ?? 0; if (!n) return; if (e.key === 'n') setNames((v) => (v === 'all' ? 'none' : 'all')); else if (e.key === '[' || e.key === ']') pick((sel() + (e.key === ']' ? 1 : n - 1) + (sel() < 0 && e.key === '[' ? 1 : 0)) % n) }
   onMount(() => { addEventListener('keydown', key); onCleanup(() => removeEventListener('keydown', key)) })
   return <main class="scanv plv" classList={{ list: list() && !!q.data()?.pins.length }}>
-    <header class="scanv-h"><A href="/plates" class="icon-btn" aria-label="All plates"><ChevronLeft /></A><div class="grow col" style={{ gap: 0 }}><h1 class="trunc">{q.data()?.title ?? 'Plate'}</h1><Show when={q.data()}>{(p) => <Show when={!__PREVIEW__ && p().pins.length} fallback={<span class="small muted">{regionLabel(p().region)}</span>}><Checked id={`plate-${p().id}`} none="Landmarks placed by AI, not checked yet" /></Show>}</Show></div>
+    <header class="scanv-h"><A href="/plates" class="icon-btn" aria-label="All plates"><ChevronLeft /></A><div class="grow col" style={{ gap: 0 }}><h1 class="trunc">{q.data()?.title ?? 'Plate'}</h1><Show when={q.data()}>{(p) => <Show when={!__PREVIEW__ && p().pins.length} fallback={<span class="small muted">{regionLabel(p().region)}</span>}><Checked id={`plate-${p().id}`} none="Landmarks placed by AI, not checked yet" quiet /></Show>}</Show></div>
       <Show when={!small}><Glide soft label="Depth" value={mode()} onChange={setMode} items={[{ value: 'flat', label: 'Flat' }, { value: 'tilt', label: 'Tilt' }, { value: 'side', label: 'Two eyes' }, { value: 'red', label: 'Red and cyan' }]} /></Show>
       <Show when={reviews() && q.data()}><Btn sm href={`/review/plate-${par.id}`}><ListChecks />Check</Btn></Show>
       <Show when={q.data()?.pins.length}><IconBtn label="Names list" on={list()} onClick={() => setList(!list())}><List /></IconBtn></Show></header>
     <section class="scanv-m"><div ref={stage} class="scanv-c" style={{ 'view-transition-name': 'hero' }}>
       <Load mid q={q} what="This plate" skeleton={<div class="pl"><div class="scan-load" role="status"><span class="small">Loading the plate</span></div></div>} empty={(d) => !d && <Empty mid icon={() => <Search />} title="No plate at this address" body="It may have been withdrawn for correction."><Btn href="/plates">All plates</Btn></Empty>}>{(d) => <PlateStage plate={d()!} pins={d()!.pins} mode={mode()} swap={swap()} names={names() === 'all' ? (mode() === 'red' ? 'sel' : 'all') : known().includes(sel()) ? 'sel' : 'none'} sel={sel()} onSel={pick} api={(a) => (ctl = a)} />}</Load>
       <Show when={HOW[mode()]}><p class="pl-how" role="status">{HOW[mode()]}</p></Show></div>
-      <footer class="scanv-f"><div class="row tools-in"><Show when={mode() !== 'side'} fallback={<Btn sm onClick={() => setSwap(!swap())}><ArrowLeftRight />{swap() ? 'Swapped for crossed eyes' : 'Swap for crossed eyes'}</Btn>}><IconBtn label="Zoom in" keys="+" onClick={() => ctl?.zoomBy(1.5)}><ZoomIn /></IconBtn><IconBtn label="Zoom out" keys="-" onClick={() => ctl?.zoomBy(1 / 1.5)}><ZoomOut /></IconBtn><IconBtn label="Fit the whole plate" keys="0" onClick={() => ctl?.fit()}><Maximize /></IconBtn></Show>
+      <footer class="scanv-f"><div class="row tools-in"><Show when={mode() !== 'side'} fallback={<Btn sm onClick={() => setSwap(!swap())}><ArrowLeftRight />{swap() ? 'Swapped for crossed eyes' : 'Swap for crossed eyes'}</Btn>}><IconBtn label="Zoom in" keys="+" onClick={() => ctl?.zoomBy(1.5)}><ZoomIn /></IconBtn><IconBtn label="Zoom out" keys="-" onClick={() => ctl?.zoomBy(1 / 1.5)}><ZoomOut /></IconBtn><IconBtn label="Fit the whole plate" keys="0" onClick={() => ctl?.fit()}><Maximize /></IconBtn></Show><Show when={!__PREVIEW__ && q.data()}>{(d) => <IconBtn label="Report a mistake" onClick={() => report(`plate-${par.id}`, d().title)}><Flag /></IconBtn>}</Show>
         <Show when={q.data()?.pins.length}><span class="sep" /><Btn sm onClick={() => { setNames(names() === 'all' ? 'none' : 'all'); setKnown([]); setSel(-1) }}>{names() === 'all' ? <EyeOff /> : <Eye />}{names() === 'all' ? 'Hide names' : 'Show names'}</Btn></Show></div>
         <Show when={small}><Glide soft scroll label="Depth" value={mode()} onChange={setMode} items={[{ value: 'flat', label: 'Flat' }, { value: 'tilt', label: 'Tilt' }, { value: 'side', label: 'Two eyes' }, { value: 'red', label: 'Red and cyan' }]} /></Show>
         <Show when={q.data() && !q.data()!.pins.length}><span class="small muted">Names for this plate are still being checked.</span></Show>

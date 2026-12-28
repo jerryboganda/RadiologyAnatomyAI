@@ -32,7 +32,7 @@ fn href(class: &str, id: &str, mode: &str, regions: &Value, count: i32, to: Opti
     let q = match mode { "scan" => format!("mode=scan&scan={}&n={count}", to.unwrap_or("thorax")), "plate" => format!("mode=plate&plate={}", to.unwrap_or("119-1")), "mixed" => format!("mode=mixed&region={r}&n={count}"), _ => format!("region={r}&n={count}") };
     format!("/practice/run?{q}&task={class}.{id}")
 }
-async fn tell(db: &mut PgConnection, user: Uuid, title: &str, body: &str, href: &str) -> Res<()> {
+pub async fn tell(db: &mut PgConnection, user: Uuid, title: &str, body: &str, href: &str) -> Res<()> {
     sqlx::query("insert into notices (id, user_id, title, body, href) values ($1, $2, $3, $4, $5)").bind(Uuid::now_v7()).bind(user).bind(title).bind(body).bind(href).execute(db).await?; Ok(())
 }
 /// Learners in these classes, or invited to them, have something new to fetch.

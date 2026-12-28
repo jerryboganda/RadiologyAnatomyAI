@@ -320,7 +320,11 @@ async fn an_invitation_opens_one_account_once(db: PgPool) {
     // suspended and back before they ever came in: still invited, and the link is gone
     let user = |s: &str| json!([{ "t": "user", "id": id, "v": { "status": s } }]); change(&a, &m, user("suspended")).await; assert_eq!(post(&a, "/api/auth/reset", None, open(&second)).await.status, 422); change(&a, &m, user("active")).await;
     let third = of(&post(&a, "/api/admin/invite-again", Some(&m), json!({ "id": id })).await); let g = post(&a, "/api/auth/reset", None, open(&third)).await; assert_eq!(g.status, 200); assert_eq!((&g.body["role"], &g.body["onboarded"]), (&json!("reviewer"), &json!(true))); assert_eq!(post(&a, "/api/auth/reset", None, open(&third)).await.status, 422);
-    assert_eq!(enter(&a, "rana@example.edu", PASS).await.status, 200); assert_eq!(post(&a, "/api/admin/invite-again", Some(&m), json!({ "id": id })).await.status, 409);
+    assert_eq!(enter(&a, "rana@example.edu", PASS).await.status, 200);
+    // somebody who joined and lost the password gets a link too; it is on record and ends the old password
+    let g = post(&a, "/api/admin/invite-again", Some(&m), json!({ "id": id })).await; assert!(!g.body["link"].as_str().unwrap().contains("welcome")); let l = call(&a, "GET", "/api/admin/log", Some(&m), None).await.body; assert_eq!(l[0]["action"], "Made a password link");
+    assert_eq!(post(&a, "/api/auth/reset", None, json!({ "token": of(&g), "pass": "another long password" })).await.status, 200); assert_eq!(enter(&a, "rana@example.edu", PASS).await.status, 401); assert_eq!(enter(&a, "rana@example.edu", "another long password").await.status, 200);
+    change(&a, &m, json!([{ "t": "user", "id": id, "v": { "status": "suspended" } }])).await; assert_eq!(post(&a, "/api/admin/invite-again", Some(&m), json!({ "id": id })).await.status, 409);
 }
 
 #[sqlx::test]
@@ -381,6 +385,24 @@ async fn sources_and_lessons_go_through_the_same_door(db: PgPool) {
     let c = content(&a).await; assert_eq!((&c["lessons"]["ecg"], &c["cites"][id], &c["changed"]), (&good["text"], &good["cites"], &json!([id]))); assert_eq!(c["text"], json!({}), "a lesson is not a structure of the same name");
     for url in ["http://example.org", "javascript:alert(1)", "https://a b.org"] { assert_eq!(change(&a, &r, json!([step("draft", id, about(), json!({ "cites": { "step-1": [{ "text": "x", "url": url }] } }))])).await.status, 422, "{url}") }
     for bad in [json!({ "text": { "Step 1": "x" } }), json!({ "cites": { "step-1": [{ "text": " " }] } }), json!({ "pins": pins(5) }), json!({ "cites": { "step-1": [{ "text": "x", "by": "me" }] } })] { assert_eq!(change(&a, &r, json!([step("draft", id, about(), bad)])).await.status, 422) }
+}
+
+#[sqlx::test]
+async fn a_mistake_reaches_the_reviewers_and_the_answer_comes_back(db: PgPool) {
+    let a = app(&db); let (m, r, s) = (as_role(&db, &a, "m@example.edu", "admin").await, as_role(&db, &a, "r@example.edu", "reviewer").await, join(&a, "s@example.edu").await);
+    let say = |about: &str, text: &str| json!({ "about": about, "title": "Talus", "href": "/library/talus", "text": text }); let list = |who: String| { let a = a.clone(); async move { call(&a, "GET", "/api/reports", Some(&who), None).await } };
+    assert_eq!(post(&a, "/api/reports", Some(&s), say("text-talus", "The label points at the calcaneus.")).await.status, 201); assert_eq!(post(&a, "/api/reports", Some(&s), say("help", "How do I join a class?")).await.status, 201);
+    // a visitor may write too, but for a question there must be a way to answer
+    assert_eq!(post(&a, "/api/reports", None, say("case-glioma", "The text says left, the scan shows right.")).await.status, 201); assert_eq!(post(&a, "/api/reports", None, say("help", "I cannot sign in.")).await.body["field"], "mail");
+    let mut h = say("help", "I cannot sign in."); h["mail"] = json!("lost@example.edu"); assert_eq!(post(&a, "/api/reports", None, h).await.status, 201);
+    for bad in [say("text-talus", "no"), say("Text Talus", "Long enough to be read."), json!({ "about": "x", "title": "T", "href": "//evil.example", "text": "Long enough." }), json!({ "about": "x", "title": "T", "href": "/", "text": "Long enough.", "by": "me" })] { assert_eq!(post(&a, "/api/reports", Some(&s), bad).await.status, 422) }
+    // reviewers see mistakes, administrators also see questions and addresses, learners see nothing
+    assert_eq!(list(s.clone()).await.status, 403); let l = list(r.clone()).await.body; assert_eq!(l.as_array().unwrap().len(), 2); assert!(l.as_array().unwrap().iter().all(|x| x["mail"] == "" && x["about"] != "help" && x["member"] == (x["by"] != "A visitor"))); let all = list(m.clone()).await.body; assert_eq!(all.as_array().unwrap().len(), 4); assert!(all.as_array().unwrap().iter().any(|x| x["mail"] == "lost@example.edu"));
+    let id = |l: &Value, about: &str| l.as_array().unwrap().iter().find(|x| x["about"] == about).unwrap()["id"].as_str().unwrap().to_owned(); let shut = |id: String, who: String, t: &'static str| { let a = a.clone(); async move { post(&a, &format!("/api/reports/{id}/close"), Some(&who), json!({ "answer": t })).await.status } };
+    assert_eq!(shut(id(&all, "text-talus"), s.clone(), "x").await, 403); assert_eq!(shut(id(&all, "help"), r.clone(), "x").await, 409, "a question is not theirs"); assert_eq!(shut(id(&all, "text-talus"), r.clone(), "Thank you. The label is corrected.").await, 204); assert_eq!(shut(id(&all, "text-talus"), m.clone(), "").await, 409);
+    let n = call(&a, "GET", "/api/state", Some(&s), None).await.body["notices"].clone(); assert_eq!((&n[0]["title"], &n[0]["body"], &n[0]["href"]), (&json!("Answer: Talus"), &json!("Thank you. The label is corrected."), &json!("/account/notifications")));
+    // what was said stays when its writer leaves, without the name
+    post(&a, "/api/auth/delete", Some(&s), json!({ "confirm": "delete" })).await; assert!(list(m).await.body.as_array().unwrap().iter().all(|x| x["by"] == "A visitor"));
 }
 
 /// Before Strata opens to all, only people with the code get an account. Those who have one sign in as before.

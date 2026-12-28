@@ -76,13 +76,15 @@ pub async fn invite(State(app): State<App>, me: Me, Json(b): Json<New>) -> Res<J
     let mail = auth::address(&b.mail)?; let id = Uuid::now_v7();
     let made = sqlx::query("insert into users (id, email, name, pass_hash, role, status, onboarded, study, prefs) values ($1, $2, $3, '', $4, 'invited', $4 <> 'learner', jsonb_set($5, '{exam}', to_jsonb(to_char(now() + interval '60 days', 'YYYY-MM-DD'))), $6) on conflict do nothing").bind(id).bind(&mail).bind(b.name.trim()).bind(&b.role).bind(state::new_study()).bind(state::new_prefs()).execute(&mut *tx).await?;
     if made.rows_affected() == 0 { return Err(Fail::conflict("This address already has an account.").on("mail")) }
-    note(&mut tx, me.id, "Invited person", "", Some(id)).await?; let link = auth::way_in(&mut tx, &app, id).await?;
+    note(&mut tx, me.id, "Invited person", "", Some(id)).await?; let link = auth::way_in(&mut tx, &app, id, true).await?;
     tx.commit().await?; Ok(Json(json!({ "link": link })))
 }
 #[derive(Deserialize)] pub struct Again { id: Uuid }
+/// A new link for somebody who was invited, or for somebody who joined and lost the password.
 pub async fn invite_again(State(app): State<App>, me: Me, Json(b): Json<Again>) -> Res<Json<Value>> {
     let mut tx = app.db.begin().await?; only_admin(&mut tx, me.id).await?;
-    if sqlx::query("select 1 from users where id = $1 and status = 'invited' for no key update").bind(b.id).fetch_optional(&mut *tx).await?.is_none() { return Err(Fail::conflict("This person has already joined.")) }
-    note(&mut tx, me.id, "Sent invitation again", "", Some(b.id)).await?; let link = auth::way_in(&mut tx, &app, b.id).await?;
+    let was: String = sqlx::query_scalar("select status from users where id = $1 and status <> 'suspended' for no key update").bind(b.id).fetch_optional(&mut *tx).await?.ok_or_else(|| Fail::conflict("This account is suspended or no longer exists."))?;
+    // nobody signs in as somebody else unseen: every link is on record, and using it ends the sessions there were
+    let new = was == "invited"; note(&mut tx, me.id, if new { "Sent invitation again" } else { "Made a password link" }, "", Some(b.id)).await?; let link = auth::way_in(&mut tx, &app, b.id, new).await?;
     tx.commit().await?; Ok(Json(json!({ "link": link })))
 }

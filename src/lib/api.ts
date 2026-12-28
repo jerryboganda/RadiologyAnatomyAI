@@ -47,6 +47,8 @@ const mock: typeof live = {
     async invite(p) { await trip('write', 'invite'); write((d) => { d.users.unshift({ id: newId('u'), ...p, plan: 'Free', status: 'invited', joined: Date.now(), last: Date.now(), country: 'Not set' }); d.audit.unshift({ id: newId('au'), at: Date.now(), who: d.me.name, action: 'Invited person', target: p.name }) }); return '' },
     async again(u) { await trip('write', 'user'); write((d) => { d.audit.unshift({ id: newId('au'), at: Date.now(), who: d.me.name, action: 'Sent invitation again', target: u.name }) }); return '' },
   },
+  /** Offered only where there is a server to send to. */
+  reports: { async send() { await trip('write', 'report') }, list: async () => [], async close() { await trip('write', 'report') } },
   account: {
     async signUp(p) { await trip('write', 'signin'); write((d) => { d.signedIn = true; d.onboarded = false; newLearner(d, p.name, p.mail) }) },
     async signIn(p) { await trip('write', 'signin'); if (/^wrong/i.test(p.pass)) throw new ApiError('That email and password do not match.', 'invalid'); write((d) => { d.signedIn = d.onboarded = true }) },

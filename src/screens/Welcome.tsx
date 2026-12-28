@@ -29,7 +29,7 @@ export default function Welcome() {
     <Show when={engine() === 'loading' || engine() === 'idle'}><div class="load-body glass" role="status"><span>Loading the body</span><span class="meter" style={{ '--p': progress().done / progress().total }}><i /></span></div></Show>
     <Show when={engine() === 'failed'}><div class="load-body panel" role="status"><span>The 3D body cannot be drawn on this device. Scans, plates and lessons still work.</span></div></Show>
     <div class="depth"><Strata /></div>
-    <footer class="wel-f small muted pass"><A class="link" href="/credits">Sources and licences</A><span>For learning, not for diagnosis.</span></footer>
+    <footer class="wel-f small muted pass"><A class="link" href="/credits">Sources and licences</A><Show when={!__PREVIEW__}><A class="link" href="/terms">Terms</A><A class="link" href="/privacy">Privacy</A></Show><span>For learning, not for diagnosis.</span></footer>
     <p class="vh" aria-live="polite">{av.peel > 6 ? 'Skeleton shown' : ''}</p>
   </main>
 }

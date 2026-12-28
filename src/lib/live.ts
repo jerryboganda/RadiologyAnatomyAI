@@ -17,7 +17,7 @@ import { ApiError, DOWN, OFFLINE } from './fault'
 import type { FilmMeta } from './film'
 import { addDays, iso } from './plan'
 import { labelTitle, scanInfo } from './scans'
-import type { Audit, ReviewItem, Role, User } from './shapes'
+import type { Audit, Report, ReviewItem, Role, User } from './shapes'
 
 /** Somebody looking around without an account. Their work stays in this browser until they make one. */
 export const [guest, setGuest] = createSignal(false)
@@ -203,6 +203,12 @@ export const live = {
     /** Answers with a link to hand over, because Strata cannot send email yet. */
     async invite(p: { name: string; email: string; role: Role }) { const { link } = (await turn(() => call<{ link: string }>('/admin/invite', { name: p.name, mail: p.email, role: p.role })))!; await STAFF.users!().catch(() => {}); return link },
     async again(u: { id: string; name: string }) { return (await turn(() => call<{ link: string }>('/admin/invite-again', { id: u.id })))!.link },
+  },
+  /** Mistakes people find, and questions. Nobody needs an account to write. */
+  reports: {
+    async send(r: { about: string; title: string; href: string; text: string; mail?: string }) { await call('/reports', r) },
+    list: async () => (await call<Report[]>('/reports')) ?? [],
+    async close(id: string, answer: string) { await call(`/reports/${id}/close`, { answer }) },
   },
   account: {
     async signUp(p: { name: string; mail: string; pass: string; code?: string }) { await enter((await call<Saved>('/auth/sign-up', p))!, true) },
