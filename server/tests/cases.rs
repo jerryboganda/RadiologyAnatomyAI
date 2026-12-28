@@ -166,7 +166,9 @@ async fn two_authors_never_write_over_each_other_and_learners_keep_their_version
 
 #[sqlx::test]
 async fn shipped_cases_load_once_and_leave_the_work_of_staff_alone(db: PgPool) {
-    assert_eq!(pack::load(&db, Path::new("../cases")).await.unwrap(), (5, 5)); assert_eq!(pack::load(&db, Path::new("../cases")).await.unwrap(), (5, 0)); assert_eq!(pack::load(&db, Path::new("tests/none")).await.unwrap(), (0, 0));
+    // every file is taken in, and only the ones the second reader has passed are open to learners
+    let all = std::fs::read_dir("../cases/pack").unwrap().count(); let open = serde_json::from_str::<Value>(&std::fs::read_to_string("../cases/checks.json").unwrap()).unwrap()["items"].as_object().unwrap().len(); assert!(all >= open && open >= 5);
+    assert_eq!(pack::load(&db, Path::new("../cases")).await.unwrap(), (all, open)); assert_eq!(pack::load(&db, Path::new("../cases")).await.unwrap(), (all, 0)); assert_eq!(pack::load(&db, Path::new("tests/none")).await.unwrap(), (0, 0));
     let a = app(&db); let r = as_role(&db, &a, "r@example.edu", "reviewer").await; let p = "/api/author/cases/glioma"; let g = call(&a, "GET", p, Some(&r), None).await.body; assert_eq!((&g["seal"]["by"], &g["missing"], &g["status"]), (&json!("ai"), &json!([]), &json!("published"))); let mut d = g["doc"].clone(); d["title"] = json!("Edited here"); let ver = post(&a, p, Some(&r), json!({ "base": g["ver"], "doc": d })).await.body["ver"].clone();
     let t = std::env::temp_dir().join(format!("strata-pack-{}", uuid::Uuid::now_v7())); std::fs::create_dir_all(t.join("pack")).unwrap(); let put = |id: &str, title: &str| { let mut f = file(id); f["title"] = json!(title); std::fs::write(t.join(format!("pack/{id}.json")), f.to_string()).unwrap() };
     put("glioma", "From a new file"); put("colon-mass", "Reworded"); assert_eq!(pack::load(&db, &t).await.unwrap(), (2, 0)); assert_eq!(call(&a, "GET", p, Some(&r), None).await.body["doc"]["title"], "Edited here");

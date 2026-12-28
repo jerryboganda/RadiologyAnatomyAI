@@ -1,0 +1,269 @@
+{
+ "id": "cxr-008",
+ "title": "A straight line in the chest",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 64-year-old is breathless ten days after a needle was used to take fluid from the right side of the chest.",
+ "ask": "There is a straight horizontal line on this film. What makes it?",
+ "studies": [
+  {
+   "title": "Chest X-ray, standing, front view",
+   "media": "cxr-008"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fluid level at the right base",
+   "study": 0,
+   "near": 45,
+   "p": [
+    [
+     110,
+     905
+    ],
+    [
+     400,
+     910
+    ],
+    [
+     640,
+     920
+    ],
+    [
+     660,
+     1060
+    ],
+    [
+     560,
+     1300
+    ],
+    [
+     300,
+     1400
+    ],
+    [
+     130,
+     1350
+    ]
+   ]
+  },
+  {
+   "n": "Air above the fluid, outside the lung",
+   "study": 0,
+   "near": 35,
+   "p": [
+    [
+     130,
+     880
+    ],
+    [
+     110,
+     700
+    ],
+    [
+     150,
+     420
+    ],
+    [
+     260,
+     230
+    ],
+    [
+     420,
+     100
+    ],
+    [
+     560,
+     80
+    ],
+    [
+     600,
+     130
+    ],
+    [
+     440,
+     170
+    ],
+    [
+     300,
+     300
+    ],
+    [
+     200,
+     480
+    ],
+    [
+     170,
+     700
+    ],
+    [
+     250,
+     880
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A straight horizontal fluid level on the right",
+   "ok": true
+  },
+  {
+   "t": "The edge of the right lung is visible, with air outside it",
+   "ok": true
+  },
+  {
+   "t": "The left side has a fluid level too",
+   "ok": false
+  },
+  {
+   "t": "The right lung is fully open",
+   "ok": false
+  }
+ ],
+ "describe": "There is a horizontal air-fluid level at the right base and air in the right pleural space above it. The edge of the partly collapsed right lung is visible. The mediastinum is close to the middle. This is a right hydropneumothorax.",
+ "words": [
+  {
+   "t": "A fluid level",
+   "any": [
+    "fluid level",
+    "air fluid",
+    "horizontal",
+    "straight line"
+   ]
+  },
+  {
+   "t": "Air in the pleural space",
+   "any": [
+    "pneumothorax",
+    "air in the pleural",
+    "pleural air",
+    "hydropneumothorax"
+   ]
+  },
+  {
+   "t": "On the right",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "The lung edge or partial collapse",
+   "any": [
+    "lung edge",
+    "collapse",
+    "visceral",
+    "partly",
+    "edge of the"
+   ]
+  },
+  {
+   "t": "The mediastinum",
+   "any": [
+    "mediastin",
+    "shift",
+    "midline",
+    "middle"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Right hydropneumothorax",
+   "ok": true,
+   "why": "Air and fluid together in the pleural space give a straight line when a person stands.",
+   "for": [
+    "Straight horizontal line",
+    "Visible lung edge"
+   ]
+  },
+  {
+   "t": "Simple pleural effusion",
+   "why": "Without air the top of the fluid curves up at the side like a bowl.",
+   "for": [
+    "Fluid at the base"
+   ],
+   "against": [
+    "Straight line",
+    "Air above it"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Lung abscess",
+   "why": "The level lies inside a round cavity with a wall and has similar length on front and side views.",
+   "for": [
+    "Fluid level"
+   ],
+   "against": [
+    "The level reaches the chest wall"
+   ],
+   "keep": true
+  },
+  {
+   "t": "High right diaphragm",
+   "why": "The diaphragm is a dome, not a straight line.",
+   "against": [
+    "Straight line"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Assess the person, then ask the chest team about a drain, and send the fluid for tests if there is fever",
+   "ok": true,
+   "why": "After a needle, air can enter through the needle or from a small tear in the lung. Pus with air (empyema) has to be excluded when there is fever."
+  },
+  {
+   "t": "No action, because fluid levels are normal after a needle",
+   "why": "A level means that air is present. A breathless person needs an answer."
+  },
+  {
+   "t": "Laxatives, because it is bowel gas",
+   "why": "The line lies above the diaphragm in the pleural space."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The line is straight because air presses on the fluid from above.",
+   "find": 0
+  },
+  {
+   "t": "Above the line there is a thin space without lung markings between the lung edge and the ribs.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "Fluid alone gives a curve. Fluid with air gives a straight line.",
+  "You only see a level when the X-ray beam is horizontal, so ask how the person was placed.",
+  "Main causes: a needle or drain, injury, a hole between bronchus and pleura, a tear of the oesophagus."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Diaphragm",
+   "href": "/library/diaphragm"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Pleural Effusion. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/"
+  },
+  {
+   "text": "Iatrogenic Pneumothorax. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK526057/"
+  },
+  {
+   "text": "British Thoracic Society guideline for pleural disease. Thorax 2023;78:s1–s42",
+   "url": "https://thorax.bmj.com/content/78/Suppl_3/s1"
+  }
+ ]
+}

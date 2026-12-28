@@ -1,0 +1,43 @@
+# Packs what the checks have built and tested into one image. It does not put anything live: that is one command on the server (deploy/release.sh).
+name: Image
+on:
+  workflow_run: { workflows: [check], types: [completed], branches: [main, work/review-states] }
+  workflow_dispatch:
+    inputs:
+      run: { description: Number of a passed check run, required: true }
+permissions: { contents: read, actions: read, packages: write }
+concurrency: { group: "image-${{ github.event.workflow_run.head_sha || inputs.run }}", cancel-in-progress: false }
+jobs:
+  image:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env: { RUN: "${{ inputs.run || github.event.workflow_run.id }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - name: Only a run of this repository that passed counts
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.conclusion) \(.path) \(.head_sha)"' > run.txt; cat run.txt
+          read -r ok path sha < run.txt; [ "$ok" = success ] && [ "$path" = .github/workflows/check.yml ] && echo "SHA=$sha" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+        with: { ref: "${{ env.SHA }}" }
+      - uses: actions/download-artifact@v8
+        with: { name: dist, path: dist, run-id: "${{ env.RUN }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v8
+        with: { name: server, path: bin, run-id: "${{ env.RUN }}", github-token: "${{ github.token }}" }
+      - name: Build
+        run: |
+          chmod +x bin/strata-server; mkdir ctx; cp -r bin dist cases ctx/; docker build -t "ghcr.io/jerryboganda/strata:$SHA" --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$SHA" -f deploy/Dockerfile ctx
+          docker image ls "ghcr.io/jerryboganda/strata"
+      - name: Try the image with an empty database, as it will run
+        run: |
+          docker network create platform
+          docker run -d --name platform-postgres --network platform -e POSTGRES_USER=platform_admin -e POSTGRES_PASSWORD=only-for-this-test -e POSTGRES_DB=strata postgres:17
+          for i in $(seq 40); do docker exec platform-postgres pg_isready -h 127.0.0.1 -U platform_admin && break; sleep 1; done
+          mkdir live && cp deploy/compose.yml deploy/release.sh deploy/smoke.sh live/ && cd live && mkdir files && sudo chown 10001 files
+          printf 'NAME=strata\nDB=strata\nDATABASE_URL=postgres://platform_admin:only-for-this-test@platform-postgres:5432/strata\nSTRATA_ORIGIN=http://127.0.0.1\nSTRATA_SECURE=0\nTAG=%s\n' "$SHA" > .env
+          docker compose up -d
+          for i in $(seq 60); do [ "$(docker inspect -f '{{.State.Health.Status}}' strata-web)" = healthy ] && break; sleep 1; done
+          docker logs strata-web; sh ./smoke.sh; time docker compose stop; docker inspect -f 'ended with {{.State.ExitCode}}' strata-web | tee end.txt; grep -q 'with 0' end.txt
+      - name: Publish the image
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin; docker push "ghcr.io/jerryboganda/strata:$SHA"

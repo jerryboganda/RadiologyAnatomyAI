@@ -1,0 +1,27 @@
+{
+ "name": "Chest radiograph, front, two years earlier",
+ "meta": {
+  "w": 865,
+  "h": 1036,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "Spontanpneumothorax links 2010",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Spontanpneumothorax_links_2010.jpg",
+  "licence": "CC BY-SA 3.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

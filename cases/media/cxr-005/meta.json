@@ -1,0 +1,27 @@
+{
+ "name": "Chest radiograph, front",
+ "meta": {
+  "w": 1534,
+  "h": 1971,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "Maessiger Spannungspneumothorax links 21M - CR pa - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Maessiger_Spannungspneumothorax_links_21M_-_CR_pa_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

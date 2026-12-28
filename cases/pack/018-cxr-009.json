@@ -1,0 +1,258 @@
+{
+ "id": "cxr-009",
+ "title": "Breathless the night after a heart attack",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Heart",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "A 73-year-old was treated for a heart attack yesterday. In the night they became very breathless and could not lie flat. There are fine crackles at both bases.",
+ "ask": "Look at the middle of both lungs and at the edges of the vessels. The film was taken in bed.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view, in bed",
+   "media": "cxr-009"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Hazy opacity around the right hilum",
+   "study": 0,
+   "near": 50,
+   "p": [
+    [
+     300,
+     330
+    ],
+    [
+     440,
+     280
+    ],
+    [
+     500,
+     380
+    ],
+    [
+     470,
+     560
+    ],
+    [
+     430,
+     760
+    ],
+    [
+     300,
+     760
+    ],
+    [
+     230,
+     600
+    ],
+    [
+     250,
+     440
+    ]
+   ]
+  },
+  {
+   "n": "Hazy opacity around the left hilum",
+   "study": 0,
+   "near": 50,
+   "p": [
+    [
+     760,
+     390
+    ],
+    [
+     860,
+     380
+    ],
+    [
+     940,
+     500
+    ],
+    [
+     980,
+     650
+    ],
+    [
+     930,
+     740
+    ],
+    [
+     850,
+     680
+    ],
+    [
+     790,
+     560
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Hazy opacities around both hila",
+   "ok": true
+  },
+  {
+   "t": "The edges of the vessels are blurred",
+   "ok": true
+  },
+  {
+   "t": "A black space outside the lung edge",
+   "ok": false
+  },
+  {
+   "t": "One lobe is solid and the rest is clear",
+   "ok": false
+  }
+ ],
+ "describe": "Film taken in bed. There are hazy opacities around both hila and in the lower zones, and the edges of the vessels are blurred. The heart looks large, but size is not reliable on a film taken in bed. In this setting it is pulmonary oedema.",
+ "words": [
+  {
+   "t": "Opacities in both lungs",
+   "any": [
+    "bilateral",
+    "both lungs",
+    "both hila",
+    "both sides",
+    "perihilar"
+   ]
+  },
+  {
+   "t": "Around the hila",
+   "any": [
+    "perihilar",
+    "hila",
+    "hilar",
+    "central",
+    "bat wing",
+    "batwing"
+   ]
+  },
+  {
+   "t": "Blurred vessels or septal lines",
+   "any": [
+    "blur",
+    "vessel",
+    "vascular",
+    "kerley",
+    "septal",
+    "indistinct",
+    "congestion"
+   ]
+  },
+  {
+   "t": "Heart size and how the film was taken",
+   "any": [
+    "heart",
+    "cardiac",
+    "cardiomegaly",
+    "ap film",
+    "in bed",
+    "supine",
+    "portable"
+   ]
+  },
+  {
+   "t": "What it means",
+   "any": [
+    "oedema",
+    "edema",
+    "heart failure",
+    "overload"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Pulmonary oedema from heart failure",
+   "ok": true,
+   "why": "Haze around both hila with blurred vessels the night after a heart attack.",
+   "for": [
+    "Both sides",
+    "Around the hila",
+    "Cannot lie flat"
+   ]
+  },
+  {
+   "t": "Pneumonia in both lungs",
+   "why": "It can look the same. Fever, sputum and an uneven pattern point to it.",
+   "for": [
+    "Haze on both sides"
+   ],
+   "against": [
+    "Sudden start after a heart attack",
+    "No fever"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Acute respiratory distress syndrome",
+   "why": "It follows severe illness such as sepsis. The haze is more patchy and reaches the edge, and the heart is often of normal size.",
+   "for": [
+    "Haze on both sides"
+   ],
+   "against": [
+    "A clear heart cause"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Pneumothorax",
+   "why": "Lung markings reach the chest wall on both sides."
+  }
+ ],
+ "next": [
+  {
+   "t": "Sit the person up, give oxygen if it is low, start diuretics as the team decides, and ask for an ECG and a heart ultrasound",
+   "ok": true,
+   "why": "Treatment starts from the bedside findings. The heart ultrasound looks for a torn valve muscle or a weak ventricle after the heart attack."
+  },
+  {
+   "t": "Give two litres of fluid",
+   "why": "This makes the oedema worse."
+  },
+  {
+   "t": "CT with contrast before treatment",
+   "why": "The person cannot lie flat, and the cause is clear enough to start."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The haze is strongest near the right hilum and fades towards the edge.",
+   "find": 0
+  },
+  {
+   "t": "The left side shows the same, partly behind the heart.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "Order of signs as pressure rises: full upper vessels, then blurred vessels and septal lines, then haze in the air spaces.",
+  "A film taken in bed from the front makes the heart look bigger.",
+  "The film can lag behind the person by hours in both directions."
+ ],
+ "links": [
+  {
+   "t": "Left ventricle",
+   "href": "/library/left-ventricle"
+  },
+  {
+   "t": "Left atrium",
+   "href": "/library/left-atrium"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Pulmonary Edema. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557611/"
+  },
+  {
+   "text": "Heart Failure (Congestive Heart Failure). StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/"
+  }
+ ]
+}

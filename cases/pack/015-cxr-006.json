@@ -1,0 +1,283 @@
+{
+ "id": "cxr-006",
+ "title": "It feels like last time",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Advanced",
+ "minutes": 6,
+ "age": "Adult",
+ "history": "A 35-year-old has had chest tightness and short breath since yesterday. They say it feels like an illness two years ago, but on the other side. The earlier film is here to compare.",
+ "ask": "Read today’s film first. Then open the earlier one and compare.",
+ "studies": [
+  {
+   "title": "Chest X-ray today",
+   "media": "cxr-006-now",
+   "when": "Today"
+  },
+  {
+   "title": "Chest X-ray two years ago",
+   "media": "cxr-006-old",
+   "when": "Two years earlier",
+   "prior": true
+  }
+ ],
+ "finds": [
+  {
+   "n": "Air in the right pleural space today",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     120,
+     110
+    ],
+    [
+     250,
+     70
+    ],
+    [
+     380,
+     120
+    ],
+    [
+     400,
+     330
+    ],
+    [
+     300,
+     440
+    ],
+    [
+     275,
+     520
+    ],
+    [
+     320,
+     620
+    ],
+    [
+     260,
+     740
+    ],
+    [
+     120,
+     900
+    ],
+    [
+     50,
+     880
+    ],
+    [
+     35,
+     600
+    ],
+    [
+     60,
+     300
+    ]
+   ]
+  },
+  {
+   "n": "Air in the left pleural space two years ago",
+   "study": 1,
+   "near": 30,
+   "p": [
+    [
+     520,
+     120
+    ],
+    [
+     650,
+     80
+    ],
+    [
+     760,
+     220
+    ],
+    [
+     830,
+     450
+    ],
+    [
+     845,
+     800
+    ],
+    [
+     760,
+     700
+    ],
+    [
+     710,
+     560
+    ],
+    [
+     730,
+     400
+    ],
+    [
+     640,
+     350
+    ],
+    [
+     520,
+     300
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The right lung has collapsed to a small mass at the hilum",
+   "ok": true
+  },
+  {
+   "t": "A small fluid level at the right base",
+   "ok": true
+  },
+  {
+   "t": "Two years ago the air was on the left",
+   "ok": true
+  },
+  {
+   "t": "The left pneumothorax is still there today",
+   "ok": false
+  }
+ ],
+ "describe": "Today there is a large right pneumothorax. The right lung has collapsed to the hilum and there is a small fluid level at the right base. The mediastinum lies slightly to the left. Two years ago there was a left pneumothorax. The left lung is now fully open.",
+ "words": [
+  {
+   "t": "Pneumothorax",
+   "any": [
+    "pneumothorax",
+    "air in the pleural"
+   ]
+  },
+  {
+   "t": "On the right today",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "A small fluid level",
+   "any": [
+    "fluid level",
+    "air fluid",
+    "effusion",
+    "hydropneumothorax",
+    "fluid"
+   ]
+  },
+  {
+   "t": "Compared with the earlier film",
+   "any": [
+    "previous",
+    "earlier",
+    "prior",
+    "two years",
+    "compar",
+    "resolved",
+    "old film"
+   ]
+  },
+  {
+   "t": "The mediastinum",
+   "any": [
+    "mediastin",
+    "shift",
+    "trachea"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Right pneumothorax in a person who had one on the left before",
+   "ok": true,
+   "why": "The right lung is collapsed today. The earlier film shows the same illness on the other side.",
+   "for": [
+    "No lung markings on the right",
+    "Lung mass at the hilum",
+    "Left side on the earlier film"
+   ]
+  },
+  {
+   "t": "Return of the left pneumothorax",
+   "why": "The left lung reaches the chest wall today. Check left and right on both films.",
+   "against": [
+    "Left lung is open today"
+   ]
+  },
+  {
+   "t": "Large right pleural effusion",
+   "why": "Fluid is white. This side is black, with only a little fluid at the bottom.",
+   "for": [
+    "Fluid at the base"
+   ],
+   "against": [
+    "Air fills most of the space"
+   ]
+  },
+  {
+   "t": "Right lung tumour",
+   "why": "The dense ball at the hilum is the collapsed lung. Check it again when the lung is open.",
+   "for": [
+    "Dense area at the hilum"
+   ],
+   "against": [
+    "The rest of the lung is missing"
+   ],
+   "keep": true
+  }
+ ],
+ "next": [
+  {
+   "t": "Drain the air, admit, and refer to a chest surgeon because both sides have now been affected",
+   "ok": true,
+   "why": "After a pneumothorax on each side the risk is high, so guidelines advise surgery to prevent the next one. CT looks for bullae and lung disease."
+  },
+  {
+   "t": "Send home with no follow-up",
+   "why": "The lung is fully collapsed and the person has symptoms."
+  },
+  {
+   "t": "Treat for asthma",
+   "why": "The film explains the symptoms."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The right chest is black. The lung is a small dense mass next to the heart.",
+   "find": 0
+  },
+  {
+   "t": "On the earlier film the edge of the left lung is seen half way across, with a small fluid level at the base.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "Always look for older films. Here they change the treatment.",
+  "A straight fluid level in the pleural space means that there is air above it.",
+  "Before you compare two films, check the side marks and the dates."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Spontaneous Pneumothorax. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK459302/"
+  },
+  {
+   "text": "British Thoracic Society guideline for pleural disease. Thorax 2023;78:s1–s42",
+   "url": "https://thorax.bmj.com/content/78/Suppl_3/s1"
+  }
+ ]
+}

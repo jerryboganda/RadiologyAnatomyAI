@@ -1,0 +1,27 @@
+{
+ "name": "Chest radiograph, front",
+ "meta": {
+  "w": 1216,
+  "h": 1031,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "Lungenoedem nach NSTEMI 73W - CR ap - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Lungenoedem_nach_NSTEMI_73W_-_CR_ap_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}
