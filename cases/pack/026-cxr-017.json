@@ -90,7 +90,7 @@
    "ok": false
   }
  ],
- "describe": "The heart shadow is much enlarged, to more than half of the inner width of the chest. The right edge of the heart bulges as well. There are wires in the breastbone from earlier surgery. No large pleural effusion and no clear pulmonary oedema. The heart needs an ultrasound to show which chambers are large and to exclude fluid around it.",
+ "describe": "The heart shadow is enlarged, to more than half of the inner width of the chest. The right edge of the heart bulges as well. There are surgical clips and sternal wires from earlier surgery. The central vessels are prominent. No large pleural effusion and no clear pulmonary oedema. The heart needs an ultrasound to show which chambers are large and to exclude fluid around it.",
  "words": [
   {
    "t": "The heart shadow is large",
@@ -98,10 +98,14 @@
     "cardiomegaly",
     "enlarged heart",
     "heart is enlarged",
-    "heart shadow is",
     "large heart",
     "enlarged cardiac",
-    "heart is large"
+    "heart is large",
+    "heart shadow is enlarged",
+    "enlarged heart shadow",
+    "enlarged silhouette",
+    "cardiac enlargement",
+    "large cardiac silhouette"
    ]
   },
   {
@@ -140,9 +144,9 @@
  ],
  "dx": [
   {
-   "t": "Enlarged heart, probably from long-standing heart disease",
+   "t": "Enlarged cardiac silhouette of uncertain cause",
    "ok": true,
-   "why": "The shadow is far wider than half of the chest on a film from the back, years after heart surgery.",
+   "why": "The heart shadow spans more than half the chest. Symptoms and previous surgery warrant echocardiography to identify the cause.",
    "for": [
     "Ratio above one half",
     "Earlier heart surgery",
@@ -156,13 +160,13 @@
     "Large heart shadow"
    ],
    "against": [
-    "Slow course over months does not decide it"
+    "No specific evidence of pericardial fluid on this view"
    ],
    "keep": true
   },
   {
    "t": "A film that only looks this way because it was taken from the front",
-   "why": "A film from the front makes the heart look larger. This film is labelled as taken from the back, and the enlargement is too marked.",
+   "why": "An AP view can magnify the heart. Projection is not labelled here, so check it and any previous films before attributing the enlargement to technique alone.",
    "for": [
     "Affects the size"
    ],
@@ -186,7 +190,7 @@
   },
   {
    "t": "Biopsy of the heart shadow",
-   "why": "There is no tumour to sample."
+   "why": "There is no defined mass to biopsy. Echocardiography should clarify the enlargement first."
   },
   {
    "t": "No action, because the lungs are clear",

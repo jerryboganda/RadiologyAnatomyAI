@@ -7,8 +7,8 @@
  "level": "Core",
  "minutes": 5,
  "age": "Young adult",
- "history": "A 23-year-old has had a painful, growing swelling just above the knee for four months. For two weeks they have had a dry cough.",
- "ask": "Count the abnormal areas in both lungs. Look at the lung behind the diaphragm too.",
+ "history": "A 23-year-old has had a painful, growing swelling just above the knee for four months. For two weeks they have had a dry cough. They have had no fever.",
+ "ask": "Mark three clear round opacities, including one high in the right lung.",
  "studies": [
   {
    "title": "Chest X-ray, front view",
@@ -111,49 +111,45 @@
    ]
   },
   {
-   "n": "Mass seen through the liver at the right base",
+   "n": "Round opacity at the right apex",
    "study": 0,
    "near": 35,
    "p": [
     [
-     338,
-     596
+     350,
+     175
     ],
     [
-     328,
-     620
+     361,
+     147
     ],
     [
-     303,
-     635
+     385,
+     131
     ],
     [
-     273,
-     635
+     409,
+     139
     ],
     [
-     248,
-     620
+     429,
+     161
     ],
     [
-     238,
-     596
+     430,
+     195
     ],
     [
-     248,
-     572
+     414,
+     218
     ],
     [
-     273,
-     557
+     386,
+     223
     ],
     [
-     303,
-     557
-    ],
-    [
-     328,
-     572
+     362,
+     205
     ]
    ]
   }
@@ -164,7 +160,7 @@
    "ok": true
   },
   {
-   "t": "One of them lies below the top of the right diaphragm",
+   "t": "One projects behind the right clavicle",
    "ok": true
   },
   {
@@ -176,7 +172,7 @@
    "ok": false
   }
  ],
- "describe": "There are several round, dense opacities in both lungs. The clearest lie in the right lower zone and in the left mid zone. Another projects through the liver at the right base. No large pleural effusion. Multiple masses in both lungs suggest metastases. Look for the primary tumour, here most likely at the knee.",
+ "describe": "There are several round, dense opacities in both lungs. The clearest lie in the right lower zone and in the left mid zone. Another lies at the right apex. There may also be a deposit behind the right diaphragm. Small clips project above the left clavicle. No large pleural effusion. Multiple masses in both lungs suggest metastases. Look for the primary tumour, here most likely at the knee.",
  "words": [
   {
    "t": "More than one mass or nodule",
@@ -204,8 +200,7 @@
     "round",
     "rounded",
     "well defined",
-    "spherical",
-    "dense"
+    "spherical"
    ]
   },
   {
@@ -276,7 +271,7 @@
   },
   {
    "t": "Antibiotics and a new film in six weeks",
-   "why": "This loses time. Nothing here points to infection."
+   "why": "Infection is less likely and waiting could delay diagnosis of a sarcoma."
   }
  ],
  "reveal": [
@@ -289,7 +284,7 @@
    "find": 1
   },
   {
-   "t": "The lung goes on behind the dome of the diaphragm. A mass there is seen through the liver.",
+   "t": "Look through the right clavicle. A rounded opacity extends above and below it.",
    "find": 2
   }
  ],
@@ -316,6 +311,10 @@
   {
    "text": "Osteosarcoma (Osteogenic Sarcoma). StatPearls, NCBI Bookshelf",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK563177/"
+  },
+  {
+   "text": "UK guidelines for the management of bone sarcomas",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/"
   }
  ]
 }

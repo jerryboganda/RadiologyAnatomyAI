@@ -78,7 +78,7 @@
    "ok": false
   }
  ],
- "describe": "There is a patchy air space opacity in the right mid zone, beside the hilum. A central line enters on the right side. No large pleural effusion and no pneumothorax. With fever during chemotherapy this is pneumonia until proven otherwise.",
+ "describe": "There is a patchy air space opacity in the right mid zone, beside the hilum. A right central line descends along the superior vena cava with its tip projecting near the cavoatrial junction. No large pleural effusion and no pneumothorax. With fever during chemotherapy suspect pneumonia and treat immediately for possible neutropenic sepsis.",
  "words": [
   {
    "t": "Air space opacity or consolidation",
@@ -101,11 +101,13 @@
    "t": "In the mid zone",
    "any": [
     "mid zone",
+    "midzone",
     "middle zone",
-    "middle lobe",
     "perihilar",
     "beside the hilum",
-    "lower lobe"
+    "parahilar",
+    "mid lung",
+    "midlung"
    ]
   },
   {
@@ -132,20 +134,20 @@
   {
    "t": "Pneumonia in a person with a weak immune system",
    "ok": true,
-   "why": "A new patchy opacity with high fever during chemotherapy is treated as pneumonia at once.",
+   "why": "High fever with a focal lung opacity during chemotherapy warrants immediate treatment for suspected infection.",
    "for": [
     "Fever and shivering",
-    "New opacity on one side"
+    "Focal opacity on one side"
    ]
   },
   {
    "t": "Bleeding into the lung",
-   "why": "It can look the same, mostly with low platelets and blood in the sputum.",
+   "why": "Pulmonary haemorrhage can look similar, especially with low platelets. Haemoptysis may be absent.",
    "for": [
     "Patchy opacity"
    ],
    "against": [
-    "No blood in the sputum"
+    "Fever and rigors favour infection"
    ],
    "keep": true
   },
@@ -174,9 +176,9 @@
  ],
  "next": [
   {
-   "t": "Treat as an emergency: blood cultures and broad antibiotics within the hour, and a blood count",
+   "t": "Treat suspected neutropenic sepsis immediately in hospital with intravenous broad-spectrum antibiotics, blood cultures and an urgent blood count",
    "ok": true,
-   "why": "Fever with few white cells (neutropenic sepsis) can kill within hours. The film must not delay the first dose."
+   "why": "Take cultures before antibiotics if this causes no delay. Do not wait for the neutrophil count, culture results or imaging."
   },
   {
    "t": "Wait for the sputum result before antibiotics",

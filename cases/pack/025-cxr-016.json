@@ -86,7 +86,7 @@
    "ok": false
   }
  ],
- "describe": "There is an opacity at the right base. It hides the right diaphragm and the costophrenic angle, and its upper edge curves up towards the side wall. This is a moderate right pleural effusion. No clear shift of the mediastinum. The left lung is clear.",
+ "describe": "There is an opacity at the right base. It hides the right diaphragm and the costophrenic angle, and its upper edge curves up towards the side wall. A right pleural effusion is likely. Ultrasound can confirm fluid and assess its volume. No clear shift of the mediastinum. The left lung is clear.",
  "words": [
   {
    "t": "Fluid in the pleural space",
@@ -175,7 +175,7 @@
  ],
  "next": [
   {
-   "t": "Ultrasound of the chest, then take a sample of the fluid for tests",
+   "t": "Arrange chest ultrasound and sample unexplained fluid under ultrasound guidance if safe",
    "ok": true,
    "why": "New fluid on one side needs a cause. Protein and LDH, cells, culture and cytology help to separate heart failure, infection and cancer."
   },
@@ -195,9 +195,9 @@
   }
  ],
  "teach": [
-  "Upright, about 200 ml of fluid is needed to blunt the angle on a front view. A side view shows less.",
+  "A small effusion may be visible on ultrasound or a lateral film before it blunts the angle on a frontal film.",
   "On both sides, think of the heart, the liver and the kidneys. On one side, think of infection, cancer and clots.",
-  "Lying flat, fluid spreads behind the lung and gives only a grey veil."
+  "In a person lying flat, fluid can spread behind the lung and give a grey veil without a clear meniscus."
  ],
  "links": [
   {

@@ -105,7 +105,7 @@
    "ok": false
   }
  ],
- "describe": "The lungs are large and darker than usual. The diaphragm lies low and is flat on both sides. The heart is narrow. No consolidation, no pleural effusion and no obvious mass. This fits emphysema in a long-term smoker. Lung function tests confirm the obstruction.",
+ "describe": "The lungs are large and darker than usual. The diaphragm lies low and is flat on both sides. The heart is narrow. No consolidation, no pleural effusion and no obvious mass. A small round shadow in the right mid zone may be a nipple shadow. Compare with old films and investigate if it remains uncertain. The hyperinflation fits emphysema in a long-term smoker. Check for persistent airflow obstruction with post-bronchodilator spirometry.",
  "words": [
   {
    "t": "Large lungs",
@@ -190,7 +190,7 @@
   },
   {
    "t": "Normal film",
-   "why": "A tall thin person can have long lungs, but the diaphragm keeps its dome.",
+   "why": "A deep breath can flatten the diaphragms. The combination of large lucent lungs, reduced vascular markings and progressive symptoms favours emphysema.",
    "against": [
     "Flat diaphragm"
    ]
@@ -198,9 +198,9 @@
  ],
  "next": [
   {
-   "t": "Lung function test, help to stop smoking, and treatment for COPD as needed",
+   "t": "Arrange post-bronchodilator spirometry, offer help to stop smoking and check the right mid zone shadow against old films",
    "ok": true,
-   "why": "The film supports the diagnosis but cannot prove it. Stopping smoking slows the loss of lung function most."
+   "why": "Spirometry tests for airflow obstruction. Offer treatment as indicated. If the shadow remains a possible lung nodule, arrange thin-section chest CT."
   },
   {
    "t": "CT with contrast for every smoker with this film",
@@ -213,7 +213,7 @@
  ],
  "reveal": [
   {
-   "t": "The normal dome is gone. The diaphragm runs almost straight.",
+   "t": "The right dome is shallow and almost flat centrally.",
    "find": 0
   },
   {
@@ -244,6 +244,10 @@
   {
    "text": "Chronic Obstructive Pulmonary Disease (COPD). StatPearls, NCBI Bookshelf",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/"
+  },
+  {
+   "text": "Solitary Pulmonary Nodule. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK556143/"
   }
  ]
 }

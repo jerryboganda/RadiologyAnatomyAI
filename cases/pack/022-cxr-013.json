@@ -8,7 +8,7 @@
  "minutes": 6,
  "age": "Adult",
  "history": "A 49-year-old had a tumour removed through the breastbone two years ago. They come for a follow-up film and have a dull ache on the right side.",
- "ask": "Name the traces of treatment first. Then mark what is new on the right.",
+ "ask": "Name the traces of treatment first. Then mark three masses on the right.",
  "studies": [
   {
    "title": "Chest X-ray, front view",
@@ -128,7 +128,7 @@
    "ok": false
   }
  ],
- "describe": "There are wires in the breastbone and a port on the right side. There are several masses in the right side of the chest. Some lie against the chest wall, others project over the lung and the right hilum. The left lung looks clear. This pattern suggests spread of a tumour to the right pleura and lung.",
+ "describe": "There are wires in the breastbone, surgical clips and a right chest port with its tip over the superior vena cava. There are several masses in the right side of the chest. Some lie against the chest wall, others project over the lung and the right hilum. The right costophrenic angle is blunted, suggesting a small effusion or pleural thickening. The left lung looks clear. This pattern suggests spread of a tumour to the right pleura, possibly also the lung.",
  "words": [
   {
    "t": "Signs of treatment",
@@ -177,9 +177,9 @@
  ],
  "dx": [
   {
-   "t": "Spread of a tumour to the right pleura and lung",
+   "t": "Suspected tumour spread to the right pleura, possibly also the lung",
    "ok": true,
-   "why": "Several masses on one side, some of them flat against the chest wall, after an operation for a tumour suggest new deposits.",
+   "why": "Several masses on one side, some of them flat against the chest wall, after an operation for a tumour suggest tumour deposits.",
    "for": [
     "Many masses",
     "Some at the chest wall",
@@ -201,8 +201,7 @@
    "t": "Lobar pneumonia",
    "why": "It fills one lobe with a blurred opacity and does not form several round masses.",
    "against": [
-    "Many separate masses",
-    "No fever"
+    "Many separate masses"
    ]
   },
   {
@@ -224,7 +223,7 @@
   },
   {
    "t": "Next film in one year",
-   "why": "New masses after a tumour need an answer now."
+   "why": "Suspected tumour recurrence needs prompt investigation."
   },
   {
    "t": "Drain the right chest today",
@@ -247,7 +246,7 @@
  ],
  "teach": [
   "Read the traces of treatment: wires, clips, port. They tell part of the history.",
-  "A lesion of the lung usually makes a sharp angle with the chest wall. A lesion of the pleura makes a flat one.",
+  "A pleural mass often meets the chest wall at an obtuse angle. A lung mass more often makes an acute angle.",
   "Tumours of the thymus can spread along the pleura of one side years after surgery."
  ],
  "links": [

@@ -54,10 +54,11 @@
     "heart size is normal",
     "normal heart",
     "heart is normal",
-    "normal size",
     "no cardiomegaly",
     "heart normal",
-    "cardiac size"
+    "normal cardiac size",
+    "cardiac size is normal",
+    "heart of normal size"
    ]
   },
   {
@@ -66,9 +67,11 @@
     "no effusion",
     "no pleural effusion",
     "angles are sharp",
-    "costophrenic angles",
     "angles are clear",
-    "no pneumothorax"
+    "no pneumothorax",
+    "sharp costophrenic angles",
+    "costophrenic angles are sharp",
+    "costophrenic angles are clear"
    ]
   },
   {
@@ -94,7 +97,7 @@
   },
   {
    "t": "Pneumonia at both bases",
-   "why": "Vessels and the diaphragm would be blurred. Here they are sharp.",
+   "why": "The curved shadows continue beyond the lungs. There is no focal air space opacity. Early pneumonia can be radiographically occult.",
    "for": [
     "Cough",
     "Whiter lower zones"
@@ -124,7 +127,21 @@
    ]
   }
  ],
- "next": [],
+ "next": [
+  {
+   "t": "Review symptoms clinically and advise reassessment if the cough persists or worsens",
+   "ok": true,
+   "why": "The film shows no focal pneumonia. A normal film does not exclude every cause of cough."
+  },
+  {
+   "t": "Arrange urgent CT for a lung mass",
+   "why": "There is no suspicious mass on this film or concerning history to justify urgent CT."
+  },
+  {
+   "t": "Start antibiotics solely on the X-ray appearance",
+   "why": "There is no convincing consolidation."
+  }
+ ],
  "teach": [
   "Tissue in front of the lung makes it look whiter. Follow the edge: does it leave the lung?",
   "After surgery on one breast the two lower zones look different. That is not disease of the lung.",

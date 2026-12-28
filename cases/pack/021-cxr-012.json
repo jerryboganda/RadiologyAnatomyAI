@@ -78,11 +78,11 @@
    "ok": false
   },
   {
-   "t": "Air lies under the diaphragm",
+   "t": "Free air under the right diaphragm",
    "ok": false
   }
  ],
- "describe": "There is a large opacity at the right side of the upper mediastinum. Its outer edge bulges into the lung and is sharp. The left lung is clear. No large pleural effusion. With a swollen face and full neck veins, a tumour that presses on the superior vena cava has to be suspected.",
+ "describe": "There is a large opacity at the right side of the upper mediastinum. Its outer edge bulges into the lung and is sharp. The right hilum is obscured and the right diaphragm is raised. A small rounded density in the left mid zone needs review on CT. No large pleural effusion. With a swollen face and full neck veins, a tumour that presses on the superior vena cava has to be suspected.",
  "words": [
   {
    "t": "A mass or a wide mediastinum",
@@ -144,25 +144,24 @@
   },
   {
    "t": "Lymphoma",
-   "why": "It also causes a mediastinal mass and pressure on the vein. It is seen more often in younger people and often widens both sides.",
+   "why": "Lymphoma can also obstruct this vein at any age. CT and tissue sampling are needed to distinguish it from lung cancer.",
    "for": [
     "Mediastinal mass",
     "Swollen face"
    ],
    "against": [
-    "Age",
-    "One side only"
+    "Smoking and the dominant right hilar mass favour lung cancer"
    ],
    "keep": true
   },
   {
    "t": "Aneurysm of the aorta",
-   "why": "The arch and the descending aorta lie mostly on the left. A widened ascending aorta can bulge to the right but lies lower.",
+   "why": "An ascending aortic aneurysm can bulge to the right and compress the vein. Exclude a vascular cause on contrast CT before biopsy.",
    "for": [
     "Wide mediastinum"
    ],
    "against": [
-    "Right upper edge"
+    "The mass also involves the right hilar region"
    ],
    "keep": true
   },

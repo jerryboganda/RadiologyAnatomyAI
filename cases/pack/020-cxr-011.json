@@ -90,7 +90,7 @@
    "ok": false
   }
  ],
- "describe": "There is a large opacity in the right upper zone that reaches the side wall of the chest. Its lower edge is sharp and curves downwards. No pleural effusion. The mediastinum is central. A thin line projects over the right upper chest. With this history the opacity is suspicious for lung cancer.",
+ "describe": "There is a large opacity in the right upper zone that reaches the side wall of the chest. Its lower edge is sharp and curves downwards. No pleural effusion. The mediastinum is central. A right arm catheter ends over the lower superior vena cava. Small rounded lower zone shadows may be nipples. Check them on CT. With this history the opacity is suspicious for lung cancer.",
  "words": [
   {
    "t": "A mass or large opacity",
@@ -115,7 +115,10 @@
     "upper zone",
     "upper lobe",
     "rul",
-    "upper lung"
+    "upper lung",
+    "upper right",
+    "right apex",
+    "upper field"
    ]
   },
   {
@@ -190,7 +193,7 @@
  ],
  "next": [
   {
-   "t": "Refer on the urgent lung cancer pathway, with CT of the chest and upper abdomen with contrast",
+   "t": "Refer urgently for suspected lung cancer and arrange contrast CT of the chest including the lower neck, liver and adrenals",
    "ok": true,
    "why": "CT shows the size, the nodes and spread to the liver and adrenals, and shows the best place for a biopsy."
   },
@@ -232,6 +235,10 @@
   {
    "text": "Suspected cancer: recognition and referral. NICE guideline NG12",
    "url": "https://www.nice.org.uk/guidance/ng12"
+  },
+  {
+   "text": "Lung cancer: diagnosis and management. NICE guideline NG122",
+   "url": "https://www.nice.org.uk/guidance/ng122/resources/lung-cancer-diagnosis-and-management-pdf-66141655526869#page=7"
   }
  ]
 }

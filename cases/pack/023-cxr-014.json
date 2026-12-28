@@ -17,7 +17,7 @@
  ],
  "finds": [
   {
-   "n": "Nodule in the left upper zone, near the edge",
+   "n": "Nodular opacity over the left upper zone",
    "study": 0,
    "near": 28,
    "p": [
@@ -66,7 +66,7 @@
    "ok": false
   }
  ],
- "describe": "There is a small opacity with an irregular edge in the left upper zone, close to the chest wall. No pleural effusion. The heart is not enlarged. In a smoker this nodule needs comparison with old films and a CT scan.",
+ "describe": "There is a small opacity with an irregular edge in the left upper zone, close to the chest wall. No pleural effusion. The heart is not enlarged. The opacity contains very dense foci that may be calcium. Compare with old films and arrange thin-section chest CT to establish its origin and exclude malignancy.",
  "words": [
   {
    "t": "A nodule or small opacity",
@@ -100,8 +100,9 @@
     "irregular",
     "ill defined",
     "spicul",
-    "edge",
-    "margin"
+    "lobulat",
+    "uneven",
+    "indistinct"
    ]
   },
   {
@@ -117,9 +118,9 @@
  ],
  "dx": [
   {
-   "t": "A lung nodule that may be cancer",
+   "t": "Indeterminate nodular opacity that needs assessment for lung cancer",
    "ok": true,
-   "why": "A new irregular nodule in the upper zone of a smoker carries a clear risk of cancer.",
+   "why": "An irregular upper zone opacity in a smoker warrants investigation. One film cannot establish its age or origin.",
    "for": [
     "Irregular edge",
     "Upper zone",
@@ -133,7 +134,7 @@
     "Upper zone"
    ],
    "against": [
-    "No old film yet"
+    "No evidence of long-term stability"
    ],
    "keep": true
   },
@@ -144,7 +145,7 @@
     "Lies over a rib"
    ],
    "against": [
-    "No injury"
+    "No definite fracture line or rib deformity"
    ],
    "keep": true
   },
@@ -160,7 +161,7 @@
   {
    "t": "Look for old films, and arrange CT of the chest",
    "ok": true,
-   "why": "A nodule that has not changed for two years or more is less likely to be cancer. CT shows the edge, calcium and further nodules."
+   "why": "CT shows whether this arises in lung or bone and assesses any calcium. Two years of stability is reassuring for a solid lung nodule, but subsolid nodules may grow more slowly."
   },
   {
    "t": "Operate on the hernia and do nothing about the film",

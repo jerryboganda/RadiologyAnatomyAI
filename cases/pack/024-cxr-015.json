@@ -7,7 +7,7 @@
  "level": "Core",
  "minutes": 5,
  "age": "Older adult",
- "history": "A 64-year-old had a small drain put into the right side of the chest this morning. The team asks if the lung is up again.",
+ "history": "A 64-year-old had a small drain put into the right side of the chest this morning. The team asks if the lung is up again. They are breathing comfortably with stable observations.",
  "ask": "Follow the drain first. Then look for the edge of the lung.",
  "studies": [
   {
@@ -98,7 +98,7 @@
    "ok": false
   }
  ],
- "describe": "There is a thin drain with a curled end in the right side of the chest. The edge of the right lung is visible at the top and at the side, with no lung markings outside it, so a right pneumothorax remains. The mediastinum is not shifted. The left lung is expanded.",
+ "describe": "A right chest drain curves over the lateral chest and its tip projects over the right mid zone. Its connection to the drainage system is not visible. The edge of the right lung is visible at the top and at the side, with no lung markings outside it, so a right pneumothorax remains. The mediastinum is not shifted. There is slight blunting of the right costophrenic angle. The left lung is expanded.",
  "words": [
   {
    "t": "The drain",
@@ -139,7 +139,6 @@
     "no shift",
     "no mediastinal shift",
     "not shifted",
-    "no tension",
     "midline",
     "central"
    ]
@@ -168,12 +167,12 @@
   },
   {
    "t": "Tension pneumothorax",
-   "why": "Look for a shift to the other side and a low diaphragm, and above all at the person.",
+   "why": "Tension is a clinical diagnosis. If severe respiratory distress or circulatory compromise develops, treat suspected tension immediately without waiting for further imaging.",
    "for": [
     "Air in the pleural space"
    ],
    "against": [
-    "No shift"
+    "Stable breathing and circulation"
    ],
    "keep": true
   },
@@ -191,7 +190,7 @@
  ],
  "next": [
   {
-   "t": "Examine the person, check that the drain is open and bubbles or swings, and film again after any change",
+   "t": "Assess the patient now, check the drain connections, position and patency, and seek prompt chest team review",
    "ok": true,
    "why": "A kinked, blocked or misplaced drain is a common reason. The chest team decides about suction or another drain."
   },
@@ -206,7 +205,7 @@
  ],
  "reveal": [
   {
-   "t": "The edge of the lung is a thin white line. It starts near the top and runs down along the side. Outside it there are only ribs.",
+   "t": "Follow the thin white lung edge down the right side. There are no lung markings between this line and the chest wall. The drain crosses this area.",
    "find": 0
   }
  ],

@@ -111,7 +111,6 @@
     "lungs are clear",
     "clear lungs",
     "no consolidation",
-    "no pleural effusion",
     "lungs clear"
    ]
   },
@@ -143,7 +142,7 @@
     "Air-fluid level"
    ],
    "against": [
-    "No fever or sputum"
+    "Meal-related fullness and chronic reflux favour a hernia"
    ],
    "keep": true
   },
@@ -171,7 +170,7 @@
  ],
  "next": [
   {
-   "t": "Tell the team that anaesthetises the person, and arrange care for the reflux",
+   "t": "Inform the anaesthetist and arrange assessment of the symptomatic hernia and reflux",
    "ok": true,
    "why": "The hernia itself needs no urgent treatment. Stomach contents can flow back during anaesthesia, so the team should know."
   },
@@ -181,7 +180,7 @@
   },
   {
    "t": "Emergency operation today",
-   "why": "This is needed only if the stomach is twisted or trapped, with severe pain and retching."
+   "why": "There are no acute warning symptoms here. Suspected obstruction, twisting, loss of blood supply or perforation requires emergency surgical assessment."
   }
  ],
  "reveal": [
