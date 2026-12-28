@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="description" content="Strata: learn anatomy in 3D and find it again on real scans." />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c111b" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef1f5" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>Strata</title>
+    <script>
+      // set the theme before first paint
+      try { var s = JSON.parse(localStorage.getItem('strata.settings') || '{}'); if (s.theme && s.theme !== 'system') document.documentElement.dataset.theme = s.theme } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Strata needs JavaScript to draw the 3D atlas and the scans.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

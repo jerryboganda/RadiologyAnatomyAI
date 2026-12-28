@@ -1,0 +1,151 @@
+/** The real door to the server. Used in every build except the preview; it never falls back to made-up data. */
+import { batch, createSignal } from 'solid-js'
+import { produce, reconcile, unwrap } from 'solid-js/store'
+import { raw, setFixed } from '../content/plates'
+import { ENTRIES, setPatches } from '../content/structures'
+import { type Change, changesOf, type Content, LISTED, MAPPED, put, rowsOf, type Saved, stack } from './changes'
+import { blank, db, type DB, freshDays, setDb, through } from './db'
+import { loadBody, topics } from './body'
+import { ApiError, DOWN, OFFLINE } from './fault'
+import { addDays, iso } from './plan'
+import { labelTitle, scanInfo } from './scans'
+import type { Audit, ReviewItem, Role, User } from './shapes'
+
+/** Somebody looking around without an account. Their work stays in this browser until they make one. */
+export const [guest, setGuest] = createSignal(false)
+const GUEST = 'strata.guest', LATER = 'strata.unsent'
+let who = '', rev = 0, seen = 0, fresh = 0
+const keep = (k: string, v: unknown) => { try { if (v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)) } catch { /* private mode: memory only */ } }
+const kept = <T>(k: string) => { try { return JSON.parse(localStorage.getItem(k) ?? 'null') as T | null } catch { return null } }
+
+async function call<T>(path: string, body?: unknown, leaving = false): Promise<T | undefined> {
+  let r: Response
+  try { r = await fetch(`/api${path}`, { method: body === undefined ? 'GET' : 'POST', headers: { 'x-strata': '1', ...(who ? { 'x-strata-user': who } : {}), ...(body === undefined ? {} : { 'content-type': 'application/json' }) }, body: body === undefined ? undefined : JSON.stringify(body), keepalive: leaving, signal: AbortSignal.timeout(20_000) }) } catch { throw new ApiError(OFFLINE, 'offline') }
+  if (r.status === 204) return
+  const j = (await r.json().catch(() => null)) as (T & { code?: string; message?: string; field?: string }) | null
+  if (r.ok) return j ?? undefined
+  if (j?.code === 'auth') forget()
+  throw new ApiError(j?.message ?? DOWN, j?.code === 'auth' || j?.code === 'conflict' || j?.code === 'offline' ? j.code : j && r.status < 500 ? 'invalid' : 'server', j?.field ?? undefined)
+}
+const soft = (e: unknown) => e instanceof ApiError && (e.code === 'offline' || e.code === 'server')
+
+// One request at a time, in the order things were done.
+let line: Promise<unknown> = Promise.resolve()
+const turn = <T>(f: () => Promise<T>) => { const p = line.then(f, f); line = p.catch(() => {}); return p }
+/** The key lets a lost answer be asked for again without saving twice. */
+async function send(changes: Change[], key = crypto.randomUUID() as string) {
+  const go = () => call<{ rev: number }>('/changes', { key, changes }); let a: { rev: number } | undefined
+  try { a = await go() } catch (e) { if (!soft(e)) throw e; await new Promise((r) => setTimeout(r, 500)); a = await go() }
+  if (a?.rev === rev + 1) rev = a.rev // a bigger step means another device saved too, and the next read fetches that
+}
+/** Lists that screens hold on to are updated in place. */
+const KEYED = ['classes', 'notices', 'reviews', 'users', 'audit'] as const
+const keyed = (d: Partial<DB>) => { for (const t of KEYED) if (d[t]) setDb(t as 'notices', reconcile(d[t] as DB['notices'], { key: 'id' })) }
+const apply = (c: { send: Change[]; here: Partial<DB> }) => { const rest = Object.fromEntries(Object.entries(c.here).filter(([k]) => !(KEYED as readonly string[]).includes(k))); batch(() => { setDb(produce((d) => { put(d, c.send); Object.assign(d, rest) })); keyed(c.here) }); if (guest()) keep(GUEST, unwrap(db)) }
+const diff = (f: (d: DB) => void) => changesOf(unwrap(db), f)
+
+// Small things nobody waits for (last visited, the conversation) go out in the background and survive a refresh.
+const later = new Map<string, Change>(); let laterKey = '', timer = 0
+const store = () => keep(LATER, later.size ? { who, key: laterKey, changes: [...later.values()] } : undefined)
+function drain() {
+  clearTimeout(timer); if (!later.size || guest() || !who) return
+  void turn(async () => {
+    const l = [...later.values()], k = laterKey; if (!l.length) return
+    try { await send(l, k); for (const c of l) if (later.get(`${c.t}:${c.id}`) === c) later.delete(`${c.t}:${c.id}`) } catch (e) { if (soft(e)) { timer = window.setTimeout(drain, 15_000); return } later.clear() }
+    store()
+  })
+}
+if (!__PREVIEW__) {
+  through((f) => { const c = diff(f); apply(c); if (guest() || !who || !c.send.length) return; stack(later, c.send); laterKey = crypto.randomUUID(); store(); clearTimeout(timer); timer = window.setTimeout(drain, 700) })
+  addEventListener('online', drain)
+  addEventListener('pagehide', () => { if (later.size && who) void call('/changes', { key: laterKey, changes: [...later.values()] }, true).catch(() => {}) })
+}
+
+/** What reviewers published and administrators hid, for everybody including visitors. */
+function show(c: Content | null | undefined) { if (!c) return; seen = c.rev; setDb('hidden', c.hidden); setFixed(c.pins); setPatches(c.text) }
+function fill(s: Saved) {
+  who = s.id; rev = s.rev; fresh = performance.now(); keyed({ classes: s.classes, notices: s.notices }); show(s.content); setDb('invites', reconcile(s.invites, { key: 'id' }))
+  setDb('me', reconcile(s.me)); setDb('study', reconcile(s.study)); setDb('prefs', reconcile(s.prefs))
+  for (const t of LISTED) setDb(t as 'cards', reconcile(rowsOf(s, t) as never, { key: t === 'recent' ? 'href' : 'id' }))
+  for (const t of MAPPED) setDb(t as 'cases', reconcile((s.own[t] ?? {}) as never))
+  setDb(produce((d) => { d.role = s.role; d.plan.tier = s.plan === 'Free' ? 'Free' : 'Pro'; d.onboarded = s.onboarded; d.signedIn = true; put(d, [...later.values()]) }))
+  if (db.onboarded && db.study.days[0]?.date !== iso(new Date())) through.run((d) => { d.study.days = freshDays(d) })
+}
+function forget() { who = ''; rev = 0; later.clear(); store(); keep(GUEST, undefined); setGuest(false); setDb(reconcile({ ...blank(), hidden: [...db.hidden] })); try { sessionStorage.clear() } catch { /* nothing kept */ } }
+/** Work done while looking around moves into the account. */
+async function enter(s: Saved, first = false) {
+  const mine = guest() ? unwrap(db) : undefined, list = mine && changesOf(blank(), (d) => { for (const t of ['cards', 'sessions', 'notes', 'views', 'physio', 'cases'] as const) Object.assign(d, { [t]: mine[t] }); if (first) Object.assign(d.study, { mastery: mine.study.mastery, active: mine.study.active }) }).send
+  forget(); fill(s)
+  if (list?.length) { stack(later, list); laterKey = crypto.randomUUID(); store(); setDb(produce((d) => put(d, list))); drain() }
+}
+
+/** Called once before the first screen. False when the server could not be reached. */
+export async function boot(): Promise<boolean> {
+  try {
+    const { user: s, content } = (await call<{ user: Saved | null; content?: Content }>('/session'))!; show(content)
+    if (s) { const l = kept<{ who: string; key: string; changes: Change[] }>(LATER); if (l?.who === s.id) { stack(later, l.changes); laterKey = l.key } fill(s); drain() } else { const g = kept<DB>(GUEST); if (g?.v === db.v) { setGuest(true); setDb(reconcile({ ...g, hidden: [...db.hidden], study: { ...g.study, days: freshDays(g) } })) } }
+    return true
+  } catch { return false }
+}
+
+/** Lists that can change on another device are checked before they are shown. Everything else ships with the app. */
+const OWN = new Set(['today', 'plan', 'cards', 'queue', 'practice', 'mistakes', 'results', 'joined', 'classes', 'class', 'assignment'])
+const STAFF: Record<string, (id?: string) => Promise<unknown>> = {
+  reviews: () => queue(), review: (id) => queue(id), content: () => pull(), audit: () => list<Audit>('audit', '/admin/log'), payments: async () => {},
+  users: () => Promise.all([list<User>('users', '/admin/people'), list<Audit>('audit', '/admin/log')]), admin: () => Promise.all([list<User>('users', '/admin/people'), list<Audit>('audit', '/admin/log'), queue()]),
+}
+const list = <T,>(t: 'users' | 'audit', path: string) => turn(async () => { const l = await call<T[]>(path); if (l) keyed({ [t]: l }) })
+/** Everything there is to check: the library as it ships, with what reviewers have done so far on top. A scan outline joins when somebody opens it. */
+async function queue(id?: string) {
+  const [plates] = await Promise.all([raw(), loadBody()]), at = Date.UTC(2026, 11, 28)
+  const item = (type: ReviewItem['type'], to: string, title: string, region: ReviewItem['region'], was: string, label?: number): ReviewItem => ({ id: `${type}-${to}${label === undefined ? '' : `-${label}`}`, type, ref: to, title, region, by: 'Strata', at, status: 'waiting', priority: 'normal', comments: [], history: [{ by: 'Strata', at, text: was }], ...(label === undefined ? {} : { label }) })
+  const all = [...plates.map((p) => item('plate', p.id, p.title, p.region, p.pins.length ? 'Landmarks placed by AI, not checked yet' : 'Plate without landmarks')), ...ENTRIES.map((e) => item('text', e.id, e.title, e.parts.map((p) => topics.get(p)?.reg).find(Boolean) ?? 'thorax', 'Text written by AI, not checked yet'))], outline = 'Outline from the source study, not checked yet'
+  const m = /^labels-(.+)-(\d+)$/.exec(id ?? ''), scan = m && scanInfo(m[1]!)
+  if (scan) { const r = await fetch(`/data/scans/${scan.id}/scan.json`); if (!r.ok) throw new ApiError(DOWN, 'server'); const l = ((await r.json()) as { labels: { l: number; n: string }[] }).labels.find((x) => x.l === +m[2]!); if (l) all.push(item('labels', scan.id, `${labelTitle(l.n)}, ${scan.title}`, scan.region, outline, l.l)) }
+  await turn(async () => {
+    const got = new Map(((await call<ReviewItem[]>('/reviews')) ?? []).map((r) => [r.id, r]))
+    for (const r of got.values()) if (r.type === 'labels' && !all.some((x) => x.id === r.id)) all.push(item('labels', r.ref, r.title, r.region, outline, r.label))
+    keyed({ reviews: all.map((r) => { const g = got.get(r.id); return g ? { ...r, ...g, title: r.title, region: r.region, history: [...r.history, ...g.history] } : r }) }); setDb(produce((d) => put(d, [...later.values()].filter((c) => c.t === 'draft'))))
+  })
+}
+/** A decision, a hidden scan or a corrected item changes what everybody sees, this browser included. */
+const publishes = (l: Change[]) => l.some((c) => c.t === 'decide' || c.t === 'hide' || (c.t === 'draft' && db.reviews.find((r) => r.id === c.id)?.status === 'published'))
+let flying = 0, missed = false
+/** An answer asked for before a change went out must not put the old state back on screen, so it is asked for again afterwards. */
+const pull = (): Promise<void> => turn(async () => { if (!who) return; const s = await call<Saved>(`/state?rev=${rev}&content=${seen}`); if (!s) fresh = performance.now(); else if (flying) missed = true; else fill(s) })
+const refresh = () => (guest() || !who || performance.now() - fresh < 3000 ? Promise.resolve() : pull())
+if (!__PREVIEW__) document.addEventListener('visibilitychange', () => { if (!document.hidden && who && performance.now() - fresh > 30_000) void refresh().catch(() => {}) })
+
+export const live = {
+  /** `id` names one item, for lists that do not hold everything. */
+  async read<T>(label: string, pick: (d: DB) => T, _empty?: T, id?: string): Promise<T> { if (STAFF[label]) await STAFF[label](id); else if (OWN.has(label)) await refresh(); return pick(db) },
+  async optimistic(_label: string, f: (d: DB) => void, undo: (d: DB) => void) { const c = diff(f); apply(c); if (guest() || !c.send.length) return; flying++; try { await turn(() => send(c.send)); if (publishes(c.send)) missed = true } catch (e) { if (who) apply(diff(undo)); throw e } finally { if (!--flying && missed) { missed = false; void pull().catch(() => {}) } } },
+  async commit(_label: string, f: (d: DB) => void) { await turn(async () => { const c = diff(f); if (!guest() && c.send.length) await send(c.send); const out = publishes(c.send); apply(c); if (out) void pull().catch(() => {}) }) },
+  /** Actions with nothing to store. The tutor still answers from the app itself; the rest waits for its journey. */
+  async ping(label: string) { if (label !== 'tutor') throw new ApiError('This part of Strata is not connected yet.', 'invalid') },
+  /** Joining is the learner's own step. Reminders reach people who joined, inside Strata, once an hour. */
+  classes: {
+    async join(code: string) { await turn(() => call('/classes/join', { code })); await pull() },
+    async accept(id: string) { await turn(() => call('/classes/accept', { id })); await pull() },
+    async leave(id: string) { await turn(() => call('/classes/leave', { id })); await pull() },
+    async nudge(id: string, students: string[], task?: string) { return (await turn(() => call<{ sent: number }>('/classes/nudge', { class: id, students, task })))!.sent },
+  },
+  /** Who is signed in, so that a list can tell which row is theirs. */
+  id: () => who,
+  people: {
+    /** Answers with a link to hand over, because Strata cannot send email yet. */
+    async invite(p: { name: string; email: string; role: Role }) { const { link } = (await turn(() => call<{ link: string }>('/admin/invite', { name: p.name, mail: p.email, role: p.role })))!; await STAFF.users!().catch(() => {}); return link },
+    async again(u: { id: string; name: string }) { return (await turn(() => call<{ link: string }>('/admin/invite-again', { id: u.id })))!.link },
+  },
+  account: {
+    async signUp(p: { name: string; mail: string; pass: string }) { await enter((await call<Saved>('/auth/sign-up', p))!, true) },
+    async signIn(p: { mail: string; pass: string }) { await enter((await call<Saved>('/auth/sign-in', p))!) },
+    async signOut() { if (guest()) { forget(); return } if (later.size) { drain(); await line } await call('/auth/sign-out', {}); forget() },
+    async forgot(mail: string) { await call('/auth/forgot', { mail }) },
+    async reset(token: string, pass: string) { await enter((await call<Saved>('/auth/reset', { token, pass }))!) },
+    async password(old: string, now: string) { await call('/auth/password', { old, now }) },
+    async email(mail: string, pass: string) { await turn(() => call('/auth/email', { mail, pass })); setDb('me', 'email', mail); rev = -1 },
+    async remove() { await call('/auth/delete', { confirm: 'delete' }); forget() },
+    guest() { setGuest(true); setDb(produce((d) => { d.signedIn = d.onboarded = true; d.study.exam = iso(addDays(new Date(), 60)); d.study.days = freshDays(d) })); keep(GUEST, unwrap(db)) },
+  },
+}

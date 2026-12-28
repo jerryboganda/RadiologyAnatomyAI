@@ -1,0 +1,71 @@
+//! The Strata server: accounts, each person's data, and the built web app, all from one address.
+pub mod admin;
+pub mod auth;
+pub mod classes;
+pub mod content;
+pub mod fail;
+pub mod mail;
+pub mod shape;
+pub mod state;
+
+use axum::{Router, extract::{DefaultBodyLimit, Request, State}, http::{HeaderValue, Method, header}, middleware::{Next, from_fn, from_fn_with_state}, response::{IntoResponse, Response}, routing::{get, post}};
+use base64::{Engine, prelude::BASE64_STANDARD};
+use sha2::{Digest, Sha256};
+use sqlx::PgPool;
+use std::{path::{Path, PathBuf}, sync::Arc, time::Duration};
+use tower_http::{compression::{CompressionLayer, DefaultPredicate, Predicate, predicate::NotForContentType}, services::{ServeDir, ServeFile}};
+
+pub struct Config { pub dist: PathBuf, pub origin: String, pub secure: bool, pub behind_proxy: bool, pub mail_dir: Option<PathBuf> }
+#[derive(Clone)] pub struct App { pub db: PgPool, pub cfg: Arc<Config> }
+
+/// Browsers will not add this header for another site without asking first, and this server never says yes.
+async fn same_site(r: Request, next: Next) -> Response {
+    if r.method() != Method::GET && r.method() != Method::HEAD && !r.headers().contains_key("x-strata") { return fail::Fail::denied("This request did not come from Strata.").into_response() }
+    let mut a = next.run(r).await;
+    a.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store")); a
+}
+/// The page may run its own files and the small inline theme script, nothing else.
+fn policy(dist: &Path) -> HeaderValue {
+    let html = std::fs::read_to_string(dist.join("index.html")).unwrap_or_default();
+    let inline: String = html.split("<script>").skip(1).filter_map(|s| s.split("</script>").next()).map(|s| format!(" 'sha256-{}'", BASE64_STANDARD.encode(Sha256::digest(s.as_bytes())))).collect();
+    HeaderValue::from_str(&format!("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'{inline}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")).unwrap_or_else(|_| HeaderValue::from_static("default-src 'self'"))
+}
+async fn guard(State((csp, secure)): State<(HeaderValue, bool)>, r: Request, next: Next) -> Response {
+    let hashed = r.uri().path().starts_with("/assets/");
+    let mut a = next.run(r).await; let ok = a.status().is_success(); let h = a.headers_mut();
+    let html = h.get(header::CONTENT_TYPE).is_some_and(|t| t.as_bytes().starts_with(b"text/html"));
+    if ok && !h.contains_key(header::CACHE_CONTROL) { h.insert(header::CACHE_CONTROL, HeaderValue::from_static(if html { "no-cache" } else if hashed { "public, max-age=31536000, immutable" } else { "public, max-age=3600" })); }
+    h.insert(header::CONTENT_SECURITY_POLICY, csp);
+    h.insert(header::X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff"));
+    h.insert(header::REFERRER_POLICY, HeaderValue::from_static("same-origin"));
+    if secure { h.insert(header::STRICT_TRANSPORT_SECURITY, HeaderValue::from_static("max-age=31536000")); }
+    a
+}
+
+pub fn router(app: App) -> Router {
+    let api = Router::new()
+        .route("/health", get(|State(a): State<App>| async move { sqlx::query("select 1").execute(&a.db).await.map(|_| "ok").map_err(fail::Fail::from) }))
+        .route("/session", get(state::session)).route("/state", get(state::read)).route("/changes", post(state::change))
+        .route("/auth/sign-up", post(auth::sign_up)).route("/auth/sign-in", post(auth::sign_in)).route("/auth/sign-out", post(auth::sign_out))
+        .route("/auth/password", post(auth::change_password)).route("/auth/email", post(auth::change_email)).route("/auth/forgot", post(auth::forgot)).route("/auth/reset", post(auth::reset)).route("/auth/delete", post(auth::delete))
+        .route("/classes/join", post(classes::join)).route("/classes/accept", post(classes::accept)).route("/classes/leave", post(classes::leave)).route("/classes/nudge", post(classes::nudge))
+        .route("/reviews", get(content::list)).route("/admin/people", get(admin::people)).route("/admin/log", get(admin::log)).route("/admin/invite", post(admin::invite)).route("/admin/invite-again", post(admin::invite_again))
+        .fallback(|| async { fail::Fail::missing() }).layer(DefaultBodyLimit::max(4 << 20)).layer(from_fn(same_site));
+    let d = &app.cfg.dist;
+    // scans and models are packed already; squeezing them again only costs time
+    let squeeze = CompressionLayer::new().compress_when(DefaultPredicate::new().and(NotForContentType::const_new("application/octet-stream")));
+    Router::new().nest("/api", api).fallback_service(ServeDir::new(d).fallback(ServeFile::new(d.join("index.html"))))
+        .layer(squeeze).layer(from_fn_with_state((policy(d), app.cfg.secure), guard)).with_state(app)
+}
+
+/// Clears out what has expired, once an hour.
+pub async fn sweep(db: PgPool) {
+    let mut every = tokio::time::interval(Duration::from_secs(3600));
+    loop {
+        every.tick().await;
+        for q in ["delete from logins where expires_at < now()", "delete from resets where expires_at < now()", "delete from throttle where ends < now()", "delete from applied where at < now() - interval '3 days'", "delete from outbox where created_at < now() - interval '30 days'",
+            "delete from classes where gone_at < now() - interval '1 day'", "delete from tasks where gone_at < now() - interval '1 day'", "delete from members where gone_at < now() - interval '1 day'", "delete from notices where at < now() - interval '120 days'"] {
+            if let Err(e) = sqlx::query(q).execute(&db).await { tracing::warn!(error = %e, "sweep") }
+        }
+    }
+}

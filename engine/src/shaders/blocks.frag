@@ -1,0 +1,1 @@
+in vec3 c; in vec3 w; in vec2 q; uniform vec3 H; uniform vec3 A; uniform vec4 B; uniform float R; out vec4 o; void main(){ vec3 k=c; vec2 g=min(q,1.-q); float e=smoothstep(0.,.07,min(g.x,g.y)); k*=mix(.86,1.,e); if(R>=0.){ vec3 d=w-H; if(dot(d,d)<R*R) k=mix(k,A,.42); } o=vec4(pow(k,vec3(1./2.2)),1.); }

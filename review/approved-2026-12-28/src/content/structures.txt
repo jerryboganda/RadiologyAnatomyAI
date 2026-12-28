@@ -1,0 +1,633 @@
+# deltoid | Deltoid | acromial-part-of-deltoid-muscle, clavicular-part-of-deltoid-muscle, scapular-spinal-part-of-deltoid-muscle
+is: The thick cap of the shoulder. Three parts wrap the joint from front, side and back and meet on one tubercle halfway down the humerus.
+from: Outer third of the clavicle, acromion and spine of the scapula
+to: Deltoid tuberosity of the humerus
+nerve: Axillary nerve, C5 and C6
+does: Middle part abducts the arm past the first 15 degrees; front part flexes and turns it in; back part extends and turns it out
+clinic: Wasting flattens the shoulder's outline. Look for it after a shoulder dislocation or a fracture of the surgical neck of the humerus.
+scan: On axial images it forms a horseshoe around the humeral head.
+# supraspinatus | Supraspinatus | supraspinatus-muscle
+is: Runs along the top of the shoulder blade and slips under the acromion to reach the humerus. It is the rotator cuff tendon that tears most often.
+from: Supraspinous fossa of the scapula
+to: Top facet of the greater tubercle
+nerve: Suprascapular nerve, C5 and C6
+does: Starts abduction and presses the humeral head into its socket
+clinic: Pain between about 60 and 120 degrees of abduction suggests the tendon is pinched under the acromion.
+scan: Coronal MRI shows the whole length of the tendon in one slice.
+# infraspinatus | Infraspinatus | infraspinatus-muscle
+is: Fills the back of the shoulder blade below its spine and closes the shoulder joint from behind.
+from: Infraspinous fossa of the scapula
+to: Middle facet of the greater tubercle
+nerve: Suprascapular nerve, C5 and C6
+does: Turns the arm outwards and steadies the humeral head
+clinic: A cyst at the spinoglenoid notch can weaken it while supraspinatus stays normal, because its nerve branch leaves later.
+scan: Compare its bulk with teres minor on sagittal images to judge fatty wasting.
+# teres-minor | Teres minor | teres-minor-muscle
+is: A narrow cuff muscle along the outer border of the scapula, just below infraspinatus.
+from: Upper two thirds of the lateral border of the scapula
+to: Lowest facet of the greater tubercle
+nerve: Axillary nerve, C5 and C6
+does: Turns the arm outwards and holds the humeral head down
+clinic: Weak on its own when the axillary nerve is squeezed in the quadrangular space.
+# subscapularis | Subscapularis | subscapularis-muscle
+is: The largest cuff muscle and the only one in front. It lines the rib side of the shoulder blade.
+from: Subscapular fossa
+to: Lesser tubercle of the humerus
+nerve: Upper and lower subscapular nerves, C5 to C7
+does: Turns the arm inwards and stops the humeral head sliding forwards
+clinic: Ask the patient to lift a hand off the small of the back. Failing to do so points to a tear.
+scan: On axial MRI its tendon crosses the front of the joint and holds the biceps tendon in its groove.
+# biceps-brachii | Biceps brachii | long-head-of-biceps-brachii, short-head-of-biceps-brachii
+is: Two heads that cross both the shoulder and the elbow. The long head's tendon runs through the shoulder joint itself.
+from: Long head from the supraglenoid tubercle; short head from the coracoid process
+to: Radial tuberosity, with a flat slip into the forearm fascia
+nerve: Musculocutaneous nerve, C5 and C6
+does: Turns the palm up most strongly with the elbow bent, and flexes the elbow
+clinic: Rupture of the long head lets the belly bunch up near the elbow, but strength is mostly kept. The tendon tap tests C5 and C6.
+# brachialis | Brachialis | brachialis-muscle
+is: Lies under biceps and does more of the elbow's bending than biceps does.
+from: Lower half of the front of the humerus
+to: Coronoid process and tuberosity of the ulna
+nerve: Musculocutaneous nerve, with a small share from the radial nerve
+does: Flexes the elbow whichever way the palm is facing
+clinic: Bleeding into it after a supracondylar fracture can turn to bone.
+# triceps-brachii | Triceps brachii | long-head-of-triceps-brachii, lateral-head-of-triceps-brachii, medial-head-of-triceps-brachii
+is: The whole back of the arm. Its long head alone reaches the shoulder blade.
+from: Long head from the infraglenoid tubercle; lateral and medial heads from the back of the humerus, either side of the radial groove
+to: Olecranon of the ulna
+nerve: Radial nerve, C6 to C8
+does: Straightens the elbow; the long head also helps extend and adduct the arm
+clinic: Its reflex tests C7. A mid-shaft humeral fracture often spares it, because its nerve branches leave high up.
+# pronator-teres | Pronator teres | superficial-head-of-pronator-teres, deep-head-of-pronator-teres
+is: A short oblique muscle forming the inner wall of the cubital fossa.
+from: Medial epicondyle and coronoid process
+to: Middle of the outer surface of the radius
+nerve: Median nerve, C6 and C7
+does: Turns the palm down and helps bend the elbow
+clinic: The median nerve passes between its two heads and can be squeezed there.
+# flexor-digitorum-profundus | Flexor digitorum profundus | flexor-digitorum-profundus
+is: The deep finger flexor. Its tendons pass through those of the superficial flexor to reach the last joint.
+from: Front and inner surface of the ulna and the interosseous membrane
+to: Bases of the distal phalanges of the four fingers
+nerve: Anterior interosseous nerve to the index and middle fingers; ulnar nerve to the ring and little fingers
+does: Bends the fingertips; nothing else can
+clinic: Hold the middle joint straight and ask for the tip to bend. If it cannot, this tendon is cut.
+# brachioradialis | Brachioradialis | brachioradialis-muscle
+is: The rounded edge on the thumb side of the forearm. It behaves as a flexor but takes an extensor nerve.
+from: Lateral supracondylar ridge of the humerus
+to: Just above the styloid process of the radius
+nerve: Radial nerve, C5 and C6
+does: Flexes the elbow best with the thumb pointing up
+clinic: Its reflex tests C6. The radial artery lies just under its inner edge.
+# extensor-digitorum | Extensor digitorum | extensor-digitorum
+is: The main straightener of the fingers, easy to see on the back of the hand.
+from: Lateral epicondyle, by the common extensor tendon
+to: Extensor hoods of the four fingers
+nerve: Posterior interosseous nerve, C7 and C8
+does: Extends the knuckles, then the wrist
+clinic: Overuse where it begins contributes to tennis elbow.
+# supinator | Supinator | supinator
+is: Wraps around the top of the radius under the forearm extensors.
+from: Lateral epicondyle, elbow ligaments and the ulna
+to: Upper third of the radius
+nerve: Deep branch of the radial nerve
+does: Turns the palm up without help from biceps when the elbow is straight
+clinic: The nerve passes between its two layers. Compression there drops the fingers but spares sensation.
+# pectoralis-major | Pectoralis major | clavicular-head-of-pectoralis-major-muscle, sternocostal-head-of-pectoralis-major-muscle, abdominal-part-of-pectoralis-major-muscle
+is: The fan that forms the front wall of the armpit. Its tendon twists so the lowest fibres insert highest.
+from: Inner half of the clavicle, sternum, upper six costal cartilages and the external oblique sheath
+to: Outer lip of the intertubercular groove
+nerve: Medial and lateral pectoral nerves, C5 to T1
+does: Pulls the arm across the chest and turns it inwards
+clinic: Tears near the tendon happen in heavy bench pressing and flatten the front fold of the armpit.
+# serratus-anterior | Serratus anterior | serratus-anterior-muscle
+is: Finger-like slips that hug the ribs and pull on the inner border of the shoulder blade.
+from: Outer surfaces of the upper eight or nine ribs
+to: Front of the medial border of the scapula
+nerve: Long thoracic nerve, C5 to C7
+does: Draws the scapula forwards and rotates it so the arm can rise above the head
+clinic: If its nerve is cut, the shoulder blade wings out when the patient pushes on a wall.
+# trapezius | Trapezius | descending-part-of-trapezius-muscle, transverse-part-of-trapezius-muscle, ascending-part-of-trapezius-muscle
+is: The broad kite between the skull, both shoulders and the lower thoracic spine.
+from: Occipital bone, nuchal ligament and spines of C7 to T12
+to: Outer third of the clavicle, acromion and spine of the scapula
+nerve: Accessory nerve for movement; C3 and C4 for position sense
+does: Lifts, retracts and rotates the shoulder blade
+clinic: Biopsy of a lymph node in the posterior triangle can injure the accessory nerve, leaving a drooping shoulder.
+# latissimus-dorsi | Latissimus dorsi | latissimus-dorsi-muscle
+is: The widest muscle of the back. It sweeps from the pelvis to the front of the humerus.
+from: Spines of T7 to L5, sacrum, iliac crest and lower ribs
+to: Floor of the intertubercular groove
+nerve: Thoracodorsal nerve, C6 to C8
+does: Pulls the raised arm down and back, as in climbing
+clinic: Surgeons move it on its own artery to rebuild the breast or cover a large wound.
+# levator-scapulae | Levator scapulae | levator-scapulae
+is: A strap on the side of the neck that hangs the shoulder blade from the upper cervical spine.
+from: Transverse processes of C1 to C4
+to: Upper medial border of the scapula
+nerve: Dorsal scapular nerve, C5, with C3 and C4
+does: Raises the shoulder blade
+clinic: A common site of the ache people feel after a day at a desk.
+# external-oblique | External oblique | external-abdominal-oblique-muscle
+is: The outermost sheet of the side wall. Its fibres run down and forwards, like hands in front pockets.
+from: Outer surfaces of the lower eight ribs
+to: Linea alba, pubic tubercle and front of the iliac crest
+nerve: Lower thoracic nerves, T7 to T12
+does: Bends and twists the trunk to the opposite side
+clinic: Its lower edge rolls under to become the inguinal ligament.
+# rectus-abdominis | Rectus abdominis | rectus-abdominis-muscle
+is: Two long straps either side of the midline, crossed by tendon bands.
+from: Pubic crest and symphysis
+to: Xiphoid process and the fifth to seventh costal cartilages
+nerve: Lower thoracic nerves, T7 to T12
+does: Curls the trunk and tightens the abdomen
+clinic: Below the arcuate line nothing but thin fascia lies behind it, so bleeding there spreads into the pelvis.
+# diaphragm | Diaphragm | diaphragm
+is: The dome between chest and abdomen, and the muscle that does most of the work of a quiet breath.
+from: Xiphoid process, lower six ribs, and two crura from the lumbar vertebrae
+to: Its own central tendon
+nerve: Phrenic nerve, C3 to C5
+does: Flattens to pull air in, and raises abdominal pressure
+clinic: Three main openings: vena cava at T8, oesophagus at T10, aorta at T12.
+scan: On a chest film the right dome is normally a little higher than the left.
+# psoas-major | Psoas major | psoas-major
+is: A long round muscle beside the lumbar spine that joins iliacus to become the strongest hip flexor.
+from: Bodies, discs and transverse processes of T12 to L5
+to: Lesser trochanter of the femur
+nerve: Front branches of L1 to L3
+does: Flexes the hip, or lifts the trunk when the legs are fixed
+clinic: Pain on stretching it can come from an inflamed appendix or an abscess lying on it.
+scan: A reliable landmark on abdominal CT. The ureter runs down its front.
+# quadratus-lumborum | Quadratus lumborum | quadratus-lumborum-muscle
+is: A flat square muscle in the back wall of the abdomen, behind the kidney.
+from: Iliolumbar ligament and iliac crest
+to: Twelfth rib and lumbar transverse processes
+nerve: T12 and L1 to L4
+does: Bends the trunk sideways and anchors the last rib for breathing
+# gluteus-maximus | Gluteus maximus | gluteus-maximus-muscle
+is: The largest muscle in the body, and the one that gets you out of a chair.
+from: Back of the ilium, sacrum, coccyx and sacrotuberous ligament
+to: Iliotibial tract and gluteal tuberosity of the femur
+nerve: Inferior gluteal nerve, L5 to S2
+does: Extends the hip with force and turns it outwards
+clinic: Inject in the upper outer quadrant. The sciatic nerve crosses the lower inner one.
+# gluteus-medius | Gluteus medius | gluteus-medius-muscle
+is: Sits partly under gluteus maximus on the side of the pelvis.
+from: Outer surface of the ilium between the anterior and posterior gluteal lines
+to: Lateral side of the greater trochanter
+nerve: Superior gluteal nerve, L4 to S1
+does: Abducts the hip and keeps the pelvis level when you stand on one leg
+clinic: If it is weak, the pelvis drops on the opposite side: a positive Trendelenburg sign.
+# piriformis | Piriformis | piriformis-muscle
+is: The landmark of the gluteal region. Nerves and vessels are named by whether they leave above or below it.
+from: Front of the sacrum
+to: Top of the greater trochanter
+nerve: Nerve to piriformis, S1 and S2
+does: Turns the hip outwards; abducts it when the hip is bent
+clinic: The sciatic nerve usually leaves just below it. In some people part of the nerve passes through.
+# quadriceps | Quadriceps femoris | rectus-femoris-muscle, vastus-lateralis-muscle, vastus-medialis-muscle, vastus-intermedius-muscle
+is: Four muscles that share one tendon, one patella and one job.
+from: Rectus femoris from the anterior inferior iliac spine; the three vasti from the shaft of the femur
+to: Patella, then by the patellar ligament to the tibial tuberosity
+nerve: Femoral nerve, L2 to L4
+does: Straightens the knee; rectus femoris also flexes the hip
+clinic: The knee jerk tests L3 and L4. Vastus medialis wastes first after a knee injury.
+# sartorius | Sartorius | sartorius-muscle
+is: The longest muscle in the body, crossing the thigh like a sash.
+from: Anterior superior iliac spine
+to: Inner surface of the upper tibia
+nerve: Femoral nerve, L2 and L3
+does: Flexes, abducts and turns out the hip, and bends the knee: sitting cross-legged
+clinic: Its inner edge is the outer border of the femoral triangle and the roof of the adductor canal.
+# adductor-longus | Adductor longus | adductor-longus
+is: The front adductor. Its tendon is the cord you can feel at the top of the inner thigh.
+from: Body of the pubis
+to: Middle third of the linea aspera
+nerve: Obturator nerve, L2 to L4
+does: Pulls the thigh inwards
+clinic: The usual culprit in a footballer's groin strain.
+# gracilis | Gracilis | gracilis-muscle
+is: A thin ribbon down the inner thigh, the only adductor that crosses the knee.
+from: Body and inferior ramus of the pubis
+to: Inner surface of the upper tibia
+nerve: Obturator nerve, L2 and L3
+does: Adducts the hip and bends the knee
+clinic: It is hardly missed, so it is often taken as a graft.
+# biceps-femoris | Biceps femoris | long-head-of-biceps-femoris, short-head-of-biceps-femoris
+is: The outer hamstring. Its tendon is the cord on the outer side of the back of the knee.
+from: Long head from the ischial tuberosity; short head from the linea aspera
+to: Head of the fibula
+nerve: Tibial part of the sciatic nerve to the long head; common fibular part to the short head
+does: Bends the knee and turns the leg outwards; the long head also extends the hip
+clinic: The common fibular nerve runs along its inner edge.
+# semitendinosus | Semitendinosus | semitendinosus-muscle
+is: An inner hamstring whose lower half is all tendon.
+from: Ischial tuberosity
+to: Inner surface of the upper tibia
+nerve: Tibial part of the sciatic nerve, L5 to S2
+does: Extends the hip, bends the knee and turns the leg inwards
+clinic: Its tendon is often used to rebuild a torn anterior cruciate ligament.
+# gastrocnemius | Gastrocnemius | medial-head-of-gastrocnemius, lateral-head-of-gastrocnemius
+is: The two visible bellies of the calf. They cross the knee as well as the ankle.
+from: Backs of the medial and lateral femoral condyles
+to: Calcaneus, by the calcaneal tendon
+nerve: Tibial nerve, S1 and S2
+does: Points the foot and helps bend the knee; built for push-off
+clinic: A sudden pain in the calf, like being struck, is often a tear of the medial head.
+# soleus | Soleus | soleus-muscle
+is: The flat muscle under gastrocnemius that holds you upright all day.
+from: Back of the upper fibula and the soleal line of the tibia
+to: Calcaneus, by the calcaneal tendon
+nerve: Tibial nerve, S1 and S2
+does: Points the foot, whatever the knee is doing
+clinic: Its veins act as a pump. When they stand still, clots tend to begin there.
+# tibialis-anterior | Tibialis anterior | tibialis-anterior-muscle
+is: The muscle beside the shin that lifts the foot clear of the ground with every step.
+from: Lateral condyle and upper shaft of the tibia
+to: Medial cuneiform and base of the first metatarsal
+nerve: Deep fibular nerve, L4 and L5
+does: Lifts the foot and turns the sole inwards
+clinic: Weakness gives foot drop and a slapping step. Think of L4, L5 or the common fibular nerve.
+# tibialis-posterior | Tibialis posterior | tibialis-posterior-muscle
+is: The deepest muscle of the calf and the main active support of the inner arch.
+from: Interosseous membrane with the adjoining tibia and fibula
+to: Navicular tuberosity and most of the bones of the sole
+nerve: Tibial nerve, L4 and L5
+does: Turns the sole inwards and helps point the foot
+clinic: If its tendon fails in an adult, the arch slowly collapses.
+# popliteus | Popliteus | popliteus-muscle
+is: A small triangle behind the knee that unlocks the joint.
+from: Lateral condyle of the femur
+to: Back of the tibia above the soleal line
+nerve: Tibial nerve, L4 to S1
+does: Turns the femur outwards on the fixed tibia so a straight knee can start to bend
+# fibularis-longus | Fibularis longus | fibularis-longus-muscle
+is: Runs behind the outer ankle and then right across the sole.
+from: Head and upper outer surface of the fibula
+to: Medial cuneiform and first metatarsal
+nerve: Superficial fibular nerve, L5 to S2
+does: Turns the sole outwards and supports the transverse arch
+clinic: Also called peroneus longus. It resists the common ankle sprain.
+# masseter | Masseter | superficial-part-of-masseter, deep-part-of-masseter
+is: The square muscle you feel at the angle of the jaw when you clench.
+from: Zygomatic arch
+to: Outer surface of the ramus of the mandible
+nerve: Mandibular division of the trigeminal nerve
+does: Closes the jaw with great force
+clinic: The parotid duct crosses its surface and turns inwards at its front edge.
+# temporalis | Temporalis | temporalis-muscle
+is: Fans over the side of the skull and gathers into one tendon that dives under the cheekbone.
+from: Temporal fossa
+to: Coronoid process of the mandible
+nerve: Deep temporal branches of the mandibular nerve
+does: Closes the jaw; its back fibres pull it backwards
+# sternocleidomastoid | Sternocleidomastoid | sternocleidomastoid-muscle
+is: The oblique cord that divides the neck into front and back triangles.
+from: Manubrium and inner third of the clavicle
+to: Mastoid process of the temporal bone
+nerve: Accessory nerve, with C2 and C3 for sensation
+does: Tilts the head to its own side and turns the face to the other
+clinic: The carotid sheath lies under it: carotid artery, internal jugular vein and vagus nerve.
+# orbicularis-oculi | Orbicularis oculi | orbital-part-of-orbicularis-oculi, palpebral-part-of-orbicularis-oculi
+is: A ring around the eye. The eyelid part blinks; the outer part screws the eye shut.
+from: Inner corner of the orbit
+to: Skin around the orbit and the eyelids
+nerve: Facial nerve, temporal and zygomatic branches
+does: Closes the eye and helps drain tears
+clinic: In facial palsy the eye cannot close, and the cornea must be protected.
+# humerus | Humerus | humerus
+is: The bone of the arm. Three nerves touch it, and each is at risk in its own fracture.
+about: Head and two tubercles above, a spiral radial groove behind the shaft, and the trochlea and capitulum below.
+joins: Scapula at the shoulder; ulna and radius at the elbow
+clinic: Surgical neck: axillary nerve. Mid-shaft: radial nerve. Behind the medial epicondyle: ulnar nerve.
+scan: On the frontal view the head should overlap the glenoid. If the outline looks like a light bulb, suspect a posterior dislocation.
+# scapula | Scapula | scapula
+is: A thin triangle that floats on the ribs, held almost entirely by muscle.
+about: Its spine ends in the acromion, the coracoid points forwards, and the shallow glenoid faces outwards.
+joins: Humerus and clavicle
+clinic: It takes great force to break it, so look for chest injuries when it is fractured.
+# clavicle | Clavicle | clavicle
+is: The only bony link between the arm and the trunk.
+about: Rounded and convex forwards on the inside, flat and concave on the outside.
+joins: Manubrium and acromion
+clinic: Usually breaks at the middle third. The outer piece drops with the weight of the arm; the inner piece is pulled up by sternocleidomastoid.
+# radius | Radius | radius
+is: The forearm bone on the thumb side. It rolls around the ulna when the palm turns down.
+about: Small head above, broad end below with a styloid process.
+joins: Capitulum, ulna, scaphoid and lunate
+clinic: A fall on the hand breaks its lower end and tilts it backwards: a Colles fracture.
+# ulna | Ulna | ulna
+is: The fixed forearm bone. It hinges on the humerus and carries the elbow.
+about: Large olecranon and coronoid processes above, small head below.
+joins: Trochlea of the humerus and the radius at both ends
+clinic: If the shaft is broken, check that the radial head has not dislocated.
+# scaphoid | Scaphoid | scaphoid-bone
+is: The boat-shaped carpal bone at the base of the thumb, bridging both carpal rows.
+joins: Radius, lunate, capitate, trapezium and trapezoid
+clinic: Blood enters from its far end, so a fracture across the waist can starve the near half. Tenderness in the anatomical snuffbox needs imaging even if the first film is normal.
+scan: Early fractures show on MRI days before they show on X-ray.
+# hip-bone | Hip bone | hip-bone
+is: Three bones fused into one: ilium, ischium and pubis. They meet in the acetabulum.
+joins: Sacrum, femur and the opposite pubis
+clinic: The pelvic ring rarely breaks in one place only. Find the second break.
+scan: Trace the iliopectineal and ilioischial lines on a pelvic film. A step in either means a fracture.
+# femur | Femur | femur
+is: The longest and strongest bone.
+about: Its head sits on an angled neck, and two condyles meet the tibia.
+joins: Hip bone, tibia and patella
+clinic: The head is fed by vessels that run up the neck. A displaced fracture there can kill it.
+scan: Shenton's line, from the femoral neck to the pubis, should be one smooth curve.
+# patella | Patella | patella
+is: A bone inside a tendon. It lengthens the lever arm of quadriceps.
+joins: Trochlear groove of the femur
+clinic: A bone in two smooth-edged pieces at its upper outer corner is a normal variant, not a fracture.
+# tibia | Tibia | tibia
+is: The weight-bearing bone of the leg, covered only by skin along the shin.
+joins: Femur, fibula and talus
+clinic: Because skin is its only front cover, its fractures are often open and slow to heal.
+# fibula | Fibula | fibula
+is: The slender outer bone of the leg. It carries little weight but holds the ankle together.
+joins: Tibia at both ends, and the talus
+clinic: The common fibular nerve winds around its neck, where a plaster cast or a blow can crush it.
+# talus | Talus | talus
+is: The keystone of the ankle. No muscle attaches to it.
+joins: Tibia, fibula, calcaneus and navicular
+clinic: Most of its surface is cartilage, so few vessels reach it. A broken neck can lose the body's blood supply.
+# calcaneus | Calcaneus | calcaneus
+is: The heel bone, the first thing to meet the ground.
+joins: Talus and cuboid
+clinic: After a fall from height, a heel fracture should make you check the lumbar spine too.
+scan: Bohler's angle on the lateral film is normally 20 to 40 degrees. It flattens in a crush.
+# sacrum | Sacrum | sacrum
+is: Five vertebrae fused into a wedge that locks the spine to the pelvis.
+joins: L5, both hip bones and the coccyx
+clinic: The sacral hiatus at its lower end is the way in for a caudal block.
+# atlas | Atlas, C1 | atlas-c1
+is: A ring with no body. It carries the skull.
+joins: Occipital condyles and the axis
+clinic: A blow on the top of the head can burst the ring in several places.
+scan: On the open-mouth view its side masses should line up with those of C2.
+# axis | Axis, C2 | axis-c2
+is: Its peg, the dens, is the pivot that lets you shake your head.
+joins: Atlas and C3
+clinic: A fracture through the base of the dens heals poorly.
+# mandible | Mandible | mandible
+is: The only bone of the skull that moves freely.
+joins: Temporal bones
+clinic: Like a ring, it tends to break in two places: often one angle and the opposite condyle.
+# temporal-bone | Temporal bone | temporal-bone
+is: Holds the organs of hearing and balance and the tunnel of the facial nerve.
+clinic: Infection can spread from the middle ear into its mastoid air cells.
+# median-nerve | Median nerve | median-nerve
+is: The nerve of precision grip. It supplies most of the forearm flexors and the thumb muscles.
+about: Forms from the lateral and medial cords, runs beside the brachial artery, and enters the hand through the carpal tunnel.
+root: C5 to T1
+clinic: Night-time tingling in the thumb, index and middle fingers suggests carpal tunnel syndrome. The palm itself is spared because its branch passes over the tunnel.
+# ulnar-nerve | Ulnar nerve | ulnar-nerve
+is: The nerve of fine hand movement, and the one behind the elbow that jars when you knock it.
+about: From the medial cord, behind the medial epicondyle, then into the hand beside the pisiform.
+root: C8 and T1
+clinic: Damage claws the ring and little fingers and weakens the grip on a sheet of paper between the fingers.
+# radial-nerve | Radial nerve | radial-nerve
+is: Supplies every extensor in the arm and forearm.
+about: From the posterior cord, it spirals around the back of the humerus and divides in front of the lateral epicondyle.
+root: C5 to T1
+clinic: Pressure in the spiral groove causes wrist drop, with elbow extension kept.
+# axillary-nerve | Axillary nerve | axillary-nerve
+is: A short nerve to deltoid, teres minor and a patch of skin on the outer shoulder.
+about: Leaves the posterior cord and curls around the surgical neck of the humerus.
+root: C5 and C6
+clinic: Test the skin over the lower deltoid before and after putting a dislocated shoulder back.
+# musculocutaneous-nerve | Musculocutaneous nerve | musculocutaneous-nerve
+is: Pierces coracobrachialis, supplies the front of the arm, then becomes a skin nerve for the forearm.
+root: C5 to C7
+clinic: Rarely injured alone. When it is, elbow flexion and palm-up strength fall together.
+# femoral-nerve | Femoral nerve | femoral-nerve
+is: Supplies the front of the thigh and, through the saphenous nerve, skin down to the foot.
+about: Enters the thigh outside the femoral sheath: nerve, artery, vein, from lateral to medial.
+root: L2 to L4
+clinic: A bleed into the iliopsoas can compress it, with a weak knee and a lost knee jerk.
+# sciatic-nerve | Sciatic nerve | sciatic-nerve
+is: The thickest nerve in the body, really two nerves in one sheath.
+about: Leaves the pelvis below piriformis, runs deep to the hamstrings and splits above the knee.
+root: L4 to S3
+clinic: A posterior hip dislocation can stretch it. The common fibular part suffers more.
+# common-fibular-nerve | Common fibular nerve | common-fibular-nerve
+is: The most often injured nerve in the lower limb.
+about: Follows the biceps femoris tendon, then winds around the neck of the fibula just under the skin.
+root: L4 to S2
+clinic: Injury gives foot drop with numbness over the top of the foot.
+# tibial-nerve | Tibial nerve | tibial-nerve
+is: Supplies the calf and, through its plantar branches, the sole.
+about: Straight down the middle of the popliteal fossa, then behind the inner ankle.
+root: L4 to S3
+clinic: It can be trapped behind the medial malleolus, causing burning in the sole.
+# long-thoracic-nerve | Long thoracic nerve | long-thoracic-nerve
+is: Runs down the side wall of the chest on the surface of serratus anterior, with nothing to protect it.
+root: C5 to C7
+clinic: At risk in armpit surgery. Injury causes winging of the scapula.
+# vagus-nerve | Vagus nerve | vagus-nerve-x
+is: The wanderer. It reaches from the brainstem to the colon.
+about: Runs in the carotid sheath, gives the recurrent laryngeal nerves, and follows the oesophagus through the diaphragm.
+clinic: The left recurrent branch loops under the aortic arch, so a tumour there can make the voice hoarse.
+# facial-nerve | Facial nerve | facial-nerve-vii
+is: Moves the face, tastes for the front of the tongue and wets the eye and mouth.
+about: Passes through the temporal bone and divides into five branches inside the parotid gland.
+clinic: If the forehead still wrinkles, the lesion is above the brainstem. If it does not, the nerve itself is affected.
+# trigeminal-nerve | Trigeminal nerve | trigeminal-nerve-v
+is: The great sensory nerve of the face, with a motor root for chewing.
+about: Three divisions leave the skull by three openings: superior orbital fissure, foramen rotundum and foramen ovale.
+clinic: Brief electric pain in one division, set off by touch, is trigeminal neuralgia.
+# optic-nerve | Optic nerve | optic-nerve-ii
+is: A tract of the brain, wrapped in all three meninges, carrying about a million fibres.
+clinic: Raised pressure in the skull travels along its sheath and swells the optic disc.
+# aortic-arch | Aortic arch | aortic-arch
+is: Curves back over the left main bronchus and gives three branches to the head and arms.
+about: Brachiocephalic trunk, left common carotid, left subclavian, in that order.
+clinic: Sudden deceleration can tear it just beyond the left subclavian artery.
+scan: It makes the knuckle on the left of the upper mediastinum on a chest film.
+# abdominal-aorta | Abdominal aorta | abdominal-aorta
+is: Enters at T12 and ends at L4, about the level of the navel, by dividing into the common iliacs.
+about: Single front branches: coeliac trunk at T12, superior mesenteric at L1, inferior mesenteric at L3. The renal arteries leave at L1 to L2.
+clinic: Three centimetres or more is an aneurysm. Most lie below the renal arteries.
+scan: Measure the outer wall to outer wall, at right angles to the vessel, and include any clot.
+# coeliac-trunk | Coeliac trunk | coeliac-trunk
+is: A stubby artery with a wide territory: stomach, spleen, liver and upper pancreas.
+about: Divides at once into the left gastric, splenic and common hepatic arteries.
+clinic: Its territory is the foregut, so pain from it is felt in the epigastrium.
+scan: On axial CT the split into hepatic and splenic arteries looks like a seagull.
+# superior-mesenteric-artery | Superior mesenteric artery | superior-mesenteric-artery
+is: Feeds the gut from the second part of the duodenum to two thirds along the transverse colon.
+about: Leaves the aorta at L1, behind the neck of the pancreas, with its vein on its right.
+clinic: A clot here gives severe pain with few signs. If the vein lies on the left, think of malrotation.
+# brachial-artery | Brachial artery | brachial-artery
+is: The main artery of the arm, felt on the inner side of the biceps tendon.
+clinic: A supracondylar fracture in a child can kink or tear it. Check the pulse and the hand.
+# femoral-artery | Femoral artery | femoral-artery
+is: Continues the external iliac under the middle of the inguinal ligament.
+about: Runs through the femoral triangle and adductor canal to become the popliteal artery.
+clinic: The usual way in for angiography. Puncture it over the femoral head, where it can be compressed.
+# popliteal-artery | Popliteal artery | popliteal-artery
+is: The deepest structure in the popliteal fossa, tied tightly to the back of the knee.
+clinic: A dislocated knee can tear it even when it has slipped back into place by itself.
+# internal-carotid-artery | Internal carotid artery | internal-carotid-artery
+is: Supplies the eye and most of the front of the brain. It has no branches in the neck.
+about: Runs through the carotid canal and the cavernous sinus.
+clinic: Plaque at its origin can throw clots to the eye or the brain.
+# middle-cerebral-artery | Middle cerebral artery | middle-cerebral-artery-m1-segment, insular-branches-of-middle-cerebral-artery-m2, middle-cerebral-artery-m3-segment
+is: The largest branch of the internal carotid. It feeds the outer surface of the hemisphere.
+clinic: A blocked trunk weakens the opposite face and arm more than the leg. On the dominant side it also takes speech.
+scan: A bright line at its first segment on a plain CT can be the clot itself.
+# left-anterior-descending | Anterior interventricular artery | anterior-interventricular-artery
+is: Runs down the front groove of the heart towards the apex. Clinicians call it the left anterior descending.
+clinic: Feeds the front of the left ventricle and most of the septum, so blocking it causes a large anterior infarct: leads V1 to V4.
+# right-coronary-artery | Right coronary artery | right-coronary-artery
+is: Follows the right atrioventricular groove. In most people it also gives the inferior interventricular branch.
+clinic: Usually feeds both nodes, so an inferior infarct can slow the heart. Look at leads II, III and aVF.
+# internal-jugular-vein | Internal jugular vein | internal-jugular-vein
+is: Drains the brain and lies outside the common carotid artery in its sheath.
+clinic: The right one runs straight to the right atrium, which makes it the vein of choice for a central line.
+# azygos-vein | Azygos vein | azygos-vein
+is: Climbs the right side of the spine and arches over the right lung root into the superior vena cava.
+clinic: A detour between the two venae cavae. It swells when the lower one is blocked.
+# hepatic-portal-vein | Hepatic portal vein | hepatic-portal-vein
+is: Carries blood from the gut and spleen to the liver.
+about: Forms behind the neck of the pancreas from the superior mesenteric and splenic veins.
+clinic: When its pressure rises, blood finds other ways round: the lower oesophagus, the navel and the rectum.
+# great-saphenous-vein | Great saphenous vein | great-saphenous-vein
+is: The longest vein in the body, from the inner side of the foot to the groin.
+about: Passes in front of the medial malleolus, always the same place.
+clinic: Used as a graft in bypass surgery. Its failing valves cause varicose veins.
+# left-ventricle | Left ventricle | left-ventricle
+is: The thick-walled chamber that pushes blood to the whole body.
+about: Fills through the mitral valve and empties through the aortic valve. It forms the apex.
+clinic: Working against high pressure thickens its wall; volume overload stretches it.
+scan: In the short-axis view it is a ring, with the right ventricle wrapped around it as a crescent.
+# right-ventricle | Right ventricle | right-ventricle
+is: The front chamber of the heart, right behind the sternum.
+about: A thin wall is enough, because the lungs need only a fifth of the body's pressure.
+clinic: A large clot in the lungs stretches it suddenly.
+# right-atrium | Right atrium | right-atrium
+is: Receives the two venae cavae and the coronary sinus, and carries the sinus node.
+clinic: The fossa ovalis marks the hole that was open before birth.
+scan: It makes the right heart border on a chest film.
+# left-atrium | Left atrium | left-atrium
+is: The chamber at the back of the heart. It touches the oesophagus.
+clinic: In atrial fibrillation, clots form in its appendage. When it enlarges, it can press on the oesophagus or splay the carina.
+# liver | Liver | liver
+is: The largest gland, tucked under the right dome of the diaphragm.
+about: Eight working segments, each with its own branch of artery, portal vein and bile duct. Hepatic veins run between them.
+clinic: A surgeon can remove whole segments because each has its own supply.
+scan: On portal venous CT, normal liver is about as bright as spleen. Clearly darker suggests fat.
+# gallbladder | Gallbladder | gallbladder
+is: Stores and concentrates bile on the under surface of the liver.
+clinic: A stone stuck in its neck causes pain under the right ribs. The breath catches when you press there.
+scan: Ultrasound is the first test. Stones are bright and cast a shadow.
+# stomach | Stomach | stomach
+is: A muscular bag between the oesophagus and the duodenum.
+about: Cardia, fundus, body and pylorus, along a lesser and a greater curvature.
+clinic: An ulcer on its back wall can wear into the splenic artery.
+scan: A gas bubble under the left dome of the diaphragm on an upright film is normal.
+# duodenum | Duodenum | duodenum
+is: A C-shaped tube around the head of the pancreas, in four parts.
+clinic: Bile and pancreatic juice enter its second part. An ulcer behind the first part can bleed from the gastroduodenal artery.
+# pancreas | Pancreas | pancreas
+is: Lies across the back of the abdomen, from the duodenum to the spleen.
+about: Head, neck, body and tail. The portal vein forms behind the neck.
+clinic: A tumour of the head blocks the bile duct and causes painless jaundice.
+scan: Find the splenic vein first. The pancreas lies just in front of it.
+# spleen | Spleen | spleen
+is: A blood filter the size of a fist under the ninth to eleventh ribs on the left.
+clinic: The organ most often injured by a blow to the left side. Pain may be felt at the shoulder tip.
+scan: In the arterial phase it looks striped. That is normal and fades within a minute.
+# kidney | Kidney | kidney
+is: Filters about 180 litres of plasma a day and returns almost all of it.
+about: Lies behind the peritoneum from T12 to L3. The right is slightly lower, below the liver.
+clinic: A stone sticks at three narrow points: where the ureter begins, where it crosses the iliac vessels, and where it enters the bladder.
+scan: From front to back at the hilum: vein, artery, renal pelvis.
+# suprarenal-gland | Suprarenal gland | suprarenal-gland
+is: Two glands in one. The cortex makes steroids and the medulla makes adrenaline.
+clinic: A small chance finding on CT is common. Low density before contrast usually means a harmless fatty adenoma.
+scan: Look for a thin Y or V shape just above the kidney.
+# urinary-bladder | Urinary bladder | urinary-bladder
+is: A stretchable store behind the pubic bones. It rises out of the pelvis as it fills.
+clinic: When full it can burst into the peritoneum after a blow to the lower abdomen.
+# prostate | Prostate | prostate
+is: Surrounds the first part of the urethra below the bladder.
+about: The inner transition zone enlarges with age; most cancers begin in the peripheral zone at the back.
+scan: On T2 MRI the peripheral zone is bright. A dark focus there is suspicious.
+# thyroid-gland | Thyroid gland | thyroid-gland
+is: Two lobes joined across the front of the trachea at the second to fourth rings.
+clinic: The recurrent laryngeal nerves run behind it. It moves up when you swallow, and so does any lump in it.
+scan: Its natural iodine makes it bright on CT even without contrast.
+# trachea | Trachea | trachea
+is: Held open by C-shaped rings of cartilage whose gap faces the oesophagus.
+about: Divides at the carina, about the level of T4 to T5.
+clinic: The right main bronchus is wider and steeper, so inhaled objects usually go right.
+# right-lung | Right lung, upper lobe | superior-lobe-of-right-lung
+is: The right lung has three lobes and the left has two, to make room for the heart.
+clinic: Inhaled material reaches the back of this lobe when a person is lying down.
+scan: A pneumonia next to the right heart border hides it. If the border is still sharp, the problem is behind.
+# oesophagus | Oesophagus | oesophagus
+is: A 25 cm muscular tube behind the trachea and the left atrium.
+clinic: Food sticks at its natural narrow points: its start, the aortic arch, the left bronchus and the diaphragm.
+# appendix | Vermiform appendix | vermiform-appendix
+is: A blind tube from the caecum where the three taeniae meet.
+clinic: Pain starts around the navel, because the gut's nerves enter at T10, then moves to the right iliac fossa when the peritoneum is touched.
+scan: Wider than 6 mm with a thick bright wall on CT supports appendicitis.
+# precentral-gyrus | Precentral gyrus | precentral-gyrus
+is: The primary motor cortex, just in front of the central sulcus.
+about: The body is mapped upside down: leg on the inner surface, hand over the top, face lowest.
+clinic: Damage weakens the opposite side.
+scan: On axial slices look for the hand area, a knob shaped like an upside-down omega.
+# postcentral-gyrus | Postcentral gyrus | postcentral-gyrus
+is: The primary sensory cortex, where touch from the opposite side of the body arrives.
+clinic: Damage affects fine discrimination more than plain touch.
+# superior-temporal-gyrus | Superior temporal gyrus | superior-temporal-gyrus-lateral-part
+is: Processes sound. Its back part on the dominant side is where speech is understood.
+clinic: Damage there gives fluent speech that makes no sense.
+# visual-cortex | Calcarine sulcus and visual cortex | calcarine-sulcus
+is: The primary visual cortex lines this groove on the inner face of the occipital lobe.
+clinic: Loss on one side takes the opposite half of vision in both eyes. Central vision is often spared.
+# thalamus | Thalamus | thalamus
+is: The relay station. Nearly everything on its way to the cortex stops here first.
+about: Its nuclei are specialised: ventral posterior for touch, lateral geniculate for sight, medial geniculate for hearing.
+clinic: A small stroke here can numb the whole opposite side.
+# hippocampus | Hippocampus | hippocampus
+is: Turns today's events into lasting memories. It lies along the floor of the temporal horn.
+clinic: It shrinks early in Alzheimer disease, and its scarring is a common cause of temporal lobe epilepsy.
+scan: Coronal slices at right angles to its long axis show it best.
+# caudate-nucleus | Caudate nucleus | caudate-nucleus
+is: A C-shaped nucleus that follows the lateral ventricle.
+clinic: It wastes in Huntington disease, and the front horn of the ventricle loses its inward bulge.
+# putamen | Putamen | putamen
+is: The outer part of the lentiform nucleus, and the busiest entrance to the basal ganglia.
+clinic: The most common place for a bleed caused by high blood pressure.
+# corpus-callosum | Corpus callosum | corpus-callosum
+is: The great bridge between the hemispheres, with around 200 million fibres.
+about: Rostrum, genu, body and splenium, from front to back.
+scan: Best seen on the midline sagittal slice.
+# pons | Pons | pons
+is: The bulge of the brainstem between midbrain and medulla. It wires the cortex to the cerebellum.
+clinic: A stroke in its base can leave a person awake but able to move only the eyes.
+# amygdala | Amygdala | amygdaloid-body
+is: An almond of nuclei in front of the hippocampus that tags events with fear and value.
+clinic: Seizures that begin here often start with sudden fear.
+# anterior-cruciate-ligament | Anterior cruciate ligament | anterior-cruciate-ligament
+is: Stops the tibia sliding forwards and steadies the knee in turning.
+from: Lateral femoral condyle, inner side
+to: Front of the tibial plateau
+clinic: Usually torn by a sudden twist on a planted foot, with a pop and quick swelling.
+scan: On sagittal MRI it should be a straight dark band as steep as the roof of the notch.
+# posterior-cruciate-ligament | Posterior cruciate ligament | posterior-cruciate-ligament
+is: The stronger cruciate. It stops the tibia sliding backwards.
+clinic: The dashboard injury: a blow to the front of the bent knee.
+# medial-meniscus | Medial meniscus | medial-meniscus
+is: A C-shaped wedge of cartilage fixed to the tibial collateral ligament.
+clinic: Because it cannot move away, it tears more often than the lateral one.
+scan: A bright line that reaches the surface on MRI is a tear.
+# disc-l4-l5 | Intervertebral disc L4-L5 | intervertebral-disc-l4-l5
+is: One of the two discs that carry the most load and herniate most often.
+about: A tough ring around a water-rich nucleus.
+clinic: A herniation backwards and to the side usually presses on the L5 root: weak big toe extension and pain to the top of the foot.
+scan: On T2 a healthy disc is bright. It darkens as it dries out.

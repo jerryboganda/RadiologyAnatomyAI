@@ -1,0 +1,17 @@
+import '@fontsource-variable/hanken-grotesk'
+import '@fontsource-variable/geologica'
+import '@fontsource-variable/newsreader/standard-italic.css'
+import './styles/tokens.css'
+import './styles/base.css'
+import './styles/shell.css'
+import './styles/screens.css'
+import './styles/scans.css'
+import './styles/learn.css'
+import './styles/study.css'
+import './styles/practice.css'
+import './styles/work.css'
+import { render } from 'solid-js/web'
+import { App } from './App'
+import './lib/publish'
+
+render(() => <App />, document.getElementById('root')!)

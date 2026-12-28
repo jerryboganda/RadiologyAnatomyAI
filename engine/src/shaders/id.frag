@@ -1,0 +1,3 @@
+in vec3 vN,vW; in vec4 vS; in vec3 vC; in vec2 vI; out vec4 o; uniform float uClipOn; uniform vec4 uClip; float h3(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float vn(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
+void main(){ if(uClipOn>.5 && dot(vec4(vW,1.),uClip)<0.) discard; if(vS.r<.5) discard; uint i=uint(vI.x+.5)+1u; o=vec4(float(i&255u)/255.,float(i>>8)/255.,gl_FragCoord.z,1.); }
