@@ -3,7 +3,7 @@ use crate::{App, admin, auth::Me, classes, content, fail::{Fail, Res}, shape};
 use axum::{Json, extract::{Query, State}, http::StatusCode, response::{IntoResponse, Response}};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
-use sqlx::{PgPool, Row};
+use sqlx::Row;
 use uuid::Uuid;
 
 pub async fn load(app: &App, id: Uuid, have: Option<i64>) -> Res<Value> {
@@ -40,7 +40,7 @@ pub async fn session(State(app): State<App>, me: Result<Me, Fail>) -> Res<Json<V
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
     match me {
         Ok(m) => Ok(Json(json!({ "user": load(&app, m.id, None).await?, "now": now }))),
-        Err(f) if f.status == StatusCode::UNAUTHORIZED => Ok(Json(json!({ "user": null, "now": now, "content": content::content(&app.cfg, &mut *app.db.acquire().await?, None).await?.as_deref() }))),
+        Err(f) if f.status == StatusCode::UNAUTHORIZED => Ok(Json(json!({ "user": null, "now": now, "closed": app.cfg.code.is_some(), "content": content::content(&app.cfg, &mut *app.db.acquire().await?, None).await?.as_deref() }))),
         Err(f) => Err(f),
     }
 }

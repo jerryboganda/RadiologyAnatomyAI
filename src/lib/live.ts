@@ -21,6 +21,8 @@ import type { Audit, ReviewItem, Role, User } from './shapes'
 
 /** Somebody looking around without an account. Their work stays in this browser until they make one. */
 export const [guest, setGuest] = createSignal(false)
+/** Only invited people may come in, so there is no looking around either. */
+export const [closed, setClosed] = createSignal(false)
 const GUEST = 'strata.guest', LATER = 'strata.unsent', VISITS = 'strata.cases'
 let who = '', rev = 0, seen = 0, fresh = 0
 const keep = (k: string, v: unknown) => { try { if (v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)) } catch { /* private mode: memory only */ } }
@@ -107,8 +109,8 @@ async function enter(s: Saved, first = false) {
 /** Called once before the first screen. False when the server could not be reached. */
 export async function boot(): Promise<boolean> {
   try {
-    const sent = Date.now(), { user: s, content, now } = (await call<{ user: Saved | null; content?: Content; now: number }>('/session'))!; setClock(now, sent); show(content)
-    if (s) { const l = kept<{ who: string; key: string; changes: Change[] }>(LATER); if (l?.who === s.id) { stack(later, l.changes); laterKey = l.key } fill(s); drain(); claim(visits()) } else { const g = kept<DB>(GUEST); if (g?.v === db.v) { setGuest(true); setDb(reconcile({ ...g, hidden: [...db.hidden], study: { ...g.study, days: freshDays(g) } })) } }
+    const sent = Date.now(), { user: s, content, now, closed: shut } = (await call<{ user: Saved | null; content?: Content; now: number; closed?: boolean }>('/session'))!; setClock(now, sent); setClosed(!!shut); show(content)
+    if (s) { const l = kept<{ who: string; key: string; changes: Change[] }>(LATER); if (l?.who === s.id) { stack(later, l.changes); laterKey = l.key } fill(s); drain(); claim(visits()) } else if (!shut) { const g = kept<DB>(GUEST); if (g?.v === db.v) { setGuest(true); setDb(reconcile({ ...g, hidden: [...db.hidden], study: { ...g.study, days: freshDays(g) } })) } }
     return true
   } catch { return false }
 }

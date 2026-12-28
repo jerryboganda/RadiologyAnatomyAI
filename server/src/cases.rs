@@ -156,6 +156,7 @@ fn maybe(me: Res<Me>) -> Res<Option<Me>> { match me { Ok(m) => Ok(Some(m)), Err(
 /// Opens a case, or goes on where this person left it.
 pub async fn start(State(app): State<App>, from: From, me: Res<Me>, Path(id): Path<String>, Json(b): Json<Start>) -> Res<Json<Value>> {
     let me = maybe(me)?; if !casedoc::key(&id) { return Err(gone()) }
+    if me.is_none() && app.cfg.code.is_some() { return Err(Fail::denied("Strata is open to invited people only for now.")) }
     limit(&app.db, me.as_ref().map_or_else(|| format!("case:{}", from.0), |m| format!("case:{}", m.id)), 120, 10).await?;
     let mut tx = app.db.begin().await?; let who: Option<(String, String)> = if let Some(m) = &me { Some(sqlx::query_as("select role, plan from users where id = $1").bind(m.id).fetch_one(&mut *tx).await?) } else { None };
     if b.preview {

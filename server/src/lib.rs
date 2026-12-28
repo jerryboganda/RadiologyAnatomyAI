@@ -43,7 +43,8 @@ async fn guard(State((csp, secure)): State<(HeaderValue, bool)>, r: Request, nex
     let hashed = r.uri().path().starts_with("/assets/");
     let mut a = next.run(r).await; let ok = a.status().is_success(); let h = a.headers_mut();
     let html = h.get(header::CONTENT_TYPE).is_some_and(|t| t.as_bytes().starts_with(b"text/html"));
-    if ok && !h.contains_key(header::CACHE_CONTROL) { h.insert(header::CACHE_CONTROL, HeaderValue::from_static(if html { "no-cache" } else if hashed { "public, max-age=31536000, immutable" } else { "public, max-age=3600" })); }
+    // no-transform keeps a proxy on the way from adding scripts of its own to the page
+    if ok && !h.contains_key(header::CACHE_CONTROL) { h.insert(header::CACHE_CONTROL, HeaderValue::from_static(if html { "no-cache, no-transform" } else if hashed { "public, max-age=31536000, immutable" } else { "public, max-age=3600" })); }
     h.insert(header::CONTENT_SECURITY_POLICY, csp);
     h.insert(header::X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff"));
     h.insert(header::REFERRER_POLICY, HeaderValue::from_static("same-origin"));

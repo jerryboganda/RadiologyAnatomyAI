@@ -160,7 +160,7 @@ async fn the_web_app_and_its_limits_are_served_together(db: PgPool) {
     let a = app(&db);
     for p in ["/", "/scans/thorax"] {
         let r = a.clone().oneshot(Request::get(p).body(Body::empty()).unwrap()).await.unwrap(); assert_eq!(r.status(), 200); let h = r.headers();
-        assert!(h["content-security-policy"].to_str().unwrap().contains("'sha256-")); assert_eq!(h["cache-control"], "no-cache"); assert_eq!(h["x-content-type-options"], "nosniff");
+        assert!(h["content-security-policy"].to_str().unwrap().contains("'sha256-")); assert_eq!(h["cache-control"], "no-cache, no-transform"); assert_eq!(h["x-content-type-options"], "nosniff");
     }
     assert_eq!(call(&a, "GET", "/api/nothing", None, None).await.status, 404); assert_eq!(call(&a, "GET", "/api/health", None, None).await.status, 200);
 }
@@ -388,5 +388,7 @@ async fn sources_and_lessons_go_through_the_same_door(db: PgPool) {
 async fn while_it_is_closed_an_account_needs_the_invitation_code(db: PgPool) {
     let a = router(App { db: db.clone(), cfg: Arc::new(Config { code: Some("Pilot-27".into()), ..cfg() }) }); let up = |code: Value| { let a = a.clone(); async move { let mut b = json!({ "name": "Sara Lind", "mail": "sara@example.edu", "pass": PASS }); if !code.is_null() { b["code"] = code } post(&a, "/api/auth/sign-up", None, b).await } };
     for c in [Value::Null, json!(""), json!("pilot-2"), json!("pilot-277")] { let g = up(c).await; assert_eq!((g.status, g.body["field"].as_str()), (StatusCode::UNPROCESSABLE_ENTITY, Some("code"))); }
+    // nor does anybody look around without one
+    assert_eq!(call(&a, "GET", "/api/session", None, None).await.body["closed"], true); assert_eq!(post(&a, "/api/cases/glioma/start", None, json!({})).await.status, 403); assert_eq!(call(&app(&db), "GET", "/api/session", None, None).await.body["closed"], false);
     assert_eq!(sqlx::query_scalar::<_, i64>("select count(*) from users").fetch_one(&db).await.unwrap(), 0); assert_eq!(up(json!(" pilot-27 ")).await.status, 201); assert_eq!(enter(&a, "sara@example.edu", PASS).await.status, 200);
 }

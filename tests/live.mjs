@@ -2,6 +2,7 @@
 //   npm run build && node server/dev.mjs try     (leave it running)
 //   node tests/live.mjs [parts]             (start the test server again before the next full run)
 //   STRATA_URL and STRATA_ROLE point it at a server elsewhere, such as staging through a tunnel
+//   STRATA_CODE is the invitation code of a closed server. The accounts made there are deleted again.
 //   SOFT_GL=1 draws without a graphics card; WAIT=45000 is for slow machines
 import { chromium } from 'playwright-core'
 import { spawnSync } from 'node:child_process'
@@ -12,7 +13,7 @@ import { crc32, deflateSync } from 'node:zlib'
 const URL0 = process.env.STRATA_URL ?? 'http://127.0.0.1:5191', PASS = 'a quiet anatomy room', run = Date.now().toString(36), only = process.argv.slice(2)
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: process.env.SOFT_GL ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] })
 const [w, h] = (process.env.SIZE ?? '1280x820').split('x').map(Number), SIZE = { width: w, height: h }
-let bad = 0
+let bad = 0; const CODE = process.env.STRATA_CODE ?? '', made = []
 const say = (part, ok, what) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${part}: ${what}`) }
 /** A person at a browser of their own. Page errors count as failures. */
 async function person(part, o = {}) {
@@ -20,7 +21,7 @@ async function person(part, o = {}) {
   p.on('pageerror', (e) => say(part, false, `page error ${e.message}`)); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|ERR_INTERNET|net::/.test(m.text())) say(part, false, `console ${m.text().slice(0, 200)}`) })
   return { c, p, btn: (n, i = {}) => p.getByRole('button', { name: n, ...i }).first(), at: (r) => p.waitForURL(r), go: (u) => p.goto(URL0 + u), state: () => p.evaluate(() => fetch('/api/state').then((r) => (r.ok ? r.json() : r.status))) }
 }
-async function signUp(x, name, mail) { await x.go('/signin?new=1'); await x.p.fill('#si-name', name); await x.p.fill('#si-mail', mail); await x.p.fill('#si-pass', PASS); await x.btn('Create account').click(); await x.at(/\/start/) }
+async function signUp(x, name, mail) { made.push(x); await x.go(`/signin?new=1${CODE ? `&code=${encodeURIComponent(CODE)}` : ''}`); await x.p.fill('#si-name', name); await x.p.fill('#si-mail', mail); await x.p.fill('#si-pass', PASS); await x.btn('Create account').click(); await x.at(/\/start/) }
 async function setUp(x) { await x.btn('Resident or fellow').or(x.p.getByRole('radio', { name: 'Resident or fellow' })).first().click(); await x.btn('Continue').click(); await x.btn('Continue').click(); await x.btn('Make my plan').click(); await x.at((u) => u.pathname === '/'); await x.p.getByRole('heading', { name: 'Today', level: 1 }).waitFor() }
 async function signIn(x, mail, pass = PASS) { await x.go('/signin'); await x.p.fill('#si-mail', mail); await x.p.fill('#si-pass', pass); await x.btn('Sign in').click() }
 /** STRATA_ROLE is the command that gives a role on a server elsewhere, such as `ssh vps docker exec strata-staging-web strata-server role`. */
@@ -248,6 +249,11 @@ const PARTS = {
     await L.p.fill('#case-w', 'A round opacity in the left upper zone.'); await L.btn('Next').click(); await L.p.getByRole('radio', { name: 'Lung nodule' }).check(); await L.btn('Commit to it').click(); await L.p.locator('.case-sc').waitFor(); await shot(L, 'marked'); say(t, (await L.p.locator('.case-sc > b').innerText()) === '100%' && (await L.p.getByText('Nobody has checked this case yet').count()) === 1 && !(await L.state()).own.cases?.[id], 'it is marked, and does not count while nobody has checked it')
     say(t, (await L.p.evaluate(() => fetch('/api/author/cases').then((r) => r.status))) === 403, 'learners cannot open the drafts')
   },
+  // only for a server that is closed: nobody comes in without the code
+  async door(t) {
+    const x = await person(t); await x.go('/'); await x.at(/welcome/); await x.p.getByText('Strata is open to invited people only for now.').waitFor(); say(t, (await x.btn('Look around first').count()) === 0, 'a visitor cannot look around'); await x.go('/cases/cxr-001'); await x.at(/signin/); await x.p.locator('#si-mail').waitFor(); say(t, (await x.p.evaluate(() => fetch('/api/cases/cxr-001/start', { method: 'POST', headers: { 'x-strata': '1', 'content-type': 'application/json' }, body: '{}' }).then((r) => r.status))) === 403, 'and the server says so too')
+    await x.go('/welcome'); await x.p.getByRole('link', { name: 'I have an invitation' }).click(); await x.p.fill('#si-name', 'Nobody Invited'); await x.p.fill('#si-mail', `door.${run}@example.edu`); await x.p.fill('#si-pass', PASS); await x.p.fill('#si-code', 'not-the-code'); await x.btn('Create account').click(); await x.p.locator('#si-code[aria-invalid=true]').waitFor(); say(t, (await x.state()) === 401, 'a wrong code makes no account')
+  },
   async guest(t) {
     const x = await person(t); await x.go('/welcome'); await x.btn('Look around first').click(); await x.at(/atlas/); await x.go('/library/talus'); await x.btn('Add to cards').click(); await x.p.waitForTimeout(400); await x.p.reload(); await x.go('/practice/cards?all=1'); await x.p.getByText('Talus').first().waitFor(); say(t, (await x.state()) === 401, 'a visitor keeps a card in this browser only')
     await x.go('/'); await x.p.getByRole('heading', { name: 'Today', level: 1 }).waitFor(); say(t, (await x.p.locator('.task').count()) > 0 || (await x.p.getByText('A day off').count()) > 0, 'a visitor has a plan')
@@ -256,5 +262,6 @@ const PARTS = {
   },
 }
 const t0 = Date.now()
-await Promise.all(Object.entries(PARTS).filter(([k]) => !only.length || only.includes(k)).map(async ([k, f]) => { try { await f(k) } catch (e) { say(k, false, e.message.split('\n').slice(0, 6).join(' | ')) } }))
+await Promise.all(Object.entries(PARTS).filter(([k]) => (only.length ? only.includes(k) : k !== 'door')).map(async ([k, f]) => { try { await f(k) } catch (e) { say(k, false, e.message.split('\n').slice(0, 6).join(' | ')) } }))
+if (CODE) for (const x of made) { const s = await x.p.evaluate(async () => { const id = (await (await fetch('/api/state')).json()).id; return (await fetch('/api/auth/delete', { method: 'POST', headers: { 'x-strata': '1', 'x-strata-user': id, 'content-type': 'application/json' }, body: '{"confirm":"delete"}' })).status }).catch((e) => e.message); say('end', s === 204, `the test account is deleted (${s})`) }
 await b.close(); console.log(`${bad ? `${bad} FAILED` : 'all passed'} in ${((Date.now() - t0) / 1000).toFixed(0)} s`); process.exit(bad ? 1 : 0)
