@@ -23,7 +23,7 @@ use std::{path::{Path, PathBuf}, sync::Arc, time::Duration};
 use tower_http::{compression::{CompressionLayer, DefaultPredicate, Predicate, predicate::NotForContentType}, services::{ServeDir, ServeFile}};
 
 /// `pack` holds the cases that ship with the app, `files` what reviewers upload. `bell` wakes the job that prepares pictures.
-pub struct Config { pub dist: PathBuf, pub origin: String, pub secure: bool, pub behind_proxy: bool, pub mail_dir: Option<PathBuf>, pub pack: PathBuf, pub files: PathBuf, pub bell: Notify }
+pub struct Config { pub dist: PathBuf, pub origin: String, pub secure: bool, pub behind_proxy: bool, pub mail_dir: Option<PathBuf>, /** Asked for at sign-up while Strata is open to invited people only. */ pub code: Option<String>, pub pack: PathBuf, pub files: PathBuf, pub bell: Notify }
 #[derive(Clone)] pub struct App { pub db: PgPool, pub cfg: Arc<Config> }
 
 /// Browsers will not add this header for another site without asking first, and this server never says yes.

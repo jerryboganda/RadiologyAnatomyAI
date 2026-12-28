@@ -76,11 +76,12 @@ fn password(p: &str) -> Res<()> {
 }
 pub fn address(m: &str) -> Res<String> { let m = m.trim(); if shape::email(m) { Ok(m.to_owned()) } else { Err(Fail::invalid("This address is missing something, such as the part after @.").on("mail")) } }
 
-#[derive(Deserialize)] pub struct New { name: String, mail: String, pass: String }
+#[derive(Deserialize)] pub struct New { name: String, mail: String, pass: String, #[serde(default)] code: String }
 pub async fn sign_up(State(app): State<App>, From(ip): From, Json(b): Json<New>) -> Res<Response> {
     if !shape::name(&b.name) { return Err(Fail::invalid("Enter your name.").on("name")) }
     let mail = address(&b.mail)?; password(&b.pass)?;
     limit(&app.db, format!("up:{ip}"), 20, 60).await?;
+    if app.cfg.code.as_ref().is_some_and(|c| !c.trim().eq_ignore_ascii_case(b.code.trim())) { return Err(Fail::invalid(if b.code.trim().is_empty() { "Strata is open to invited people for now. Enter your invitation code." } else { "This invitation code is not right." }).on("code")) }
     let (id, h) = (Uuid::now_v7(), hash(b.pass).await?);
     let made = sqlx::query("insert into users (id, email, name, pass_hash, study, prefs) values ($1, $2, $3, $4, jsonb_set($5, '{exam}', to_jsonb(to_char(now() + interval '60 days', 'YYYY-MM-DD'))), $6) on conflict do nothing").bind(id).bind(&mail).bind(b.name.trim()).bind(h).bind(state::new_study()).bind(state::new_prefs()).execute(&app.db).await?;
     if made.rows_affected() == 0 { return Err(Fail::conflict("There is already an account with this address. Sign in instead.").on("mail")) }

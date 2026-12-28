@@ -1,0 +1,30 @@
+{
+ "name": "Ultrasound of the breast",
+ "meta": {
+  "w": 503,
+  "h": 470,
+  "n": 1,
+  "ch": 1,
+  "ext": "webp",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "Ultrasound",
+  "mm": [
+   0.0924,
+   0.0924
+  ]
+ },
+ "source": {
+  "title": "BrEaST-Lesions_USG, case078.png",
+  "author": "Pawłowska A, Ćwierz-Pieńkowska A, Domalik A, and colleagues, Scientific Data 2024",
+  "url": "https://doi.org/10.7937/9WKK-Q141",
+  "licence": "CC BY 4.0",
+  "note": "Biopsy in the set: phyllodes tumor.",
+  "checked": "2026-12-29"
+ }
+}

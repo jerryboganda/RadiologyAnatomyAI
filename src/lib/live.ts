@@ -200,7 +200,7 @@ export const live = {
     async again(u: { id: string; name: string }) { return (await turn(() => call<{ link: string }>('/admin/invite-again', { id: u.id })))!.link },
   },
   account: {
-    async signUp(p: { name: string; mail: string; pass: string }) { await enter((await call<Saved>('/auth/sign-up', p))!, true) },
+    async signUp(p: { name: string; mail: string; pass: string; code?: string }) { await enter((await call<Saved>('/auth/sign-up', p))!, true) },
     async signIn(p: { mail: string; pass: string }) { await enter((await call<Saved>('/auth/sign-in', p))!) },
     async signOut() { if (guest()) { forget(); return } if (later.size) { drain(); await line } await call('/auth/sign-out', {}); forget() },
     async forgot(mail: string) { await call('/auth/forgot', { mail }) },

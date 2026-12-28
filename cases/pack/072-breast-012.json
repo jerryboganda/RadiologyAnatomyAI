@@ -1,0 +1,156 @@
+{
+ "id": "breast-012",
+ "title": "A soft lump found by the patient",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Older adult",
+ "history": "A woman aged 64 thinks she feels a soft lump. The doctor is not sure. The probe lies over the place she shows.",
+ "ask": "Decide whether there is a lump. If all is normal, say so.",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-012",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "signs": [
+  {
+   "t": "Dark fat lobes between bright lines",
+   "ok": true
+  },
+  {
+   "t": "The chest wall lies at the bottom of the picture",
+   "ok": true
+  },
+  {
+   "t": "A round black cyst",
+   "ok": false
+  },
+  {
+   "t": "An irregular dark mass",
+   "ok": false
+  },
+  {
+   "t": "A shadow that starts in the breast",
+   "ok": false
+  },
+  {
+   "t": "A collection of fluid",
+   "ok": false
+  }
+ ],
+ "describe": "Normal fat lobules are separated by thin bright bands. Deeper breast tissue and chest wall muscle are visible. There is no mass, no cyst and no focal fluid collection. No suspicious shadow arises in the breast. This view appears normal.",
+ "words": [
+  {
+   "t": "Fat lobes",
+   "any": [
+    "fat",
+    "fatty"
+   ]
+  },
+  {
+   "t": "No mass",
+   "any": [
+    "no mass",
+    "no lump",
+    "no lesion",
+    "no solid mass",
+    "no focal lesion",
+    "no focal mass",
+    "no nodule",
+    "no discrete mass",
+    "no suspicious mass",
+    "no separate mass",
+    "without a mass",
+    "no visible mass"
+   ]
+  },
+  {
+   "t": "No cyst or collection",
+   "any": [
+    "no cyst",
+    "no collection",
+    "no fluid",
+    "no mass, no cyst"
+   ]
+  },
+  {
+   "t": "Normal",
+   "any": [
+    "normal",
+    "no abnormality"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal breast tissue",
+   "ok": true,
+   "why": "The oval area on the right of the image resembles the surrounding fat lobules. No separate mass is visible. Correlate with the palpable site.",
+   "for": [
+    "Same grey as the other fat",
+    "Bright lines around it"
+   ]
+  },
+  {
+   "t": "Fibroadenoma",
+   "why": "A fibroadenoma usually forms a discrete mass on orthogonal views. No distinct mass is evident here.",
+   "for": [
+    "Oval and grey"
+   ],
+   "against": [
+    "No discrete mass on this image"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Lipoma",
+   "why": "A lipoma can resemble surrounding fat but typically forms a discrete mass. None is apparent here.",
+   "against": [
+    "No separate lump"
+   ]
+  },
+  {
+   "t": "Invasive breast cancer",
+   "why": "There is no irregular mass, no shadow from the breast tissue and no pulled line.",
+   "against": [
+    "Layers are intact"
+   ]
+  }
+ ],
+ "next": [],
+ "reveal": [
+  {
+   "t": "Seen from the skin down: skin, fat with ligaments, breast tissue, muscle, chest wall."
+  },
+  {
+   "t": "The dark lobe on the right of the picture is fat. Its grey is the same as in the lobes next to it."
+  }
+ ],
+ "teach": [
+  "Learn the normal layers first. Every lump is seen against them.",
+  "Scan in two perpendicular planes to see whether a suspected mass is distinct from the surrounding fat.",
+  "At 64, a new palpable concern warrants diagnostic mammography or tomosynthesis alongside targeted ultrasound. A clinically suspicious lump still needs tissue assessment even if imaging is normal."
+ ],
+ "sources": [
+  {
+   "text": "Breast Ultrasound. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557837/"
+  },
+  {
+   "text": "New Palpable Breast Mass. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560757/"
+  },
+  {
+   "text": "ACR Appropriateness Criteria. Palpable Breast Masses",
+   "url": "https://www.radiologyinfo.org/en/info/acs-palpable-breast-masses?PdfExport=1#page=1"
+  }
+ ]
+}

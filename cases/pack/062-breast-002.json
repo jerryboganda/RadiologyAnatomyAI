@@ -1,0 +1,236 @@
+{
+ "id": "breast-002",
+ "title": "A lump in a woman aged 26",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A woman aged 26 found a firm lump that slips away under her fingers. It does not hurt. Nobody in her family has had breast cancer.",
+ "ask": "Mark the finding, then describe its shape, edge, inside and the tissue behind it.",
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-002",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fibroadenoma",
+   "study": 0,
+   "near": 14,
+   "p": [
+    [
+     297,
+     244
+    ],
+    [
+     244,
+     238
+    ],
+    [
+     214,
+     219
+    ],
+    [
+     194,
+     183
+    ],
+    [
+     194,
+     156
+    ],
+    [
+     202,
+     140
+    ],
+    [
+     217,
+     128
+    ],
+    [
+     251,
+     120
+    ],
+    [
+     277,
+     122
+    ],
+    [
+     312,
+     146
+    ],
+    [
+     353,
+     154
+    ],
+    [
+     368,
+     166
+    ],
+    [
+     372,
+     184
+    ],
+    [
+     366,
+     196
+    ],
+    [
+     314,
+     238
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Oval, wider than tall",
+   "ok": true
+  },
+  {
+   "t": "Darker than the tissue around it, with grey echoes inside",
+   "ok": true
+  },
+  {
+   "t": "Lies parallel to the skin",
+   "ok": true
+  },
+  {
+   "t": "A shadow behind it",
+   "ok": false
+  },
+  {
+   "t": "Long spikes at the edge",
+   "ok": false
+  },
+  {
+   "t": "A thick bright halo around it",
+   "ok": false
+  }
+ ],
+ "describe": "There is a roughly oval, gently lobulated hypoechoic mass about 12 by 9 mm, parallel to the skin. The edge is smooth in places but indistinct on the right of the image. Internal echoes vary, with a darker lower rim. There is no clear posterior shadow. A fibroadenoma is possible, but the indistinct margin warrants biopsy.",
+ "words": [
+  {
+   "t": "Oval",
+   "any": [
+    "oval",
+    "ovoid",
+    "egg shaped",
+    "elliptical"
+   ]
+  },
+  {
+   "t": "Parallel to the skin",
+   "any": [
+    "parallel",
+    "wider than tall",
+    "wider than it is tall",
+    "horizontal"
+   ]
+  },
+  {
+   "t": "Darker than the tissue around it",
+   "any": [
+    "hypoechoic",
+    "darker than",
+    "low echo"
+   ]
+  },
+  {
+   "t": "Partly indistinct margin",
+   "any": [
+    "indistinct",
+    "blurred",
+    "ill defined",
+    "partly defined",
+    "partially defined",
+    "not circumscribed",
+    "unclear",
+    "poorly defined"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Fibroadenoma",
+   "ok": true,
+   "why": "Age, mobility and parallel orientation favour a fibroadenoma. The indistinct margin needs assessment. Biopsy confirmed a fibroadenoma.",
+   "for": [
+    "Oval and parallel",
+    "Age 26",
+    "Moves under the fingers"
+   ]
+  },
+  {
+   "t": "Phyllodes tumour",
+   "why": "Phyllodes tumours can resemble fibroadenomas. They are less common and often larger or rapidly growing.",
+   "for": [
+    "Broadly oval shape"
+   ],
+   "against": [
+    "Small size"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Invasive breast cancer",
+   "why": "Cancer more often has an irregular shape, spikes or a shadow, and stands taller than wide. It is rare at 26, but not impossible.",
+   "against": [
+    "Oval",
+    "Parallel to the skin"
+   ]
+  },
+  {
+   "t": "Simple cyst",
+   "why": "The lump has grey echoes inside, and the tissue behind is not clearly brighter.",
+   "against": [
+    "Grey inside"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Ultrasound-guided core biopsy because part of the margin is indistinct",
+   "ok": true,
+   "why": "Confirm the margin in further views. A persistently indistinct margin warrants tissue sampling."
+  },
+  {
+   "t": "Remove the breast",
+   "why": "There is no indication for mastectomy here. Establish the diagnosis first."
+  },
+  {
+   "t": "Tell her it is a cyst and close the case",
+   "why": "It is solid. A solid lump needs a clear plan: follow-up or tissue."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "An oval lump that follows the layers of the breast. Benign lumps often grow along the layers.",
+   "find": 0
+  },
+  {
+   "t": "There is no shadow behind it, and no line of tissue is pulled towards it."
+  }
+ ],
+ "teach": [
+  "Describe every breast lump in the same order: shape, direction, edge, echoes inside, tissue behind.",
+  "Oval shape, parallel orientation and smooth margins favour benignity when there are no suspicious features.",
+  "A suspicious margin can warrant biopsy even in an otherwise oval mass."
+ ],
+ "sources": [
+  {
+   "text": "Breast Fibroadenoma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK535345/"
+  },
+  {
+   "text": "Breast Ultrasound. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557837/"
+  }
+ ]
+}

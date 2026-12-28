@@ -23,13 +23,16 @@ async function open() {
   return { p, go: (u) => p.goto(`http://strata.localhost${u}`), async close() { await b.close(); const gone = new Promise((r) => a.once('exit', r)); a.kill(); await gone; await nap(1500) } }
 }
 if (existsSync(key)) { console.error(`Somebody is signed in to Strata on this computer (${key}). This test signs in and out, so it stops here.`); process.exit(1) }
+let x
 try {
-  let x = await open(); await x.go('/signin?new=1'); await x.p.fill('#si-name', 'Desk Test'); await x.p.fill('#si-mail', `desk.${run}@example.edu`); await x.p.fill('#si-pass', 'a quiet anatomy room'); await x.p.getByRole('button', { name: 'Create account' }).first().click(); await x.p.waitForURL(/\/start/)
+  x = await open(); await x.go('/signin?new=1'); await x.p.fill('#si-name', 'Desk Test'); await x.p.fill('#si-mail', `desk.${run}@example.edu`); await x.p.fill('#si-pass', 'a quiet anatomy room'); await x.p.getByRole('button', { name: 'Create account' }).first().click(); await x.p.waitForURL(/\/start/)
   say(existsSync(key) && !(await x.p.evaluate(() => document.cookie)), 'an account is made through the app, and the page cannot see the key')
+  // a new account answers the three questions first, every other page waits for that
+  { const b = (n) => x.p.getByRole('button', { name: n }).first(); await b('Resident or fellow').or(x.p.getByRole('radio', { name: 'Resident or fellow' })).first().click(); await b('Continue').click(); await b('Continue').click(); await b('Make my plan').click(); await x.p.getByRole('heading', { name: 'Today', level: 1 }).waitFor() }
   for (const u of ['/atlas', '/scans/thorax', '/voxel']) { await x.go(u); await x.p.locator('canvas').first().waitFor(); await nap(2500); say(await x.p.locator('[role=alert]').count() === 0, `${u} opens`) }
   say(await x.p.evaluate(() => globalThis.strataOrigin) === SERVER, 'links to share point at the server')
   const before = x.p.url(); await x.p.evaluate(() => { location.href = 'ftp://example.invalid/' }); await nap(500); say(x.p.url() === before, 'the window cannot be led to another site')
   await x.close(); x = await open(); await x.go('/practice'); await x.p.locator('h1').first().waitFor(); say(!/signin/.test(x.p.url()), 'still signed in after closing and opening the app')
   await x.p.evaluate(() => fetch('/api/auth/sign-out', { method: 'POST', headers: { 'x-strata': '1' } })); say(!existsSync(key), 'signing out removes the key from this computer'); await x.close()
-} catch (e) { say(false, e.message.split('\n').slice(0, 6).join(' | ')) } finally { rmSync(key, { force: true }) }
+} catch (e) { say(false, `${e.message.split('\n').slice(0, 6).join(' | ')} at ${x?.p.url()}: ${(await x?.p.locator('body').innerText({ timeout: 3000 }).catch(() => ''))?.replace(/\s+/g, ' ').slice(0, 300)}`) } finally { rmSync(key, { force: true }) }
 console.log(bad ? `${bad} FAILED` : 'all passed'); process.exit(bad ? 1 : 0)

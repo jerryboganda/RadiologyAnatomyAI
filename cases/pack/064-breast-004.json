@@ -1,0 +1,354 @@
+{
+ "id": "breast-004",
+ "title": "A hard lump with a dimple in the skin",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A woman aged 53 has a hard lump that does not move. When she lifts her arm, the skin over it is pulled in.",
+ "ask": "Mark the finding, then describe its shape, edge, inside and the tissue behind it.",
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-004",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "finds": [
+  {
+   "n": "Invasive cancer",
+   "study": 0,
+   "near": 14,
+   "p": [
+    [
+     311,
+     262
+    ],
+    [
+     290,
+     256
+    ],
+    [
+     284,
+     250
+    ],
+    [
+     284,
+     231
+    ],
+    [
+     270,
+     215
+    ],
+    [
+     270,
+     192
+    ],
+    [
+     274,
+     180
+    ],
+    [
+     284,
+     169
+    ],
+    [
+     284,
+     126
+    ],
+    [
+     307,
+     104
+    ],
+    [
+     317,
+     104
+    ],
+    [
+     321,
+     98
+    ],
+    [
+     336,
+     98
+    ],
+    [
+     351,
+     88
+    ],
+    [
+     374,
+     88
+    ],
+    [
+     380,
+     84
+    ],
+    [
+     386,
+     74
+    ],
+    [
+     386,
+     44
+    ],
+    [
+     399,
+     30
+    ],
+    [
+     424,
+     30
+    ],
+    [
+     428,
+     34
+    ],
+    [
+     448,
+     34
+    ],
+    [
+     460,
+     53
+    ],
+    [
+     468,
+     55
+    ],
+    [
+     472,
+     74
+    ],
+    [
+     476,
+     78
+    ],
+    [
+     495,
+     86
+    ],
+    [
+     501,
+     84
+    ],
+    [
+     506,
+     91
+    ],
+    [
+     506,
+     117
+    ],
+    [
+     516,
+     131
+    ],
+    [
+     518,
+     146
+    ],
+    [
+     512,
+     153
+    ],
+    [
+     512,
+     186
+    ],
+    [
+     491,
+     206
+    ],
+    [
+     466,
+     214
+    ],
+    [
+     447,
+     232
+    ],
+    [
+     392,
+     230
+    ],
+    [
+     387,
+     236
+    ],
+    [
+     372,
+     240
+    ],
+    [
+     357,
+     256
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Irregular shape",
+   "ok": true
+  },
+  {
+   "t": "Angular, indistinct margin",
+   "ok": true
+  },
+  {
+   "t": "Bright tissue along parts of the margin",
+   "ok": true
+  },
+  {
+   "t": "Shadow behind it",
+   "ok": true
+  },
+  {
+   "t": "Smooth edge all around",
+   "ok": false
+  },
+  {
+   "t": "Black fluid inside",
+   "ok": false
+  }
+ ],
+ "describe": "An irregular hypoechoic mass about 19 by 18 mm extends towards the skin across tissue planes. Its margin is angular and partly indistinct, with a partial bright halo and marked posterior shadowing. This is highly suspicious for invasive breast cancer.",
+ "words": [
+  {
+   "t": "Irregular shape",
+   "any": [
+    "irregular"
+   ]
+  },
+  {
+   "t": "Edge with spikes or corners",
+   "any": [
+    "spiculated",
+    "spicul",
+    "angular",
+    "spike",
+    "not circumscribed",
+    "ill defined",
+    "ill-defined",
+    "indistinct"
+   ]
+  },
+  {
+   "t": "Dark inside",
+   "any": [
+    "hypoechoic",
+    "dark"
+   ]
+  },
+  {
+   "t": "Shadow behind",
+   "any": [
+    "shadow"
+   ]
+  },
+  {
+   "t": "Suspicious for cancer",
+   "any": [
+    "cancer",
+    "carcinoma",
+    "malignan",
+    "suspicious"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Invasive breast cancer",
+   "ok": true,
+   "why": "The irregular shape, angular margin, shadowing and skin dimpling are highly suspicious. Biopsy confirmed invasive carcinoma of no special type.",
+   "for": [
+    "Irregular",
+    "Angular margin",
+    "Shadow behind"
+   ]
+  },
+  {
+   "t": "Fibroadenoma",
+   "why": "A typical fibroadenoma is oval, smooth and parallel to the skin. This mass is irregular and angular.",
+   "against": [
+    "Irregular shape",
+    "Edge with corners"
+   ]
+  },
+  {
+   "t": "Fat necrosis",
+   "why": "Fat necrosis can mimic cancer even without remembered trauma. Biopsy is needed here.",
+   "for": [
+    "Can be irregular with a shadow"
+   ],
+   "against": [
+    "Biopsy confirmed invasive cancer"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Simple cyst",
+   "why": "A cyst is black with a thin smooth edge and brighter tissue behind it. Here the tissue behind is darker.",
+   "against": [
+    "Shadow behind",
+    "Irregular"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Mammogram of both breasts, ultrasound of the armpit and core biopsy",
+   "ok": true,
+   "why": "This is triple assessment: examination, images and tissue. The mammogram looks for more disease, and the armpit scan looks for lymph nodes."
+  },
+  {
+   "t": "See her again in six months",
+   "why": "A mass with these features needs tissue now."
+  },
+  {
+   "t": "Remove it without a biopsy",
+   "why": "The biopsy gives the type and the receptors. Some patients need drugs before surgery."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The mass has angular margins and extends towards the skin.",
+   "find": 0
+  },
+  {
+   "t": "The brighter tissue along the margin may reflect a reaction around the tumour. The true extent can be hard to measure."
+  },
+  {
+   "t": "Dense, scar-like tissue in the tumour takes up the sound, so there is a shadow behind it."
+  }
+ ],
+ "teach": [
+  "Angular margins, spiculation and unexplained shadowing raise suspicion. This irregular mass needs biopsy.",
+  "Always scan the armpit when the breast lump looks like cancer.",
+  "Growth across layers is suspicious. A parallel mass can also be malignant."
+ ],
+ "sources": [
+  {
+   "text": "Breast Cancer. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/"
+  },
+  {
+   "text": "Breast Ultrasound. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557837/"
+  },
+  {
+   "text": "Stereotactic and Needle Breast Biopsy. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559147/"
+  },
+  {
+   "text": "NICE NG101. Early and locally advanced breast cancer",
+   "url": "https://www.nice.org.uk/guidance/ng101/resources/early-and-locally-advanced-breast-cancer-diagnosis-and-management-pdf-66141532913605#page=8"
+  }
+ ]
+}

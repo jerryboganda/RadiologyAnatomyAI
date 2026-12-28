@@ -1,0 +1,264 @@
+{
+ "id": "breast-009",
+ "title": "A lump after a blow to the breast",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Expert",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A woman aged 39 with silicone breast implants feels a new firm lump at the edge of one implant after a car accident.",
+ "ask": "Mark the finding, then describe its shape, edge, inside and the tissue behind it.",
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-009",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "finds": [
+  {
+   "n": "Suspected free silicone",
+   "study": 0,
+   "near": 18,
+   "p": [
+    [
+     266,
+     344
+    ],
+    [
+     231,
+     338
+    ],
+    [
+     194,
+     316
+    ],
+    [
+     162,
+     285
+    ],
+    [
+     122,
+     236
+    ],
+    [
+     116,
+     219
+    ],
+    [
+     116,
+     165
+    ],
+    [
+     132,
+     127
+    ],
+    [
+     182,
+     86
+    ],
+    [
+     225,
+     72
+    ],
+    [
+     267,
+     72
+    ],
+    [
+     327,
+     86
+    ],
+    [
+     354,
+     98
+    ],
+    [
+     383,
+     116
+    ],
+    [
+     402,
+     133
+    ],
+    [
+     420,
+     152
+    ],
+    [
+     434,
+     183
+    ],
+    [
+     436,
+     229
+    ],
+    [
+     430,
+     258
+    ],
+    [
+     412,
+     287
+    ],
+    [
+     387,
+     312
+    ],
+    [
+     366,
+     326
+    ],
+    [
+     333,
+     338
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A bright front edge, smooth and curved",
+   "ok": true
+  },
+  {
+   "t": "Bright, cloudy noise behind it",
+   "ok": true
+  },
+  {
+   "t": "The tissue behind it cannot be seen",
+   "ok": true
+  },
+  {
+   "t": "Black fluid inside",
+   "ok": false
+  },
+  {
+   "t": "A black shadow with clean edges",
+   "ok": false
+  },
+  {
+   "t": "Spikes at the edge",
+   "ok": false
+  }
+ ],
+ "describe": "A rounded area has a bright curved front edge with cloudy echoes obscuring deeper tissue. This snowstorm appearance suggests free silicone and possible extracapsular implant rupture. The shell is not fully shown.",
+ "words": [
+  {
+   "t": "Bright front edge",
+   "any": [
+    "bright",
+    "echogenic",
+    "hyperechoic"
+   ]
+  },
+  {
+   "t": "Cloudy noise behind",
+   "any": [
+    "snowstorm",
+    "snow storm",
+    "noise",
+    "dirty",
+    "cloudy"
+   ]
+  },
+  {
+   "t": "Free silicone",
+   "any": [
+    "silicone",
+    "siliconoma"
+   ]
+  },
+  {
+   "t": "Ruptured implant",
+   "any": [
+    "rupture",
+    "ruptured",
+    "torn",
+    "leak"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Free silicone from a ruptured implant",
+   "ok": true,
+   "why": "Free silicone scatters sound and can cause a snowstorm appearance. The source records implant rupture on follow-up.",
+   "for": [
+    "Snowstorm",
+    "Implant",
+    "Injury"
+   ]
+  },
+  {
+   "t": "Simple cyst",
+   "why": "A cyst is black inside with a clear view of the tissue behind it.",
+   "against": [
+    "Bright, not black"
+   ]
+  },
+  {
+   "t": "Large calcification",
+   "why": "Calcium has a bright front too, but the shadow behind it is black and clean.",
+   "for": [
+    "Bright front"
+   ],
+   "against": [
+    "Noise, not a black shadow"
+   ]
+  },
+  {
+   "t": "Bruise in the breast",
+   "why": "Fresh blood may be bright, but it does not hide the tissue behind it with noise.",
+   "for": [
+    "Injury"
+   ],
+   "against": [
+    "Snowstorm"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Arrange implant MRI without contrast using silicone-sensitive sequences and refer to the breast or plastic surgery team",
+   "ok": true,
+   "why": "MRI is the best test for the implant shell and shows how far the silicone has spread."
+  },
+  {
+   "t": "Needle drainage",
+   "why": "Silicone gel is not drained with a needle, and the needle may damage the implant."
+  },
+  {
+   "t": "Tell her that the implants are intact, because their shape is normal",
+   "why": "The implant contour is not fully shown. Even a normal contour would not exclude rupture."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Cloudy echoes obscure the tissue deep to the bright curved interface. In this setting they suggest silicone.",
+   "find": 0
+  },
+  {
+   "t": "Silicone can also travel to the lymph nodes of the armpit and give them the same snowstorm."
+  }
+ ],
+ "teach": [
+  "A snowstorm in breast tissue or an axillary node suggests silicone. Check for previous implants or rupture.",
+  "A collapsed shell can give a stepladder sign on ultrasound or a linguine sign on MRI in intracapsular rupture.",
+  "Coarse calcium often casts a clean dark shadow. Free silicone may produce a cloudy shadow."
+ ],
+ "sources": [
+  {
+   "text": "Breast Implant Rupture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK459308/"
+  },
+  {
+   "text": "ACR Appropriateness Criteria. Breast Implant Evaluation",
+   "url": "https://www.radiologyinfo.org/en/info/acs-breast-implant-evaluation"
+  }
+ ]
+}

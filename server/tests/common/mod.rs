@@ -11,7 +11,7 @@ use uuid::Uuid;
 
 pub const PASS: &str = "a quiet anatomy room";
 /// Every test has a folder of its own for uploads, and no cases until it loads some.
-pub fn cfg() -> Config { Config { dist: "tests/site".into(), origin: "http://strata.test".into(), secure: false, behind_proxy: false, mail_dir: Some(std::env::temp_dir().join("strata-test-mail")), pack: "tests/none".into(), files: std::env::temp_dir().join(format!("strata-test-files-{}", Uuid::now_v7())), bell: tokio::sync::Notify::new() } }
+pub fn cfg() -> Config { Config { dist: "tests/site".into(), origin: "http://strata.test".into(), secure: false, behind_proxy: false, mail_dir: Some(std::env::temp_dir().join("strata-test-mail")), code: None, pack: "tests/none".into(), files: std::env::temp_dir().join(format!("strata-test-files-{}", Uuid::now_v7())), bell: tokio::sync::Notify::new() } }
 pub fn app(db: &PgPool) -> Router { router(App { db: db.clone(), cfg: Arc::new(cfg()) }) }
 
 pub struct Got { pub status: StatusCode, pub body: Value, pub cookie: Option<String>, pub raw: String }

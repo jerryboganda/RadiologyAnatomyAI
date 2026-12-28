@@ -381,3 +381,11 @@ async fn sources_and_lessons_go_through_the_same_door(db: PgPool) {
     for url in ["http://example.org", "javascript:alert(1)", "https://a b.org"] { assert_eq!(change(&a, &r, json!([step("draft", id, about(), json!({ "cites": { "step-1": [{ "text": "x", "url": url }] } }))])).await.status, 422, "{url}") }
     for bad in [json!({ "text": { "Step 1": "x" } }), json!({ "cites": { "step-1": [{ "text": " " }] } }), json!({ "pins": pins(5) }), json!({ "cites": { "step-1": [{ "text": "x", "by": "me" }] } })] { assert_eq!(change(&a, &r, json!([step("draft", id, about(), bad)])).await.status, 422) }
 }
+
+/// Before Strata opens to all, only people with the code get an account. Those who have one sign in as before.
+#[sqlx::test]
+async fn while_it_is_closed_an_account_needs_the_invitation_code(db: PgPool) {
+    let a = router(App { db: db.clone(), cfg: Arc::new(Config { code: Some("Pilot-27".into()), ..cfg() }) }); let up = |code: Value| { let a = a.clone(); async move { let mut b = json!({ "name": "Sara Lind", "mail": "sara@example.edu", "pass": PASS }); if !code.is_null() { b["code"] = code } post(&a, "/api/auth/sign-up", None, b).await } };
+    for c in [Value::Null, json!(""), json!("pilot-2"), json!("pilot-277")] { let g = up(c).await; assert_eq!((g.status, g.body["field"].as_str()), (StatusCode::UNPROCESSABLE_ENTITY, Some("code"))); }
+    assert_eq!(sqlx::query_scalar::<_, i64>("select count(*) from users").fetch_one(&db).await.unwrap(), 0); assert_eq!(up(json!(" pilot-27 ")).await.status, 201); assert_eq!(enter(&a, "sara@example.edu", PASS).await.status, 200);
+}

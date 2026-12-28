@@ -1,0 +1,264 @@
+{
+ "id": "breast-007",
+ "title": "Fluid from one nipple",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Older adult",
+ "history": "A woman aged 63 has had spontaneous clear, sometimes blood-stained discharge from one opening of the left nipple for a month. There is no palpable lump, redness, heat or fever.",
+ "ask": "Follow the dark duct and mark what is wrong in it.",
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-007",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "finds": [
+  {
+   "n": "Solid lump in a wide duct",
+   "study": 0,
+   "near": 14,
+   "p": [
+    [
+     281,
+     166
+    ],
+    [
+     264,
+     160
+    ],
+    [
+     248,
+     146
+    ],
+    [
+     218,
+     130
+    ],
+    [
+     194,
+     107
+    ],
+    [
+     186,
+     90
+    ],
+    [
+     186,
+     70
+    ],
+    [
+     194,
+     60
+    ],
+    [
+     228,
+     62
+    ],
+    [
+     240,
+     58
+    ],
+    [
+     246,
+     62
+    ],
+    [
+     282,
+     62
+    ],
+    [
+     291,
+     68
+    ],
+    [
+     315,
+     70
+    ],
+    [
+     322,
+     76
+    ],
+    [
+     332,
+     74
+    ],
+    [
+     362,
+     94
+    ],
+    [
+     366,
+     101
+    ],
+    [
+     368,
+     124
+    ],
+    [
+     353,
+     144
+    ],
+    [
+     323,
+     146
+    ],
+    [
+     316,
+     149
+    ],
+    [
+     318,
+     152
+    ],
+    [
+     307,
+     166
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A wide duct filled with black fluid",
+   "ok": true
+  },
+  {
+   "t": "A solid lump inside the duct",
+   "ok": true
+  },
+  {
+   "t": "A rounded end outlined by fluid",
+   "ok": true
+  },
+  {
+   "t": "Many cysts in a row",
+   "ok": false
+  },
+  {
+   "t": "Dense shadow behind the lump",
+   "ok": false
+  },
+  {
+   "t": "Thick skin",
+   "ok": false
+  }
+ ],
+ "describe": "A dilated duct contains anechoic fluid and a lobulated solid-appearing mass about 14 by 8 mm. Fluid outlines its rounded end. There is no definite dense shadow from the mass. An intraductal papilloma is likely, but biopsy is needed to exclude malignancy.",
+ "words": [
+  {
+   "t": "A wide duct",
+   "any": [
+    "dilated duct",
+    "wide duct",
+    "duct ectasia",
+    "widened duct",
+    "duct is dilated",
+    "duct is wide"
+   ]
+  },
+  {
+   "t": "A solid lump inside it",
+   "any": [
+    "solid",
+    "mass",
+    "nodule",
+    "lump",
+    "filling defect",
+    "soft tissue"
+   ]
+  },
+  {
+   "t": "Papilloma",
+   "any": [
+    "papilloma",
+    "papillary"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Intraductal papilloma",
+   "ok": true,
+   "why": "A solid lump inside a fluid-filled duct, with fluid from a single opening, is most often a papilloma. The biopsy showed one.",
+   "for": [
+    "Lump inside a duct",
+    "Fluid from one opening"
+   ]
+  },
+  {
+   "t": "Ductal carcinoma in situ or papillary cancer",
+   "why": "These can look the same, so tissue is needed.",
+   "for": [
+    "Lump inside a duct",
+    "Blood in the fluid"
+   ],
+   "against": [
+    "Papilloma is more common"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Wide ducts without a tumour",
+   "why": "Debris can mimic a mass. Movement with compression favours debris and internal blood flow favours a mass. Neither can be tested on this still.",
+   "for": [
+    "Wide duct"
+   ],
+   "against": [
+    "Defined lobulated intraductal focus"
+   ]
+  },
+  {
+   "t": "Fibroadenoma",
+   "why": "A fibroadenoma lies in the tissue between the ducts, not inside one.",
+   "against": [
+    "Inside a duct"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Core or vacuum biopsy of the lump, and a mammogram",
+   "ok": true,
+   "why": "Obtain diagnostic mammography and sample the intraductal mass. Review symptoms, pathology and imaging together when deciding on excision."
+  },
+  {
+   "t": "Antibiotics",
+   "why": "There is no redness, heat or fever."
+  },
+  {
+   "t": "Nothing, because no lump can be felt",
+   "why": "Fluid from one opening, clear or with blood, always needs images of the breast."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The grey lump fills the duct. The black fluid shows its rounded end.",
+   "find": 0
+  },
+  {
+   "t": "Colour Doppler helps: a papilloma often has a vessel in its stalk, and thick fluid has none."
+  }
+ ],
+ "teach": [
+  "Spontaneous clear or bloody discharge from a single duct needs assessment. Discharge from several ducts on both sides only on squeezing is often physiological.",
+  "Follow the wide duct from the nipple to its end.",
+  "A lump in a duct needs tissue."
+ ],
+ "sources": [
+  {
+   "text": "Intraductal Papilloma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK519539/"
+  },
+  {
+   "text": "Breast Nipple Discharge. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK430938/"
+  }
+ ]
+}
