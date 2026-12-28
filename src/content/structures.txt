@@ -452,8 +452,8 @@ about: Single front branches: coeliac trunk at T12, superior mesenteric at L1, i
 clinic: Three centimetres or more is an aneurysm. Most lie below the renal arteries.
 scan: On CT measure the maximum outer diameter perpendicular to the aortic centreline, including mural thrombus. On ultrasound follow the local calliper convention.
 # coeliac-trunk | Coeliac trunk | coeliac-trunk
-is: A stubby artery with a wide territory: stomach, spleen, liver and upper pancreas.
-about: Divides at once into the left gastric, splenic and common hepatic arteries.
+is: A short artery supplying the stomach, spleen, liver and much of the pancreas. Its branches share the supply of the pancreatic head with the superior mesenteric artery.
+about: The left gastric artery often arises first, then the trunk divides into the splenic and common hepatic arteries. All three can arise together.
 clinic: Visceral pain from foregut organs such as the stomach is often felt in the epigastrium.
 scan: On axial CT the split into hepatic and splenic arteries looks like a seagull.
 # superior-mesenteric-artery | Superior mesenteric artery | superior-mesenteric-artery

@@ -1,1 +1,1425 @@
-{ "name": "GPT-6.3 Astra", "items": {} }
+{
+ "name": "GPT-6.3 Astra",
+ "items": {
+  "text-abdominal-aorta": {
+   "sum": "b91c3b5ec3f73a37",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Arteries of the Abdomen",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-abdomen/"
+    },
+    {
+     "text": "SVS – Abdominal aortic aneurysm",
+     "url": "https://vascular.org/node/87"
+    },
+    {
+     "text": "NHS – Aortic aneurysm screening measurements",
+     "url": "https://www.gov.uk/government/publications/aaa-screening-standard-operating-procedures/aaa-screening-programme-guidance"
+    }
+   ]
+  },
+  "text-adductor-longus": {
+   "sum": "03fb27b470ead178",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-amygdala": {
+   "sum": "262059bd665187fc",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Amygdala: Anatomy, location, functions, pathways",
+     "url": "https://www.kenhub.com/en/library/anatomy/anatomy-of-amygdaloidal-complex"
+    },
+    {
+     "text": "ILAE – Focal emotional seizures",
+     "url": "https://www.epilepsydiagnosis.org/seizure/emotional-overview"
+    }
+   ]
+  },
+  "text-anterior-cruciate-ligament": {
+   "sum": "8231b0b5ac850a07",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Knee Joint - Articulations, Movements & 3D Model",
+     "url": "https://teachmeanatomy.info/lower-limb/joints/knee-joint/"
+    },
+    {
+     "text": "Magnetic Resonance Imaging of Anterior Cruciate Ligament Injury - PMC",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11463185/"
+    }
+   ]
+  },
+  "text-aortic-arch": {
+   "sum": "32a1f66c6626e8bb",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Arteries of the Thorax",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-thorax/"
+    }
+   ]
+  },
+  "text-appendix": {
+   "sum": "ce4aa9c24268654a",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Abdominal viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-abdomen/"
+    },
+    {
+     "text": "Swedish national appendicitis guidelines",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11980984/"
+    }
+   ]
+  },
+  "text-atlas": {
+   "sum": "d15d7d40d854b0df",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Bones of the Back Region",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-back-region/"
+    }
+   ]
+  },
+  "text-axillary-nerve": {
+   "sum": "26006881854da3b1",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Nerves of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/"
+    },
+    {
+     "text": "Axillary Nerve Injury",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK539895/"
+    }
+   ]
+  },
+  "text-axis": {
+   "sum": "db7159f5e2426b5f",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Bones of the Back Region",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-back-region/"
+    }
+   ]
+  },
+  "text-azygos-vein": {
+   "sum": "315c489885c50951",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Selected Veins of the Thorax",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/vein-tables/selected-veins-of-the-thorax/"
+    }
+   ]
+  },
+  "text-biceps-brachii": {
+   "sum": "27d803a56bbe74b4",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-biceps-femoris": {
+   "sum": "df54fbe42f148ec7",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-brachial-artery": {
+   "sum": "a2d8f6f5c72f89a2",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Arteries of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-brachialis": {
+   "sum": "df0e6d375bbadcae",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-brachioradialis": {
+   "sum": "19bd32f7f2e884d3",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-calcaneus": {
+   "sum": "1121d18c339d6e09",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Bones of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-caudate-nucleus": {
+   "sum": "8bf955cbdee4741e",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Basal Ganglia - Direct, Indirect Pathways & 3D Model",
+     "url": "https://teachmeanatomy.info/NEUROANATOMY/STRUCTURES/BASAL-GANGLIA/"
+    },
+    {
+     "text": "MSD – Huntington disease",
+     "url": "https://www.msdmanuals.com/professional/neurologic-disorders/movement-and-cerebellar-disorders/huntington-disease"
+    }
+   ]
+  },
+  "text-clavicle": {
+   "sum": "bdc05d0e5138c432",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Bones of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-common-fibular-nerve": {
+   "sum": "1611e8822734febc",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Nerves of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-corpus-callosum": {
+   "sum": "3dff702ff3697141",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Corpus callosum: Anatomy, parts and functions.",
+     "url": "https://www.kenhub.com/en/library/anatomy/corpus-callosum"
+    }
+   ]
+  },
+  "text-deltoid": {
+   "sum": "b52c29a16f611f75",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-diaphragm": {
+   "sum": "da865b7642e36245",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Abdominal Region",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/"
+    }
+   ]
+  },
+  "text-disc-l4-l5": {
+   "sum": "db8f69c0c501389e",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Lumbar Disc Herniation - Spine - Orthobullets",
+     "url": "https://www.orthobullets.com/spine/2035/lumbar-disc-herniation?section=bullets"
+    },
+    {
+     "text": "Lumbar disc imaging – Normal anatomy",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9249043/"
+    }
+   ]
+  },
+  "text-duodenum": {
+   "sum": "f591232863ce89e1",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Abdominal viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-abdomen/"
+    }
+   ]
+  },
+  "text-extensor-digitorum": {
+   "sum": "03156e59f9d4ee39",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-external-oblique": {
+   "sum": "c21813f9c866fc78",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Abdominal Region",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/"
+    }
+   ]
+  },
+  "text-facial-nerve": {
+   "sum": "37ee8791a1d58cae",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Nerves of the Head and Neck",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-head-and-neck/"
+    },
+    {
+     "text": "Pontine stroke with isolated facial palsy",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3141723/"
+    }
+   ]
+  },
+  "text-femoral-artery": {
+   "sum": "7b796cfd54d147b9",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Arteries of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-lower-limb/"
+    },
+    {
+     "text": "ACC – Vascular access and closure",
+     "url": "https://www.acc.org/-/media/Non-Clinical/Files-PDFs-Excel-MS-Word-etc/Membership/Coronary-Interventions-Handbook/Chapter-14_Vascular-Access-Closure.pdf#page=1"
+    },
+    {
+     "text": "TeachMeAnatomy – Hip bone landmarks",
+     "url": "https://teachmeanatomy.info/pelvis/bones/hip-bone/"
+    }
+   ]
+  },
+  "text-femoral-nerve": {
+   "sum": "706e95df5f1393a1",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Nerves of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-femur": {
+   "sum": "84d90760a9b4b9d0",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Bones of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-fibula": {
+   "sum": "342cd4a7f8a1c076",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Bones of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-fibularis-longus": {
+   "sum": "236113594b379acb",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    },
+    {
+     "text": "NYCU – Leg dissection and innervation",
+     "url": "https://cflu.lab.nycu.edu.tw/HumDissection_Class25_CFLu.pdf#page=28"
+    }
+   ]
+  },
+  "text-flexor-digitorum-profundus": {
+   "sum": "79429a40b5fb7c51",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    },
+    {
+     "text": "Orthobullets – Jersey finger",
+     "url": "https://www.orthobullets.com/hand/6015/jersey-finger?expandLeftMenu=true"
+    }
+   ]
+  },
+  "text-gallbladder": {
+   "sum": "5fa7cb18493fc370",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Abdominal viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-abdomen/"
+    },
+    {
+     "text": "MSD – Acute cholecystitis",
+     "url": "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/gallbladder-and-bile-duct-disorders/acute-cholecystitis"
+    }
+   ]
+  },
+  "text-gastrocnemius": {
+   "sum": "6352326ba1b3a1df",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-gluteus-maximus": {
+   "sum": "b65835d691d2b137",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    },
+    {
+     "text": "Australian Immunisation Handbook – Injection sites",
+     "url": "https://immunisationhandbook.health.gov.au/contents/vaccination-procedures/administration-of-vaccines?language=prs"
+    }
+   ]
+  },
+  "text-gluteus-medius": {
+   "sum": "dd25c2b141454660",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-gracilis": {
+   "sum": "df83b0fba05d89af",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-great-saphenous-vein": {
+   "sum": "dddcab35723f75fa",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Selected Veins of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/vein-tables/selected-veins-of-the-lower-limb/"
+    },
+    {
+     "text": "Venous Drainage of the Lower Limb - Course & 3D Model",
+     "url": "https://teachmeanatomy.info/LOWER-LIMB/VESSELS/VENOUS-DRAINAGE/"
+    }
+   ]
+  },
+  "text-hepatic-portal-vein": {
+   "sum": "69f06e6468bbd374",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Selected Veins of the Abdomen",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/vein-tables/selected-veins-of-the-abdomen/"
+    }
+   ]
+  },
+  "text-hip-bone": {
+   "sum": "deda97277788e2b8",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Bones of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-lower-limb/"
+    },
+    {
+     "text": "AO Surgery Reference – Pelvic ring disruption",
+     "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/pelvic-ring/incomplete-disruption-posterior-arch-open-book-injury/operative-treatment"
+    }
+   ]
+  },
+  "text-hippocampus": {
+   "sum": "e16aca4b1cd1fff5",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Subcortical structures: Anatomy and function",
+     "url": "https://www.kenhub.com/en/library/anatomy/subcortical-structures-anatomy"
+    }
+   ]
+  },
+  "text-humerus": {
+   "sum": "54689dbce32ffc81",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Bones of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-infraspinatus": {
+   "sum": "72c87a00bfc418bf",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    },
+    {
+     "text": "RCR – Shoulder MRI",
+     "url": "https://www.rcr.ac.uk/career-development/audit-quality-improvement/auditlive-radiology-templates/audit-of-adequacy-of-magnetic-resonance-imaging-of-the-shoulder/"
+    }
+   ]
+  },
+  "text-internal-carotid-artery": {
+   "sum": "f4bb08a41a9ef2ac",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Arteries of the Head and Neck",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-head-and-neck/"
+    }
+   ]
+  },
+  "text-internal-jugular-vein": {
+   "sum": "6aa86679c8536b70",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Selected Veins of the Head and Neck",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/vein-tables/selected-veins-of-the-head-and-neck/"
+    },
+    {
+     "text": "Venous Drainage of the Head and Neck - 3D Model",
+     "url": "https://teachmeanatomy.info/NECK/VESSELS/VENOUS-DRAINAGE/"
+    }
+   ]
+  },
+  "text-kidney": {
+   "sum": "6973ea09db77f0d9",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Abdominal viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-abdomen/"
+    },
+    {
+     "text": "Anatomy, Abdomen and Pelvis: Kidneys",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482385/?report=reader"
+    },
+    {
+     "text": "Ureteric anatomy and sites of stone impaction",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8096766/"
+    }
+   ]
+  },
+  "text-latissimus-dorsi": {
+   "sum": "9af703710e24b8a2",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-left-anterior-descending": {
+   "sum": "3a6dd4772c6afd01",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Arteries of the Thorax",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-thorax/"
+    }
+   ]
+  },
+  "text-left-atrium": {
+   "sum": "8081b826f9a9a523",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Visceral Structures of the Thorax",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-thorax/"
+    }
+   ]
+  },
+  "text-left-ventricle": {
+   "sum": "c2432f0d4853e6a2",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Visceral Structures of the Thorax",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-thorax/"
+    }
+   ]
+  },
+  "text-levator-scapulae": {
+   "sum": "7e8647a0c0766c7f",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-liver": {
+   "sum": "e9d737d3d594c77c",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Abdominal viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-abdomen/"
+    },
+    {
+     "text": "Clinical Liver Disease – Incidental hepatic steatosis",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7474143/"
+    }
+   ]
+  },
+  "text-long-thoracic-nerve": {
+   "sum": "d35ac178ebc58417",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Nerves of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-mandible": {
+   "sum": "34ad9832b65d5087",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Bones and Cartilages of the Head and Neck",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-and-cartilages-of-the-head-and-neck/"
+    },
+    {
+     "text": "Mandible - Structure, Attachments & 3D Model",
+     "url": "https://teachmeanatomy.info/HEAD/OSTEOLOGY/MANDIBLE/"
+    }
+   ]
+  },
+  "text-masseter": {
+   "sum": "33e06b61ece1289d",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Head and Neck",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-head-and-neck/"
+    },
+    {
+     "text": "Muscles of Mastication - Attachments, Actions & 3D Model",
+     "url": "https://teachmeanatomy.info/HEAD/MUSCLES/MASTICATION/"
+    }
+   ]
+  },
+  "text-medial-meniscus": {
+   "sum": "1269428f00da8a5f",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Knee Joint - Articulations, Movements & 3D Model",
+     "url": "https://teachmeanatomy.info/lower-limb/joints/knee-joint/"
+    },
+    {
+     "text": "Meniscal imaging and diagnostic criteria",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4766355/"
+    }
+   ]
+  },
+  "text-median-nerve": {
+   "sum": "7c092f32908c4492",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Nerves of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/"
+    },
+    {
+     "text": "Cutaneous Innervation of the Upper Limb - 3D Model",
+     "url": "https://teachmeanatomy.info/upper-limb/nerves/cutaneous-innervation/"
+    }
+   ]
+  },
+  "text-middle-cerebral-artery": {
+   "sum": "ce9b0ec71ec78476",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Arteries of the Head and Neck",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-head-and-neck/"
+    },
+    {
+     "text": "MSD – Overview of stroke",
+     "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/overview-of-stroke?media=print"
+    }
+   ]
+  },
+  "text-musculocutaneous-nerve": {
+   "sum": "1cbe7fcbf2701694",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Nerves of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-oesophagus": {
+   "sum": "b85391ecfc05e7be",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Thoracic viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-thorax/"
+    }
+   ]
+  },
+  "text-optic-nerve": {
+   "sum": "023a23be17589752",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Optic Nerve (CN II) - Visual Pathway, Chiasm & 3D Model",
+     "url": "https://teachmeanatomy.info/head/cranial-nerves/optic-cnii/"
+    },
+    {
+     "text": "MSD – Papilloedema",
+     "url": "https://www.msdmanuals.com/professional/eye-disorders/optic-nerve-disorders/papilledema?client=%27"
+    }
+   ]
+  },
+  "text-orbicularis-oculi": {
+   "sum": "d80e974925e94eff",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Head and Neck",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-head-and-neck/"
+    }
+   ]
+  },
+  "text-pancreas": {
+   "sum": "adbbf28fbc858a08",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Abdominal viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-abdomen/"
+    }
+   ]
+  },
+  "text-patella": {
+   "sum": "453200f3a3b1adcf",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Bones of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-lower-limb/"
+    },
+    {
+     "text": "Patellar Fractures",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK513330/"
+    }
+   ]
+  },
+  "text-pectoralis-major": {
+   "sum": "c8a5092e8798e3a9",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-piriformis": {
+   "sum": "a0a78151c9f8c57d",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-pons": {
+   "sum": "5abbbc2e4b1ff5fa",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Pons - Function, Location & 3D Model",
+     "url": "https://teachmeanatomy.info/neuroanatomy/brainstem/pons//"
+    },
+    {
+     "text": "MSD – Locked-in syndrome",
+     "url": "https://www.msdmanuals.com/professional/neurologic-disorders/coma-and-impaired-consciousness/locked-in-syndrome?ruleredirectid=745"
+    }
+   ]
+  },
+  "text-popliteal-artery": {
+   "sum": "a64f68e4c0062702",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Arteries of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-popliteus": {
+   "sum": "94e11a71e8e1b8be",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-postcentral-gyrus": {
+   "sum": "b3c6fa1dfc7048d8",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Cerebrum - Lobes, Vasculature & 3D Model",
+     "url": "https://teachmeanatomy.info/NEUROANATOMY/STRUCTURES/CEREBRUM/"
+    },
+    {
+     "text": "Cerebral cortex: Structure and functions",
+     "url": "https://www.kenhub.com/en/library/anatomy/cerebral-cortex"
+    }
+   ]
+  },
+  "text-posterior-cruciate-ligament": {
+   "sum": "65c90e74f4d3d668",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Knee Joint - Articulations, Movements & 3D Model",
+     "url": "https://teachmeanatomy.info/lower-limb/joints/knee-joint/"
+    },
+    {
+     "text": "Posterior cruciate ligament: Anatomy and function",
+     "url": "https://www.kenhub.com/en/library/anatomy/posterior-cruciate-ligament"
+    }
+   ]
+  },
+  "text-precentral-gyrus": {
+   "sum": "eae2782154402aaa",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Cerebrum - Lobes, Vasculature & 3D Model",
+     "url": "https://teachmeanatomy.info/NEUROANATOMY/STRUCTURES/CEREBRUM/"
+    },
+    {
+     "text": "Cerebral cortex: Structure and functions",
+     "url": "https://www.kenhub.com/en/library/anatomy/cerebral-cortex"
+    },
+    {
+     "text": "Hand motor cortex variants on MRI",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8134386/"
+    }
+   ]
+  },
+  "text-pronator-teres": {
+   "sum": "ae12403d89de24fa",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-prostate": {
+   "sum": "a984c1a820c83459",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Visceral Structures of the Pelvis and Perineum",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-pelvis-and-perineum/"
+    },
+    {
+     "text": "Pitfalls in multiparametric prostate MRI",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5825307/"
+    }
+   ]
+  },
+  "text-psoas-major": {
+   "sum": "4e12ab90e558bde4",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Abdominal Region",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/"
+    }
+   ]
+  },
+  "text-putamen": {
+   "sum": "e1c0956a253e678d",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Basal Ganglia - Direct, Indirect Pathways & 3D Model",
+     "url": "https://teachmeanatomy.info/NEUROANATOMY/STRUCTURES/BASAL-GANGLIA/"
+    },
+    {
+     "text": "Hypertensive putaminal haemorrhage",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182291/"
+    }
+   ]
+  },
+  "text-quadratus-lumborum": {
+   "sum": "9987599b1ad62110",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Abdominal Region",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/"
+    },
+    {
+     "text": "IMAIOS – Quadratus lumborum",
+     "url": "https://www.imaios.cn/en/e-anatomy/anatomical-structures/quadratus-lumborum-muscle-14218272"
+    }
+   ]
+  },
+  "text-quadriceps": {
+   "sum": "b3bd82f74243a4f9",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-radial-nerve": {
+   "sum": "205b2c07c2df4f0a",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Nerves of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-radius": {
+   "sum": "c3fdf84495c00643",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Bones of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-rectus-abdominis": {
+   "sum": "97de3251f59af5a6",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Abdominal Region",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-abdominal-region/"
+    }
+   ]
+  },
+  "text-right-atrium": {
+   "sum": "359808d2a1bb3436",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Visceral Structures of the Thorax",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-thorax/"
+    },
+    {
+     "text": "Chest X-ray Systematic Approach - Locating abnormalities",
+     "url": "https://www.radiologymasterclass.co.uk/tutorials/chest/chest_system/chest_system_05"
+    }
+   ]
+  },
+  "text-right-coronary-artery": {
+   "sum": "a12cb9cd23e5e4df",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Arteries of the Thorax",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-thorax/"
+    }
+   ]
+  },
+  "text-right-lung": {
+   "sum": "f68976f37407b438",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Thoracic viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-thorax/"
+    },
+    {
+     "text": "MSD – Aspiration pneumonia",
+     "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/pneumonia/chemical-pneumonitis-and-aspiration-pneumonia?media=print"
+    },
+    {
+     "text": "Chest X-ray Systematic Approach - Locating abnormalities",
+     "url": "https://www.radiologymasterclass.co.uk/tutorials/chest/chest_system/chest_system_05"
+    }
+   ]
+  },
+  "text-right-ventricle": {
+   "sum": "c53942a9044c3d00",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Visceral Structures of the Thorax",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-thorax/"
+    },
+    {
+     "text": "MSD – Normal cardiovascular pressures",
+     "url": "https://www.msdmanuals.com/professional/multimedia/table/normal-pressures-in-the-heart-and-great-vessels"
+    }
+   ]
+  },
+  "text-sacrum": {
+   "sum": "eb1509ab72c120ab",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Bones of the Back Region",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-back-region/"
+    }
+   ]
+  },
+  "text-sartorius": {
+   "sum": "026c32007b522028",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-scaphoid": {
+   "sum": "dab67a960f9f5324",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Bones of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-upper-limb/"
+    },
+    {
+     "text": "Scaphoid Fracture - Hand - Orthobullets",
+     "url": "https://www.orthobullets.com/hand/6034/scaphoid-fracture?expandLeftMenu=true"
+    }
+   ]
+  },
+  "text-scapula": {
+   "sum": "91347e9948648d4a",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Bones of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-sciatic-nerve": {
+   "sum": "c619d73f76239e31",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Nerves of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-semitendinosus": {
+   "sum": "ba42df4658d0640b",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-serratus-anterior": {
+   "sum": "0c84aa308725343c",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-soleus": {
+   "sum": "269b96515695229d",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-spleen": {
+   "sum": "5f699c7407600b17",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Abdominal viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-abdomen/"
+    },
+    {
+     "text": "Imaging of benign splenic lesions and normal enhancement",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10297606/"
+    }
+   ]
+  },
+  "text-sternocleidomastoid": {
+   "sum": "17afc25eafcfcb65",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Sternocleidomastoid - Attachments, Actions & 3D Model",
+     "url": "https://teachmeanatomy.info/encyclopaedia/s/sternocleidomastoid/"
+    }
+   ]
+  },
+  "text-stomach": {
+   "sum": "dfd2f2c2b8e0c3ab",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Abdominal viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-abdomen/"
+    }
+   ]
+  },
+  "text-subscapularis": {
+   "sum": "5a489705bdaa232b",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    },
+    {
+     "text": "StatPearls – Brachial plexus",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK531473/"
+    },
+    {
+     "text": "Cadaver study of subscapular nerve roots",
+     "url": "https://synapse.koreamed.org/upload/synapsedata/pdfdata/0107kjpa/kjpa-27-219.pdf#page=5"
+    }
+   ]
+  },
+  "text-superior-mesenteric-artery": {
+   "sum": "3d952ba16b52acfd",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Arteries of the Abdomen",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-abdomen/"
+    }
+   ]
+  },
+  "text-superior-temporal-gyrus": {
+   "sum": "eb384bd03fa89d79",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Cerebral cortex: Structure and functions",
+     "url": "https://www.kenhub.com/en/library/anatomy/cerebral-cortex"
+    }
+   ]
+  },
+  "text-supinator": {
+   "sum": "a8c4e5c807d886b4",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-suprarenal-gland": {
+   "sum": "334fdc8b0d0f08c8",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Abdominal viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-abdomen/"
+    },
+    {
+     "text": "Canadian Urological Association adrenal mass guideline",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9970641/"
+    }
+   ]
+  },
+  "text-supraspinatus": {
+   "sum": "9068870ccf60dbdf",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    },
+    {
+     "text": "RCR – Shoulder MRI",
+     "url": "https://www.rcr.ac.uk/career-development/audit-quality-improvement/auditlive-radiology-templates/audit-of-adequacy-of-magnetic-resonance-imaging-of-the-shoulder/"
+    }
+   ]
+  },
+  "text-talus": {
+   "sum": "34ed7b3500e0c8c5",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Bones of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-temporal-bone": {
+   "sum": "1cab5e6290784f38",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Bones and Cartilages of the Head and Neck",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-and-cartilages-of-the-head-and-neck/"
+    }
+   ]
+  },
+  "text-temporalis": {
+   "sum": "e5abeb93516abce7",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Muscles of Mastication - Attachments, Actions & 3D Model",
+     "url": "https://teachmeanatomy.info/HEAD/MUSCLES/MASTICATION/"
+    }
+   ]
+  },
+  "text-teres-minor": {
+   "sum": "77f8874838ddd3b4",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    },
+    {
+     "text": "Quadrilateral Space Syndrome - Shoulder & Elbow - Orthobullets",
+     "url": "https://www.orthobullets.com/shoulder-and-elbow/3066/quadrilateral-space-syndrome"
+    }
+   ]
+  },
+  "text-thalamus": {
+   "sum": "f1c71947561cf92d",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Subcortical structures: Anatomy and function",
+     "url": "https://www.kenhub.com/en/library/anatomy/subcortical-structures-anatomy"
+    },
+    {
+     "text": "Kenhub – Olfactory pathways",
+     "url": "https://www.kenhub.com/en/library/physiology/physiology-of-smell"
+    }
+   ]
+  },
+  "text-thyroid-gland": {
+   "sum": "f77f6fa048a79878",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Thyroid Gland - Location, Blood Supply & 3D Model",
+     "url": "https://teachmeanatomy.info//neck/viscera/thyroid-gland/"
+    }
+   ]
+  },
+  "text-tibia": {
+   "sum": "eda7a77786e674c2",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Bones of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-tibial-nerve": {
+   "sum": "1f4fd63d7a8d4108",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Nerves of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-tibialis-anterior": {
+   "sum": "8974cd81f81ebc17",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-tibialis-posterior": {
+   "sum": "b08b31cd7e7f3cee",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Lower Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-lower-limb/"
+    }
+   ]
+  },
+  "text-trachea": {
+   "sum": "3519bfcc0f6de4f9",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Thoracic viscera",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-thorax/"
+    }
+   ]
+  },
+  "text-trapezius": {
+   "sum": "709cdd12a7409b2c",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-triceps-brachii": {
+   "sum": "221a1ddfaa711c3b",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Muscles of the Upper Limb",
+     "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/muscle-tables/muscles-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-trigeminal-nerve": {
+   "sum": "578d58ce160e3176",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Trigeminal Nerve (CN V) - Course, Divisions & 3D Model",
+     "url": "https://teachmeanatomy.info/head/cranial-nerves/trigeminal-nerve/"
+    }
+   ]
+  },
+  "text-ulna": {
+   "sum": "18186ec1fd1c7481",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Bones of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-ulnar-nerve": {
+   "sum": "fd3fda872f64569d",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "UAMS – Nerves of the Upper Limb",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-urinary-bladder": {
+   "sum": "d00dc89221358afb",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Visceral Structures of the Pelvis and Perineum",
+     "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/viscera-tables/visceral-structures-of-the-pelvis-and-perineum/"
+    }
+   ]
+  },
+  "text-vagus-nerve": {
+   "sum": "5e98cb346b8fc8e7",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Vagus Nerve (CN X) - Course, Functions & 3D Model",
+     "url": "https://teachmeanatomy.info/head/cranial-nerves/vagus-nerve-cn-x/"
+    },
+    {
+     "text": "Recurrent laryngeal nerve: anatomy",
+     "url": "https://www.kenhub.com/en/library/anatomy/recurrent-laryngeal-nerve"
+    }
+   ]
+  },
+  "text-visual-cortex": {
+   "sum": "52c7b3bb0f4a7142",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Calcarine sulcus: Anatomy and function",
+     "url": "https://www.kenhub.com/en/library/anatomy/calcarine-sulcus"
+    }
+   ]
+  }
+ }
+}

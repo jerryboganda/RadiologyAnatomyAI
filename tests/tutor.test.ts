@@ -18,7 +18,7 @@ describe('tutor', () => {
   })
   it('answers facts from the library', async () => {
     expect((await ask('Which nerve supplies the deltoid?')).text).toMatch(/axillary nerve/i); expect((await ask('Which nerve supplies it?', supra)).text).toMatch(/suprascapular/i)
-    expect((await ask('Where does the supraspinatus insert?')).text).toMatch(/greater tubercle/i); expect((await ask('What does the soleus do?')).text.length).toBeGreaterThan(20); expect((await ask('Why does it matter clinically?', supra)).text).toMatch(/acromion/)
+    expect((await ask('Where does the supraspinatus insert?')).text).toMatch(/greater tubercle/i); expect((await ask('What does the soleus do?')).text.length).toBeGreaterThan(20); expect((await ask('Why does it matter clinically?', supra)).text).toMatch(/subacromial/)
     expect((await ask('What is the difference between piriformis and gluteus medius?')).text).toMatch(/Piriformis:[\s\S]*Gluteus medius:/)
   })
   it('steers the viewers', async () => {
