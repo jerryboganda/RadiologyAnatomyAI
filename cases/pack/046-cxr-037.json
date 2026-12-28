@@ -1,0 +1,159 @@
+{
+ "id": "cxr-037",
+ "title": "Sudden breathlessness after a long flight",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Emergency",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 36-year-old became breathless this morning, two days after a long flight. The pulse is 112 and oxygen saturation is 92% on air.",
+ "ask": "Read the film. Then say what it can and cannot tell the team.",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-037"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Both lungs are clear",
+   "ok": true
+  },
+  {
+   "t": "Both angles between ribs and diaphragm are sharp",
+   "ok": true
+  },
+  {
+   "t": "Consolidation in the left lower lobe",
+   "ok": false
+  },
+  {
+   "t": "Air between the lung and the chest wall",
+   "ok": false
+  }
+ ],
+ "describe": "Nothing abnormal is visible. Trachea and mediastinum are central, the heart is not enlarged, both lungs are clear, and both angles are sharp. Normal chest X-ray. A normal film does not explain the low oxygen and does not exclude a pulmonary embolism. CT pulmonary angiography should be considered at once.",
+ "words": [
+  {
+   "t": "The lungs",
+   "any": [
+    "lungs are clear",
+    "clear lungs",
+    "both lungs are clear",
+    "lungs clear",
+    "no consolidation",
+    "no focal"
+   ]
+  },
+  {
+   "t": "The heart",
+   "any": [
+    "heart is not enlarged",
+    "heart size is normal",
+    "normal heart",
+    "heart is normal",
+    "normal size",
+    "no cardiomegaly",
+    "heart normal",
+    "cardiac size"
+   ]
+  },
+  {
+   "t": "The pleura and the angles",
+   "any": [
+    "no effusion",
+    "no pleural effusion",
+    "angles are sharp",
+    "costophrenic angles",
+    "angles are clear",
+    "no pneumothorax"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal",
+    "nothing abnormal",
+    "no abnormality",
+    "unremarkable"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal film: a pulmonary embolism is still possible and likely",
+   "ok": true,
+   "why": "Low oxygen, a fast pulse and a clear film after a long flight are a warning sign. The clot cannot be seen on a plain film.",
+   "for": [
+    "Low oxygen with clear lungs",
+    "Fast pulse",
+    "Long flight"
+   ]
+  },
+  {
+   "t": "Pneumonia",
+   "why": "It would show an opacity. Early in the illness the film can be clear, but fever would be expected.",
+   "for": [
+    "Breathless"
+   ],
+   "against": [
+    "Clear lungs",
+    "No fever"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Pneumothorax",
+   "why": "Look at the apices for a lung edge. There is none.",
+   "for": [
+    "Sudden start"
+   ],
+   "against": [
+    "Markings reach the edge"
+   ]
+  },
+  {
+   "t": "Pulmonary oedema",
+   "why": "Vessels would be blurred and the heart may be large.",
+   "for": [
+    "Breathless"
+   ],
+   "against": [
+    "Sharp vessels",
+    "Normal heart"
+   ]
+  }
+ ],
+ "next": [],
+ "teach": [
+  "Breathless with low oxygen and a clear film: think of a pulmonary embolism.",
+  "The film is taken first to find other causes, such as a pneumothorax or pneumonia.",
+  "If the risk is high, treatment can start before CT."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Chest X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003804.htm"
+  },
+  {
+   "text": "Acute Pulmonary Embolism. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/"
+  },
+  {
+   "text": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing. NICE guideline NG158",
+   "url": "https://www.nice.org.uk/guidance/ng158"
+  }
+ ]
+}

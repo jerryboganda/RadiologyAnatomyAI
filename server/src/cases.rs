@@ -65,11 +65,16 @@ fn hits(cfg: &Config, d: &Doc, m: &Mark, mm: Option<f64>) -> Res<(bool, Option<f
 }
 /// Lower case, one space between words, nothing else.
 fn plain(s: &str) -> String { s.to_lowercase().split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).collect::<Vec<_>>().join(" ") }
+/// The statements a sentence makes. "The heart is not enlarged, both lungs are clear" is two, "no effusion, consolidation or pneumothorax is seen" is one.
+fn clauses(s: &str) -> Vec<String> {
+    const VERB: [&str; 12] = ["is", "are", "was", "were", "has", "have", "shows", "show", "looks", "look", "appears", "appear"]; let verb = |p: &str| p.split(' ').any(|w| VERB.contains(&w));
+    let mut l: Vec<String> = vec![]; for p in s.split(',').map(plain) { match l.last_mut() { Some(a) if !(verb(a) && verb(&p)) => { a.push(' '); a.push_str(&p) } _ => l.push(p) } } l
+}
 /// Does a description make this point? "No effusion" does not count as "effusion", but it does count as "no effusion".
 pub fn says(text: &str, any: &[String]) -> bool {
     const NOT: [&str; 7] = ["no", "not", "without", "absent", "never", "neither", "nor"];
-    // a sentence ends what "no" speaks about
-    text.split(['.', ';', '\n']).map(plain).any(|s| { let s = format!(" {s}"); any.iter().map(|a| plain(a)).filter(|a| !a.is_empty()).any(|a| {
+    // a sentence ends what "no" speaks about, and so does "but"
+    text.to_lowercase().replace(" but ", ". ").split(['.', ';', '\n']).flat_map(|s| std::iter::once(plain(s)).chain(clauses(s))).any(|s| { let s = format!(" {s}"); any.iter().map(|a| plain(a)).filter(|a| !a.is_empty()).any(|a| {
         let own = a.split(' ').any(|w| NOT.contains(&w));
         s.match_indices(&format!(" {a}")).any(|(i, _)| own || !s[..i].split(' ').rev().take(4).any(|w| NOT.contains(&w)))
     }) })
@@ -230,6 +235,8 @@ mod tests {
     #[test]
     fn a_description_is_read_with_its_noes() {
         let a = |s: &str| vec![s.to_owned()]; assert!(says("There is a left-sided Pleural effusion.", &a("pleural effusion"))); assert!(!says("No pleural effusion", &a("effusion"))); assert!(says("No pleural effusion", &a("no pleural effusion"))); assert!(!says("no evidence of pleural effusion", &a("pleural effusion"))); assert!(says("No fracture. Effusion on the left", &a("effusion"))); assert!(says("consolidations", &a("consolidation"))); assert!(!says("", &a("x"))); assert!(!says("anything", &a("")));
+        assert!(says("The heart is not enlarged, both lungs are clear", &a("lungs are clear"))); assert!(says("There is no effusion but consolidation on the left", &a("consolidation")));
+        for s in ["No effusion, consolidation or pneumothorax is seen", "There is no effusion, consolidation or pneumothorax", "The heart is normal, no effusion or consolidation is seen"] { assert!(!says(s, &a("consolidation")), "{s}") }
     }
     #[test]
     fn a_case_is_marked_out_of_a_hundred() {

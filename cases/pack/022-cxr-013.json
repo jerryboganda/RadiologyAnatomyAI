@@ -1,0 +1,273 @@
+{
+ "id": "cxr-013",
+ "title": "Follow-up after a chest operation",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Advanced",
+ "minutes": 6,
+ "age": "Adult",
+ "history": "A 49-year-old had a tumour removed through the breastbone two years ago. They come for a follow-up film and have a dull ache on the right side.",
+ "ask": "Name the traces of treatment first. Then mark what is new on the right.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-013"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Mass at the right chest wall, upper part",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     178,
+     300
+    ],
+    [
+     225,
+     290
+    ],
+    [
+     250,
+     330
+    ],
+    [
+     245,
+     380
+    ],
+    [
+     200,
+     425
+    ],
+    [
+     170,
+     400
+    ]
+   ]
+  },
+  {
+   "n": "Mass near the right hilum",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     275,
+     455
+    ],
+    [
+     340,
+     455
+    ],
+    [
+     400,
+     490
+    ],
+    [
+     400,
+     549
+    ],
+    [
+     350,
+     571
+    ],
+    [
+     300,
+     519
+    ]
+   ]
+  },
+  {
+   "n": "Mass at the right chest wall, middle part",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     150,
+     485
+    ],
+    [
+     200,
+     480
+    ],
+    [
+     215,
+     519
+    ],
+    [
+     205,
+     564
+    ],
+    [
+     165,
+     569
+    ],
+    [
+     145,
+     529
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Wires in the breastbone",
+   "ok": true
+  },
+  {
+   "t": "Several masses in the right side of the chest",
+   "ok": true
+  },
+  {
+   "t": "Some masses lie against the chest wall",
+   "ok": true
+  },
+  {
+   "t": "The left lung is collapsed",
+   "ok": false
+  }
+ ],
+ "describe": "There are wires in the breastbone and a port on the right side. There are several masses in the right side of the chest. Some lie against the chest wall, others project over the lung and the right hilum. The left lung looks clear. This pattern suggests spread of a tumour to the right pleura and lung.",
+ "words": [
+  {
+   "t": "Signs of treatment",
+   "any": [
+    "wire",
+    "sternotomy",
+    "port",
+    "catheter",
+    "central line"
+   ]
+  },
+  {
+   "t": "More than one mass",
+   "any": [
+    "masses",
+    "multiple",
+    "several",
+    "nodules"
+   ]
+  },
+  {
+   "t": "On the right",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "Some lie at the pleura or chest wall",
+   "any": [
+    "pleura",
+    "chest wall",
+    "peripheral",
+    "lateral"
+   ]
+  },
+  {
+   "t": "What it most likely means",
+   "any": [
+    "metasta",
+    "recurren",
+    "spread",
+    "seeding",
+    "malignan"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Spread of a tumour to the right pleura and lung",
+   "ok": true,
+   "why": "Several masses on one side, some of them flat against the chest wall, after an operation for a tumour suggest new deposits.",
+   "for": [
+    "Many masses",
+    "Some at the chest wall",
+    "Earlier tumour"
+   ]
+  },
+  {
+   "t": "Loculated pleural fluid",
+   "why": "Pockets of fluid can look like masses along the chest wall. CT or ultrasound shows the difference.",
+   "for": [
+    "Smooth opacities at the chest wall"
+   ],
+   "against": [
+    "Many separate round masses"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Lobar pneumonia",
+   "why": "It fills one lobe with a blurred opacity and does not form several round masses.",
+   "against": [
+    "Many separate masses",
+    "No fever"
+   ]
+  },
+  {
+   "t": "Normal scars after the operation",
+   "why": "Wires stay for life. Masses are not part of a normal course.",
+   "for": [
+    "Wires in the breastbone"
+   ],
+   "against": [
+    "Several masses"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Compare with the earlier films, arrange CT with contrast and tell the cancer team",
+   "ok": true,
+   "why": "Old films show if this is new. CT shows how many deposits there are, and if the pleura, the diaphragm or the chest wall is involved."
+  },
+  {
+   "t": "Next film in one year",
+   "why": "New masses after a tumour need an answer now."
+  },
+  {
+   "t": "Drain the right chest today",
+   "why": "There is no large effusion on this film."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The mass has a wide base on the chest wall and a smooth inner edge. This suggests the pleura or the wall, not the lung.",
+   "find": 0
+  },
+  {
+   "t": "This mass projects over the lung next to the hilum.",
+   "find": 1
+  },
+  {
+   "t": "A second mass on the wall. Deposits in the pleura are often several and on one side.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Read the traces of treatment: wires, clips, port. They tell part of the history.",
+  "A lesion of the lung usually makes a sharp angle with the chest wall. A lesion of the pleura makes a flat one.",
+  "Tumours of the thymus can spread along the pleura of one side years after surgery."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Lung Metastasis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK553111/"
+  },
+  {
+   "text": "Thymoma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559291/"
+  }
+ ]
+}

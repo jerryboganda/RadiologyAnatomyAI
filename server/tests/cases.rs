@@ -9,7 +9,7 @@ use std::{path::Path, sync::Arc};
 use strata_server::{App, Config, media, pack, router};
 use tower::ServiceExt;
 
-/// The app with the five cases it ships with, and their scans.
+/// The app with the cases it ships with, and their scans.
 async fn shipped(db: &PgPool) -> Router { pack::load(db, Path::new("../cases")).await.unwrap(); router(App { db: db.clone(), cfg: Arc::new(Config { dist: "../public".into(), pack: "../cases".into(), ..cfg() }) }) }
 fn file(id: &str) -> Value { let p = std::fs::read_dir("../cases/pack").unwrap().map(|e| e.unwrap().path()).find(|p| p.to_str().unwrap().ends_with(&format!("-{id}.json"))).unwrap(); serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap() }
 async fn start(a: &Router, id: &str, c: Option<&str>) -> Value { let g = post(a, &format!("/api/cases/{id}/start"), c, json!({})).await; assert_eq!(g.status, 200, "{}", g.body); g.body }
@@ -46,7 +46,7 @@ async fn walk(a: &Router, c: &str, id: &str, from: &str, to: &str, ver: &Value) 
 #[sqlx::test]
 async fn a_case_from_the_first_look_to_the_cards_for_what_was_missed(db: PgPool) {
     let a = shipped(&db).await; let who = join(&a, "sara@example.edu").await; let c = Some(who.as_str()); let l = content(&a).await["cases"].clone(); let l = l.as_array().unwrap();
-    assert_eq!(l.iter().map(|x| x["id"].as_str().unwrap()).collect::<Vec<_>>(), ["glioma", "lung-nodule", "liver-lesions", "colon-mass", "aortic-aneurysm"]); assert!(l.iter().all(|x| x["seal"]["by"] == "ai"), "checked by an AI, and it says so");
+    assert_eq!(l[..5].iter().map(|x| x["id"].as_str().unwrap()).collect::<Vec<_>>(), ["glioma", "lung-nodule", "liver-lesions", "colon-mass", "aortic-aneurysm"]); let seals: Value = serde_json::from_str(&std::fs::read_to_string("../cases/checks.json").unwrap()).unwrap(); assert!(l.iter().all(|x| !seals["items"][x["id"].as_str().unwrap()].is_null()), "only checked cases"); assert!(l.iter().all(|x| x["seal"]["by"] == "ai"), "checked by an AI, and it says so");
     let f = file("glioma"); let g = start(&a, "glioma", c).await; assert_eq!((&g["stage"], &g["tries"], &g["counts"], &g["history"]), (&json!("look"), &json!(0), &json!(true), &f["history"]));
     let miss = json!({ "mark": { "study": 0, "v": [1, 1, 1] } }); let one = act(&a, &g, "look", c, miss.clone()).await.body; assert_eq!((&one["stage"], &one["tries"], &one["marks"][0]["ok"]), (&json!("look"), &json!(1), &json!(false)));
     let two = act(&a, &g, "look", c, miss).await.body; assert_eq!((&two["stage"], &two["found"]), (&json!("think"), &json!(false)));

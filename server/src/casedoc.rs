@@ -9,7 +9,7 @@ pub const LEVELS: [&str; 3] = ["Core", "Advanced", "Expert"];
 pub const AGES: [&str; 6] = ["Baby", "Child", "Adolescent", "Young adult", "Adult", "Older adult"];
 const REGIONS: [&str; 8] = ["head", "neck", "thorax", "back", "abdomen", "pelvis", "upper-limb", "lower-limb"];
 /// Licences that allow teaching use, changes and, if it comes to that, a paid plan.
-pub const LICENCES: [&str; 12] = ["CC0 1.0", "Public domain", "CC BY 4.0", "CC BY 3.0", "CC BY 2.5", "CC BY 2.0", "CC BY-SA 4.0", "CC BY-SA 3.0", "CC BY-SA 2.5", "CC BY-SA 2.0", "Own work", "Written permission"];
+pub const LICENCES: [&str; 13] = ["CC0 1.0", "Public domain", "CC BY 4.0", "CC BY 3.0", "CC BY 2.5", "CC BY 2.0", "CC BY-SA 4.0", "CC BY-SA 3.0", "CC BY-SA 2.5", "CC BY-SA 2.0", "Unrestricted use", "Own work", "Written permission"];
 
 #[derive(Deserialize, Serialize, Clone, Default, Debug)] #[serde(deny_unknown_fields, default)]
 pub struct Doc {

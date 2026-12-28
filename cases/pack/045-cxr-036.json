@@ -1,0 +1,152 @@
+{
+ "id": "cxr-036",
+ "title": "Chest pain after lifting",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Emergency",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 48-year-old felt a sharp pain on the left side of the chest while lifting a box. It hurts when the spot is pressed. ECG and blood tests are normal.",
+ "ask": "Look for a lung edge, a rib fracture and a wide mediastinum.",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-036"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Lung markings reach the chest wall on both sides",
+   "ok": true
+  },
+  {
+   "t": "The aortic arch has a clear edge",
+   "ok": true
+  },
+  {
+   "t": "A thin lung edge at the left apex",
+   "ok": false
+  },
+  {
+   "t": "A wide mediastinum with a blurred arch",
+   "ok": false
+  }
+ ],
+ "describe": "Nothing abnormal is visible. Trachea and mediastinum are central, the heart is not enlarged, both lungs are clear, and both angles are sharp. No pneumothorax and no displaced rib fracture is visible. The aortic arch has a clear edge. Normal chest X-ray.",
+ "words": [
+  {
+   "t": "The lungs",
+   "any": [
+    "lungs are clear",
+    "clear lungs",
+    "both lungs are clear",
+    "lungs clear",
+    "no consolidation",
+    "no focal"
+   ]
+  },
+  {
+   "t": "The heart",
+   "any": [
+    "heart is not enlarged",
+    "heart size is normal",
+    "normal heart",
+    "heart is normal",
+    "normal size",
+    "no cardiomegaly",
+    "heart normal",
+    "cardiac size"
+   ]
+  },
+  {
+   "t": "The pleura and the angles",
+   "any": [
+    "no effusion",
+    "no pleural effusion",
+    "angles are sharp",
+    "costophrenic angles",
+    "angles are clear",
+    "no pneumothorax"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal",
+    "nothing abnormal",
+    "no abnormality",
+    "unremarkable"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal chest X-ray",
+   "ok": true,
+   "why": "Lung markings reach the edge, the mediastinum has clear lines and no displaced fracture is visible.",
+   "for": [
+    "Lung markings reach the ribs",
+    "Clear aortic arch"
+   ]
+  },
+  {
+   "t": "Left pneumothorax",
+   "why": "A thin lung edge without markings outside it would be visible, mostly at the top.",
+   "for": [
+    "Sudden pain on the left"
+   ],
+   "against": [
+    "No lung edge"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Aortic dissection",
+   "why": "The film can be normal in dissection. Tearing pain, a difference in pulses or high risk need CT with contrast, whatever the film shows.",
+   "for": [
+    "Chest pain"
+   ],
+   "against": [
+    "Pain when the spot is pressed",
+    "Normal mediastinum"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Pneumonia",
+   "why": "No consolidation is visible.",
+   "against": [
+    "Clear lungs",
+    "No fever"
+   ]
+  }
+ ],
+ "next": [],
+ "teach": [
+  "A normal film does not rule out dissection, a pulmonary embolism or a heart attack.",
+  "Rib fractures without displacement are often missed on a chest film. That seldom changes treatment.",
+  "The normal arch makes a small round knob at the left edge."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Chest X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003804.htm"
+  },
+  {
+   "text": "Aortic Dissection. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441963/"
+  }
+ ]
+}

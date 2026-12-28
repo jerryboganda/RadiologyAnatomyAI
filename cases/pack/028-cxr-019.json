@@ -1,0 +1,214 @@
+{
+ "id": "cxr-019",
+ "title": "Heartburn and a full feeling after meals",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 59-year-old has had heartburn for years and feels full after small meals. The film was taken before a knee operation.",
+ "ask": "Look at the area behind the heart.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-019"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Hernia behind the heart with a level between air and fluid",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     525,
+     603
+    ],
+    [
+     528,
+     536
+    ],
+    [
+     550,
+     496
+    ],
+    [
+     600,
+     496
+    ],
+    [
+     645,
+     521
+    ],
+    [
+     680,
+     566
+    ],
+    [
+     703,
+     605
+    ],
+    [
+     708,
+     655
+    ],
+    [
+     690,
+     690
+    ],
+    [
+     610,
+     699
+    ],
+    [
+     525,
+     695
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "An opacity behind the heart",
+   "ok": true
+  },
+  {
+   "t": "A straight level between air and fluid inside it",
+   "ok": true
+  },
+  {
+   "t": "The left lung is collapsed",
+   "ok": false
+  },
+  {
+   "t": "Free air under the right diaphragm",
+   "ok": false
+  }
+ ],
+ "describe": "There is an opacity behind the heart with a straight level between air and fluid. The lungs are clear and there is no pleural effusion. This is typical of a hiatus hernia, a part of the stomach above the diaphragm.",
+ "words": [
+  {
+   "t": "Something behind the heart",
+   "any": [
+    "behind the heart",
+    "retrocardiac",
+    "behind the cardiac"
+   ]
+  },
+  {
+   "t": "The level",
+   "any": [
+    "fluid level",
+    "air fluid",
+    "level between air and fluid",
+    "air and fluid"
+   ]
+  },
+  {
+   "t": "The lungs are clear",
+   "any": [
+    "lungs are clear",
+    "clear lungs",
+    "no consolidation",
+    "no pleural effusion",
+    "lungs clear"
+   ]
+  },
+  {
+   "t": "What it means",
+   "any": [
+    "hiatus hernia",
+    "hiatal hernia",
+    "stomach",
+    "gastric"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Hiatus hernia",
+   "ok": true,
+   "why": "Part of the stomach has moved through the opening for the oesophagus. Air and fluid in it make a level behind the heart.",
+   "for": [
+    "Behind the heart",
+    "Air-fluid level",
+    "Heartburn"
+   ]
+  },
+  {
+   "t": "Lung abscess behind the heart",
+   "why": "It is a cavity in the lung with a wall, in a person who is ill with fever and sputum.",
+   "for": [
+    "Air-fluid level"
+   ],
+   "against": [
+    "No fever or sputum"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Achalasia",
+   "why": "A wide oesophagus can hold a level, but higher up, and the stomach bubble is often missing.",
+   "for": [
+    "Level in the middle of the chest"
+   ],
+   "against": [
+    "Level low, behind the heart"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Collapse of the left lower lobe",
+   "why": "It makes a white triangle behind the heart without a level.",
+   "for": [
+    "Opacity behind the heart"
+   ],
+   "against": [
+    "Air-fluid level"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Tell the team that anaesthetises the person, and arrange care for the reflux",
+   "ok": true,
+   "why": "The hernia itself needs no urgent treatment. Stomach contents can flow back during anaesthesia, so the team should know."
+  },
+  {
+   "t": "Put a drain into the left chest",
+   "why": "The air lies in the stomach. A drain would injure it."
+  },
+  {
+   "t": "Emergency operation today",
+   "why": "This is needed only if the stomach is twisted or trapped, with severe pain and retching."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The straight line is the top of the fluid. The curved edge above it is the wall of the stomach.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "Behind the heart is a hidden area. Look through the heart on every film.",
+  "A level that lies in the midline behind the heart is most often a hiatus hernia.",
+  "Sudden severe pain, retching without result and a large hernia suggest a twisted stomach."
+ ],
+ "links": [
+  {
+   "t": "Stomach",
+   "href": "/library/stomach"
+  },
+  {
+   "t": "Diaphragm",
+   "href": "/library/diaphragm"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Hiatal Hernia. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK562200/"
+  }
+ ]
+}

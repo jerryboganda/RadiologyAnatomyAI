@@ -1,0 +1,321 @@
+{
+ "id": "cxr-010",
+ "title": "A painful knee and a new cough",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Young adult",
+ "history": "A 23-year-old has had a painful, growing swelling just above the knee for four months. For two weeks they have had a dry cough.",
+ "ask": "Count the abnormal areas in both lungs. Look at the lung behind the diaphragm too.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-010"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Mass in the right lower zone",
+   "study": 0,
+   "near": 35,
+   "p": [
+    [
+     300,
+     453
+    ],
+    [
+     291,
+     476
+    ],
+    [
+     267,
+     490
+    ],
+    [
+     237,
+     490
+    ],
+    [
+     213,
+     476
+    ],
+    [
+     204,
+     453
+    ],
+    [
+     213,
+     430
+    ],
+    [
+     237,
+     416
+    ],
+    [
+     267,
+     416
+    ],
+    [
+     291,
+     430
+    ]
+   ]
+  },
+  {
+   "n": "Mass in the left mid zone",
+   "study": 0,
+   "near": 35,
+   "p": [
+    [
+     825,
+     424
+    ],
+    [
+     815,
+     448
+    ],
+    [
+     790,
+     463
+    ],
+    [
+     760,
+     463
+    ],
+    [
+     735,
+     448
+    ],
+    [
+     725,
+     424
+    ],
+    [
+     735,
+     400
+    ],
+    [
+     760,
+     385
+    ],
+    [
+     790,
+     385
+    ],
+    [
+     815,
+     400
+    ]
+   ]
+  },
+  {
+   "n": "Mass seen through the liver at the right base",
+   "study": 0,
+   "near": 35,
+   "p": [
+    [
+     338,
+     596
+    ],
+    [
+     328,
+     620
+    ],
+    [
+     303,
+     635
+    ],
+    [
+     273,
+     635
+    ],
+    [
+     248,
+     620
+    ],
+    [
+     238,
+     596
+    ],
+    [
+     248,
+     572
+    ],
+    [
+     273,
+     557
+    ],
+    [
+     303,
+     557
+    ],
+    [
+     328,
+     572
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Several round opacities in both lungs",
+   "ok": true
+  },
+  {
+   "t": "One of them lies below the top of the right diaphragm",
+   "ok": true
+  },
+  {
+   "t": "One lobe is solid with air-filled bronchi",
+   "ok": false
+  },
+  {
+   "t": "A large pleural effusion",
+   "ok": false
+  }
+ ],
+ "describe": "There are several round, dense opacities in both lungs. The clearest lie in the right lower zone and in the left mid zone. Another projects through the liver at the right base. No large pleural effusion. Multiple masses in both lungs suggest metastases. Look for the primary tumour, here most likely at the knee.",
+ "words": [
+  {
+   "t": "More than one mass or nodule",
+   "any": [
+    "multiple",
+    "several",
+    "masses",
+    "nodules",
+    "many round",
+    "numerous"
+   ]
+  },
+  {
+   "t": "Both lungs",
+   "any": [
+    "both lungs",
+    "bilateral",
+    "both sides",
+    "right and left"
+   ]
+  },
+  {
+   "t": "Their shape",
+   "any": [
+    "round",
+    "rounded",
+    "well defined",
+    "spherical",
+    "dense"
+   ]
+  },
+  {
+   "t": "What it most likely means",
+   "any": [
+    "metasta",
+    "secondar",
+    "secondary deposits",
+    "spread of"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Metastases",
+   "ok": true,
+   "why": "Several round masses in both lungs in a young person with a growing lump near the knee suggest spread of a bone or soft tissue tumour.",
+   "for": [
+    "Many masses",
+    "Both lungs",
+    "Growing swelling at the knee"
+   ]
+  },
+  {
+   "t": "Pneumonia in both lungs",
+   "why": "Infection gives patchy opacities with blurred edges, usually with fever. Round pneumonia is mostly one focus in a child.",
+   "for": [
+    "Cough"
+   ],
+   "against": [
+    "Round dense masses",
+    "No fever"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Septic emboli",
+   "why": "They give several nodules at the edge of the lung that often form cavities. The person is usually very ill with fever.",
+   "for": [
+    "Many nodules"
+   ],
+   "against": [
+    "No fever",
+    "No cavity visible"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Sarcoidosis",
+   "why": "It usually shows enlarged hilar nodes and small nodules. Large round masses are unusual.",
+   "for": [
+    "Young adult"
+   ],
+   "against": [
+    "Large separate masses"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Refer urgently to a sarcoma team, with X-ray and MRI of the knee and CT of the chest",
+   "ok": true,
+   "why": "The team plans the biopsy. A biopsy in the wrong place can spread tumour cells and make limb-saving surgery harder."
+  },
+  {
+   "t": "Biopsy the knee in the clinic today",
+   "why": "The biopsy has to be planned with the surgeon who will remove the tumour."
+  },
+  {
+   "t": "Antibiotics and a new film in six weeks",
+   "why": "This loses time. Nothing here points to infection."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "This mass is easy to see because dark lung lies around it.",
+   "find": 0
+  },
+  {
+   "t": "This one is as dense as the ribs and lies away from the hilum.",
+   "find": 1
+  },
+  {
+   "t": "The lung goes on behind the dome of the diaphragm. A mass there is seen through the liver.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Many round masses of different size suggest metastases until something else is shown.",
+  "Hidden areas on a front view: apices, behind the heart, behind the diaphragm, the hila.",
+  "In a young person think of bone and soft tissue sarcoma and of germ cell tumours."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Lung Metastasis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK553111/"
+  },
+  {
+   "text": "Osteosarcoma (Osteogenic Sarcoma). StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK563177/"
+  }
+ ]
+}

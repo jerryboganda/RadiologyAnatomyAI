@@ -1,0 +1,227 @@
+{
+ "id": "cxr-017",
+ "title": "Swollen ankles years after a heart operation",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Heart",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 57-year-old had heart surgery twenty years ago. For some months the ankles have been swollen in the evening and stairs are hard.",
+ "ask": "Measure the heart at its widest and compare it with the inside of the chest at its widest.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-017"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Enlarged heart shadow",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     302,
+     700
+    ],
+    [
+     315,
+     587
+    ],
+    [
+     377,
+     525
+    ],
+    [
+     440,
+     437
+    ],
+    [
+     615,
+     412
+    ],
+    [
+     715,
+     525
+    ],
+    [
+     802,
+     625
+    ],
+    [
+     827,
+     737
+    ],
+    [
+     815,
+     825
+    ],
+    [
+     577,
+     831
+    ],
+    [
+     390,
+     800
+    ],
+    [
+     309,
+     737
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The heart shadow is wider than half of the chest",
+   "ok": true
+  },
+  {
+   "t": "Wires in the breastbone",
+   "ok": true
+  },
+  {
+   "t": "A large pleural effusion on the left",
+   "ok": false
+  },
+  {
+   "t": "A large mass at the left upper zone",
+   "ok": false
+  }
+ ],
+ "describe": "The heart shadow is much enlarged, to more than half of the inner width of the chest. The right edge of the heart bulges as well. There are wires in the breastbone from earlier surgery. No large pleural effusion and no clear pulmonary oedema. The heart needs an ultrasound to show which chambers are large and to exclude fluid around it.",
+ "words": [
+  {
+   "t": "The heart shadow is large",
+   "any": [
+    "cardiomegaly",
+    "enlarged heart",
+    "heart is enlarged",
+    "heart shadow is",
+    "large heart",
+    "enlarged cardiac",
+    "heart is large"
+   ]
+  },
+  {
+   "t": "How it was judged",
+   "any": [
+    "half",
+    "cardiothoracic",
+    "ratio",
+    "ctr",
+    "0 5",
+    "50"
+   ]
+  },
+  {
+   "t": "Traces of surgery",
+   "any": [
+    "wire",
+    "sternotomy",
+    "surgery",
+    "clips"
+   ]
+  },
+  {
+   "t": "No effusion or oedema",
+   "any": [
+    "no effusion",
+    "no pleural effusion",
+    "no large pleural effusion",
+    "no oedema",
+    "no edema",
+    "no clear pulmonary oedema",
+    "no pulmonary oedema",
+    "no pulmonary edema"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Enlarged heart, probably from long-standing heart disease",
+   "ok": true,
+   "why": "The shadow is far wider than half of the chest on a film from the back, years after heart surgery.",
+   "for": [
+    "Ratio above one half",
+    "Earlier heart surgery",
+    "Swollen ankles"
+   ]
+  },
+  {
+   "t": "Fluid around the heart (pericardial effusion)",
+   "why": "It also makes the shadow large, often round like a flask. The film cannot tell. Ultrasound can.",
+   "for": [
+    "Large heart shadow"
+   ],
+   "against": [
+    "Slow course over months does not decide it"
+   ],
+   "keep": true
+  },
+  {
+   "t": "A film that only looks this way because it was taken from the front",
+   "why": "A film from the front makes the heart look larger. This film is labelled as taken from the back, and the enlargement is too marked.",
+   "for": [
+    "Affects the size"
+   ],
+   "against": [
+    "Very large shadow"
+   ]
+  },
+  {
+   "t": "Normal heart",
+   "why": "On a film from the back in an adult the ratio should not be more than about one half.",
+   "against": [
+    "Ratio clearly above one half"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Heart ultrasound, ECG and blood tests including a natriuretic peptide",
+   "ok": true,
+   "why": "Ultrasound shows the size and work of each chamber, the valves and any fluid around the heart."
+  },
+  {
+   "t": "Biopsy of the heart shadow",
+   "why": "There is no tumour to sample."
+  },
+  {
+   "t": "No action, because the lungs are clear",
+   "why": "Clear lungs do not rule out heart failure. The person has symptoms."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Draw two lines: the widest heart and the widest chest inside the ribs. Divide the first by the second.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "The cardiothoracic ratio is only reliable on an upright film from the back with a good breath.",
+  "Say “heart shadow”, because fluid around the heart can look the same.",
+  "The measuring tool of the viewer gives both widths. Their ratio does not depend on the scale."
+ ],
+ "links": [
+  {
+   "t": "Left ventricle",
+   "href": "/library/left-ventricle"
+  },
+  {
+   "t": "Right atrium",
+   "href": "/library/right-atrium"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Cardiomegaly. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK542296/"
+  },
+  {
+   "text": "Pericardial Effusion. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK431089/"
+  }
+ ]
+}
