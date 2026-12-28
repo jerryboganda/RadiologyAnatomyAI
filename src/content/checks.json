@@ -1,6 +1,172 @@
 {
  "name": "GPT-6.3 Astra",
  "items": {
+  "case-aortic-aneurysm": {
+   "sum": "37593bb32d49e4cb",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "ACC/AHA aortic disease guidance",
+     "url": "https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2022/11/01/12/21/2022-guideline-on-aortic-disease-2-gl-ad"
+    },
+    {
+     "text": "NICE NG156 on abdominal aortic aneurysm",
+     "url": "https://www.nice.org.uk/guidance/ng156/resources/abdominal-aortic-aneurysm-diagnosis-and-management-pdf-66141843642565#page=26"
+    },
+    {
+     "text": "Brazilian Abdominal Aortic Aneurysm Guidelines",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10648059/pdf/#page=8"
+    }
+   ]
+  },
+  "case-colon-mass": {
+   "sum": "3f83e6277f101b33",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Colon Cancer",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470380/?report=reader"
+    },
+    {
+     "text": "Colorectal carcinoma on routine CT",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4447925/"
+    }
+   ]
+  },
+  "case-glioma": {
+   "sum": "f4f7b5ca0e965f14",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Glioblastoma Multiforme",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK558954/"
+    },
+    {
+     "text": "Clinical applications of diffusion weighted imaging in neuroradiology",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6108979/pdf/#page=7"
+    },
+    {
+     "text": "Clinical brain tumour imaging",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5581219/"
+    }
+   ]
+  },
+  "case-liver-lesions": {
+   "sum": "5e9a437115580a22",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Liver Metastasis",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553118/?report=classic"
+    },
+    {
+     "text": "Practical approach to benign liver masses",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524743/pdf/#page=10"
+    },
+    {
+     "text": "Colorectal liver metastases: Current management and future perspective",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7643190/pdf/#page=4"
+    },
+    {
+     "text": "Imaging colorectal liver metastases",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3397633/"
+    }
+   ]
+  },
+  "case-lung-nodule": {
+   "sum": "10544b41f994f00e",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "ACCP initial assessment of suspected lung cancer",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4694609/"
+    },
+    {
+     "text": "BTS pulmonary nodule guideline",
+     "url": "https://thorax.bmj.com/content/70/Suppl_2/ii1.full.pdf#page=2"
+    },
+    {
+     "text": "BTS pulmonary nodule quality standards",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5905770/"
+    }
+   ]
+  },
+  "lesson-cochlea": {
+   "sum": "192f2bd51378674b",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "A Frequency-Position Function for the Human Cochlear Spiral Ganglion",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2432090/"
+    }
+   ]
+  },
+  "lesson-glucose": {
+   "sum": "412879faf95393ec",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "WHO diabetes diagnostic ranges",
+     "url": "https://iris.who.int/bitstream/handle/10665/334224/9789290227946-eng.pdf#page=16"
+    },
+    {
+     "text": "Diabetes Tests & Diagnosis",
+     "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis"
+    },
+    {
+     "text": "Glucose and insulin minimal model equations",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1553453/pdf/#page=2"
+    },
+    {
+     "text": "WHO diagnostic criteria for glucose intolerance",
+     "url": "https://iris.who.int/bitstream/handle/10665/43588/9241594934_eng.pdf#page=9"
+    }
+   ]
+  },
+  "lesson-length-tension": {
+   "sum": "c5c842fff1178274",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "The variation in isometric tension with sarcomere length in vertebrate muscle fibres",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/1357553/?page=3"
+    }
+   ]
+  },
+  "lesson-menstrual-cycle": {
+   "sum": "2160138cc8093be8",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "The Normal Menstrual Cycle and the Control of Ovulation",
+     "url": "https://ncbi.nlm.nih.gov/sites/books/NBK279054/"
+    },
+    {
+     "text": "Prospective study of follicular and luteal phase variability",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11532606/pdf/#page=7"
+    }
+   ]
+  },
+  "lesson-resting-potential": {
+   "sum": "1970f6648b524067",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "The Ionic Basis of the Resting Membrane Potential",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK10931/"
+    }
+   ]
+  },
+  "lesson-vessel-flow": {
+   "sum": "c3089275b38353a9",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Physiology, Peripheral Vascular Resistance",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK538308/"
+    }
+   ]
+  },
   "text-abdominal-aorta": {
    "sum": "b91c3b5ec3f73a37",
    "at": "2026-12-29",
