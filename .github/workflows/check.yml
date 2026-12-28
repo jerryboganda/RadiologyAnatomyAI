@@ -10,6 +10,8 @@ permissions: { contents: read }
 concurrency: { group: "check-${{ github.ref }}", cancel-in-progress: true }
 defaults: { run: { shell: bash } }
 env:
+  # the pinned Windows GNU compiler is for a PC without Visual Studio; here the installed one is used
+  RUSTUP_TOOLCHAIN: stable
   PG_BIN: C:/Program Files/PostgreSQL/17/bin
   # installers made here belong to the test server on the same machine until a real address is chosen
   STRATA_SERVER: ${{ vars.STRATA_SERVER || 'http://127.0.0.1:5191' }}
@@ -24,6 +26,7 @@ jobs:
         with: { node-version: 26, cache: npm }
       - uses: actions/cache@v6
         with: { path: "engine/target\nengine/.tools\n~/.cargo/registry", key: "engine-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}" }
+      - run: rustup target add wasm32-unknown-unknown && rustup component add clippy
       - run: npm ci
       - run: npm run build
       - run: npm test
@@ -41,6 +44,7 @@ jobs:
         with: { node-version: 26 }
       - uses: actions/cache@v6
         with: { path: "server/target\n~/.cargo/registry", key: "server-${{ hashFiles('server/Cargo.lock', 'server/rust-toolchain.toml') }}" }
+      - run: rustup component add clippy
       - run: node server/dev.mjs test
       - run: cargo clippy --all-targets -- -D warnings
         working-directory: server
