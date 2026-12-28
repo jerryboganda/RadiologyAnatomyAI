@@ -1,31 +1,30 @@
 # Everything that is too heavy for a desk. It checks and packages; it never publishes or deploys.
+# Every push gets the engine, unit, server and browser checks on Linux, where the real server runs. The Windows app is added on main or on request.
 name: check
 on:
-  push: { branches: [main] }
-  pull_request:
+  push:
   workflow_dispatch:
     inputs:
+      windows: { description: Also build and try the Windows app, type: boolean, default: false }
       mac: { description: Also build the Mac app (costs ten times the minutes), type: boolean, default: false }
 permissions: { contents: read }
 concurrency: { group: "check-${{ github.ref }}", cancel-in-progress: true }
 defaults: { run: { shell: bash } }
 env:
-  # the pinned Windows GNU compiler is for a PC without Visual Studio; here the installed one is used
   RUSTUP_TOOLCHAIN: stable
-  PG_BIN: C:/Program Files/PostgreSQL/17/bin
   # installers made here belong to the test server on the same machine until a real address is chosen
   STRATA_SERVER: ${{ vars.STRATA_SERVER || 'http://127.0.0.1:5191' }}
 
 jobs:
   web:
-    runs-on: windows-2025
-    timeout-minutes: 25
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 26, cache: npm }
       - uses: actions/cache@v6
-        with: { path: "engine/target\nengine/.tools\n~/.cargo/registry", key: "engine-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}" }
+        with: { path: "engine/target\nengine/.tools\n~/.cargo/registry", key: "engine-linux-${{ hashFiles('engine/src/**', 'engine/Cargo.lock') }}", restore-keys: engine-linux- }
       - run: rustup target add wasm32-unknown-unknown && rustup component add clippy
       - run: npm ci
       - run: npm run build
@@ -33,44 +32,87 @@ jobs:
       - run: cargo test && cargo clippy --target wasm32-unknown-unknown -- -D warnings
         working-directory: engine
       - uses: actions/upload-artifact@v7
-        with: { name: dist, path: dist, retention-days: 3 }
+        with: { name: dist, path: dist, retention-days: 2 }
 
   server:
-    runs-on: windows-2025
-    timeout-minutes: 30
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      db:
+        image: postgres:17
+        env: { POSTGRES_USER: strata, POSTGRES_PASSWORD: only-for-this-test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U strata" --health-interval 3s --health-retries 20
+    env: { DATABASE_URL: "postgres://strata:only-for-this-test@127.0.0.1:5432/strata" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with: { path: "server/target\n~/.cargo/registry", key: "server-linux-${{ hashFiles('server/Cargo.lock') }}-${{ github.sha }}", restore-keys: "server-linux-${{ hashFiles('server/Cargo.lock') }}-\nserver-linux-" }
+      - run: rustup component add clippy
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: server
+      - run: cargo test
+        working-directory: server
+
+  binary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with: { path: "server/target\n~/.cargo/registry", key: "binary-linux-${{ hashFiles('server/Cargo.lock') }}-${{ github.sha }}", restore-keys: "binary-linux-${{ hashFiles('server/Cargo.lock') }}-\nbinary-linux-" }
+      - run: cargo build --release --locked
+        working-directory: server
+      - uses: actions/upload-artifact@v7
+        with: { name: server, path: server/target/release/strata-server, retention-days: 2 }
+
+  # each part has a server and a database of its own, so they run at the same time
+  browser:
+    needs: [web, binary]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: { part: [account, refusals, offline, reset, classes, race, pagesA, pagesB, pagesC, review, admin, guest] }
+    env: { WAIT: 45000, SOFT_GL: 1, PG_BIN: /usr/lib/postgresql/16/bin, STRATA_BIN: "${{ github.workspace }}/bin/strata-server", SHOTS: "${{ github.workspace }}/shots" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
-        with: { node-version: 26 }
-      - uses: actions/cache@v6
-        with: { path: "server/target\n~/.cargo/registry", key: "server-${{ hashFiles('server/Cargo.lock', 'server/rust-toolchain.toml') }}" }
-      - run: rustup component add clippy
-      - run: node server/dev.mjs test
-      - run: cargo clippy --all-targets -- -D warnings
-        working-directory: server
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with: { name: dist, path: dist }
+      - uses: actions/download-artifact@v8
+        with: { name: server, path: bin }
+      - name: Start the test server
+        run: |
+          chmod +x "$STRATA_BIN"; mkdir -p shots; node server/dev.mjs try > try.log 2>&1 &
+          for i in $(seq 60); do curl -sf http://127.0.0.1:5191/api/health && exit 0; sleep 1; done; cat try.log server/.data/pg.log; exit 1
+      - run: node tests/live.mjs ${{ matrix.part }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "shots-${{ matrix.part }}", path: shots, retention-days: 3, if-no-files-found: ignore }
 
-  # The app in a browser and the Windows program, both against the real server.
-  use:
-    needs: [web, server]
+  # The Windows program against the real server, and a few pages from a site built and served on Windows.
+  windows:
+    if: github.ref == 'refs/heads/main' || inputs.windows
     runs-on: windows-2025
     timeout-minutes: 60
-    env: { WAIT: 45000, SOFT_GL: 1 }
+    env: { WAIT: 45000, SOFT_GL: 1, PG_BIN: "C:/Program Files/PostgreSQL/17/bin" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 26, cache: npm }
       - uses: actions/cache@v6
-        with: { path: "server/target\ndesktop/target\n~/.cargo/registry", key: "use-${{ hashFiles('server/Cargo.lock', 'desktop/Cargo.lock') }}" }
+        with: { path: "engine/target\nengine/.tools\nserver/target\ndesktop/target\n~/.cargo/registry", key: "windows-${{ hashFiles('engine/Cargo.lock', 'server/Cargo.lock', 'desktop/Cargo.lock') }}-${{ github.sha }}", restore-keys: "windows-${{ hashFiles('engine/Cargo.lock', 'server/Cargo.lock', 'desktop/Cargo.lock') }}-\nwindows-" }
+      - run: rustup target add wasm32-unknown-unknown
       - run: npm ci
-      - uses: actions/download-artifact@v8
-        with: { name: dist, path: dist }
+      - run: npm run build
       - name: Start the test server
         run: |
           node server/dev.mjs try > try.log 2>&1 &
           for i in $(seq 900); do curl -sf http://127.0.0.1:5191/api/health && exit 0; sleep 1; done; cat try.log; exit 1
-      - name: Browser suite, a few parts at a time
-        run: |
-          bad=0; for p in "account refusals" "offline reset" "classes race" "review admin" "guest pagesA" "pagesB pagesC"; do node tests/live.mjs $p || bad=1; done; exit $bad
+      - run: node tests/live.mjs pagesA
       - name: Test and build the Windows app
         run: cargo test --locked -p strata-door && npx tauri build
         working-directory: desktop

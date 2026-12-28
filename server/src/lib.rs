@@ -26,7 +26,8 @@ async fn same_site(r: Request, next: Next) -> Response {
 }
 /// The page may run its own files and the small inline theme script, nothing else.
 fn policy(dist: &Path) -> HeaderValue {
-    let html = std::fs::read_to_string(dist.join("index.html")).unwrap_or_default();
+    // a browser reads every line end as \n before it takes the fingerprint, so a page built on Windows must be read the same way
+    let html = std::fs::read_to_string(dist.join("index.html")).unwrap_or_default().replace("\r\n", "\n");
     let inline: String = html.split("<script>").skip(1).filter_map(|s| s.split("</script>").next()).map(|s| format!(" 'sha256-{}'", BASE64_STANDARD.encode(Sha256::digest(s.as_bytes())))).collect();
     HeaderValue::from_str(&format!("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'{inline}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")).unwrap_or_else(|_| HeaderValue::from_static("default-src 'self'"))
 }
@@ -67,5 +68,16 @@ pub async fn sweep(db: PgPool) {
             "delete from classes where gone_at < now() - interval '1 day'", "delete from tasks where gone_at < now() - interval '1 day'", "delete from members where gone_at < now() - interval '1 day'", "delete from notices where at < now() - interval '120 days'"] {
             if let Err(e) = sqlx::query(q).execute(&db).await { tracing::warn!(error = %e, "sweep") }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn the_inline_script_is_allowed_however_its_lines_end() {
+        let d = std::env::temp_dir().join(format!("strata-policy-{}", uuid::Uuid::now_v7())); std::fs::create_dir_all(&d).unwrap();
+        let of = |html: &str| { std::fs::write(d.join("index.html"), html).unwrap(); super::policy(&d) };
+        let unix = of("<script>\nlet a = 1\n</script>"); assert_eq!(unix, of("<script>\r\nlet a = 1\r\n</script>")); assert!(unix.to_str().unwrap().contains("'sha256-")); assert_ne!(unix, of("<script>\nlet a = 2\n</script>"));
+        std::fs::remove_dir_all(&d).unwrap();
     }
 }
