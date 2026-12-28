@@ -91,6 +91,24 @@
     }
    ]
   },
+  "lesson-cardiac-cycle": {
+   "sum": "48bef4d5e7d1d736",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "CV Physiology | Cardiac Cycle",
+     "url": "https://cvphysiology.com/heart-disease/hd002"
+    },
+    {
+     "text": "CV Physiology | Ventricular Pressure-Volume Relationship",
+     "url": "https://cvphysiology.com/cardiac-function/cf024"
+    },
+    {
+     "text": "CV Physiology | Hemorrhagic Shock",
+     "url": "https://cvphysiology.com/blood-pressure/bp031"
+    }
+   ]
+  },
   "lesson-cochlea": {
    "sum": "192f2bd51378674b",
    "at": "2026-12-29",
@@ -154,6 +172,20 @@
     {
      "text": "The Ionic Basis of the Resting Membrane Potential",
      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK10931/"
+    }
+   ]
+  },
+  "lesson-twitch": {
+   "sum": "a02c86c2780da921",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "10.4 Nervous System Control of Muscle Tension - Anatomy and Physiology | OpenStax",
+     "url": "https://openstax.org/books/anatomy-and-physiology/pages/10-4-nervous-system-control-of-muscle-tension"
+    },
+    {
+     "text": "10.5 Types of Muscle Fibers - Anatomy and Physiology 2e | OpenStax",
+     "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-5-types-of-muscle-fibers"
     }
    ]
   },
@@ -372,6 +404,28 @@
     {
      "text": "UAMS – Bones of the Upper Limb",
      "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/bone-tables/bones-of-the-upper-limb/"
+    }
+   ]
+  },
+  "text-coeliac-trunk": {
+   "sum": "9da45795d13ea46a",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "The Celiac Trunk and Its Anatomical Variations: A Cadaveric Study - PMC",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5827917/"
+    },
+    {
+     "text": "Pancreas, TeachMeAnatomy",
+     "url": "https://teachmeanatomy.info/abdomen/viscera/pancreas/"
+    },
+    {
+     "text": "Acute Abdominal Pain - Gastroenterology - MSD Manual Professional Edition",
+     "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/acute-abdominal-pain"
+    },
+    {
+     "text": "Multidetector computed tomography angiography of the celiac trunk and hepatic arterial system: normal anatomy and main variants - PMC",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4770397/"
     }
    ]
   },
