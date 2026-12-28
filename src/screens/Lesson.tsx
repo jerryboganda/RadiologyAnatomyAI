@@ -4,7 +4,7 @@ import { batch, createEffect, createMemo, createSignal, For, on, onCleanup, Show
 import { createStore, reconcile, unwrap } from 'solid-js/store'
 import { lesson, LESSONS } from '../content/lessons'
 import { said, titled } from '../content/words'
-import { defaults, MODELS, type P, type Param } from '../content/models'
+import { defaults, MODELS, most, type P, type Param } from '../content/models'
 import { api } from '../lib/api'
 import { db } from '../lib/db'
 import { run } from '../lib/motion'
@@ -35,7 +35,7 @@ function Bench(p: { id: string }) {
   const pause = () => { stop?.(); stop = undefined; setPlaying(false) }
   const play = () => { if (!m.seconds || isReduced()) { setF(1); return } pause(); let t = f() >= 1 ? 0 : f(); setPlaying(true); stop = run((dt) => { t += dt / m.seconds!; setF(Math.min(1, t)); if (t >= 1) { stop = undefined; setPlaying(false); return false } return true }) }
   onCleanup(() => stop?.())
-  const set = (k: string, x: number) => { touched = true; setV(k, x); if (!playing()) setF(1) }
+  const set = (k: string, x: number) => { touched = true; batch(() => { setV(k, x); for (const q of m.params) if (q.top === k && v[q.id]! > x) setV(q.id, x) }); if (!playing()) setF(1) }
   const preset = (s: P, text: string) => { touched = true; batch(() => { setV(reconcile({ ...base, ...s })); setSay(text) }); play() }
   const reset = () => { batch(() => { setV(reconcile({ ...base })); setSay('') }); setF(1) }
   const next = () => LESSONS[(LESSONS.findIndex((l) => l.id === p.id) + 1) % LESSONS.length]!
@@ -45,7 +45,7 @@ function Bench(p: { id: string }) {
     <section class="bench-m">
       <div class="panel bench-p" classList={{ ecg: out().paper }}>
         <Show when={out().fig}>{(g) => <Figure fig={g()} f={f()} />}</Show>
-        <For each={out().plots.map((_, i) => i)}>{(i) => <Show when={out().plots[i]}>{(s) => <div class="plot-w" classList={{ paper: !!out().paper }}><Plot spec={s()} h={out().plots.length > 2 ? 176 : out().plots.length > 1 ? 210 : 290} sweep={m.seconds && !s().loop ? f : undefined} onX={m.drag && s().xd ? (x) => { const q = m.params.find((k) => k.id === m.drag); if (q) set(q.id, Math.min(q.max, Math.max(q.min, x))) } : undefined} /></div>}</Show>}</For>
+        <For each={out().plots.map((_, i) => i)}>{(i) => <Show when={out().plots[i]}>{(s) => <div class="plot-w" classList={{ paper: !!out().paper }}><Plot spec={s()} h={out().plots.length > 2 ? 176 : out().plots.length > 1 ? 210 : 290} sweep={m.seconds && !s().loop ? f : undefined} onX={m.drag && s().xd ? (x) => { const q = m.params.find((k) => k.id === m.drag); if (q) set(q.id, Math.min(most(q, v), Math.max(q.min, x))) } : undefined} /></div>}</Show>}</For>
         <Show when={out().grid}>{(g) => <div class="ecg-g"><For each={g()}>{(s) => <div class="paper"><Plot spec={s} h={104} table={false} /></div>}</For></div>}</Show>
         <div class="bench-r"><Show when={m.seconds}><Btn onClick={() => (playing() ? pause() : play())}>{playing() ? <Pause /> : <Play />}{playing() ? 'Pause' : 'Play'}</Btn></Show><dl class="reads" aria-live="polite"><For each={out().reads}>{(r) => <div><dt>{r.label}</dt><dd class={`num ${r.tone ?? ''}`}>{r.value}<Show when={r.unit}><small> {r.unit}</small></Show></dd></div>}</For></dl></div>
       </div>
@@ -53,7 +53,7 @@ function Bench(p: { id: string }) {
     </section>
     <aside class="bench-s">
       <section class="panel pad col gap4" aria-label="Controls"><div class="row between"><h2>Controls</h2><IconBtn sm label="Back to normal" onClick={reset}><RotateCcw /></IconBtn></div>
-        <For each={m.params}>{(q) => <Show when={q.opts} fallback={<div class="par"><div class="row between"><span class="small">{q.label}</span><span class="num small par-v">{show(q, v[q.id]!)}</span></div><Slider label={q.label} text={show(q, v[q.id]!)} min={lg(q) ? Math.log(q.min) : q.min} max={lg(q) ? Math.log(q.max) : q.max} step={lg(q) ? 0.005 : q.step} value={lg(q) ? Math.log(v[q.id]!) : v[q.id]!} onInput={(x) => set(q.id, lg(q) ? Math.exp(x) : x)} /></div>}>
+        <For each={m.params}>{(q) => <Show when={q.opts} fallback={<div class="par"><div class="row between"><span class="small">{q.label}</span><span class="num small par-v">{show(q, v[q.id]!)}</span></div><Slider label={q.label} text={show(q, v[q.id]!)} min={lg(q) ? Math.log(q.min) : q.min} max={lg(q) ? Math.log(q.max) : most(q, v)} step={lg(q) ? 0.005 : q.step} value={lg(q) ? Math.log(v[q.id]!) : v[q.id]!} onInput={(x) => set(q.id, lg(q) ? Math.exp(x) : x)} /></div>}>
           <div class="par col gap1"><span class="small">{q.label}</span><Glide soft block scroll={(q.opts?.length ?? 0) > 4} label={q.label} value={String(v[q.id])} onChange={(x) => set(q.id, +x)} items={q.opts!.map((o, i) => ({ value: String(i), label: o }))} /></div></Show>}</For>
         <div class="col"><h3>Try</h3><div class="chips" style={{ 'margin-top': 0 }}><For each={m.presets}>{(x, i) => <button type="button" class="chip" aria-pressed={say() === t(`try-${i() + 1}`, x.say)} onClick={() => preset(x.set, t(`try-${i() + 1}`, x.say))}>{x.label}</button>}</For></div><Show when={say()}><p class="small muted" aria-live="polite">{say()}</p></Show></div>
       </section>

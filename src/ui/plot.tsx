@@ -19,8 +19,8 @@ export function Plot(p: { spec: PlotSpec; h?: number; sweep?: () => number; tabl
   const sy = createMemo(() => { const [a, b] = p.spec.yd, h = H() - T - Bm; return (v: number) => T + (1 - (v - a) / (b - a)) * h })
   const xt = createMemo(() => (p.spec.log ? [0.01, 0.1, 1, 10, 100, 1000, 10000].filter((v) => v >= p.spec.xd[0] && v <= p.spec.xd[1]) : nice(...p.spec.xd, Math.max(3, Math.min(8, w() / 90)))))
   const yt = createMemo(() => nice(...p.spec.yd, Math.max(3, H() / 60)))
-  const path = (s: Series) => { const X = sx(), Y = sy(); let d = ''; for (let i = 0; i < s.x.length; i++) { const y = s.y[i]!; if (!Number.isFinite(y)) continue; d += `${d ? 'L' : 'M'}${X(s.x[i]!).toFixed(1)} ${Y(y).toFixed(1)}` } return d }
-  const at = (s: Series, x: number) => { if (p.spec.loop) return undefined; const a = s.x; if (!a.length || x < a[0]! || x > a[a.length - 1]!) return undefined; let i = 0, j = a.length - 1; while (j - i > 1) { const m = (i + j) >> 1; if (a[m]! <= x) i = m; else j = m } const t = (x - a[i]!) / (a[j]! - a[i]! || 1); return s.y[i]! + (s.y[j]! - s.y[i]!) * t }
+  const path = (s: Series) => { const X = sx(), Y = sy(); let d = '', pen = false; for (let i = 0; i < s.x.length; i++) { const y = s.y[i]!; if (!Number.isFinite(y)) { pen = false; continue } d += `${pen ? 'L' : 'M'}${X(s.x[i]!).toFixed(1)} ${Y(y).toFixed(1)}`; pen = true } return d }
+  const at = (s: Series, x: number) => { if (p.spec.loop) return undefined; const a = s.x; if (!a.length || x < a[0]! || x > a[a.length - 1]!) return undefined; let i = 0, j = a.length - 1; while (j - i > 1) { const m = (i + j) >> 1; if (a[m]! <= x) i = m; else j = m } const t = (x - a[i]!) / (a[j]! - a[i]! || 1); const v = s.y[i]! + (s.y[j]! - s.y[i]!) * t; return Number.isFinite(v) ? v : undefined }
   const live = () => p.spec.series.filter((s) => !s.ghost)
   const col = (s: { c?: number }) => `var(--c${s.c ?? 1})`
   const fx = (v: number) => (p.spec.fx ?? fmt)(v), fy = (v: number) => (p.spec.fy ?? fmt)(v)
