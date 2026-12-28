@@ -1,5 +1,5 @@
 //! Accounts and sign-in: hashed passwords, random tokens in a cookie scripts cannot read, limits on guessing.
-use crate::{App, fail::{Fail, Res}, shape, state};
+use crate::{App, content, fail::{Fail, Res}, shape, state};
 use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier};
 use axum::{Json, extract::{ConnectInfo, FromRequestParts, State}, http::{HeaderMap, HeaderValue, StatusCode, header, request::Parts}, response::{IntoResponse, Response}};
 use serde::Deserialize;
@@ -65,7 +65,7 @@ async fn welcome(app: &App, id: Uuid, status: StatusCode) -> Res<Response> {
     let t = token();
     sqlx::query("insert into logins (token_hash, user_id, expires_at) values ($1, $2, now() + make_interval(days => $3))").bind(digest(&t)).bind(id).bind(DAYS).execute(&app.db).await?;
     sqlx::query("update users set seen_at = now() where id = $1").bind(id).execute(&app.db).await?;
-    let body = state::load(&app.db, id, None).await?;
+    let body = state::load(app, id, None).await?;
     Ok((status, [(header::SET_COOKIE, set_cookie(app, &t, i64::from(DAYS) * 86_400)?)], Json(body)).into_response())
 }
 fn password(p: &str) -> Res<()> {
@@ -177,6 +177,7 @@ pub async fn reset(State(app): State<App>, From(ip): From, Json(b): Json<Fresh>)
 /// Removes the account and, through the table rules, everything that belongs to it.
 pub async fn delete(State(app): State<App>, me: Me, Json(b): Json<Sure>) -> Res<Response> {
     if b.confirm != "delete" { return Err(Fail::invalid("Type delete to confirm.")) }
-    sqlx::query("with gone as (delete from users where id = $1 returning email) delete from outbox where lower(to_addr) in (select lower(email) from gone)").bind(me.id).execute(&app.db).await?;
+    let mut tx = app.db.begin().await?; content::signer(&mut tx, me.id).await?;
+    sqlx::query("with gone as (delete from users where id = $1 returning email) delete from outbox where lower(to_addr) in (select lower(email) from gone)").bind(me.id).execute(&mut *tx).await?; tx.commit().await?;
     Ok((StatusCode::NO_CONTENT, [(header::SET_COOKIE, set_cookie(&app, "", 0)?)]).into_response())
 }

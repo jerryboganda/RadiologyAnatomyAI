@@ -351,7 +351,8 @@ async fn only_a_radiologist_makes_an_item_look_checked(db: PgPool) {
     let again = || async { change(&a, &d, json!([decide(id, talus(), "published", "waiting")])).await; let [x, y] = out(); assert_eq!(change(&a, &d, json!([x, y])).await.status, 200) };
     again().await; assert!(content(&a).await["checked"][id].is_object()); change(&a, &m, mark(&did, false)).await; assert_eq!(content(&a).await["checked"], json!({}));
     change(&a, &m, mark(&did, true)).await; again().await; change(&a, &m, json!([{ "t": "user", "id": did, "v": { "role": "learner" } }])).await; assert_eq!(content(&a).await["checked"], json!({})); change(&a, &m, json!([{ "t": "user", "id": did, "v": { "role": "reviewer" } }])).await; assert_eq!(content(&a).await["checked"], json!({}), "the mark does not come back by itself");
-    change(&a, &m, mark(&did, true)).await; again().await; post(&a, "/api/auth/delete", Some(&d), json!({ "confirm": "delete" })).await; assert_eq!(content(&a).await["checked"], json!({}));
+    change(&a, &m, mark(&did, true)).await; again().await; assert_eq!(change(&a, &d, json!([{ "t": "me", "id": "", "v": { "name": "Sara Berg" } }])).await.status, 200); assert_eq!(content(&a).await["checked"][id]["name"], "Sara Berg", "a new name shows at once");
+    post(&a, "/api/auth/delete", Some(&d), json!({ "confirm": "delete" })).await; assert_eq!(content(&a).await["checked"], json!({}));
 }
 
 #[sqlx::test]

@@ -6,14 +6,14 @@ use serde_json::{Map, Value, json};
 use sqlx::{PgPool, Row};
 use uuid::Uuid;
 
-pub async fn load(db: &PgPool, id: Uuid, have: Option<i64>) -> Res<Value> {
-    let mut tx = db.begin().await?;
+pub async fn load(app: &App, id: Uuid, have: Option<i64>) -> Res<Value> {
+    let mut tx = app.db.begin().await?;
     sqlx::query("set transaction isolation level repeatable read, read only").execute(&mut *tx).await?;
     let u = sqlx::query("select email, name, role, onboarded, stage, goal, avatar, study, prefs, rev, plan from users where id = $1").bind(id).fetch_optional(&mut *tx).await?.ok_or_else(Fail::auth)?;
     let rows: Vec<(String, String, Value)> = sqlx::query_as("select kind, id, body from records where user_id = $1").bind(id).fetch_all(&mut *tx).await?;
     let (name, email, role) = (u.get::<String, _>("name"), u.get::<String, _>("email"), u.get::<String, _>("role"));
     let (groups, invites) = if classes::teaches(&role) { (classes::taught(&mut tx, id).await?, json!([])) } else if role == "learner" { classes::joined(&mut tx, id, &name, &email).await? } else { (json!([]), json!([])) };
-    let notices = classes::notices(&mut tx, id, &role).await?; let content = content::content(&mut tx, have).await?;
+    let notices = classes::notices(&mut tx, id, &role).await?; let content = content::content(&app.cfg, &mut tx, have).await?;
     tx.commit().await?;
     let mut own: Map<String, Value> = shape::KINDS.iter().map(|(k, _)| ((*k).to_owned(), json!({}))).collect();
     for (kind, rid, body) in rows { if let Some(Value::Object(m)) = own.get_mut(&kind) { m.insert(rid, body); } }
@@ -21,7 +21,7 @@ pub async fn load(db: &PgPool, id: Uuid, have: Option<i64>) -> Res<Value> {
     Ok(json!({
         "id": id, "rev": u.get::<i64, _>("rev"), "role": role, "onboarded": u.get::<bool, _>("onboarded"),
         "me": { "name": name, "email": email, "stage": s("stage"), "goal": s("goal"), "avatar": s("avatar") },
-        "study": u.get::<Value, _>("study"), "prefs": u.get::<Value, _>("prefs"), "own": own, "classes": groups, "invites": invites, "notices": notices, "plan": s("plan"), "content": content,
+        "study": u.get::<Value, _>("study"), "prefs": u.get::<Value, _>("prefs"), "own": own, "classes": groups, "invites": invites, "notices": notices, "plan": s("plan"), "content": content.as_deref(),
     }))
 }
 
@@ -39,8 +39,8 @@ pub async fn session(State(app): State<App>, me: Result<Me, Fail>) -> Res<Json<V
     // a computer's own clock can be off, so it is told the time here
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
     match me {
-        Ok(m) => Ok(Json(json!({ "user": load(&app.db, m.id, None).await?, "now": now }))),
-        Err(f) if f.status == StatusCode::UNAUTHORIZED => Ok(Json(json!({ "user": null, "now": now, "content": content::content(&mut *app.db.acquire().await?, None).await? }))),
+        Ok(m) => Ok(Json(json!({ "user": load(&app, m.id, None).await?, "now": now }))),
+        Err(f) if f.status == StatusCode::UNAUTHORIZED => Ok(Json(json!({ "user": null, "now": now, "content": content::content(&app.cfg, &mut *app.db.acquire().await?, None).await?.as_deref() }))),
         Err(f) => Err(f),
     }
 }
@@ -49,7 +49,7 @@ pub async fn session(State(app): State<App>, me: Result<Me, Fail>) -> Res<Json<V
 pub async fn read(State(app): State<App>, me: Me, Query(q): Query<Since>) -> Res<Response> {
     // a teacher's classes change with every student, so only a learner's version says that nothing is new
     if let Some(r) = q.rev && sqlx::query_scalar::<_, bool>("select rev = $2 and role = 'learner' and (select content from site) = $3 from users where id = $1").bind(me.id).bind(r).bind(q.content.unwrap_or(0)).fetch_one(&app.db).await? { return Ok(StatusCode::NO_CONTENT.into_response()) }
-    Ok(Json(load(&app.db, me.id, q.content).await?).into_response())
+    Ok(Json(load(&app, me.id, q.content).await?).into_response())
 }
 
 #[derive(Deserialize)] #[serde(deny_unknown_fields)] pub struct Change { t: String, id: String, #[serde(default)] v: Option<Value> }
@@ -68,10 +68,11 @@ pub async fn change(State(app): State<App>, me: Me, Json(b): Json<Batch>) -> Res
     for c in &b.changes {
         match (c.t.as_str(), &c.v) {
             ("me", Some(v)) => {
-                let was = person["email"].as_str().unwrap_or_default().to_owned(); person = merge(person, v)?; let p = Person::deserialize(&person).map_err(|_| Fail::invalid("That could not be saved."))?;
+                let (was, name) = (person["email"].as_str().unwrap_or_default().to_owned(), person["name"].clone()); person = merge(person, v)?; let p = Person::deserialize(&person).map_err(|_| Fail::invalid("That could not be saved."))?;
                 if !shape::name(&p.name) { return Err(Fail::invalid("Enter your name.").on("name")) }
                 if p.email != was { return Err(Fail::denied("Changing the address needs your password.").on("mail")) }
                 if !shape::short(&p.stage) || !shape::short(&p.goal) || !matches!(p.avatar.as_str(), "var(--c1)" | "var(--c2)" | "var(--c3)" | "var(--c4)" | "var(--c5)") { return Err(Fail::invalid("That could not be saved.")) }
+                if json!(p.name.trim()) != name { content::signer(&mut tx, me.id).await?; }
                 sqlx::query("update users set name = $2, stage = $3, goal = $4, avatar = $5 where id = $1").bind(me.id).bind(p.name.trim()).bind(p.stage).bind(p.goal).bind(p.avatar).execute(&mut *tx).await?;
             }
             ("onboarded", Some(Value::Bool(true))) => { sqlx::query("update users set onboarded = true where id = $1").bind(me.id).execute(&mut *tx).await?; }

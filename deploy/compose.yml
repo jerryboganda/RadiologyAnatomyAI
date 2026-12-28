@@ -1,5 +1,5 @@
 # One copy of Strata. The same file runs staging and production; the folder it lies in decides which.
-#   .env next to it: NAME, DB, TAG, DATABASE_URL, STRATA_ORIGIN, STRATA_SECURE, STRATA_SIGNUP_CODE (empty = anybody may sign up)
+#   .env next to it: NAME, DB, TAG, DATABASE_URL, STRATA_ORIGIN, STRATA_SECURE, STRATA_SIGNUP_CODE (empty = anybody may sign up), STRATA_DB_CONNECTIONS (the shared database has 50 for all projects)
 # The database is the server's shared PostgreSQL 17, reached over the private network. No port is open to the outside.
 name: ${NAME:?}
 services:
@@ -8,7 +8,7 @@ services:
     container_name: ${NAME}-web
     restart: unless-stopped
     init: true
-    environment: { DATABASE_URL: "${DATABASE_URL:?}", STRATA_ORIGIN: "${STRATA_ORIGIN:?}", STRATA_SECURE: "${STRATA_SECURE:-1}", STRATA_SIGNUP_CODE: "${STRATA_SIGNUP_CODE:-}", RUST_LOG: "info" }
+    environment: { DATABASE_URL: "${DATABASE_URL:?}", STRATA_ORIGIN: "${STRATA_ORIGIN:?}", STRATA_SECURE: "${STRATA_SECURE:-1}", STRATA_SIGNUP_CODE: "${STRATA_SIGNUP_CODE:-}", STRATA_DB_CONNECTIONS: "${STRATA_DB_CONNECTIONS:-10}", RUST_LOG: "info" }
     volumes: ["./files:/data"]
     networks: [platform]
     read_only: true
