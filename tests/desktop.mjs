@@ -15,7 +15,7 @@ function why(a) {
   return [`app ${a.exitCode === null ? 'still running' : `ended with ${a.exitCode}`}`, `it said ${a.said || 'nothing'}`, `web view ${ask('reg', ['query', `HKLM\\SOFTWARE\\WOW6432Node\\${KEY}`, '/v', 'pv'])}`, `for this person ${ask('reg', ['query', `HKCU\\Software\\${KEY}`, '/v', 'pv'])}`, `running ${ask('tasklist', ['/fi', 'imagename eq msedgewebview2.exe', '/fo', 'csv', '/nh'])}`, `port ${ask('cmd', ['/c', `netstat -ano | findstr ${PORT}`])}`].join('; ')
 }
 async function open() {
-  const a = spawn(exe, { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${PORT}` } })
+  const a = spawn(exe, { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, STRATA_TEST_PORT: String(PORT) } })
   a.said = ''; for (const s of [a.stdout, a.stderr]) s.on('data', (x) => { a.said = (a.said + x).slice(-600) })
   const b = await until(() => chromium.connectOverCDP(`http://127.0.0.1:${PORT}`)); if (!b) throw new Error(`the app window did not open: ${why(a)}`)
   const p = await until(() => b.contexts()[0]?.pages().find((x) => x.url().startsWith('http://strata.localhost'))); if (!p) throw new Error('the app did not load its first page')
