@@ -62,7 +62,7 @@ pub async fn change(State(app): State<App>, me: Me, Json(b): Json<Batch>) -> Res
     let (rev, role, mut person, mut study, mut prefs): (i64, String, Value, Value, Value) = sqlx::query_as("select rev, role, jsonb_build_object('name', name, 'email', email, 'stage', stage, 'goal', goal, 'avatar', avatar), study, prefs from users where id = $1 for no key update").bind(me.id).fetch_optional(&mut *tx).await?.ok_or_else(Fail::auth)?;
     let fresh = sqlx::query("insert into applied (user_id, key) values ($1, $2) on conflict do nothing").bind(me.id).bind(b.key).execute(&mut *tx).await?.rows_affected() == 1;
     if !fresh { return Ok(Json(json!({ "rev": rev }))) }
-    let (mut grew, mut stirred, mut step): (Vec<&(&str, i64)>, Vec<String>, i64) = (vec![], vec![], 1);
+    let (mut grew, mut stirred, mut step): (Vec<&(&str, i64)>, Vec<String>, i64) = (vec![], vec![], 1); let (mut vers, mut aside) = (serde_json::Map::new(), serde_json::Map::new());
     for c in &b.changes {
         match (c.t.as_str(), &c.v) {
             ("me", Some(v)) => {
@@ -81,7 +81,11 @@ pub async fn change(State(app): State<App>, me: Me, Json(b): Json<Batch>) -> Res
             }
             ("draft" | "comment" | "decide", Some(v)) => {
                 if !content::reviews(&role) { return Err(Fail::denied("Only reviewers can change this.")) }
-                match c.t.as_str() { "draft" => content::draft(&mut tx, &c.id, v).await?, "comment" => content::say(&mut tx, me.id, &c.id, v).await?, _ => content::decide(&mut tx, me.id, &c.id, v).await? }
+                match c.t.as_str() {
+                    "draft" => { let k = content::draft(&mut tx, me.id, &c.id, v).await?; if let Some(by) = k.first { aside.insert(c.id.clone(), json!({ "ver": k.ver, "by": by })); } vers.insert(c.id.clone(), json!(k.ver)); }
+                    "decide" if aside.contains_key(&c.id) => return Err(Fail::conflict("Somebody else changed this in the meantime. Look at their work before you decide.")),
+                    "comment" => content::say(&mut tx, me.id, &c.id, v).await?, _ => content::decide(&mut tx, me.id, &c.id, v).await?,
+                }
             }
             ("hide" | "user" | "log", Some(v)) => {
                 if role != "admin" { return Err(Fail::denied("Only administrators can change this.")) }
@@ -110,5 +114,7 @@ pub async fn change(State(app): State<App>, me: Me, Json(b): Json<Batch>) -> Res
     if !stirred.is_empty() { classes::stir(&mut tx, &stirred).await?; }
     let rev: i64 = sqlx::query_scalar("update users set rev = rev + $2 where id = $1 returning rev").bind(me.id).bind(step).fetch_one(&mut *tx).await?;
     tx.commit().await?;
-    Ok(Json(json!({ "rev": rev })))
+    let mut a = json!({ "rev": rev }); if !vers.is_empty() { a["vers"] = vers.into() }
+    if !aside.is_empty() { a["aside"] = aside.into() }
+    Ok(Json(a))
 }

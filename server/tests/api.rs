@@ -349,3 +349,55 @@ async fn two_reviewers_cannot_both_decide(db: PgPool) {
     let jobs: Vec<_> = [x.clone(), y, x].into_iter().map(|c| { let a = a.clone(); tokio::spawn(async move { change(&a, &c, json!([decide("text-talus", talus(), "waiting", "approved")])).await.status }) }).collect(); for j in jobs { let s = j.await.unwrap(); if s == 200 { n += 1 } else { assert_eq!(s, 409) } }
     assert_eq!(n, 1); assert_eq!(sqlx::query_scalar::<_, i64>("select count(*) from audit").fetch_one(&db).await.unwrap(), 1);
 }
+
+// ---- who stands behind an item, and work that is never lost
+async fn versions(a: &Router, c: &str, id: &str) -> Value { let g = call(a, "GET", &format!("/api/reviews/versions?id={id}"), Some(c), None).await; assert_eq!(g.status, 200); g.body }
+
+#[sqlx::test]
+async fn only_a_radiologist_makes_an_item_look_checked(db: PgPool) {
+    let a = app(&db); let (m, r, d) = (as_role(&db, &a, "m@example.edu", "admin").await, as_role(&db, &a, "r@example.edu", "reviewer").await, as_role(&db, &a, "d@example.edu", "reviewer").await); let s = join(&a, "s@example.edu").await;
+    let (did, sid) = (user_id(&db, "d@example.edu").await, user_id(&db, "s@example.edu").await); let id = "text-talus"; let mark = |id: &str, on: bool| json!([{ "t": "user", "id": id, "v": { "radiologist": on } }]);
+    let write = |s: &str| step("draft", id, talus(), json!({ "text": { "is": s }, "checks": { "is": true } })); let out = || [decide(id, talus(), "waiting", "approved"), decide(id, talus(), "approved", "published")];
+    // publishing is not the same as being checked
+    let [x, y] = out(); assert_eq!(change(&a, &r, json!([write("One."), x, y])).await.status, 200); let c = content(&a).await; assert_eq!((&c["checked"], &c["changed"]), (&json!({}), &json!([id])));
+    // nobody gives themselves the mark, and a learner cannot carry it
+    for who in [&r, &d, &s] { assert_eq!(change(&a, who, mark(&did, true)).await.status, 403) }
+    assert_eq!(change(&a, &m, mark(&sid, true)).await.status, 422); assert_eq!(change(&a, &m, mark(&did, true)).await.status, 200);
+    for v in [json!({ "checked": true }), json!({ "signed": "Dr Nobody" })] { assert_eq!(change(&a, &r, json!([step("draft", id, talus(), v)])).await.status, 422) }
+    change(&a, &d, json!([decide(id, talus(), "published", "waiting")])).await; let [x, y] = out(); assert_eq!(change(&a, &d, json!([x, y])).await.status, 200); assert_eq!(content(&a).await["checked"][id]["name"], "Sara Lind");
+    // somebody else changes a word, so the signature no longer holds
+    let ver = call(&a, "GET", "/api/reviews", Some(&r), None).await.body[0]["ver"].clone(); let mut w = write("Two."); w["v"]["base"] = ver; assert_eq!(change(&a, &r, json!([w])).await.status, 200); let c = content(&a).await; assert_eq!((&c["text"]["talus"]["is"], &c["checked"]), (&json!("Two."), &json!({})));
+    // and it goes with the mark, with a new role, and with the account
+    let again = || async { change(&a, &d, json!([decide(id, talus(), "published", "waiting")])).await; let [x, y] = out(); assert_eq!(change(&a, &d, json!([x, y])).await.status, 200) };
+    again().await; assert!(content(&a).await["checked"][id].is_object()); change(&a, &m, mark(&did, false)).await; assert_eq!(content(&a).await["checked"], json!({}));
+    change(&a, &m, mark(&did, true)).await; again().await; change(&a, &m, json!([{ "t": "user", "id": did, "v": { "role": "learner" } }])).await; assert_eq!(content(&a).await["checked"], json!({})); change(&a, &m, json!([{ "t": "user", "id": did, "v": { "role": "reviewer" } }])).await; assert_eq!(content(&a).await["checked"], json!({}), "the mark does not come back by itself");
+    change(&a, &m, mark(&did, true)).await; again().await; post(&a, "/api/auth/delete", Some(&d), json!({ "confirm": "delete" })).await; assert_eq!(content(&a).await["checked"], json!({}));
+}
+
+#[sqlx::test]
+async fn two_reviewers_never_write_over_each_other(db: PgPool) {
+    let a = app(&db); let (x, y, s) = (as_role(&db, &a, "x@example.edu", "reviewer").await, as_role(&db, &a, "y@example.edu", "reviewer").await, join(&a, "s@example.edu").await); let id = "text-talus";
+    let write = |s: &str, base: Option<i64>| { let mut v = json!({ "text": { "is": s }, "checks": { "is": true } }); if let Some(b) = base { v["base"] = json!(b) } step("draft", id, talus(), v) }; let now = || async { call(&a, "GET", "/api/reviews", Some(&x), None).await.body[0].clone() };
+    let g = change(&a, &x, json!([write("From X.", Some(0))])).await; assert_eq!((g.status.as_u16(), &g.body["vers"][id], &g.body["aside"]), (200, &json!(1), &Value::Null));
+    // Y opened the page before X saved
+    for base in [Some(0), None] { let g = change(&a, &y, json!([write("From Y.", base)])).await; assert_eq!((g.status.as_u16(), &g.body["aside"][id]["by"], &g.body["aside"][id]["ver"]), (200, &json!("Sara Lind"), &json!(1))); assert_eq!(now().await["text"]["is"], "From X.") }
+    assert_eq!(change(&a, &y, json!([write("From Y.", Some(0)), decide(id, talus(), "waiting", "approved")])).await.status, 409, "no decision on work nobody has seen"); assert_eq!(now().await["status"], "waiting");
+    let l = versions(&a, &x, id).await; assert_eq!((l.as_array().unwrap().len(), &l[0]["aside"], &l[0]["work"]["text"]["is"]), (2, &json!(true), &json!("From Y.")));
+    // Y looks, decides to keep theirs, and what X wrote stays within reach
+    let g = change(&a, &y, json!([write("From Y.", Some(1))])).await; assert_eq!((&g.body["vers"][id], &g.body["aside"]), (&json!(2), &Value::Null)); assert_eq!(now().await["text"]["is"], "From Y."); let l = versions(&a, &x, id).await; assert_eq!((&l[0]["aside"], &l[0]["work"]["text"]["is"]), (&json!(false), &json!("From X.")));
+    // one person typing does not fill the shelf, and the same words are not a new version
+    let g = change(&a, &y, json!([write("From Y, longer.", Some(2))])).await; assert_eq!(g.body["vers"][id], 3); assert_eq!(change(&a, &y, json!([write("From Y, longer.", Some(3))])).await.body["vers"][id], 3); assert_eq!(versions(&a, &x, id).await.as_array().unwrap().len(), 3);
+    assert_eq!(call(&a, "GET", &format!("/api/reviews/versions?id={id}"), Some(&s), None).await.status, 403); assert_eq!(call(&a, "GET", &format!("/api/reviews/versions?id={id}"), None, None).await.status, 401);
+    // both at the same moment: one is saved, the other is kept beside it
+    let jobs: Vec<_> = [(x.clone(), "X again."), (y.clone(), "Y again.")].into_iter().map(|(c, s)| { let (a, w) = (a.clone(), write(s, Some(3))); tokio::spawn(async move { change(&a, &c, json!([w])).await.body["aside"].is_object() }) }).collect(); let mut set = 0; for j in jobs { if j.await.unwrap() { set += 1 } } assert_eq!(set, 1);
+}
+
+#[sqlx::test]
+async fn sources_and_lessons_go_through_the_same_door(db: PgPool) {
+    let a = app(&db); let r = as_role(&db, &a, "r@example.edu", "reviewer").await; let id = "lesson-ecg"; let about = || json!({ "kind": "lesson", "ref": "ecg", "title": "Build an ECG", "region": "thorax" });
+    let good = json!({ "text": { "step-1": "Lead II points down and to the left." }, "checks": { "step-1": true }, "cites": { "step-1": [{ "text": "Open textbook, chapter 19", "url": "https://openstax.org/details/books/anatomy-and-physiology-2e" }] } });
+    assert_eq!(change(&a, &r, json!([step("draft", id, about(), good.clone()), decide(id, about(), "waiting", "approved")])).await.status, 200); assert_eq!(content(&a).await["lessons"], json!({})); assert_eq!(change(&a, &r, json!([decide(id, about(), "approved", "published")])).await.status, 200);
+    let c = content(&a).await; assert_eq!((&c["lessons"]["ecg"], &c["cites"][id], &c["changed"]), (&good["text"], &good["cites"], &json!([id]))); assert_eq!(c["text"], json!({}), "a lesson is not a structure of the same name");
+    for url in ["http://example.org", "javascript:alert(1)", "https://a b.org"] { assert_eq!(change(&a, &r, json!([step("draft", id, about(), json!({ "cites": { "step-1": [{ "text": "x", "url": url }] } }))])).await.status, 422, "{url}") }
+    for bad in [json!({ "text": { "Step 1": "x" } }), json!({ "cites": { "step-1": [{ "text": " " }] } }), json!({ "pins": pins(5) }), json!({ "cites": { "step-1": [{ "text": "x", "by": "me" }] } })] { assert_eq!(change(&a, &r, json!([step("draft", id, about(), bad)])).await.status, 422) }
+}

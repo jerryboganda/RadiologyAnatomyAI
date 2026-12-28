@@ -49,7 +49,7 @@ pub fn router(app: App) -> Router {
         .route("/auth/sign-up", post(auth::sign_up)).route("/auth/sign-in", post(auth::sign_in)).route("/auth/sign-out", post(auth::sign_out))
         .route("/auth/password", post(auth::change_password)).route("/auth/email", post(auth::change_email)).route("/auth/forgot", post(auth::forgot)).route("/auth/reset", post(auth::reset)).route("/auth/delete", post(auth::delete))
         .route("/classes/join", post(classes::join)).route("/classes/accept", post(classes::accept)).route("/classes/leave", post(classes::leave)).route("/classes/nudge", post(classes::nudge))
-        .route("/reviews", get(content::list)).route("/admin/people", get(admin::people)).route("/admin/log", get(admin::log)).route("/admin/invite", post(admin::invite)).route("/admin/invite-again", post(admin::invite_again))
+        .route("/reviews", get(content::list)).route("/reviews/versions", get(content::versions)).route("/admin/people", get(admin::people)).route("/admin/log", get(admin::log)).route("/admin/invite", post(admin::invite)).route("/admin/invite-again", post(admin::invite_again))
         .fallback(|| async { fail::Fail::missing() }).layer(DefaultBodyLimit::max(4 << 20)).layer(from_fn(same_site));
     let d = &app.cfg.dist;
     // scans and models are packed already; squeezing them again only costs time

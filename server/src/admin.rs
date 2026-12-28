@@ -1,5 +1,5 @@
 //! People, their roles and plans, and the log nobody can edit.
-use crate::{App, auth::{self, Me}, classes::teaches, content::reviews, fail::{Fail, Res}, shape, state};
+use crate::{App, auth::{self, Me}, classes::teaches, content::{bump, reviews}, fail::{Fail, Res}, shape, state};
 use axum::{Json, extract::State};
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -14,7 +14,7 @@ pub async fn note(db: &mut PgConnection, me: Uuid, action: &str, target: &str, p
 }
 fn known(r: &str) -> bool { r == "learner" || r == "reviewer" || teaches(r) || reviews(r) }
 
-#[derive(Deserialize)] #[serde(deny_unknown_fields)] struct Edit { #[serde(default)] role: Option<String>, #[serde(default)] plan: Option<String>, #[serde(default)] status: Option<String> }
+#[derive(Deserialize)] #[serde(deny_unknown_fields)] struct Edit { #[serde(default)] role: Option<String>, #[serde(default)] plan: Option<String>, #[serde(default)] status: Option<String>, #[serde(default)] radiologist: Option<bool> }
 /// An administrator changes somebody else. Nobody changes their own account, so the last administrator cannot be lost by accident.
 pub async fn edit(db: &mut PgConnection, me: Uuid, id: &str, v: &Value) -> Res<()> {
     let bad = || Fail::invalid("That could not be saved. Refresh the page and try again."); let e: Edit = serde_json::from_value(v.clone()).map_err(|_| bad())?; let who = Uuid::parse_str(id).map_err(|_| bad())?;
@@ -23,8 +23,13 @@ pub async fn edit(db: &mut PgConnection, me: Uuid, id: &str, v: &Value) -> Res<(
     if let Some(r) = e.role.filter(|r| *r != role) {
         if !known(&r) { return Err(bad()) }
         // staff have no study plan to set up first
-        sqlx::query("update users set role = $2, onboarded = onboarded or $2 <> 'learner' where id = $1").bind(who).bind(&r).execute(&mut *db).await?;
+        sqlx::query("update users set role = $2, onboarded = onboarded or $2 <> 'learner', radiologist = radiologist and $3 where id = $1").bind(who).bind(&r).bind(reviews(&r)).execute(&mut *db).await?; bump(&mut *db).await?;
         note(&mut *db, me, &format!("Changed role to {}", match r.as_str() { "reviewer" => "content reviewer", "admin" => "platform admin", x => x }), "", Some(who)).await?;
+    }
+    // the mark decides what learners read under an item, so it is on record like a role
+    if let Some(m) = e.radiologist {
+        let n = sqlx::query("update users set radiologist = $2 where id = $1 and radiologist <> $2 and (not $2 or role in ('reviewer', 'admin'))").bind(who).bind(m).execute(&mut *db).await?.rows_affected();
+        if n > 0 { note(&mut *db, me, if m { "Marked as radiologist" } else { "Removed the radiologist mark" }, "", Some(who)).await?; bump(&mut *db).await?; } else if m && !sqlx::query_scalar::<_, bool>("select radiologist from users where id = $1").bind(who).fetch_one(&mut *db).await? { return Err(Fail::invalid("Only a reviewer can be marked as a radiologist.")) }
     }
     if let Some(p) = e.plan.filter(|p| *p != plan) {
         if !matches!(p.as_str(), "Free" | "Pro" | "Campus") { return Err(bad()) }
@@ -52,9 +57,9 @@ pub async fn line(db: &mut PgConnection, me: Uuid, v: &Value) -> Res<()> {
 
 pub async fn people(State(app): State<App>, me: Me) -> Res<Json<Value>> {
     let mut db = app.db.acquire().await?; only_admin(&mut db, me.id).await?;
-    type Row = (Uuid, String, String, String, String, String, i64, i64);
-    let l: Vec<Row> = sqlx::query_as("select id, name, email, role, plan, status, (extract(epoch from created_at) * 1000)::bigint, (extract(epoch from seen_at) * 1000)::bigint from users order by seen_at desc limit 20000").fetch_all(&mut *db).await?;
-    Ok(Json(l.into_iter().map(|(id, name, email, role, plan, status, joined, last)| json!({ "id": id, "name": name, "email": email, "role": role, "plan": plan, "status": status, "joined": joined, "last": last, "country": "" })).collect()))
+    type Row = (Uuid, String, String, String, String, String, i64, i64, bool);
+    let l: Vec<Row> = sqlx::query_as("select id, name, email, role, plan, status, (extract(epoch from created_at) * 1000)::bigint, (extract(epoch from seen_at) * 1000)::bigint, radiologist from users order by seen_at desc limit 20000").fetch_all(&mut *db).await?;
+    Ok(Json(l.into_iter().map(|(id, name, email, role, plan, status, joined, last, radiologist)| json!({ "id": id, "radiologist": radiologist, "name": name, "email": email, "role": role, "plan": plan, "status": status, "joined": joined, "last": last, "country": "" })).collect()))
 }
 pub async fn log(State(app): State<App>, me: Me) -> Res<Json<Value>> {
     let mut db = app.db.acquire().await?; only_admin(&mut db, me.id).await?;
