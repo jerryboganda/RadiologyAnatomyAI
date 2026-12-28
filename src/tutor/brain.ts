@@ -2,11 +2,11 @@
  * The prototype tutor. It reads a request, answers from Strata's own reviewed text and says which viewer actions to run.
  * There is no language model here: anything outside the library gets an honest "I don't know". A real model replaces `think`.
  */
-import { CASES } from '../content/cases'
 import { LESSONS } from '../content/lessons'
 import { MODELS } from '../content/models'
 import { ENTRIES, type Entry, entryFor } from '../content/structures'
 import { type Region, regionLabel, searchTopics, SYS_LABEL, type Topic, topicList, topics, normal } from '../lib/body'
+import { shownCase } from '../lib/cases'
 import { SCANS } from '../lib/scans'
 
 export type Chip = { label: string; say?: string; href?: string }
@@ -174,7 +174,7 @@ export async function think(raw: string, c: Ctx, e: Env): Promise<Say> {
   const les = LESSONS.find((l) => normal(s).includes(normal(l.title)) || s.includes(l.id.replace(/-/g, ' '))) ?? (c.kind === 'physio' && !hits.length ? LESSONS.find((l) => l.id === c.ref) : undefined)
   if (les) { const m = MODELS[les.id]!; if (has(/based on|equation|model|source|real/)) return { text: `${dot(m.basis)} It is a teaching model, not patient data.` }; return { text: [dot(les.about), ...m.steps.slice(0, 2).map((x) => x.text)].join('\n\n'), chips: c.kind === 'physio' && c.ref === les.id ? m.steps.slice(2, 4).map((x) => ({ label: x.title, say: x.title })) : [{ label: 'Open the lesson', href: `/physiology/${les.id}` }] } }
   if (c.kind === 'physio' || c.kind === 'case') { const step = c.kind === 'physio' ? MODELS[c.ref ?? '']?.steps.find((x) => normal(s).includes(normal(x.title))) : undefined; if (step) return { text: step.text } }
-  const cs = CASES.find((x) => x.id === c.ref && c.kind === 'case'); if (cs) { const w = cs.options.find((o) => s.includes(o.t.toLowerCase().slice(0, 14))); if (w) return { text: `${w.why}${w.ok ? `\n\n${cs.teach[0] ?? ''}` : ''}` }; if (!hits.length) return { text: `Start with one question: what is not symmetrical, or not there on the slices above and below? ${cs.near > 20 ? 'Look over a longer stretch, not one slice.' : 'Then check whether it pushes things aside or just sits there.'} I will not name the answer before you do.` } }
+  if (c.kind === 'case') { const cs = shownCase(), d = cs?.id === c.ref ? cs?.done : undefined, w = d?.dx.find((o) => s.includes(o.t.toLowerCase().slice(0, 14))); if (w) return { text: `${w.why}${w.ok ? `\n\n${d!.teach[0] ?? ''}` : ''}` }; if (!hits.length) return { text: d ? `${d.teach[0] ?? d.dx.find((o) => o.ok)?.why ?? ''}` : 'Start with one question: what is not symmetrical, or not there on the slices above and below? Then check whether it pushes things aside or just sits there. I will not name the answer before you do.' } }
 
   // ---- steer the body
   const bandTo = (): [number, string] | undefined => has(/\bskin\b/) && has(/back|again|on|put/) ? [0, 'Skin is back on.'] : has(/skeleton|\bbones?\b/) ? [7, 'Only the skeleton is left.'] : has(/organs?|viscera/) ? [6, 'Muscles, vessels and nerves are off, so the organs lie open.'] : has(/\bnerves\b/) ? [5, 'Down to the nerves. Muscles and vessels are off.'] : has(/vessels?|arter(y|ies)|veins/) ? [4, 'Muscles are off. These are the vessels in place.'] : has(/deep/) ? [3, 'Superficial muscles are off. This is the deep layer.'] : has(/muscles?/) ? [2, 'Skin and fascia are off. This is the superficial muscle layer.'] : undefined

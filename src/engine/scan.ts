@@ -34,11 +34,12 @@ export async function loadScan(id: string, on: (f: number) => void, signal: Abor
   await core()
   if (c) { on(1); return c }
   const meta = await fetch(`/data/scans/${id}/scan.json`, { signal }).then((r) => { if (!r.ok) throw new Error(`Scan ${id}: ${r.status}`); return r.json() as Promise<ScanMeta> })
-  const files = ['vol.bin', 'lab.bin', ...(id.startsWith('brain') || id === 'case-glioma' ? ['vol2.bin'] : [])]
+  // the outlines of a case are its answer, so the server hands them out when looking is over
+  const hid = id.startsWith('case-'), files = ['vol.bin', ...(hid ? [] : ['lab.bin']), ...(id.startsWith('brain') || id === 'case-glioma' ? ['vol2.bin'] : [])]
   const sizes = await Promise.all(files.map((f) => fetch(`/data/scans/${id}/${f}`, { method: 'HEAD', signal }).then((r) => +(r.headers.get('content-length') ?? 1))))
   const got = files.map(() => 0), total = sizes.reduce((a, b) => a + b, 0)
-  const [vol, lab, vol2] = await Promise.all(files.map((f, i) => gunzip(`/data/scans/${id}/${f}`, (n) => { got[i] = n; on(Math.min(0.98, got.reduce((a, b) => a + b, 0) / total)) }, signal)))
-  const d = { meta, vol: vol!, lab: lab!, vol2 }
+  const all = await Promise.all(files.map((f, i) => gunzip(`/data/scans/${id}/${f}`, (n) => { got[i] = n; on(Math.min(0.98, got.reduce((a, b) => a + b, 0) / total)) }, signal)))
+  const vol = all[0]!, d = { meta, vol, lab: hid ? new Uint8Array(vol.length) : all[1]!, vol2: all[hid ? 1 : 2] }
   if (cache.size > 2) cache.delete(cache.keys().next().value!)
   cache.set(id, d); on(1)
   return d
@@ -107,6 +108,8 @@ export class ScanEngine {
     this.sel = this.hov = 0; this.hidden.clear(); this.marks = []; this.spots = []; this.swipe = 1
     this.reset(); this.palette(); this.touch()
   }
+  /** Outlines that arrive after the pictures. The loaded scan itself stays without them, for the next time it is opened. */
+  relabel(lab: Uint8Array, labels: ScanLabel[]) { const d = this.data; if (!d || lab.length !== d.lab.length) return; this.core?.relabel(lab); this.data = { ...d, lab, meta: { ...d.meta, labels } }; this.fresh = true; this.palette(); this.touch() }
   palette() {
     const p = new Uint8Array(1024)
     for (const l of this.data?.meta.labels ?? []) { const c = this.colour(l.l); p.set([c[0] * 255, c[1] * 255, c[2] * 255, this.hidden.has(l.l) ? 0 : 255], l.l * 4) }
@@ -122,6 +125,9 @@ export class ScanEngine {
   private centre(p: Plane, c: V3) { const r = this.rects().find((q) => q.p === p) ?? { x: 0, y: 0, w: this.w, h: this.h, p }, k = this.fit(p, r), s = this.toScreen(p, r, c, [0, 0]); this.pan[p] = [r.x + r.w / 2 - s[0], r.y + r.h / 2 - s[1]]; void k }
   slice(p: Plane, dz: number) { const w = AX[p].w, d = this.data; if (!d || this.lock) return; this.jumping = false; this.cur[w] = clamp(Math.floor(this.cur[w]) + dz, 0, d.meta.dim[w] - 1); this.touch(); this.onCursor?.() }
   setSlice(p: Plane, v: number) { this.jumping = false; this.cur[AX[p].w] = v; this.touch(); this.onCursor?.() }
+  /** The crosshair moves within a plane from the keyboard, and Enter does what a tap does. */
+  nudge(p: Plane, dx: number, dy: number) { const d = this.data?.meta.dim, a = AX[p]; if (!d) return; this.jumping = false; this.cur[a.u] = clamp(this.cur[a.u] - dx, 0, d[a.u] - 1); this.cur[a.v] = clamp(this.cur[a.v] - dy, 0, d[a.v] - 1); this.touch(); this.onCursor?.() }
+  press(p: Plane) { const l = this.labelAt(this.cur); this.onTap?.({ vox: [...this.cur] as V3, label: this.hidden.has(l) ? 0 : l, plane: p }) }
   zoomBy(k: number) { for (const p of ['axial', 'coronal', 'sagittal'] as const) this.z[p] = clamp(this.z[p] * k, 0.6, 12); this.vz.to = clamp(this.vz.to * k, 0.4, 5); this.touch() }
   setColours(v: number) { this.all.to = v; this.touch() }
 

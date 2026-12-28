@@ -3,16 +3,15 @@
  * To take in new results: CHECKS="a.json;b.json" npx vitest run tests/checks.test.ts
  */
 import { createHash } from 'node:crypto'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { CASES } from '../src/content/cases'
 import { LESSONS } from '../src/content/lessons'
 import { ENTRIES } from '../src/content/structures'
 import { lessonWords } from '../src/content/words'
 import { AI, type Cite, sealOf, seals, sourcesOf } from '../src/lib/checked'
 
-type Row = { kind?: 'lesson' | 'case'; id: string; verdict: 'pass' | 'fix'; sources: Cite[] }
-const what = new Map<string, unknown>([...ENTRIES.map((e): [string, unknown] => [`text-${e.id}`, e]), ...LESSONS.map((l): [string, unknown] => [`lesson-${l.id}`, lessonWords(l.id)!.base]), ...CASES.map((c): [string, unknown] => [`case-${c.id}`, c])])
+type Row = { kind?: 'lesson'; id: string; verdict: 'pass' | 'fix'; sources: Cite[] }
+const what = new Map<string, unknown>([...ENTRIES.map((e): [string, unknown] => [`text-${e.id}`, e]), ...LESSONS.map((l): [string, unknown] => [`lesson-${l.id}`, lessonWords(l.id)!.base])])
 const sum = (id: string) => createHash('sha256').update(JSON.stringify(what.get(id))).digest('hex').slice(0, 16), FILE = 'src/content/checks.json'
 
 describe('what the second reader checked', () => {
@@ -25,6 +24,20 @@ describe('what the second reader checked', () => {
     const f = JSON.parse(readFileSync(FILE, 'utf8')) as { items: Record<string, { sum: string; at: string; sources?: Cite[] }> }
     expect(Object.entries(f.items).filter(([id, c]) => !what.has(id) || c.sum !== sum(id)).map(([id]) => id)).toEqual([])
     for (const [id, c] of Object.entries(f.items)) { expect(c.at, id).toMatch(/^\d{4}-\d\d-\d\d$/); for (const s of c.sources ?? []) expect(s.url, id).toMatch(/^https:\/\/\S+$/) }
+  })
+})
+
+/** Cases are checked as whole files. The server refuses a check whose sum does not fit in the same way. */
+describe('the cases that ship with Strata', () => {
+  const DIR = 'cases/pack', all = new Map(readdirSync(DIR).map((f) => { const t = readFileSync(`${DIR}/${f}`, 'utf8').replaceAll('\r\n', '\n'); return [(JSON.parse(t) as { id: string }).id, createHash('sha256').update(t).digest('hex').slice(0, 16)] })), CASES = 'cases/checks.json'
+  it.runIf(process.env.CASE_CHECKS)('takes in new results', () => {
+    const f = JSON.parse(readFileSync(CASES, 'utf8')) as { name: string; items: Record<string, unknown> }
+    for (const p of process.env.CASE_CHECKS!.split(';')) { const r = JSON.parse(readFileSync(p, 'utf8')) as { date: string; items: Row[] }; for (const x of r.items) { expect(all.has(x.id), x.id).toBe(true); if (x.verdict === 'pass') f.items[x.id] = { sum: all.get(x.id), at: r.date }; else delete f.items[x.id] } }
+    writeFileSync(CASES, `${JSON.stringify({ name: f.name, items: Object.fromEntries(Object.entries(f.items).sort(([a], [b]) => (a < b ? -1 : 1))) }, null, 1)}\n`)
+  })
+  it('still say what they said when they were checked', () => {
+    const f = JSON.parse(readFileSync(CASES, 'utf8')) as { name: string; items: Record<string, { sum: string; at: string }> }; expect(f.name).toBeTruthy()
+    expect(Object.entries(f.items).filter(([id, c]) => all.get(id) !== c.sum || !/^\d{4}-\d\d-\d\d$/.test(c.at)).map(([id]) => id)).toEqual([])
   })
 })
 

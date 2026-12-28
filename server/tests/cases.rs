@@ -45,7 +45,7 @@ async fn walk(a: &Router, c: &str, id: &str, from: &str, to: &str, ver: &Value) 
 
 #[sqlx::test]
 async fn a_case_from_the_first_look_to_the_cards_for_what_was_missed(db: PgPool) {
-    let a = shipped(&db).await; let c = join(&a, "sara@example.edu").await; let c = Some(c.as_str()); let l = content(&a).await["cases"].clone(); let l = l.as_array().unwrap();
+    let a = shipped(&db).await; let who = join(&a, "sara@example.edu").await; let c = Some(who.as_str()); let l = content(&a).await["cases"].clone(); let l = l.as_array().unwrap();
     assert_eq!(l.iter().map(|x| x["id"].as_str().unwrap()).collect::<Vec<_>>(), ["glioma", "lung-nodule", "liver-lesions", "colon-mass", "aortic-aneurysm"]); assert!(l.iter().all(|x| x["seal"]["by"] == "ai"), "checked by an AI, and it says so");
     let f = file("glioma"); let g = start(&a, "glioma", c).await; assert_eq!((&g["stage"], &g["tries"], &g["counts"], &g["history"]), (&json!("look"), &json!(0), &json!(true), &f["history"]));
     let miss = json!({ "mark": { "study": 0, "v": [1, 1, 1] } }); let one = act(&a, &g, "look", c, miss.clone()).await.body; assert_eq!((&one["stage"], &one["tries"], &one["marks"][0]["ok"]), (&json!("look"), &json!(1), &json!(false)));
@@ -53,21 +53,21 @@ async fn a_case_from_the_first_look_to_the_cards_for_what_was_missed(db: PgPool)
     let d = &two["think"]["dx"]; assert_eq!(act(&a, &g, "decide", c, json!({})).await.body["field"], "dx"); let wrong = &the(&f["dx"], false)[0]; let end = act(&a, &g, "decide", c, json!({ "dx": at(d, wrong), "signs": [], "text": "" })).await.body;
     let off = f["signs"].as_array().unwrap().iter().filter(|s| s["ok"] != true).count(); let part = (20.0 * off as f64 / f["signs"].as_array().unwrap().len() as f64).round() as i64;
     assert_eq!((&end["stage"], &end["done"]["score"]["total"], &end["done"]["score"]["look"]), (&json!("done"), &json!(part), &json!([0, 40]))); assert_eq!(end["done"]["dx"][end["done"]["answer"]["dx"].as_u64().unwrap() as usize]["t"], json!(wrong));
-    let s = state(&a, c.unwrap()).await; assert_eq!(s["own"]["cases"]["glioma"]["score"], part); let cards = s["own"]["cards"].as_object().unwrap(); assert_eq!(cards.len(), 3, "{cards:?}"); assert!(cards.values().all(|x| x["kind"] == "case" && x["ref"] == "glioma" && x["mem"]["due"] == x["added"])); assert!(cards["case-glioma-dx"]["back"].as_str().unwrap().starts_with(&the(&f["dx"], true)[0]));
+    let s = state(&a, &who).await; assert_eq!(s["own"]["cases"]["glioma"]["score"], part); let cards = s["own"]["cards"].as_object().unwrap(); assert_eq!(cards.len(), 3, "{cards:?}"); assert!(cards.values().all(|x| x["kind"] == "case" && x["ref"] == "glioma" && x["mem"]["due"] == x["added"])); assert!(cards["case-glioma-dx"]["back"].as_str().unwrap().starts_with(&the(&f["dx"], true)[0]));
     // a card the server wrote is a card like any other
-    let mut k = cards["case-glioma-dx"].clone(); k["mem"]["reps"] = json!(2); assert_eq!(change(&a, c.unwrap(), json!([{ "t": "cards", "id": "case-glioma-dx", "v": k }])).await.status, 200);
+    let mut k = cards["case-glioma-dx"].clone(); k["mem"]["reps"] = json!(2); assert_eq!(change(&a, &who, json!([{ "t": "cards", "id": "case-glioma-dx", "v": k }])).await.status, 200);
     // too late to change it, by sending again or by writing the result oneself
     let again = act(&a, &g, "decide", c, json!({ "dx": at(d, &the(&f["dx"], true)[0]) })).await.body; assert_eq!(again["done"]["score"], end["done"]["score"]); assert_eq!(act(&a, &g, "look", c, json!({ "none": true })).await.body["tries"], 2);
-    assert_eq!(change(&a, c.unwrap(), json!([{ "t": "cases", "id": "glioma", "v": { "at": 1_798_000_000_000u64, "score": 100 } }])).await.status, 403);
+    assert_eq!(change(&a, &who, json!([{ "t": "cases", "id": "glioma", "v": { "at": 1_798_000_000_000u64, "score": 100 } }])).await.status, 403);
     // the second time everything is right
     let g = post(&a, "/api/cases/glioma/start", c, json!({ "again": true })).await.body; let t = act(&a, &g, "look", c, json!({ "mark": { "study": 0, "v": inside("case-glioma", 2) } })).await.body; assert_eq!((&t["found"], &t["marks"][0]["mm"], &t["tries"]), (&json!(true), &json!(0.0), &json!(1)));
     let signs: Vec<usize> = the(&f["signs"], true).iter().map(|s| at(&t["think"]["signs"], s)).collect(); let end = act(&a, &g, "decide", c, json!({ "dx": at(&t["think"]["dx"], &the(&f["dx"], true)[0]), "signs": signs, "sure": 3 })).await.body; assert_eq!((&end["done"]["score"]["total"], &end["done"]["cards"]), (&json!(100), &json!([])));
-    assert_eq!(state(&a, c.unwrap()).await["own"]["cases"]["glioma"]["score"], 100);
+    assert_eq!(state(&a, &who).await["own"]["cases"]["glioma"]["score"], 100);
 }
 
 #[sqlx::test]
 async fn no_answer_leaves_the_server_early(db: PgPool) {
-    let a = shipped(&db).await; let (x, y) = (join(&a, "x@example.edu").await, join(&a, "y@example.edu").await); let (x, y) = (Some(x.as_str()), Some(y.as_str()));
+    let a = shipped(&db).await; let (one, two) = (join(&a, "x@example.edu").await, join(&a, "y@example.edu").await); let (x, y) = (Some(one.as_str()), Some(two.as_str()));
     for id in ["glioma", "lung-nodule", "liver-lesions", "colon-mass", "aortic-aneurysm"] {
         let f = file(id); let g = start(&a, id, x).await; let n = g["attempt"].as_str().unwrap().to_owned(); let right = the(&f["dx"], true); let first = g.to_string(); let list = content(&a).await["cases"].to_string();
         let mut secret: Vec<String> = f["reveal"].as_array().unwrap().iter().chain(f["finds"].as_array().unwrap()).filter_map(|r| r["t"].as_str().or(r["n"].as_str()).map(str::to_owned)).collect(); secret.extend(f["teach"].as_array().unwrap().iter().map(|t| t.as_str().unwrap().to_owned())); secret.extend(f["dx"].as_array().unwrap().iter().map(|d| d["why"].as_str().unwrap().to_owned()));
@@ -97,15 +97,15 @@ async fn a_visitor_reads_a_case_and_takes_it_along(db: PgPool) {
 
 #[sqlx::test]
 async fn an_unchecked_case_never_counts(db: PgPool) {
-    let app = App { db: db.clone(), cfg: Arc::new(cfg()) }; let a = router(app.clone()); let (r, m, d) = (as_role(&db, &a, "r@example.edu", "reviewer").await, as_role(&db, &a, "m@example.edu", "admin").await, as_role(&db, &a, "d@example.edu", "reviewer").await); let s = join(&a, "s@example.edu").await; let s = Some(s.as_str());
+    let app = App { db: db.clone(), cfg: Arc::new(cfg()) }; let a = router(app.clone()); let (r, m, d) = (as_role(&db, &a, "r@example.edu", "reviewer").await, as_role(&db, &a, "m@example.edu", "admin").await, as_role(&db, &a, "d@example.edu", "reviewer").await); let pupil = join(&a, "s@example.edu").await; let s = Some(pupil.as_str());
     let f = film(&app, &a, &r).await; let (id, ver) = write(&a, &r, doc(&f)).await; assert_eq!(post(&a, &format!("/api/cases/{id}/start"), s, json!({})).await.status, 404); assert_eq!(content(&a).await["cases"], json!([]));
     assert_eq!(walk(&a, &r, &id, "draft", "published", &ver).await.status, 422, "a second look comes first"); assert_eq!(walk(&a, &r, &id, "draft", "review", &ver).await.status, 200); assert_eq!(content(&a).await["cases"], json!([])); assert_eq!(walk(&a, &r, &id, "review", "published", &ver).await.status, 200);
     let c = content(&a).await["cases"][0].clone(); assert_eq!((&c["id"], c.get("seal")), (&json!(id), None)); let g = start(&a, &id, s).await; assert_eq!(g["counts"], false);
-    let play = |g: Value| { let (a, s) = (a.clone(), s.unwrap().to_owned()); async move { let t = act(&a, &g, "look", Some(&s), json!({ "mark": { "study": 0, "x": 20, "y": 20 } })).await.body; assert_eq!(t["found"], true); act(&a, &g, "decide", Some(&s), json!({ "dx": at(&t["think"]["dx"], "Collapse"), "next": 0, "text": "No consolidation. An airspace opacity on the right." })).await.body } };
-    let end = play(g).await; assert_eq!((&end["done"]["cards"], &end["done"]["words"][0]["hit"], &end["done"]["dx"][0]["t"]), (&json!([]), &json!(true), &json!("Pneumonia"))); let o = state(&a, s.unwrap()).await["own"].clone(); assert_eq!((&o["cases"], &o["cards"]), (&json!({}), &json!({})), "no score and no cards from a case nobody checked");
+    let play = |g: Value| { let (a, s) = (a.clone(), pupil.clone()); async move { let t = act(&a, &g, "look", Some(&s), json!({ "mark": { "study": 0, "x": 20, "y": 20 } })).await.body; assert_eq!(t["found"], true); act(&a, &g, "decide", Some(&s), json!({ "dx": at(&t["think"]["dx"], "Collapse"), "next": 0, "text": "No consolidation. An airspace opacity on the right." })).await.body } };
+    let end = play(g).await; assert_eq!((&end["done"]["cards"], &end["done"]["words"][0]["hit"], &end["done"]["dx"][0]["t"]), (&json!([]), &json!(true), &json!("Pneumonia"))); let o = state(&a, &pupil).await["own"].clone(); assert_eq!((&o["cases"], &o["cards"]), (&json!({}), &json!({})), "no score and no cards from a case nobody checked");
     // a radiologist publishes it, so it is signed, and now it counts
     let who = user_id(&db, "d@example.edu").await; assert_eq!(change(&a, &m, json!([{ "t": "user", "id": who, "v": { "radiologist": true } }])).await.status, 200); assert_eq!(walk(&a, &d, &id, "published", "published", &ver).await.status, 200); assert_eq!(content(&a).await["cases"][0]["seal"]["by"], "radiologist");
-    let end = play(post(&a, &format!("/api/cases/{id}/start"), s, json!({})).await.body).await; assert_eq!(state(&a, s.unwrap()).await["own"]["cases"][&id]["score"], end["done"]["score"]["total"]);
+    let end = play(post(&a, &format!("/api/cases/{id}/start"), s, json!({})).await.body).await; assert_eq!(state(&a, &pupil).await["own"]["cases"][&id]["score"], end["done"]["score"]["total"]);
     // without the mark the signature is gone, and so is the count
     change(&a, &m, json!([{ "t": "user", "id": who, "v": { "radiologist": false } }])).await; assert!(content(&a).await["cases"][0].get("seal").is_none()); assert_eq!(post(&a, &format!("/api/cases/{id}/start"), s, json!({ "again": true })).await.body["counts"], false);
     // taken down
