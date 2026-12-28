@@ -38,17 +38,20 @@ pub async fn change(State(app): State<App>, me: Me, Path(id): Path<String>, Json
     if pack { return Err(Fail::denied("This picture ships with Strata and cannot be changed here.")) }
     if let Some(n) = b.name { let n = n.trim(); if n.is_empty() || n.chars().count() > 160 || n.chars().any(char::is_control) { return Err(Fail::invalid("Give the picture a name.").on("name")) } sqlx::query("update media set name = $2 where id = $1").bind(&id).bind(n).execute(&mut *tx).await?; }
     if let Some(mut s) = b.source {
-        if !s.fits() { return Err(Fail::invalid("The source needs plain text, a link that starts with https://, and a licence from the list.")) } if open != "no" && !s.whole() { return Err(Fail::invalid("Learners see this picture, so its author, address and licence have to stay.")) }
+        if !s.fits() { return Err(Fail::invalid("The source needs plain text, a link that starts with https://, and a licence from the list.")) }
+        if open != "no" && !s.whole() { return Err(Fail::invalid("Learners see this picture, so its author, address and licence have to stay.")) }
         s.checked = sqlx::query_scalar("select to_char(now(), 'YYYY-MM-DD')").fetch_one(&mut *tx).await?; sqlx::query("update media set source = $2 where id = $1").bind(&id).bind(json!(s)).execute(&mut *tx).await?;
     }
-    if let Some(e) = b.edit { if state != "ready" && state != "failed" { return Err(Fail::conflict("The picture is still being prepared.")) } if open != "no" { return Err(Fail::conflict("Learners see this picture. Take its case down before you crop it, because marked findings would move.")) } sqlx::query("update media set edit = $2, state = 'waiting', why = '' where id = $1").bind(&id).bind(json!(e)).execute(&mut *tx).await?; }
+    if let Some(e) = b.edit { if state != "ready" && state != "failed" { return Err(Fail::conflict("The picture is still being prepared.")) }
+    if open != "no" { return Err(Fail::conflict("Learners see this picture. Take its case down before you crop it, because marked findings would move.")) } sqlx::query("update media set edit = $2, state = 'waiting', why = '' where id = $1").bind(&id).bind(json!(e)).execute(&mut *tx).await?; }
     tx.commit().await?; app.cfg.bell.notify_one(); Ok(Json(json!({})))
 }
 #[derive(Deserialize)] pub struct Nth { n: usize }
 pub const FILE: usize = 96 << 20; const ALL: i64 = 2 << 30;
 /// One file of an upload, as it is. The type is read from the file itself, and originals are never handed out.
 pub async fn upload(State(app): State<App>, me: Me, Path(id): Path<String>, Query(q): Query<Nth>, b: Bytes) -> Res<Json<Value>> {
-    staff(&app, &me).await?; if convert::kind(&b).is_none() { return Err(Fail::invalid("Strata can read DICOM, PNG, JPEG and WebP files.")) } if q.n >= convert::FRAMES { return Err(Fail::invalid(format!("A series can have up to {} files.", convert::FRAMES))) }
+    staff(&app, &me).await?; if convert::kind(&b).is_none() { return Err(Fail::invalid("Strata can read DICOM, PNG, JPEG and WebP files.")) }
+    if q.n >= convert::FRAMES { return Err(Fail::invalid(format!("A series can have up to {} files.", convert::FRAMES))) }
     let n = sqlx::query("update media set bytes = bytes + $2, files = files + 1 where id = $1 and state = 'filling' and not pack and bytes + $2 <= $3").bind(&id).bind(b.len() as i64).bind(ALL).execute(&app.db).await?.rows_affected(); if n == 0 { return Err(Fail::conflict("This upload is closed or larger than 2 GB. Start a new one.")) }
     let d = app.cfg.files.join("original").join(&id); let save = async { tokio::fs::create_dir_all(&d).await?; tokio::fs::write(d.join(format!("{:05}", q.n)), &b).await }; save.await.map_err(|e| { tracing::error!(error = %e, "upload"); Fail::server() })?; Ok(Json(json!({ "bytes": b.len() })))
 }
@@ -75,11 +78,14 @@ pub async fn work(app: App) {
     loop { if !matches!(step(&app).await, Ok(true)) { tokio::select! { () = app.cfg.bell.notified() => {}, () = tokio::time::sleep(Duration::from_secs(60)) => {} } } }
 }
 
+/// What a picture is, for a viewer that knows only its name. The source stays out of it, because it often says what there is to see.
+async fn about(app: &App, id: &str) -> Res<Value> { Ok(sqlx::query_scalar("select meta from media where id = $1").bind(id).fetch_one(&app.db).await?) }
 /// One prepared file. Pictures of published cases are for everybody, or for people on a paid plan; the rest is for reviewers.
 pub async fn file(State(app): State<App>, me: Res<Me>, Path((id, name)): Path<(String, String)>) -> Res<Response> {
-    let ext = name.rsplit_once('.').filter(|(a, _)| *a == "t" || (a.starts_with('f') && a.len() <= 5 && a.len() > 1 && a[1..].bytes().all(|b| b.is_ascii_digit()))).map(|x| x.1); let kind = match ext { Some("webp") => "image/webp", Some("jpg") => "image/jpeg", Some("gz") => "application/octet-stream", _ => return Err(gone()) };
+    let ext = name.rsplit_once('.').filter(|(a, _)| *a == "t" || (a.starts_with('f') && a.len() <= 5 && a.len() > 1 && a[1..].bytes().all(|b| b.is_ascii_digit()))).map(|x| x.1); let kind = match ext { _ if name == "about" => "application/json", Some("webp") => "image/webp", Some("jpg") => "image/jpeg", Some("gz") => "application/octet-stream", _ => return Err(gone()) };
     if !casedoc::key(&id) { return Err(gone()) } let (pack, open): (bool, String) = sqlx::query_as("select pack, open from media where id = $1 and state = 'ready'").bind(&id).fetch_optional(&app.db).await?.ok_or_else(gone)?;
     if open != "all" { let (role, plan): (String, String) = sqlx::query_as("select role, plan from users where id = $1").bind(me.map_err(|_| gone())?.id).fetch_one(&app.db).await?; if !reviews(&role) && (open == "no" || plan == "Free") { return Err(gone()) } }
+    if name == "about" { return Ok(Json(about(&app, &id).await?).into_response()) }
     let dir: PathBuf = if pack { app.cfg.pack.join("media") } else { app.cfg.files.join("media") }; let b = tokio::fs::read(dir.join(&id).join(&name)).await.map_err(|_| gone())?;
     Ok(([(header::CONTENT_TYPE, kind), (header::CACHE_CONTROL, if open == "all" { "public, max-age=604800" } else { "private, max-age=3600" })], b).into_response())
 }

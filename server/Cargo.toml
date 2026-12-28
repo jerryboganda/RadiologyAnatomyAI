@@ -22,7 +22,7 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal
 tower-http = { version = "0.7.1", features = ["fs", "set-header", "compression-br", "compression-gzip", "trace"] }
 tracing = "0.1.45"
 tracing-subscriber = "0.3.24"
-uuid = { version = "1.30.0", features = ["v7", "serde"] }
+uuid = { version = "1.30.0", features = ["v4", "v7", "serde"] }
 
 [dev-dependencies]
 http-body-util = "0.1.5"

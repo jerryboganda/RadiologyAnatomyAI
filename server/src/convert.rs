@@ -30,7 +30,8 @@ fn dicom(files: &[PathBuf]) -> Out<(Vec<Head>, Look)> {
     let (mut l, mut look, mut top): (Vec<Head>, Option<Look>, (f64, f64)) = (vec![], None, (0.0, 0.0));
     for p in files {
         let o = OpenFileOptions::new().read_until(tags::PIXEL_DATA).open_file(p).map_err(broken)?; let one = |t| nums(&o, t).first().copied();
-        let (rows, cols) = (one(tags::ROWS).unwrap_or(0.0) as u32, one(tags::COLUMNS).unwrap_or(0.0) as u32); if rows == 0 || cols == 0 { return Err("One of the DICOM files holds no picture.".into()) } if rows > SIDE || cols > SIDE { return Err("One of the pictures is larger than 12,000 points.".into()) }
+        let (rows, cols) = (one(tags::ROWS).unwrap_or(0.0) as u32, one(tags::COLUMNS).unwrap_or(0.0) as u32); if rows == 0 || cols == 0 { return Err("One of the DICOM files holds no picture.".into()) }
+        if rows > SIDE || cols > SIDE { return Err("One of the pictures is larger than 12,000 points.".into()) }
         let (at, dir) = (nums(&o, tags::IMAGE_POSITION_PATIENT), nums(&o, tags::IMAGE_ORIENTATION_PATIENT));
         let pos = (at.len() == 3 && dir.len() == 6).then(|| (dir[1] * dir[5] - dir[2] * dir[4]) * at[0] + (dir[2] * dir[3] - dir[0] * dir[5]) * at[1] + (dir[0] * dir[4] - dir[1] * dir[3]) * at[2]);
         // what the numbers can reach, over all files, says how they fit into 16 bits
@@ -121,9 +122,12 @@ pub fn prepare(from: &Path, to: &Path, edit: &Edit) -> Out<Value> {
     }
     let (w, h, ch, was, less) = first.ok_or("There are no files.")?; let (c, ww) = look.win.unwrap_or((128.0, 256.0));
     let mut m = json!({ "w": w, "h": h, "n": total, "ch": ch, "ext": ext, "base": look.base, "k": look.k, "win": { "c": c, "w": ww }, "inv": look.inv });
-    if less { m["was"] = json!([was.0, was.1]) } if ext == "jpg" { m["lossy"] = json!(true) } if !look.modality.is_empty() { m["mod"] = json!(look.modality) }
+    if less { m["was"] = json!([was.0, was.1]) }
+    if ext == "jpg" { m["lossy"] = json!(true) }
+    if !look.modality.is_empty() { m["mod"] = json!(look.modality) }
     if let Some(mm) = look.mm { let s = f64::from(was.0) / f64::from(w); let mm = if edit.turn % 2 == 1 { [mm[1], mm[0]] } else { mm }; m["mm"] = json!([mm[0] * s, mm[1] * s]); if look.detector { m["detector"] = json!(true) } }
-    if let Some(z) = look.dz { m["dz"] = json!(z) } if let Some(f) = look.fps { m["fps"] = json!(f) }
+    if let Some(z) = look.dz { m["dz"] = json!(z) }
+    if let Some(f) = look.fps { m["fps"] = json!(f) }
     Ok(m)
 }
 

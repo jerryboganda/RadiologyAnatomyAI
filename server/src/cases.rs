@@ -41,7 +41,7 @@ pub fn nearest(lab: &[u8], dim: [usize; 3], mm: V3, at: V3, want: &[u16], z: Opt
 }
 /// Distance in picture points from a mark to an outline, 0 inside it.
 pub fn outside(p: &[[f64; 2]], [x, y]: [f64; 2]) -> f64 {
-    let (mut best, mut inside, mut a) = (f64::INFINITY, false, match p.last() { Some(a) => *a, None => return best });
+    let (mut best, mut inside, mut a) = (f64::INFINITY, false, match p.last() { Some(a) => *a, None => return f64::INFINITY });
     for b in p {
         if (a[1] > y) != (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0] { inside = !inside }
         let (dx, dy) = (b[0] - a[0], b[1] - a[1]); let l = dx * dx + dy * dy; let t = if l > 0.0 { (((x - a[0]) * dx + (y - a[1]) * dy) / l).clamp(0.0, 1.0) } else { 0.0 };
@@ -114,11 +114,13 @@ fn mixed(id: Uuid, salt: u8, n: usize) -> Vec<usize> { let mut l: Vec<(Vec<u8>, 
 async fn room(db: &mut PgConnection, cfg: &Arc<Config>, g: &Go) -> Res<Value> {
     let d = &g.doc; let ids: Vec<&str> = d.studies.iter().filter_map(|s| s.media.as_deref()).collect();
     let media: Vec<(String, Value, Value)> = if ids.is_empty() { vec![] } else { sqlx::query_as("select id, meta, source from media where id = any($1)").bind(&ids).fetch_all(&mut *db).await? }; let past = g.stage != "look";
-    let studies: Vec<Value> = d.studies.iter().map(|s| { let m = media.iter().find(|m| Some(&m.0) == s.media.as_ref()); let mut v = json!({ "title": s.title, "when": s.when, "prior": s.prior, "plane": s.plane, "preset": s.preset, "second": s.second, "win": s.win }); if let Some(x) = &s.scan { v["scan"] = json!(x) } if let Some(m) = m { v["media"] = json!({ "id": m.0, "meta": m.1 }); /* the name and address of a picture often say what is in it */ if g.stage == "done" { v["media"]["source"] = m.2.clone() } } if g.stage == "done" { v["keys"] = json!(s.keys) } v }).collect();
+    let studies: Vec<Value> = d.studies.iter().map(|s| { let m = media.iter().find(|m| Some(&m.0) == s.media.as_ref()); let mut v = json!({ "title": s.title, "when": s.when, "prior": s.prior, "plane": s.plane, "preset": s.preset, "second": s.second, "win": s.win }); if let Some(x) = &s.scan { v["scan"] = json!(x) }
+    if let Some(m) = m { v["media"] = json!({ "id": m.0, "meta": m.1 }); /* the name and address of a picture often say what is in it */ if g.stage == "done" { v["media"]["source"] = m.2.clone() } }
+    if g.stage == "done" { v["keys"] = json!(s.keys) } v }).collect();
     let mut r = json!({ "attempt": g.id, "id": g.case, "n": g.n, "stage": g.stage, "tries": g.tries, "found": g.found, "counts": g.counts, "marks": g.marks, "title": d.title, "region": d.region, "modality": d.modality, "specialty": d.specialty, "level": d.level, "minutes": d.minutes, "age": d.age, "history": d.history, "ask": d.ask, "studies": studies });
     if !past { return Ok(r) }
     // only in the order shown, because the place in the case itself would give the right one away
-    let list = |salt: u8, l: Vec<&str>| mixed(g.id, salt, l.len()).into_iter().map(|i| l[i]).collect::<Vec<_>>(); let done = g.stage == "done";
+    let list = |salt: u8, l: Vec<&str>| mixed(g.id, salt, l.len()).into_iter().map(|i| l[i].to_owned()).collect::<Vec<_>>(); let done = g.stage == "done";
     // a finding's name often is the diagnosis, so it waits for the answer
     let finds: Vec<Value> = d.finds.iter().map(|f| json!({ "n": if done { f.n.as_str() } else { "" }, "study": f.study, "p": f.p, "f": f.f, "labels": f.labels, "at": f.at })).collect(); let mut labels = Map::new();
     for (i, s) in d.studies.iter().enumerate() { if let Some(scan) = &s.scan { let (dir, own) = labels_of(cfg, scan); if own && let Ok(b) = tokio::fs::read(dir.join("labels.json")).await && let Ok(l) = serde_json::from_slice::<Vec<Label>>(&b) {

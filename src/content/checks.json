@@ -111,6 +111,28 @@
     }
    ]
   },
+  "lesson-ecg": {
+   "sum": "6405a2794b98a5d6",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "ECG Axis Interpretation, LITFL",
+     "url": "https://litfl.com/ecg-axis-interpretation/"
+    },
+    {
+     "text": "Inferior STEMI, LITFL",
+     "url": "https://litfl.com/inferior-stemi-ecg-library/"
+    },
+    {
+     "text": "AV Block, 2nd degree Mobitz I (Wenckebach Phenomenon), LITFL",
+     "url": "https://litfl.com/av-block-2nd-degree-mobitz-i-wenckebach-phenomenon/"
+    },
+    {
+     "text": "Atrial Fibrillation, LITFL",
+     "url": "https://litfl.com/atrial-fibrillation-ecg-library/"
+    }
+   ]
+  },
   "lesson-gfr": {
    "sum": "c249445f392d0831",
    "at": "2026-12-29",
