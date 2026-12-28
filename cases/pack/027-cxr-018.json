@@ -1,0 +1,223 @@
+{
+ "id": "cxr-018",
+ "title": "Fever during chemotherapy",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Young adult",
+ "history": "A 27-year-old is being treated with chemotherapy. Since last night they have had a temperature of 39.1 °C, shivering and a cough.",
+ "ask": "Note the line first. Then compare the right and the left mid zone.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-018"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Consolidation in the right mid zone",
+   "study": 0,
+   "near": 35,
+   "p": [
+    [
+     195,
+     410
+    ],
+    [
+     250,
+     392
+    ],
+    [
+     330,
+     385
+    ],
+    [
+     385,
+     373
+    ],
+    [
+     385,
+     442
+    ],
+    [
+     370,
+     524
+    ],
+    [
+     330,
+     557
+    ],
+    [
+     255,
+     533
+    ],
+    [
+     200,
+     500
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Patchy opacity in the right mid zone",
+   "ok": true
+  },
+  {
+   "t": "A central line that enters on the right",
+   "ok": true
+  },
+  {
+   "t": "A large right pleural effusion",
+   "ok": false
+  },
+  {
+   "t": "Collapse of the left lung",
+   "ok": false
+  }
+ ],
+ "describe": "There is a patchy air space opacity in the right mid zone, beside the hilum. A right central line descends along the superior vena cava with its tip projecting near the cavoatrial junction. No large pleural effusion and no pneumothorax. With fever during chemotherapy suspect pneumonia and treat immediately for possible neutropenic sepsis.",
+ "words": [
+  {
+   "t": "Air space opacity or consolidation",
+   "any": [
+    "consolidation",
+    "opacity",
+    "opacification",
+    "air space",
+    "airspace",
+    "infiltrate"
+   ]
+  },
+  {
+   "t": "On the right",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "In the mid zone",
+   "any": [
+    "mid zone",
+    "midzone",
+    "middle zone",
+    "perihilar",
+    "beside the hilum",
+    "parahilar",
+    "mid lung",
+    "midlung"
+   ]
+  },
+  {
+   "t": "The line",
+   "any": [
+    "central line",
+    "catheter",
+    "line enters",
+    "picc",
+    "venous line",
+    "hickman"
+   ]
+  },
+  {
+   "t": "What it most likely means",
+   "any": [
+    "pneumonia",
+    "infection",
+    "infective"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Pneumonia in a person with a weak immune system",
+   "ok": true,
+   "why": "High fever with a focal lung opacity during chemotherapy warrants immediate treatment for suspected infection.",
+   "for": [
+    "Fever and shivering",
+    "Focal opacity on one side"
+   ]
+  },
+  {
+   "t": "Bleeding into the lung",
+   "why": "Pulmonary haemorrhage can look similar, especially with low platelets. Haemoptysis may be absent.",
+   "for": [
+    "Patchy opacity"
+   ],
+   "against": [
+    "Fever and rigors favour infection"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Lung damage from a medicine",
+   "why": "Some cancer medicines harm the lung. This usually affects both sides and starts more slowly.",
+   "for": [
+    "On chemotherapy"
+   ],
+   "against": [
+    "One side",
+    "High fever overnight"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Pneumothorax from the line",
+   "why": "Lung markings reach the chest wall. No lung edge is visible.",
+   "for": [
+    "Has a central line"
+   ],
+   "against": [
+    "No lung edge"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Treat suspected neutropenic sepsis immediately in hospital with intravenous broad-spectrum antibiotics, blood cultures and an urgent blood count",
+   "ok": true,
+   "why": "Take cultures before antibiotics if this causes no delay. Do not wait for the neutrophil count, culture results or imaging."
+  },
+  {
+   "t": "Wait for the sputum result before antibiotics",
+   "why": "Results take a day or more. The first dose cannot wait."
+  },
+  {
+   "t": "Take tablets at home and return in a week",
+   "why": "This person is at high risk and needs hospital care now."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The right mid zone is patchy white. The left mid zone at the same height is dark.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "Few white cells can mean few signs. An early film may be normal in a very ill person.",
+  "Fungal infection and unusual germs are more likely here. CT helps if the fever does not settle.",
+  "For each line give the side, the course and the tip."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Neutropenic sepsis: prevention and management in people with cancer. NICE guideline CG151",
+   "url": "https://www.nice.org.uk/guidance/cg151"
+  },
+  {
+   "text": "Pneumonia in Immunocompromised Hosts. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557843/"
+  }
+ ]
+}

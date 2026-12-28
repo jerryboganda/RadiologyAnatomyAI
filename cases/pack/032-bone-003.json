@@ -1,0 +1,248 @@
+{
+ "id": "bone-003",
+ "title": "A fall from a ladder onto the shoulder",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 45-year-old fell two metres from a ladder onto the left side. The upper arm is swollen and every movement hurts. The skin over the deltoid feels numb.",
+ "ask": "Follow the outline of the humerus from the head down. Mark the break on both views.",
+ "studies": [
+  {
+   "title": "Left shoulder X-ray, front view",
+   "media": "bone-003-ap"
+  },
+  {
+   "title": "Left shoulder X-ray, arm lifted to the side",
+   "media": "bone-003-abd"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fracture of the surgical neck of the humerus",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     773,
+     415
+    ],
+    [
+     730,
+     489
+    ],
+    [
+     569,
+     550
+    ],
+    [
+     716,
+     671
+    ],
+    [
+     775,
+     740
+    ],
+    [
+     837,
+     652
+    ],
+    [
+     789,
+     534
+    ]
+   ]
+  },
+  {
+   "n": "The same fracture with the arm lifted",
+   "study": 1,
+   "near": 30,
+   "p": [
+    [
+     622,
+     436
+    ],
+    [
+     766,
+     446
+    ],
+    [
+     853,
+     453
+    ],
+    [
+     842,
+     401
+    ],
+    [
+     728,
+     316
+    ],
+    [
+     678,
+     266
+    ],
+    [
+     624,
+     323
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A break below the humeral head, at the surgical neck",
+   "ok": true
+  },
+  {
+   "t": "More than one fragment on the outer side",
+   "ok": true
+  },
+  {
+   "t": "The humeral head has left the socket",
+   "ok": false
+  },
+  {
+   "t": "A fracture is visible in the part of the clavicle that is shown",
+   "ok": false
+  }
+ ],
+ "describe": "There is a comminuted fracture of the surgical neck of the left humerus with a long fragment on the outer side. The humeral head appears aligned with the glenoid on these front views. The visible clavicle and the acromioclavicular joint look intact.",
+ "words": [
+  {
+   "t": "Fracture of the proximal humerus",
+   "any": [
+    "proximal humer",
+    "surgical neck",
+    "neck of the humerus",
+    "humeral neck",
+    "humerus fracture"
+   ]
+  },
+  {
+   "t": "Several fragments",
+   "any": [
+    "comminut",
+    "fragmented",
+    "multiple fragments",
+    "several fragments",
+    "separate fragment",
+    "additional fragment",
+    "butterfly fragment",
+    "lateral fragment",
+    "long fragment",
+    "multifragment",
+    "multiple pieces"
+   ]
+  },
+  {
+   "t": "The joint is in place",
+   "any": [
+    "not dislocated",
+    "no dislocation",
+    "head is in the socket",
+    "joint is located",
+    "congruent",
+    "faces the glenoid",
+    "aligned with the glenoid",
+    "head remains in the socket",
+    "still faces the glenoid"
+   ]
+  },
+  {
+   "t": "The clavicle and acromion",
+   "any": [
+    "clavicle",
+    "acromio",
+    "ac joint"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Fracture of the surgical neck of the humerus",
+   "ok": true,
+   "why": "The break crosses the bone just below the tubercles, with a separate piece on the outer side. The head stays in the socket.",
+   "for": [
+    "Break below the tubercles",
+    "Head faces the glenoid"
+   ]
+  },
+  {
+   "t": "Anterior shoulder dislocation",
+   "why": "The head would lie below the coracoid, off the glenoid. Here it still faces the socket.",
+   "for": [
+    "Fall and pain"
+   ],
+   "against": [
+    "Head faces the glenoid"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fracture through a bone tumour",
+   "why": "Look for bone that is eaten away or a hazy matrix at the break. Here the bone looks normal and the force was high.",
+   "against": [
+    "Normal bone texture",
+    "High force"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Rotator cuff tear alone",
+   "why": "It does not break the outline of the humerus."
+  }
+ ],
+ "next": [
+  {
+   "t": "Test the axillary nerve and the pulses, support the arm in a sling, and ask orthopaedics",
+   "ok": true,
+   "why": "Numb skin over the deltoid suggests an injury of the axillary nerve. Ask orthopaedics urgently and add a view from another direction, such as a scapular Y view. CT can clarify a complex fracture."
+  },
+  {
+   "t": "Pull the shoulder to put it back in place",
+   "why": "Neither front view shows a clear dislocation. Pulling on the arm could move the fragments. Confirm alignment with another projection."
+  },
+  {
+   "t": "Start full movement today",
+   "why": "The break needs a short rest first. Movement begins when pain allows and the team agrees."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The outer cortex is broken in two places and the inner cortex steps in.",
+   "find": 0
+  },
+  {
+   "t": "With the arm lifted a dark line crosses the bone and the outer fragment is seen better.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "The surgical neck lies below the tubercles. It breaks more often than the anatomical neck.",
+  "Name the parts: head, greater tubercle, lesser tubercle, shaft. A part counts when it has moved more than 1 cm or turned more than 45 degrees.",
+  "Always say if the head is in the socket."
+ ],
+ "links": [
+  {
+   "t": "Humerus",
+   "href": "/library/humerus"
+  },
+  {
+   "t": "Axillary nerve",
+   "href": "/library/axillary-nerve"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Proximal Humerus Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470346/"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}

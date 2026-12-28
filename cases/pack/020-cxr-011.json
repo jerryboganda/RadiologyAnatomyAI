@@ -1,0 +1,244 @@
+{
+ "id": "cxr-011",
+ "title": "Weight loss and blood in the sputum",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "A 73-year-old who smoked for fifty years has lost 9 kg in four months. Twice there was a little blood in the sputum. No fever.",
+ "ask": "Describe the site, the size and the edges of what you find.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-011"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Large opacity in the right upper zone",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     190,
+     450
+    ],
+    [
+     195,
+     350
+    ],
+    [
+     215,
+     270
+    ],
+    [
+     270,
+     235
+    ],
+    [
+     350,
+     245
+    ],
+    [
+     385,
+     300
+    ],
+    [
+     410,
+     380
+    ],
+    [
+     415,
+     440
+    ],
+    [
+     390,
+     478
+    ],
+    [
+     345,
+     500
+    ],
+    [
+     300,
+     508
+    ],
+    [
+     245,
+     488
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A large opacity in the right upper zone",
+   "ok": true
+  },
+  {
+   "t": "Its lower edge is sharp and curved",
+   "ok": true
+  },
+  {
+   "t": "The mediastinum is pulled to the right",
+   "ok": false
+  },
+  {
+   "t": "A level between air and fluid inside it",
+   "ok": false
+  }
+ ],
+ "describe": "There is a large opacity in the right upper zone that reaches the side wall of the chest. Its lower edge is sharp and curves downwards. No pleural effusion. The mediastinum is central. A right arm catheter ends over the lower superior vena cava. Small rounded lower zone shadows may be nipples. Check them on CT. With this history the opacity is suspicious for lung cancer.",
+ "words": [
+  {
+   "t": "A mass or large opacity",
+   "any": [
+    "mass",
+    "opacity",
+    "opacification",
+    "shadow",
+    "tumour",
+    "consolidation"
+   ]
+  },
+  {
+   "t": "On the right",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "In the upper zone",
+   "any": [
+    "upper zone",
+    "upper lobe",
+    "rul",
+    "upper lung",
+    "upper right",
+    "right apex",
+    "upper field"
+   ]
+  },
+  {
+   "t": "Its edge",
+   "any": [
+    "edge",
+    "border",
+    "margin",
+    "well defined",
+    "sharply",
+    "curve"
+   ]
+  },
+  {
+   "t": "What it most likely means",
+   "any": [
+    "cancer",
+    "carcinoma",
+    "malignan",
+    "tumour",
+    "neoplas"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Lung cancer",
+   "ok": true,
+   "why": "A large mass in a long-term smoker with weight loss and blood in the sputum is cancer until tests show something else.",
+   "for": [
+    "Large mass",
+    "Long-term smoker",
+    "Weight loss and blood in the sputum"
+   ]
+  },
+  {
+   "t": "Lobar pneumonia",
+   "why": "A solid upper lobe can end sharply at the horizontal fissure. Fever and a short illness would be expected.",
+   "for": [
+    "Upper zone opacity",
+    "Sharp lower edge"
+   ],
+   "against": [
+    "No fever",
+    "Four months of weight loss"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Loculated pleural effusion",
+   "why": "Trapped fluid can look like a mass with a smooth edge. CT or ultrasound shows it.",
+   "for": [
+    "Smooth edge",
+    "Touches the chest wall"
+   ],
+   "against": [
+    "Upper zone, no fluid at the base"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Collapse of the right upper lobe",
+   "why": "A collapsed lobe gets smaller. The horizontal fissure and the hilum move up. Here the opacity bulges downwards.",
+   "for": [
+    "Right upper zone"
+   ],
+   "against": [
+    "Lower edge curves down",
+    "No pull on the mediastinum"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Refer urgently for suspected lung cancer and arrange contrast CT of the chest including the lower neck, liver and adrenals",
+   "ok": true,
+   "why": "CT shows the size, the nodes and spread to the liver and adrenals, and shows the best place for a biopsy."
+  },
+  {
+   "t": "Antibiotics for two weeks, then no more tests if the person feels better",
+   "why": "Feeling better does not rule out cancer. The mass needs an answer now."
+  },
+  {
+   "t": "Repeat the film in six months",
+   "why": "This delays a diagnosis that needs treatment."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Compare with the left side. The normal dark upper zone is replaced by a mass with a sharp, curved lower edge.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "Describe a mass by site, size, edge, density, cavity or calcium, and what it does to its neighbours.",
+  "An opacity that does not fit the story of an infection needs CT.",
+  "Look for the rest of the story: nodes at the hilum, effusion, broken ribs, a raised diaphragm."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Lung Cancer. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK482357/"
+  },
+  {
+   "text": "Suspected cancer: recognition and referral. NICE guideline NG12",
+   "url": "https://www.nice.org.uk/guidance/ng12"
+  },
+  {
+   "text": "Lung cancer: diagnosis and management. NICE guideline NG122",
+   "url": "https://www.nice.org.uk/guidance/ng122/resources/lung-cancer-diagnosis-and-management-pdf-66141655526869#page=7"
+  }
+ ]
+}

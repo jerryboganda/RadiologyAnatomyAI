@@ -1,0 +1,231 @@
+{
+ "id": "cxr-007",
+ "title": "One side does not move",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "A 77-year-old has become more breathless over three weeks. The left side of the chest hardly moves and is dull when tapped.",
+ "ask": "One side is white. Find the trachea and decide whether it is pushed or pulled.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view, in bed",
+   "media": "cxr-007"
+  }
+ ],
+ "finds": [
+  {
+   "n": "The whole left side is white",
+   "study": 0,
+   "near": 40,
+   "p": [
+    [
+     900,
+     100
+    ],
+    [
+     1100,
+     60
+    ],
+    [
+     1280,
+     140
+    ],
+    [
+     1400,
+     400
+    ],
+    [
+     1500,
+     800
+    ],
+    [
+     1560,
+     1050
+    ],
+    [
+     1300,
+     1090
+    ],
+    [
+     900,
+     1080
+    ],
+    [
+     800,
+     900
+    ],
+    [
+     760,
+     500
+    ],
+    [
+     800,
+     250
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The left side of the chest is white",
+   "ok": true
+  },
+  {
+   "t": "The trachea and the heart are pushed to the right",
+   "ok": true
+  },
+  {
+   "t": "The left ribs are close together",
+   "ok": false
+  },
+  {
+   "t": "A black space without lung markings on the right",
+   "ok": false
+  }
+ ],
+ "describe": "The left side of the chest is completely white. The trachea and mediastinum are pushed to the right, suggesting a very large left pleural effusion. It may hide a tumour or lung collapse. A catheter projects over the right chest.",
+ "words": [
+  {
+   "t": "One side is white",
+   "any": [
+    "white",
+    "opacif",
+    "opaque",
+    "whiteout",
+    "white out",
+    "dense"
+   ]
+  },
+  {
+   "t": "The trachea or mediastinum is pushed away",
+   "any": [
+    "shift",
+    "pushed",
+    "displaced",
+    "deviat",
+    "displacement",
+    "moves to",
+    "moved to"
+   ]
+  },
+  {
+   "t": "To the right",
+   "any": [
+    "right",
+    "contralateral",
+    "away"
+   ]
+  },
+  {
+   "t": "A large pleural effusion",
+   "any": [
+    "effusion",
+    "pleural fluid",
+    "fluid in the pleural"
+   ]
+  },
+  {
+   "t": "On the left",
+   "any": [
+    "left"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Very large left pleural effusion",
+   "ok": true,
+   "why": "A white side that pushes the trachea away has gained volume. Fluid is the usual reason.",
+   "for": [
+    "White left side",
+    "Trachea pushed to the right"
+   ]
+  },
+  {
+   "t": "Collapse of the whole left lung",
+   "why": "Collapse loses volume and pulls the trachea to the white side.",
+   "for": [
+    "White left side"
+   ],
+   "against": [
+    "Trachea is pushed, not pulled"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Pneumonia of the whole left lung",
+   "why": "Consolidation alone usually causes little shift. Air-filled bronchi may be visible. Marked displacement away from the white side favours an effusion.",
+   "for": [
+    "White left side"
+   ],
+   "against": [
+    "Shift",
+    "No air-filled bronchi"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Left lung was removed by surgery",
+   "why": "Over months the empty space shrinks and pulls the trachea to that side.",
+   "for": [
+    "White left side"
+   ],
+   "against": [
+    "Marked shift away from the white side"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Assess urgently, confirm fluid with ultrasound and arrange ultrasound-guided sampling and slow drainage for breathlessness",
+   "ok": true,
+   "why": "Ultrasound reduces procedural risk. Send fluid for protein, LDH, cell count, culture and cytology, with paired blood protein and LDH. Stop aspiration for chest pain, tightness, persistent cough or worsening breathlessness. Investigate the cause with CT."
+  },
+  {
+   "t": "Bronchoscopy to pull out a mucus plug",
+   "why": "This helps in collapse, where the trachea is pulled to the white side."
+  },
+  {
+   "t": "Diuretics alone",
+   "why": "Fluid on one side only with a strong push needs a sample first."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The left side is evenly white up to the top. The dark air column of the trachea lies to the right of the spine.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "White side: pushed away means fluid or mass, pulled in means collapse, in the middle means consolidation or a mix.",
+  "An effusion with no push at all, although it is huge, suggests a blocked bronchus behind it.",
+  "Use thoracic ultrasound to choose a safe site immediately before pleural fluid aspiration."
+ ],
+ "links": [
+  {
+   "t": "Trachea",
+   "href": "/library/trachea"
+  },
+  {
+   "t": "Diaphragm",
+   "href": "/library/diaphragm"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Pleural Effusion. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/"
+  },
+  {
+   "text": "British Thoracic Society guideline for pleural disease. Thorax 2023;78:s1–s42",
+   "url": "https://thorax.bmj.com/content/78/Suppl_3/s1"
+  },
+  {
+   "text": "British Thoracic Society Clinical Statement on pleural procedures. Thorax 2023",
+   "url": "https://www.brit-thoracic.org.uk/document-library/clinical-statements/pleural-procedures/clinical-statement-on-pleural-procedures"
+  }
+ ]
+}

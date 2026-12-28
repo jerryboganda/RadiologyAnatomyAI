@@ -2,7 +2,6 @@ import { A, useParams, useSearchParams } from '@solidjs/router'
 import { ArrowDown, ArrowUp, Ban, ChevronLeft, ChevronRight, FileDown, Info, Link2, Mail, RefreshCw, RotateCcw, Search, UserPlus, X } from 'lucide-solid'
 import { createEffect, createMemo, createSignal, For, Match, on, type ParentProps, Show, Switch as Sw } from 'solid-js'
 import { createStore } from 'solid-js/store'
-import { CASES } from '../content/cases'
 import { LESSONS } from '../content/lessons'
 import { loadPlates, plates } from '../content/plates'
 import { ENTRIES, entryFor } from '../content/structures'
@@ -10,6 +9,7 @@ import { api, useQuery } from '../lib/api'
 import { money } from '../lib/billing'
 import { B, bodyReady, loadBody, normal, REGIONS, topicList } from '../lib/body'
 import { type Audit, DAY, db, type DB, newId, type Payment, type Role, type User } from '../lib/db'
+import { cases } from '../lib/cases'
 import { SCANS, thumb } from '../lib/scans'
 import { csv, download } from '../lib/teach'
 import { setContext, setTitle } from '../lib/ui'
@@ -85,7 +85,7 @@ function Users() {
 function Content() {
   const q = useQuery(async () => { await Promise.all([loadBody(), loadPlates()]); return api.read('content', () => true) }), [job, setJob] = createSignal(0)
   const kinds = createMemo(() => { if (!bodyReady() || !q.data()) return []; const pl = plates(), named = new Set(topicList.filter((t) => entryFor(t.slug)).map((t) => t.slug)).size
-    return [{ t: 'Structures in the 3D body', n: topicList.length, done: named, d: `have a written description, ${B.length.toLocaleString('en-GB')} parts counting left and right`, href: '/atlas' }, { t: 'Dissection plates', n: pl.length, done: pl.filter((p) => p.pins.length).length, d: 'with landmarks', href: '/review' }, { t: 'Scans', n: SCANS.length, done: SCANS.length - db.hidden.length, d: 'open to learners', href: '/scans' }, { t: 'Physiology lessons', n: LESSONS.length, done: LESSONS.length, d: 'open to learners' }, { t: 'Cases', n: CASES.length, done: CASES.length, d: 'open to learners' }] })
+    return [{ t: 'Structures in the 3D body', n: topicList.length, done: named, d: `have a written description, ${B.length.toLocaleString('en-GB')} parts counting left and right`, href: '/atlas' }, { t: 'Dissection plates', n: pl.length, done: pl.filter((p) => p.pins.length).length, d: 'with landmarks', href: '/review' }, { t: 'Scans', n: SCANS.length, done: SCANS.length - db.hidden.length, d: 'open to learners', href: '/scans' }, { t: 'Physiology lessons', n: LESSONS.length, done: LESSONS.length, d: 'open to learners' }, { t: 'Cases', n: cases().length, done: __PREVIEW__ ? cases().length : cases().filter((c) => c.seal).length, d: __PREVIEW__ ? 'open to learners' : 'open to learners have been checked', href: __PREVIEW__ ? '/cases' : '/author' }] })
   const cover = createMemo(() => { if (!bodyReady() || !q.data()) return []; return REGIONS.map((r) => { const t = topicList.filter((x) => x.reg === r.id); return { r, n: t.length, w: t.filter((x) => entryFor(x.slug)).length, p: plates().filter((x) => x.region === r.id && x.pins.length).length, s: SCANS.filter((x) => x.region === r.id).length } }) })
   const flip = (id: string, title: string) => { const off = db.hidden.includes(id), set = (hide: boolean) => (d: DB) => { d.hidden = d.hidden.filter((x) => x !== id); if (hide) d.hidden.push(id) }; void attempt(() => api.optimistic('hide', (d) => { set(!off)(d); note(d, off ? 'Showed scan' : 'Hid scan', title) }, (d) => { set(off)(d); d.audit.shift() })) }
   let t = 0

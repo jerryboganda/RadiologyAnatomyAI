@@ -1,0 +1,27 @@
+{
+ "name": "Chest radiograph, side",
+ "meta": {
+  "w": 1281,
+  "h": 1437,
+  "n": 1,
+  "ch": 1,
+  "ext": "webp",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "Legionellen-Pneumonie im linken Oberlappen 66M - CR 2 Ebenen - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Legionellen-Pneumonie_im_linken_Oberlappen_66M_-_CR_2_Ebenen_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}

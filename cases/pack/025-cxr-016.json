@@ -1,0 +1,222 @@
+{
+ "id": "cxr-016",
+ "title": "More breathless when lying on the left",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 52-year-old has become short of breath over three weeks. The right base sounds dull when tapped, and breath sounds are weak there.",
+ "ask": "Compare the two angles between ribs and diaphragm.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-016"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fluid at the right base with a curved upper edge",
+   "study": 0,
+   "near": 35,
+   "p": [
+    [
+     85,
+     560
+    ],
+    [
+     105,
+     612
+    ],
+    [
+     130,
+     637
+    ],
+    [
+     180,
+     662
+    ],
+    [
+     255,
+     687
+    ],
+    [
+     324,
+     712
+    ],
+    [
+     349,
+     725
+    ],
+    [
+     349,
+     765
+    ],
+    [
+     200,
+     765
+    ],
+    [
+     50,
+     760
+    ],
+    [
+     52,
+     680
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The right angle between ribs and diaphragm is lost",
+   "ok": true
+  },
+  {
+   "t": "The upper edge of the opacity curves up towards the side wall",
+   "ok": true
+  },
+  {
+   "t": "A straight level between air and fluid",
+   "ok": false
+  },
+  {
+   "t": "The mediastinum is pulled to the right",
+   "ok": false
+  }
+ ],
+ "describe": "There is an opacity at the right base. It hides the right diaphragm and the costophrenic angle, and its upper edge curves up towards the side wall. A right pleural effusion is likely. Ultrasound can confirm fluid and assess its volume. No clear shift of the mediastinum. The left lung is clear.",
+ "words": [
+  {
+   "t": "Fluid in the pleural space",
+   "any": [
+    "effusion",
+    "pleural fluid",
+    "fluid in the pleura"
+   ]
+  },
+  {
+   "t": "On the right",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "The curved upper edge",
+   "any": [
+    "meniscus",
+    "curve",
+    "curving",
+    "concave"
+   ]
+  },
+  {
+   "t": "The lost angle or diaphragm",
+   "any": [
+    "costophrenic",
+    "angle",
+    "diaphragm"
+   ]
+  },
+  {
+   "t": "No shift",
+   "any": [
+    "no shift",
+    "no clear shift",
+    "no mediastinal shift",
+    "not shifted",
+    "midline",
+    "central"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Right pleural effusion",
+   "ok": true,
+   "why": "The angle is filled and the upper edge rises at the side, as fluid does in an upright person.",
+   "for": [
+    "Lost costophrenic angle",
+    "Curved upper edge",
+    "Dull on tapping"
+   ]
+  },
+  {
+   "t": "Collapse of the right lower lobe",
+   "why": "The lobe gets smaller and forms a triangle next to the heart. The angle at the side often stays open.",
+   "for": [
+    "Opacity at the right base"
+   ],
+   "against": [
+    "Curved edge that rises at the side",
+    "No loss of volume"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Raised right diaphragm",
+   "why": "The dome keeps its shape and the angle at the side is usually sharp. Ultrasound shows the difference.",
+   "for": [
+    "High edge at the right base"
+   ],
+   "against": [
+    "Edge rises towards the side wall"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Right pneumothorax",
+   "why": "Air makes the space dark, not white, and the edge of the lung is seen.",
+   "against": [
+    "White, not dark"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Arrange chest ultrasound and sample unexplained fluid under ultrasound guidance if safe",
+   "ok": true,
+   "why": "New fluid on one side needs a cause. Protein and LDH, cells, culture and cytology help to separate heart failure, infection and cancer."
+  },
+  {
+   "t": "Diuretics for all pleural effusions",
+   "why": "They help in heart failure. Fluid on one side alone needs a sample unless the cause is clear."
+  },
+  {
+   "t": "Antibiotics and discharge without a plan",
+   "why": "There is no sign of infection in the story, and the cause stays open."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Follow the left diaphragm to its sharp angle. On the right the angle is gone and the edge climbs up the wall.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "A small effusion may be visible on ultrasound or a lateral film before it blunts the angle on a frontal film.",
+  "On both sides, think of the heart, the liver and the kidneys. On one side, think of infection, cancer and clots.",
+  "In a person lying flat, fluid can spread behind the lung and give a grey veil without a clear meniscus."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Diaphragm",
+   "href": "/library/diaphragm"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Pleural Effusion. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/"
+  },
+  {
+   "text": "British Thoracic Society Guideline for pleural disease. Thorax 2023",
+   "url": "https://www.brit-thoracic.org.uk/quality-improvement/guidelines/pleural-disease/"
+  }
+ ]
+}

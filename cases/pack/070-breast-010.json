@@ -1,0 +1,235 @@
+{
+ "id": "breast-010",
+ "title": "A small ring in the breast",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "During an ultrasound for breast pain, a small oval spot is seen in the outer upper part of the breast. No lump can be felt.",
+ "ask": "Mark the small spot and say what it is.",
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-010",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "finds": [
+  {
+   "n": "Lymph node",
+   "study": 0,
+   "near": 16,
+   "p": [
+    [
+     499,
+     170
+    ],
+    [
+     471,
+     160
+    ],
+    [
+     448,
+     133
+    ],
+    [
+     446,
+     98
+    ],
+    [
+     451,
+     86
+    ],
+    [
+     495,
+     86
+    ],
+    [
+     506,
+     92
+    ],
+    [
+     512,
+     90
+    ],
+    [
+     534,
+     102
+    ],
+    [
+     546,
+     118
+    ],
+    [
+     548,
+     128
+    ],
+    [
+     546,
+     157
+    ],
+    [
+     538,
+     162
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Oval with a smooth edge",
+   "ok": true
+  },
+  {
+   "t": "Dark thin rim",
+   "ok": true
+  },
+  {
+   "t": "Bright centre",
+   "ok": true
+  },
+  {
+   "t": "A dark centre without fat",
+   "ok": false
+  },
+  {
+   "t": "Spikes at the edge",
+   "ok": false
+  },
+  {
+   "t": "Dense shadow behind it",
+   "ok": false
+  }
+ ],
+ "describe": "There is a small oval nodule of about 6 mm with a smooth edge. It has a thin dark rim and a bright fatty centre. This is a normal lymph node in the breast.",
+ "words": [
+  {
+   "t": "Oval with a smooth edge",
+   "any": [
+    "oval",
+    "smooth",
+    "circumscribed",
+    "well defined",
+    "well-defined"
+   ]
+  },
+  {
+   "t": "Dark rim",
+   "any": [
+    "rim",
+    "cortex",
+    "cortical",
+    "dark edge",
+    "hypoechoic edge",
+    "hypoechoic periphery"
+   ]
+  },
+  {
+   "t": "Bright centre",
+   "any": [
+    "bright centre",
+    "bright center",
+    "fatty centre",
+    "fatty center",
+    "hilum",
+    "hilar fat",
+    "echogenic centre",
+    "echogenic center",
+    "central fat",
+    "bright fatty centre",
+    "bright fatty center",
+    "hyperechoic centre",
+    "hyperechoic center"
+   ]
+  },
+  {
+   "t": "Lymph node",
+   "any": [
+    "lymph node",
+    "node"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal lymph node in the breast",
+   "ok": true,
+   "why": "A thin dark rim with a bright fatty centre is the picture of a normal lymph node. They are common in the outer upper breast.",
+   "for": [
+    "Bright fatty centre",
+    "Thin rim",
+    "Typical place"
+   ]
+  },
+  {
+   "t": "Fibroadenoma",
+   "why": "A fibroadenoma may be oval but usually lacks the characteristic fatty hilum of a node.",
+   "for": [
+    "Oval and smooth"
+   ],
+   "against": [
+    "Bright centre"
+   ]
+  },
+  {
+   "t": "Invasive breast cancer",
+   "why": "A cancer has no fatty centre and seldom has a smooth thin rim.",
+   "against": [
+    "Fatty centre",
+    "Smooth edge"
+   ]
+  },
+  {
+   "t": "Lymph node with cancer in it",
+   "why": "Focal cortical thickening or loss of the fatty hilum raises concern. Neither is evident here.",
+   "for": [
+    "It is a node"
+   ],
+   "against": [
+    "Thin rim",
+    "Centre is kept"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Nothing more. It is a normal finding",
+   "ok": true,
+   "why": "A typical node in the breast needs no biopsy and no follow-up."
+  },
+  {
+   "t": "Core biopsy",
+   "why": "A normal node does not need tissue."
+  },
+  {
+   "t": "MRI of the breast",
+   "why": "Typical benign nodal morphology needs no further imaging."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The rim is the cortex of the node. The bright centre is fat around its vessels.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "Dark rim and bright centre: lymph node.",
+  "Look at the thickness of the rim. Thick or uneven is suspicious.",
+  "Knowing the normal node saves a woman a biopsy."
+ ],
+ "sources": [
+  {
+   "text": "Breast Ultrasound. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557837/"
+  },
+  {
+   "text": "Intramammary lymph nodes: normal and abnormal multimodality imaging features",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6849673/"
+  }
+ ]
+}

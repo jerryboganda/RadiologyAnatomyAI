@@ -1,0 +1,166 @@
+{
+ "id": "cxr-034",
+ "title": "Film for a new job",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 44-year-old needs a chest film for a new job. They feel well.",
+ "ask": "Read the whole film in your fixed order. Decide if there is anything to report.",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-034"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Both angles between ribs and diaphragm are sharp",
+   "ok": true
+  },
+  {
+   "t": "The left hilum is not lower than the right",
+   "ok": true
+  },
+  {
+   "t": "A nodule in the right upper zone",
+   "ok": false
+  },
+  {
+   "t": "The mediastinum is shifted",
+   "ok": false
+  }
+ ],
+ "describe": "Nothing abnormal is visible. Trachea and mediastinum are central, the heart is not enlarged, both lungs are clear, and both angles are sharp. The bright ends of the first ribs and clavicles are bone and cartilage. Normal chest X-ray.",
+ "words": [
+  {
+   "t": "The lungs",
+   "any": [
+    "lungs are clear",
+    "clear lungs",
+    "both lungs are clear",
+    "lungs clear",
+    "no consolidation",
+    "no focal"
+   ]
+  },
+  {
+   "t": "The heart",
+   "any": [
+    "heart is not enlarged",
+    "heart size is normal",
+    "normal heart",
+    "heart is normal",
+    "no cardiomegaly",
+    "heart normal",
+    "normal cardiac size",
+    "cardiac size is normal",
+    "heart of normal size"
+   ]
+  },
+  {
+   "t": "The pleura and the angles",
+   "any": [
+    "no effusion",
+    "no pleural effusion",
+    "angles are sharp",
+    "angles are clear",
+    "no pneumothorax",
+    "sharp costophrenic angles",
+    "costophrenic angles are sharp",
+    "costophrenic angles are clear"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal",
+    "nothing abnormal",
+    "no abnormality",
+    "unremarkable"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal chest X-ray",
+   "ok": true,
+   "why": "Every area is clear, including the apices, the hila and behind the heart.",
+   "for": [
+    "Clear lungs",
+    "Sharp angles",
+    "Normal heart size"
+   ]
+  },
+  {
+   "t": "Nodule in the right upper zone",
+   "why": "The front end of the first rib and its cartilage often look like a nodule. It has the same place on both sides.",
+   "for": [
+    "Bright spot at the first rib"
+   ],
+   "against": [
+    "Same on both sides"
+   ]
+  },
+  {
+   "t": "Hiatus hernia",
+   "why": "The level under the left diaphragm is normal air in the stomach. A hernia lies above the diaphragm.",
+   "for": [
+    "Air bubble on the left"
+   ],
+   "against": [
+    "Below the diaphragm"
+   ]
+  },
+  {
+   "t": "Enlarged heart",
+   "why": "The widest part of the heart is less than half of the chest.",
+   "against": [
+    "Ratio below one half"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report the film as normal with no further chest imaging indicated by this film",
+   "ok": true,
+   "why": "There is no suspicious focal opacity or other finding to investigate."
+  },
+  {
+   "t": "Arrange urgent CT for a lung mass",
+   "why": "There is no suspicious mass on this film or concerning history to justify urgent CT."
+  },
+  {
+   "t": "Start antibiotics solely on the X-ray appearance",
+   "why": "There is no convincing consolidation."
+  }
+ ],
+ "teach": [
+  "Use the same order each time: airway, bones, heart, diaphragm, edges, lung fields, and the hidden areas.",
+  "Calcium in the cartilage of the first rib is common and harmless.",
+  "“Normal” is a finding. Say it clearly."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Chest X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003804.htm"
+  },
+  {
+   "text": "Solitary Pulmonary Nodule. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK556143/"
+  }
+ ]
+}

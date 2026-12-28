@@ -1,0 +1,240 @@
+{
+ "id": "cxr-005",
+ "title": "Sudden chest pain in the library",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Emergency",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A tall 21-year-old felt a sharp pain on the left side of the chest while reading. Now they are breathless. Pulse 118, blood pressure 104/62.",
+ "ask": "Follow the lung markings to the chest wall on both sides. Then look at the middle of the chest.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-005"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Air in the left pleural space around a collapsed lung",
+   "study": 0,
+   "near": 40,
+   "p": [
+    [
+     860,
+     90
+    ],
+    [
+     1000,
+     60
+    ],
+    [
+     1150,
+     150
+    ],
+    [
+     1330,
+     400
+    ],
+    [
+     1430,
+     700
+    ],
+    [
+     1480,
+     1100
+    ],
+    [
+     1500,
+     1650
+    ],
+    [
+     1380,
+     1540
+    ],
+    [
+     1240,
+     1350
+    ],
+    [
+     1150,
+     1100
+    ],
+    [
+     1280,
+     940
+    ],
+    [
+     1150,
+     780
+    ],
+    [
+     900,
+     720
+    ],
+    [
+     850,
+     400
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "No lung markings in the outer part of the left chest",
+   "ok": true
+  },
+  {
+   "t": "The edge of the collapsed lung is visible",
+   "ok": true
+  },
+  {
+   "t": "The heart is displaced to the right",
+   "ok": true
+  },
+  {
+   "t": "Fluid fills the left chest",
+   "ok": false
+  }
+ ],
+ "describe": "There is a large left pneumothorax with collapse of the left lung towards the hilum and a small fluid level at the left base. The mediastinum is shifted to the right. The right lung looks clear. Assess immediately for tension pneumothorax.",
+ "words": [
+  {
+   "t": "Pneumothorax",
+   "any": [
+    "pneumothorax",
+    "air in the pleural",
+    "pleural air",
+    "hydropneumothorax"
+   ]
+  },
+  {
+   "t": "On the left",
+   "any": [
+    "left"
+   ]
+  },
+  {
+   "t": "It is large, or the lung has collapsed",
+   "any": [
+    "large",
+    "collapse",
+    "complete",
+    "big",
+    "massive",
+    "subtotal",
+    "near total",
+    "extensive"
+   ]
+  },
+  {
+   "t": "The mediastinum has moved",
+   "any": [
+    "mediastinal shift",
+    "mediastinal displacement",
+    "mediastinum is shifted",
+    "mediastinum has moved",
+    "mediastinum is displaced",
+    "rightward shift",
+    "shift to the right",
+    "shifted to the right",
+    "rightward deviation",
+    "moved to the right",
+    "tracheal deviation",
+    "displaced to the right"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Large left pneumothorax with signs of tension",
+   "ok": true,
+   "why": "Black space without lung markings, a visible lung edge and shift to the other side.",
+   "for": [
+    "No lung markings at the edge",
+    "Lung edge visible",
+    "Shift to the right"
+   ]
+  },
+  {
+   "t": "Large air sac (bulla)",
+   "why": "A giant bulla can compress the lung and mimic a pneumothorax. Here a pleural line with air extending around the collapsed lung favours pneumothorax.",
+   "for": [
+    "Black area without markings"
+   ],
+   "against": [
+    "Air outlines the collapsed lung down to the base"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Pulmonary embolism",
+   "why": "The film is often normal in a pulmonary embolism. It does not collapse the lung.",
+   "for": [
+    "Sudden pain and breathlessness"
+   ],
+   "against": [
+    "The film explains the symptoms"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Skin fold",
+   "why": "A skin fold can mimic a pleural line, but lung markings usually continue beyond it.",
+   "against": [
+    "No vessels beyond the edge"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Call for emergency help, assess breathing and circulation immediately and decompress without delay if tension is suspected, followed by a chest drain",
+   "ok": true,
+   "why": "Breathlessness, tachycardia and shift raise concern for tension. Check oxygen saturation and perfusion now. Do not wait for another image if tension is suspected."
+  },
+  {
+   "t": "CT of the chest first",
+   "why": "It costs time that this person may not have."
+  },
+  {
+   "t": "Pain relief and a repeat film tomorrow",
+   "why": "Observation with follow-up may suit a stable person with few or no symptoms, even with a large primary pneumothorax. Here there is concern for tension."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The outer left chest is black with no vessels. The lobes hang at the hilum as a dense clump.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "A clinical diagnosis of tension comes before the film. If you see it on a film, phone at once.",
+  "Lying down, air collects at the front and base: look for a deep, dark costophrenic angle.",
+  "Tall, thin young people get a first pneumothorax without lung disease."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Trachea",
+   "href": "/library/trachea"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Tension Pneumothorax. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559090/"
+  },
+  {
+   "text": "Spontaneous Pneumothorax. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK459302/"
+  },
+  {
+   "text": "British Thoracic Society guideline for pleural disease. Thorax 2023;78:s1–s42",
+   "url": "https://thorax.bmj.com/content/78/Suppl_3/s1"
+  }
+ ]
+}

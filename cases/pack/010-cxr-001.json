@@ -1,0 +1,277 @@
+{
+ "id": "cxr-001",
+ "title": "Fever and a cough for four days",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 6,
+ "age": "Older adult",
+ "history": "A 66-year-old has had a high fever, a cough and loose stools for four days. They came home from a hotel holiday last week. Oxygen saturation is 91% on air.",
+ "ask": "Read both views. Mark what is wrong on each, then write two or three sentences as you would in a report.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-001-pa"
+  },
+  {
+   "title": "Chest X-ray, side view",
+   "media": "cxr-001-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Consolidation in the left upper lobe",
+   "study": 0,
+   "near": 40,
+   "p": [
+    [
+     870,
+     430
+    ],
+    [
+     960,
+     420
+    ],
+    [
+     1060,
+     440
+    ],
+    [
+     1140,
+     520
+    ],
+    [
+     1160,
+     640
+    ],
+    [
+     1130,
+     770
+    ],
+    [
+     1040,
+     790
+    ],
+    [
+     960,
+     740
+    ],
+    [
+     890,
+     630
+    ],
+    [
+     850,
+     530
+    ]
+   ]
+  },
+  {
+   "n": "The same consolidation, in front of the oblique fissure",
+   "study": 1,
+   "near": 40,
+   "p": [
+    [
+     440,
+     505
+    ],
+    [
+     525,
+     411
+    ],
+    [
+     655,
+     425
+    ],
+    [
+     839,
+     536
+    ],
+    [
+     959,
+     608
+    ],
+    [
+     1000,
+     725
+    ],
+    [
+     933,
+     808
+    ],
+    [
+     754,
+     832
+    ],
+    [
+     621,
+     723
+    ],
+    [
+     533,
+     623
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "An opacity in the left upper and middle zones",
+   "ok": true
+  },
+  {
+   "t": "On the side view the opacity lies in front of the oblique fissure",
+   "ok": true
+  },
+  {
+   "t": "The heart and mediastinum are pulled to the left",
+   "ok": false
+  },
+  {
+   "t": "A large left pleural effusion",
+   "ok": false
+  }
+ ],
+ "describe": "There is a patchy air space opacity in the left upper and middle zones. On the side view it lies in front of the oblique fissure, so it is in the left upper lobe. The volume of the lobe is kept. No large pleural effusion. The right lung is clear. With the fever, this fits left upper lobe pneumonia.",
+ "words": [
+  {
+   "t": "An air space opacity or consolidation",
+   "any": [
+    "consolidation",
+    "air space opac",
+    "airspace opac",
+    "air space shadow",
+    "airspace shadow",
+    "opacity",
+    "opacification",
+    "infiltrate"
+   ]
+  },
+  {
+   "t": "On the left",
+   "any": [
+    "left",
+    "lul"
+   ]
+  },
+  {
+   "t": "In the upper lobe",
+   "any": [
+    "upper lobe",
+    "lul"
+   ]
+  },
+  {
+   "t": "No large pleural effusion",
+   "any": [
+    "no effusion",
+    "no pleural effusion",
+    "no large pleural effusion",
+    "no significant effusion",
+    "costophrenic angles are clear",
+    "costophrenic angles clear"
+   ]
+  },
+  {
+   "t": "What it most likely means",
+   "any": [
+    "pneumonia",
+    "infection",
+    "infective"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Left upper lobe pneumonia",
+   "ok": true,
+   "why": "Fever, low oxygen and a lobar air space opacity without loss of volume fit pneumonia. The film cannot name the germ: the travel and the loose stools are the clue to test for Legionella.",
+   "for": [
+    "Fever and cough",
+    "Air space opacity limited to one lobe",
+    "No loss of volume"
+   ]
+  },
+  {
+   "t": "Collapse of the left upper lobe",
+   "why": "A collapsed left upper lobe loses volume. The oblique fissure moves forward and the left hemidiaphragm and hilum move up. Here the lobe keeps its size.",
+   "for": [
+    "It is in the left upper lobe"
+   ],
+   "against": [
+    "No shift of the fissure, hilum or mediastinum"
+   ]
+  },
+  {
+   "t": "Lung cancer without infection",
+   "why": "A tumour can look like consolidation or lie under it. A short illness with fever favours infection. An opacity that stays needs more tests.",
+   "for": [
+    "Age",
+    "Opacity in one lobe"
+   ],
+   "against": [
+    "Short illness with fever"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Pulmonary oedema",
+   "why": "Oedema from heart failure is usually on both sides, with septal lines, effusions or a large heart. This opacity is in one lobe.",
+   "against": [
+    "One lobe only",
+    "No septal lines"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Assess urgently, give oxygen as needed and start antibiotics that also cover Legionella. Send urine and sputum tests. Consider a chest X-ray six weeks after discharge",
+   "ok": true,
+   "why": "A urine test and a sputum culture or PCR look for Legionella, but do not wait for them before the first antibiotic dose. Discuss a later film because this person is over 50, and more so if symptoms last or get worse."
+  },
+  {
+   "t": "Wait for a CT scan before any treatment",
+   "why": "The film shows consolidation and the oxygen level is low. Start treatment now. CT may help if recovery is poor."
+  },
+  {
+   "t": "No treatment and no follow-up",
+   "why": "A person with low oxygen needs assessment and treatment today."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The opacity sits over the left upper and middle zones. The left heart border is still sharp, so the lingula next to the heart is mostly spared.",
+   "find": 0
+  },
+  {
+   "t": "The side view places it. The oblique fissure runs from high at the back to low at the front. The opacity stays in front of it.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "A front view gives the zone. A side view, or a lost border, gives the lobe.",
+  "Consolidation fills air spaces and keeps the volume of the lobe. Collapse loses volume and pulls its neighbours.",
+  "The picture alone does not tell which germ it is. Travel, loose stools and a low blood sodium should make you think of Legionella."
+ ],
+ "links": [
+  {
+   "t": "Right and left lungs",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Legionnaires’ Disease. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK430807/"
+  },
+  {
+   "text": "Pneumonia: diagnosis and management. NICE guideline NG250",
+   "url": "https://www.nice.org.uk/guidance/ng250"
+  }
+ ]
+}

@@ -1,0 +1,298 @@
+{
+ "id": "breast-006",
+ "title": "A dark lump with bright tissue behind it",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Expert",
+ "minutes": 4,
+ "age": "Older adult",
+ "history": "A woman aged 63 has had a soft lump for some months. A friend with a cyst told her that hers felt the same.",
+ "ask": "Mark the finding, then describe its shape, edge, inside and the tissue behind it.",
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-006",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "finds": [
+  {
+   "n": "Invasive cancer",
+   "study": 0,
+   "near": 14,
+   "p": [
+    [
+     202,
+     250
+    ],
+    [
+     175,
+     246
+    ],
+    [
+     131,
+     206
+    ],
+    [
+     76,
+     182
+    ],
+    [
+     68,
+     168
+    ],
+    [
+     64,
+     146
+    ],
+    [
+     87,
+     136
+    ],
+    [
+     96,
+     123
+    ],
+    [
+     98,
+     105
+    ],
+    [
+     123,
+     90
+    ],
+    [
+     142,
+     66
+    ],
+    [
+     154,
+     60
+    ],
+    [
+     184,
+     60
+    ],
+    [
+     196,
+     74
+    ],
+    [
+     188,
+     96
+    ],
+    [
+     209,
+     110
+    ],
+    [
+     245,
+     102
+    ],
+    [
+     274,
+     86
+    ],
+    [
+     303,
+     92
+    ],
+    [
+     318,
+     115
+    ],
+    [
+     330,
+     125
+    ],
+    [
+     338,
+     140
+    ],
+    [
+     344,
+     163
+    ],
+    [
+     356,
+     177
+    ],
+    [
+     354,
+     185
+    ],
+    [
+     345,
+     192
+    ],
+    [
+     311,
+     210
+    ],
+    [
+     309,
+     218
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Irregular shape with corners",
+   "ok": true
+  },
+  {
+   "t": "Dark grey inside, not black",
+   "ok": true
+  },
+  {
+   "t": "Brighter tissue behind it",
+   "ok": true
+  },
+  {
+   "t": "Blurred edge in places",
+   "ok": true
+  },
+  {
+   "t": "Thin smooth wall all around",
+   "ok": false
+  },
+  {
+   "t": "Dense shadow behind it",
+   "ok": false
+  }
+ ],
+ "describe": "There is an irregular hypoechoic solid mass of about 31 by 20 mm. The edge is angular and in places indistinct. The tissue behind it is brighter. The posterior enhancement does not make it a cyst. The shape and the edge are suspicious for cancer.",
+ "words": [
+  {
+   "t": "Irregular shape",
+   "any": [
+    "irregular",
+    "lobulated"
+   ]
+  },
+  {
+   "t": "Edge with corners or blurred",
+   "any": [
+    "angular",
+    "indistinct",
+    "blurred",
+    "not circumscribed",
+    "ill defined",
+    "ill-defined",
+    "corners"
+   ]
+  },
+  {
+   "t": "Solid appearance or low internal echoes",
+   "any": [
+    "solid",
+    "hypoechoic",
+    "low level echoes",
+    "internal echoes",
+    "grey inside"
+   ]
+  },
+  {
+   "t": "Brighter tissue behind",
+   "any": [
+    "enhancement",
+    "brighter"
+   ]
+  },
+  {
+   "t": "Suspicious for cancer",
+   "any": [
+    "cancer",
+    "carcinoma",
+    "malignan",
+    "suspicious"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Invasive breast cancer",
+   "ok": true,
+   "why": "The shape and the edge decide, not the bright tissue behind. The biopsy showed a mucinous cancer, which holds a lot of mucus and lets the sound through.",
+   "for": [
+    "Irregular shape",
+    "Edge with corners",
+    "Solid inside"
+   ]
+  },
+  {
+   "t": "Simple cyst",
+   "why": "A simple cyst is black inside and has a thin smooth edge. This lump is grey, and its edge has corners.",
+   "for": [
+    "Bright behind"
+   ],
+   "against": [
+    "Grey inside",
+    "Irregular edge"
+   ]
+  },
+  {
+   "t": "Fibroadenoma",
+   "why": "A typical fibroadenoma is oval and smooth. This irregular mass with angular margins is atypical, especially as a new finding at 63.",
+   "for": [
+    "Bright behind"
+   ],
+   "against": [
+    "Irregular shape",
+    "Age 63"
+   ]
+  },
+  {
+   "t": "Lipoma",
+   "why": "A lipoma usually resembles fat and has a smooth outline. The irregular margin argues against it.",
+   "against": [
+    "Dark",
+    "Irregular edge"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Core biopsy",
+   "ok": true,
+   "why": "A solid mass with an irregular edge needs tissue, whatever the tissue behind it looks like."
+  },
+  {
+   "t": "Needle drainage and no other test",
+   "why": "It is solid. Drainage would delay the diagnosis."
+  },
+  {
+   "t": "Reassure her that it is a cyst",
+   "why": "The inside is not black, and the edge is not smooth."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Look at the corners of the mass and at the grey inside.",
+   "find": 0
+  },
+  {
+   "t": "Brighter tissue behind only says that sound passes easily. Cysts do this, and so do mucinous cancers and some fast-growing cancers full of cells."
+  }
+ ],
+ "teach": [
+  "Never call a lump a cyst because of the enhancement alone.",
+  "Judge a mass by its worst feature.",
+  "Mucinous cancer and some high-grade cancers can look round or bright behind and pass for benign lumps."
+ ],
+ "sources": [
+  {
+   "text": "Mucinous Breast Carcinoma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538334/"
+  },
+  {
+   "text": "Breast Ultrasound. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557837/"
+  }
+ ]
+}

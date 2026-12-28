@@ -1,0 +1,322 @@
+{
+ "id": "breast-008",
+ "title": "A lump at an old scar",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Older adult",
+ "history": "A woman aged 64 had a lump removed from this breast and radiotherapy. A soft swelling has been there, unchanged, since the operation. The breast is not red or hot.",
+ "ask": "Mark the finding, then describe its shape, edge, inside and the tissue behind it.",
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-008",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fluid at the scar with fat necrosis",
+   "study": 0,
+   "near": 18,
+   "p": [
+    [
+     274,
+     300
+    ],
+    [
+     202,
+     296
+    ],
+    [
+     170,
+     284
+    ],
+    [
+     140,
+     263
+    ],
+    [
+     128,
+     242
+    ],
+    [
+     128,
+     232
+    ],
+    [
+     132,
+     224
+    ],
+    [
+     130,
+     216
+    ],
+    [
+     130,
+     174
+    ],
+    [
+     142,
+     150
+    ],
+    [
+     158,
+     140
+    ],
+    [
+     182,
+     136
+    ],
+    [
+     222,
+     118
+    ],
+    [
+     268,
+     116
+    ],
+    [
+     342,
+     124
+    ],
+    [
+     386,
+     110
+    ],
+    [
+     435,
+     114
+    ],
+    [
+     471,
+     102
+    ],
+    [
+     507,
+     100
+    ],
+    [
+     509,
+     98
+    ],
+    [
+     522,
+     100
+    ],
+    [
+     551,
+     90
+    ],
+    [
+     573,
+     68
+    ],
+    [
+     592,
+     62
+    ],
+    [
+     623,
+     64
+    ],
+    [
+     646,
+     85
+    ],
+    [
+     648,
+     138
+    ],
+    [
+     660,
+     159
+    ],
+    [
+     660,
+     168
+    ],
+    [
+     655,
+     178
+    ],
+    [
+     618,
+     208
+    ],
+    [
+     587,
+     218
+    ],
+    [
+     470,
+     270
+    ],
+    [
+     452,
+     272
+    ],
+    [
+     405,
+     288
+    ],
+    [
+     369,
+     292
+    ],
+    [
+     363,
+     296
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A large black area with a sharp edge",
+   "ok": true
+  },
+  {
+   "t": "Brighter tissue behind it",
+   "ok": true
+  },
+  {
+   "t": "A small ring with a bright wall at one end",
+   "ok": true
+  },
+  {
+   "t": "A solid mass with spikes",
+   "ok": false
+  },
+  {
+   "t": "Dense shadow behind the black area",
+   "ok": false
+  },
+  {
+   "t": "Many small bright dots",
+   "ok": false
+  }
+ ],
+ "describe": "An elongated fluid collection about 42 by 19 mm at the scar has a sharp edge, low-level echoes and posterior enhancement. A round focus with a bright wall at one end may be an oil cyst from fat necrosis. Stable postoperative change is favoured. Confirm the rimmed focus on mammography and compare prior images.",
+ "words": [
+  {
+   "t": "Fluid at the scar",
+   "any": [
+    "fluid",
+    "collection",
+    "seroma",
+    "anechoic",
+    "cystic"
+   ]
+  },
+  {
+   "t": "Brighter tissue behind",
+   "any": [
+    "enhancement",
+    "brighter"
+   ]
+  },
+  {
+   "t": "The small ring",
+   "any": [
+    "ring",
+    "oil cyst",
+    "fat necrosis",
+    "bright wall",
+    "round lesion",
+    "capsule"
+   ]
+  },
+  {
+   "t": "Change after surgery",
+   "any": [
+    "surgery",
+    "surgical",
+    "scar",
+    "operation",
+    "postoperative",
+    "post operative"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Fluid collection after surgery, with fat necrosis",
+   "ok": true,
+   "why": "The site, stability and fluid appearance favour postoperative change. Follow-up supported fat necrosis at the surgical scar.",
+   "for": [
+    "At the scar",
+    "Black fluid",
+    "Unchanged"
+   ]
+  },
+  {
+   "t": "Cancer that has come back",
+   "why": "Recurrence can appear as a new or enlarging mass or increasing distortion at the scar. Assess any suspicious change.",
+   "against": [
+    "Stable history",
+    "Predominantly fluid appearance"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Breast abscess",
+   "why": "Abscesses often have a thick irregular wall and surrounding inflammation. Stability without redness or heat argues against infection.",
+   "against": [
+    "No redness or heat",
+    "Stable swelling"
+   ]
+  },
+  {
+   "t": "Phyllodes tumour",
+   "why": "It is solid. Clefts of fluid may lie in it, but not one large black space.",
+   "against": [
+    "Predominantly fluid appearance"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Compare previous images and assess the rimmed focus on diagnostic mammography before returning to routine surveillance",
+   "ok": true,
+   "why": "If imaging confirms stable benign changes, continue planned surveillance. A new or suspicious mural nodule warrants sampling."
+  },
+  {
+   "t": "Core biopsy of the wall today",
+   "why": "First check for fat within the rimmed focus on mammography. Biopsy any suspicious solid component."
+  },
+  {
+   "t": "Remove the breast",
+   "why": "There is no indication for mastectomy on this evidence."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The elongated dark area suggests fluid in the surgical bed.",
+   "find": 0
+  },
+  {
+   "t": "The bright ring could be an oil cyst from fat necrosis. Look for fat density and possible rim calcification on mammography."
+  }
+ ],
+ "teach": [
+  "Read the history first. A scar explains many odd pictures.",
+  "At a scar, stable or shrinking is good. New solid tissue is not.",
+  "Fat necrosis can look like cancer. The mammogram often settles it."
+ ],
+ "sources": [
+  {
+   "text": "Breast Fat Necrosis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK542191/"
+  },
+  {
+   "text": "Postoperative Seroma Management. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK585101/"
+  }
+ ]
+}

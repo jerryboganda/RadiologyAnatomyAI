@@ -1,93 +1,67 @@
 {
  "name": "GPT-6.3 Astra",
  "items": {
-  "case-aortic-aneurysm": {
-   "sum": "37593bb32d49e4cb",
+  "lesson-accommodation": {
+   "sum": "baa2c3d9f0fb010f",
    "at": "2026-12-29",
    "sources": [
     {
-     "text": "ACC/AHA aortic disease guidance",
-     "url": "https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2022/11/01/12/21/2022-guideline-on-aortic-disease-2-gl-ad"
-    },
-    {
-     "text": "NICE NG156 on abdominal aortic aneurysm",
-     "url": "https://www.nice.org.uk/guidance/ng156/resources/abdominal-aortic-aneurysm-diagnosis-and-management-pdf-66141843642565#page=26"
-    },
-    {
-     "text": "Brazilian Abdominal Aortic Aneurysm Guidelines",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10648059/pdf/#page=8"
+     "text": "Presbyopia | National Eye Institute",
+     "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/presbyopia"
     }
    ]
   },
-  "case-colon-mass": {
-   "sum": "3f83e6277f101b33",
+  "lesson-acid-base": {
+   "sum": "250a42c02713571f",
    "at": "2026-12-29",
    "sources": [
     {
-     "text": "Colon Cancer",
-     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470380/?report=reader"
+     "text": "Acid-Base Disorders, Merck Manual Professional Edition",
+     "url": "https://www.merckmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders"
     },
     {
-     "text": "Colorectal carcinoma on routine CT",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4447925/"
+     "text": "Primary Changes and Compensations in Simple Acid-Base Disorders, Merck Manual Professional Edition",
+     "url": "https://www.merckmanuals.com/professional/multimedia/table/primary-changes-and-compensations-in-simple-acid-base-disorders"
+    },
+    {
+     "text": "Arterial Blood Gases, Clinical Methods, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK371/"
     }
    ]
   },
-  "case-glioma": {
-   "sum": "f4f7b5ca0e965f14",
+  "lesson-action-potential": {
+   "sum": "567b0ce2c653739f",
    "at": "2026-12-29",
    "sources": [
     {
-     "text": "Glioblastoma Multiforme",
-     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK558954/"
+     "text": "Hodgkin-Huxley Model, Neuronal Dynamics, EPFL",
+     "url": "https://neuronaldynamics.epfl.ch/online/Ch2.S2.html"
     },
     {
-     "text": "Clinical applications of diffusion weighted imaging in neuroradiology",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6108979/pdf/#page=7"
+     "text": "12.4 The Action Potential - Anatomy and Physiology 2e | OpenStax",
+     "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
     },
     {
-     "text": "Clinical brain tumour imaging",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5581219/"
+     "text": "Local Anesthetic (LA): a short introduction | Pain Management Education at UCSF",
+     "url": "https://pain.ucsf.edu/local-anesthetics/local-anesthetic-la-short-introduction"
     }
    ]
   },
-  "case-liver-lesions": {
-   "sum": "5e9a437115580a22",
+  "lesson-baroreflex": {
+   "sum": "517a990cdd486567",
    "at": "2026-12-29",
    "sources": [
     {
-     "text": "Liver Metastasis",
-     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553118/?report=classic"
+     "text": "Hemorrhagic Shock, StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470382/"
     },
     {
-     "text": "Practical approach to benign liver masses",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524743/pdf/#page=10"
+     "text": "Physiology, Baroreceptors, StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK538172/"
     },
     {
-     "text": "Colorectal liver metastases: Current management and future perspective",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7643190/pdf/#page=4"
-    },
-    {
-     "text": "Imaging colorectal liver metastases",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3397633/"
-    }
-   ]
-  },
-  "case-lung-nodule": {
-   "sum": "10544b41f994f00e",
-   "at": "2026-12-29",
-   "sources": [
-    {
-     "text": "ACCP initial assessment of suspected lung cancer",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4694609/"
-    },
-    {
-     "text": "BTS pulmonary nodule guideline",
-     "url": "https://thorax.bmj.com/content/70/Suppl_2/ii1.full.pdf#page=2"
-    },
-    {
-     "text": "BTS pulmonary nodule quality standards",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5905770/"
+     "text": "Arterial Baroreceptors, CV Physiology",
+     "url": "https://cvphysiology.com/blood-pressure/bp012"
     }
    ]
   },
@@ -116,6 +90,60 @@
     {
      "text": "A Frequency-Position Function for the Human Cochlear Spiral Ganglion",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2432090/"
+    }
+   ]
+  },
+  "lesson-countercurrent": {
+   "sum": "936973707e75dc66",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "25.6 Tubular Reabsorption - Anatomy and Physiology 2e | OpenStax",
+     "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption"
+    },
+    {
+     "text": "Furosemide | Deranged Physiology",
+     "url": "https://derangedphysiology.com/main/cicm-primary-exam/renal-system/Chapter-022/furosemide"
+    },
+    {
+     "text": "41.2 The Kidneys and Osmoregulatory Organs - Biology | OpenStax",
+     "url": "https://openstax.org/books/biology/pages/41-2-the-kidneys-and-osmoregulatory-organs"
+    }
+   ]
+  },
+  "lesson-ecg": {
+   "sum": "6405a2794b98a5d6",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "ECG Axis Interpretation, LITFL",
+     "url": "https://litfl.com/ecg-axis-interpretation/"
+    },
+    {
+     "text": "Inferior STEMI, LITFL",
+     "url": "https://litfl.com/inferior-stemi-ecg-library/"
+    },
+    {
+     "text": "AV Block, 2nd degree Mobitz I (Wenckebach Phenomenon), LITFL",
+     "url": "https://litfl.com/av-block-2nd-degree-mobitz-i-wenckebach-phenomenon/"
+    },
+    {
+     "text": "Atrial Fibrillation, LITFL",
+     "url": "https://litfl.com/atrial-fibrillation-ecg-library/"
+    }
+   ]
+  },
+  "lesson-gfr": {
+   "sum": "c249445f392d0831",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "25.5 Physiology of Urine Formation - Anatomy and Physiology 2e | OpenStax",
+     "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation"
+    },
+    {
+     "text": "Avoiding the triple whammy in primary care: an ACE inhibitor/ARB + a diuretic + a NSAID - bpacnz",
+     "url": "https://bpac.org.nz/2018/triple-whammy.aspx"
     }
    ]
   },
@@ -151,6 +179,20 @@
     }
    ]
   },
+  "lesson-lung-mechanics": {
+   "sum": "19b68c7bbbd54929",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Time constants | Deranged Physiology",
+     "url": "https://derangedphysiology.com/main/cicm-primary-exam/respiratory-system/Chapter-034/time-constants"
+    },
+    {
+     "text": "Overview of Mechanical Ventilation - Critical Care Medicine - MSD Manual Professional Edition",
+     "url": "https://www.msdmanuals.com/professional/critical-care-medicine/respiratory-failure-and-mechanical-ventilation/overview-of-mechanical-ventilation"
+    }
+   ]
+  },
   "lesson-menstrual-cycle": {
    "sum": "2160138cc8093be8",
    "at": "2026-12-29",
@@ -165,6 +207,42 @@
     }
    ]
   },
+  "lesson-oxygen-curve": {
+   "sum": "a7e5222f37a48482",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Physiology, Oxygen Transport And Carbon Dioxide Dissociation Curve, StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK539815/"
+    },
+    {
+     "text": "Oxygen-Haemoglobin Dissociation Curve, LITFL",
+     "url": "https://litfl.com/oxygen-haemoglobin-dissociation-curve/"
+    },
+    {
+     "text": "Arterial Blood Gases, Clinical Methods, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK371/"
+    }
+   ]
+  },
+  "lesson-pv-loop": {
+   "sum": "32ac7e61d17c9362",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "CV Physiology | Ventricular Pressure-Volume Relationship",
+     "url": "https://cvphysiology.com/cardiac-function/cf024"
+    },
+    {
+     "text": "CV Physiology | Effects of Preload, Afterload and Inotropy on Ventricular Pressure-Volume Loops",
+     "url": "https://cvphysiology.com/cardiac-function/cf025"
+    },
+    {
+     "text": "CV Physiology | Cardiac Cycle",
+     "url": "https://cvphysiology.com/heart-disease/hd002"
+    }
+   ]
+  },
   "lesson-resting-potential": {
    "sum": "1970f6648b524067",
    "at": "2026-12-29",
@@ -172,6 +250,52 @@
     {
      "text": "The Ionic Basis of the Resting Membrane Potential",
      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK10931/"
+    }
+   ]
+  },
+  "lesson-shunt": {
+   "sum": "13acc3372c45fd77",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Mechanisms of hypoxemia - PMC",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5234199/"
+    },
+    {
+     "text": "ATS 2024 Clinical Year in Review, American Thoracic Society",
+     "url": "https://conference.thoracic.org/program/resources/2024/cyir.pdf#page=8"
+    },
+    {
+     "text": "5 Things to Know About Naloxone | Overdose Prevention | CDC",
+     "url": "https://www.cdc.gov/overdose-prevention/reversing-overdose/about-Naloxone.html"
+    }
+   ]
+  },
+  "lesson-spirometry": {
+   "sum": "0e160734d6e067fc",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "GIMASPIR-120, ERS 1993 reference values for forced spirometry, GIMA",
+     "url": "https://www.gimaitaly.com/DocumentiGIMA/Manuali/EN/M33485EN.pdf#page=102"
+    },
+    {
+     "text": "Turkish Thoracic Society Consensus Report on Interpretation of Spirometry, Turkish Thoracic Journal",
+     "url": "https://thoracrespract.org/pdf/68ab204c-182b-49da-b227-bc7efe058632/articles/TurkThoracJ.2018.180175/69-891.pdf"
+    }
+   ]
+  },
+  "lesson-synapse": {
+   "sum": "9f2c30246ba09f76",
+   "at": "2026-12-29",
+   "sources": [
+    {
+     "text": "Integrate-And-Fire Models, Neuronal Dynamics, EPFL",
+     "url": "https://neuronaldynamics.epfl.ch/online/Ch1.S3.html"
+    },
+    {
+     "text": "Synapses, Neuronal Dynamics, EPFL",
+     "url": "https://neuronaldynamics.epfl.ch/online/Ch3.S1.html"
     }
    ]
   },

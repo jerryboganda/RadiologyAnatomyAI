@@ -1,0 +1,221 @@
+{
+ "id": "bone-006",
+ "title": "A kick on the outer leg",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adolescent",
+ "history": "A teenager was kicked on the outer side of the left leg at football. Walking hurts halfway up the leg. The ankle does not hurt.",
+ "ask": "Both views are on one film. Follow the cortex of both bones from top to bottom.",
+ "studies": [
+  {
+   "title": "Left lower leg X-ray, side view and front view",
+   "media": "bone-006"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fracture of the shaft of the fibula, side view",
+   "study": 0,
+   "near": 35,
+   "p": [
+    [
+     437,
+     835
+    ],
+    [
+     396,
+     863
+    ],
+    [
+     388,
+     924
+    ],
+    [
+     435,
+     908
+    ]
+   ]
+  },
+  {
+   "n": "The same fracture on the front view",
+   "study": 0,
+   "near": 35,
+   "p": [
+    [
+     1510,
+     799
+    ],
+    [
+     1450,
+     798
+    ],
+    [
+     1423,
+     882
+    ],
+    [
+     1441,
+     944
+    ],
+    [
+     1504,
+     940
+    ],
+    [
+     1522,
+     866
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A step in the outline of the fibula",
+   "ok": true
+  },
+  {
+   "t": "The visible tibia is intact",
+   "ok": true
+  },
+  {
+   "t": "The space between tibia and fibula at the ankle is wide",
+   "ok": false
+  },
+  {
+   "t": "A lump of new bone from an old break",
+   "ok": false
+  }
+ ],
+ "describe": "There is a minimally displaced fracture of the middle of the left fibular shaft. The visible tibia is intact. There is no obvious malalignment at the ankle on these views.",
+ "words": [
+  {
+   "t": "Fracture of the fibula",
+   "any": [
+    "fibula"
+   ]
+  },
+  {
+   "t": "In the middle of the shaft",
+   "any": [
+    "shaft",
+    "midshaft",
+    "mid shaft",
+    "middle",
+    "diaphys"
+   ]
+  },
+  {
+   "t": "The tibia is intact",
+   "any": [
+    "tibia is intact",
+    "tibia intact",
+    "no tibial",
+    "tibia is normal",
+    "normal tibia",
+    "no fracture of the tibia",
+    "visible tibia is intact",
+    "tibial shaft is intact"
+   ]
+  },
+  {
+   "t": "The ankle is checked",
+   "any": [
+    "ankle",
+    "mortise",
+    "syndesmosis"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Isolated fracture of the shaft of the fibula",
+   "ok": true,
+   "why": "A direct blow and a break of the fibular shaft without a visible break of the tibia favour an isolated injury. Examine the knee and the ankle before you call it isolated.",
+   "for": [
+    "Direct blow at this level",
+    "Visible tibia intact",
+    "No ankle pain"
+   ]
+  },
+  {
+   "t": "Maisonneuve injury",
+   "why": "This is a high fibula break with torn ligaments at the ankle after twisting. Ask about the ankle and examine it. Here the blow was direct.",
+   "for": [
+    "Fibula break above the ankle"
+   ],
+   "against": [
+    "Direct blow",
+    "Ankle does not hurt and looks normal"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Stress fracture",
+   "why": "A stress fracture usually hurts more and more over weeks of activity. New bone along the cortex can appear later.",
+   "against": [
+    "One event",
+    "No new bone"
+   ]
+  },
+  {
+   "t": "Nutrient vessel channel",
+   "why": "A channel is thin, slanted and does not break the outline.",
+   "against": [
+    "The outline has a step"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Examine the ankle, film it if there is any doubt, and give support with walking as pain allows",
+   "ok": true,
+   "why": "The fibula carries little weight. The danger is a missed ankle injury."
+  },
+  {
+   "t": "Plate the fibula at once",
+   "why": "An isolated shaft break after a blow usually heals without surgery."
+  },
+  {
+   "t": "No examination of the ankle, because the film is clear",
+   "why": "Torn ligaments do not show on this film."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "On the side view the thin fibula lies behind the tibia. A small step marks the break.",
+   "find": 0
+  },
+  {
+   "t": "The front view shows the step better.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "A break of the fibula is a reason to examine the ankle on both sides.",
+  "A twist can tear the ligaments at the ankle and break the fibula high up. A direct blow often breaks the bone where it hits.",
+  "Trace each cortex with your eye. A small step is enough."
+ ],
+ "links": [
+  {
+   "t": "Fibula",
+   "href": "/library/fibula"
+  },
+  {
+   "t": "Common fibular nerve",
+   "href": "/library/common-fibular-nerve"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Fibula Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK556139/"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}

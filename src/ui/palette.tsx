@@ -1,9 +1,9 @@
 import { Activity, BookOpen, Box, FileImage, Layers, ScanLine, Search, Settings2, Stethoscope } from 'lucide-solid'
 import { createEffect, createMemo, createSignal, For, type JSX, on, onMount, Show } from 'solid-js'
-import { CASES } from '../content/cases'
 import { LESSONS } from '../content/lessons'
 import { loadPlates, plates } from '../content/plates'
 import { bodyReady, loadBody, normal, regionLabel, score, searchTopics, SYS_LABEL, SYSTEMS } from '../lib/body'
+import { cases } from '../lib/cases'
 import { db } from '../lib/db'
 import { SCANS } from '../lib/scans'
 import { isDark, setSettings } from '../lib/settings'
@@ -31,7 +31,7 @@ export default function Palette() {
       { name: 'Learn', hits: [
         ...pick(plates(), (x) => `${x.title}|${x.pins.map((p) => p.n).join(' ')}`, 3).map((x) => ({ key: `p-${x.id}`, title: x.title, sub: 'Dissection plate', icon: () => <FileImage />, run: to(`/plates/${x.id}`) })),
         ...pick(LESSONS, (x) => `${x.title}|${x.about}`, 3).map((x) => ({ key: `l-${x.id}`, title: x.title, sub: 'Physiology lesson', icon: () => <Activity />, run: to(`/physiology/${x.id}`) })),
-        ...pick(CASES, (x) => `${x.title}|${x.region}`, 2).map((x) => ({ key: `k-${x.id}`, title: x.title, sub: 'Case', icon: () => <Stethoscope />, run: to(`/cases/${x.id}`) })),
+        ...pick(cases(), (x) => `${x.title}|${x.region}`, 2).map((x) => ({ key: `k-${x.id}`, title: x.title, sub: 'Case', icon: () => <Stethoscope />, run: to(`/cases/${x.id}`) })),
       ] },
       { name: 'Pages', hits: pick(PAGES, (x) => `${x[0]}|${x[2]}`, 4).map((x) => ({ key: x[1], title: x[0], sub: 'Page', icon: () => (x[1] === '/voxel' ? <Box /> : <Layers />), run: to(x[1]) })) },
       { name: 'Ask', hits: [{ key: 'ask', title: s, sub: 'Ask the tutor', icon: () => <span class="orb" />, run: () => { close(); askTutor(s) } }] },

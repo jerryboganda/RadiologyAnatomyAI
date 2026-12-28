@@ -1,0 +1,412 @@
+{
+ "id": "breast-011",
+ "title": "A red, hot breast",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A woman has had a painful, red and hot area in her breast for five days, with a lump under it. She has taken antibiotics for two days without relief.",
+ "ask": "Mark the finding, then describe its shape, edge, inside and the tissue behind it.",
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-011",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "finds": [
+  {
+   "n": "Mastitis with possible abscess",
+   "study": 0,
+   "near": 18,
+   "p": [
+    [
+     359,
+     314
+    ],
+    [
+     331,
+     302
+    ],
+    [
+     310,
+     279
+    ],
+    [
+     306,
+     268
+    ],
+    [
+     288,
+     252
+    ],
+    [
+     284,
+     254
+    ],
+    [
+     280,
+     250
+    ],
+    [
+     271,
+     252
+    ],
+    [
+     254,
+     248
+    ],
+    [
+     218,
+     248
+    ],
+    [
+     216,
+     244
+    ],
+    [
+     210,
+     246
+    ],
+    [
+     201,
+     238
+    ],
+    [
+     176,
+     236
+    ],
+    [
+     166,
+     230
+    ],
+    [
+     154,
+     220
+    ],
+    [
+     146,
+     205
+    ],
+    [
+     146,
+     169
+    ],
+    [
+     148,
+     162
+    ],
+    [
+     165,
+     144
+    ],
+    [
+     192,
+     138
+    ],
+    [
+     210,
+     118
+    ],
+    [
+     269,
+     82
+    ],
+    [
+     300,
+     80
+    ],
+    [
+     311,
+     84
+    ],
+    [
+     342,
+     86
+    ],
+    [
+     361,
+     80
+    ],
+    [
+     372,
+     69
+    ],
+    [
+     382,
+     26
+    ],
+    [
+     395,
+     16
+    ],
+    [
+     458,
+     12
+    ],
+    [
+     462,
+     18
+    ],
+    [
+     484,
+     32
+    ],
+    [
+     509,
+     34
+    ],
+    [
+     515,
+     38
+    ],
+    [
+     532,
+     38
+    ],
+    [
+     554,
+     28
+    ],
+    [
+     570,
+     28
+    ],
+    [
+     583,
+     34
+    ],
+    [
+     586,
+     48
+    ],
+    [
+     571,
+     64
+    ],
+    [
+     553,
+     68
+    ],
+    [
+     539,
+     78
+    ],
+    [
+     499,
+     86
+    ],
+    [
+     464,
+     98
+    ],
+    [
+     426,
+     123
+    ],
+    [
+     420,
+     132
+    ],
+    [
+     420,
+     148
+    ],
+    [
+     428,
+     171
+    ],
+    [
+     428,
+     186
+    ],
+    [
+     426,
+     195
+    ],
+    [
+     414,
+     212
+    ],
+    [
+     424,
+     238
+    ],
+    [
+     424,
+     275
+    ],
+    [
+     414,
+     299
+    ],
+    [
+     406,
+     306
+    ],
+    [
+     391,
+     312
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Irregular dark area with mixed echoes",
+   "ok": true
+  },
+  {
+   "t": "It reaches up to the skin",
+   "ok": true
+  },
+  {
+   "t": "Patchy shadowing below part of the abnormality",
+   "ok": true
+  },
+  {
+   "t": "Oval with a thin smooth edge",
+   "ok": false
+  },
+  {
+   "t": "A bright fatty centre",
+   "ok": false
+  },
+  {
+   "t": "A clean black shadow",
+   "ok": false
+  }
+ ],
+ "describe": "An irregular area of mixed low echoes about 29 by 20 mm extends to the skin. There are small darker pockets and patchy shadowing beneath it. In this painful red breast, mastitis with a possible developing abscess is likely. Assess for drainable fluid on targeted ultrasound.",
+ "words": [
+  {
+   "t": "Irregular area",
+   "any": [
+    "irregular",
+    "ill defined",
+    "indistinct",
+    "poorly defined"
+   ]
+  },
+  {
+   "t": "Cloudy or mixed inside",
+   "any": [
+    "mixed",
+    "cloudy",
+    "heterogeneous",
+    "debris",
+    "complex"
+   ]
+  },
+  {
+   "t": "Extension to the skin",
+   "any": [
+    "to the skin",
+    "to skin",
+    "skin surface",
+    "reaches the skin",
+    "involves the skin",
+    "skin involvement",
+    "superficial extension",
+    "dermis",
+    "abuts the skin"
+   ]
+  },
+  {
+   "t": "Mastitis or possible abscess",
+   "any": [
+    "abscess",
+    "mastitis",
+    "infection",
+    "infected"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Mastitis with a possible developing abscess",
+   "ok": true,
+   "why": "The short painful illness and irregular inflammatory change favour mastitis, confirmed on biopsy. Dark pockets may represent developing fluid collections.",
+   "for": [
+    "Pain, heat and redness",
+    "Mixed echoes extending to the skin"
+   ]
+  },
+  {
+   "t": "Inflammatory breast cancer",
+   "why": "It also gives a red, swollen breast. Think of it when the infection does not heal.",
+   "for": [
+    "Red breast",
+    "Persistent symptoms despite initial treatment"
+   ],
+   "against": [
+    "Short history with focal inflammatory change"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Simple cyst",
+   "why": "A simple cyst has a thin smooth edge and is black all through.",
+   "against": [
+    "Irregular",
+    "Cloudy"
+   ]
+  },
+  {
+   "t": "Fibroadenoma",
+   "why": "A typical fibroadenoma is a discrete oval solid mass. It would not explain this acute inflammatory picture.",
+   "against": [
+    "Red and hot skin",
+    "Irregular"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Arrange prompt breast assessment, review antibiotics and aspirate any drainable collection under ultrasound guidance for culture",
+   "ok": true,
+   "why": "Check for a fluid pocket in real time. Drain an abscess and send fluid for culture. Arrange close review even if there is no drainable fluid."
+  },
+  {
+   "t": "Go on with the same tablets and see her in a month",
+   "why": "Persistent symptoms after two days of antibiotics warrant reassessment now."
+  },
+  {
+   "t": "Stop breast-feeding for good",
+   "why": "If she is breastfeeding, she can usually continue feeding as tolerated. Avoid pumping to empty the breast."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Small dark areas may contain fluid. Mixed echoes can also come from inflamed tissue.",
+   "find": 0
+  },
+  {
+   "t": "Scan again after treatment. If a lump or red skin stays, take tissue, because inflammatory cancer can look like an infection."
+  }
+ ],
+ "teach": [
+  "Red, hot and painful: use ultrasound to look for a collection.",
+  "Drain a confirmed abscess. Inflamed tissue without a fluid pocket needs treatment and close review.",
+  "If symptoms persist or the findings are suspicious, investigate promptly for underlying cancer and biopsy suspicious tissue."
+ ],
+ "sources": [
+  {
+   "text": "Breast Abscess. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK459122/"
+  },
+  {
+   "text": "Acute Mastitis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557782/"
+  },
+  {
+   "text": "Urgent and emergent breast lesions – A primer for the general radiologist, on-call resident and sonographer",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201204/"
+  }
+ ]
+}

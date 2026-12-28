@@ -1,0 +1,267 @@
+{
+ "id": "bone-011",
+ "title": "A child will not stand",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Children",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Child",
+ "history": "A 6-year-old caught a foot in a hole while running and fell with a twist. They cry when they try to stand on the left leg. The skin is closed.",
+ "ask": "Trace the tibia from the knee to the ankle on both views.",
+ "studies": [
+  {
+   "title": "Left lower leg X-ray, front view",
+   "media": "bone-011-ap"
+  },
+  {
+   "title": "Left lower leg X-ray, side view",
+   "media": "bone-011-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Spiral fracture of the tibia",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     295,
+     1409
+    ],
+    [
+     413,
+     1409
+    ],
+    [
+     432,
+     1461
+    ],
+    [
+     413,
+     1599
+    ],
+    [
+     285,
+     1776
+    ],
+    [
+     283,
+     1684
+    ]
+   ]
+  },
+  {
+   "n": "The upper part of the line on the side view",
+   "study": 1,
+   "near": 30,
+   "p": [
+    [
+     337,
+     1649
+    ],
+    [
+     446,
+     1509
+    ],
+    [
+     436,
+     1415
+    ],
+    [
+     332,
+     1540
+    ]
+   ]
+  },
+  {
+   "n": "The lower part of the line on the side view",
+   "study": 1,
+   "near": 30,
+   "p": [
+    [
+     342,
+     1294
+    ],
+    [
+     436,
+     1403
+    ],
+    [
+     455,
+     1303
+    ],
+    [
+     346,
+     1180
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A long slanted line in the shaft of the tibia",
+   "ok": true
+  },
+  {
+   "t": "The fibula is intact",
+   "ok": true
+  },
+  {
+   "t": "Almost no displacement",
+   "ok": true
+  },
+  {
+   "t": "The line enters the ankle joint",
+   "ok": false
+  }
+ ],
+ "describe": "There is a long spiral fracture of the lower half of the left tibial shaft with almost no displacement. The fibula is intact. The growth plates at the knee and the ankle look normal.",
+ "words": [
+  {
+   "t": "Fracture of the tibia",
+   "any": [
+    "tibia"
+   ]
+  },
+  {
+   "t": "A spiral or slanted line",
+   "any": [
+    "spiral",
+    "oblique",
+    "slanted"
+   ]
+  },
+  {
+   "t": "Little displacement",
+   "any": [
+    "undisplaced",
+    "minimally displaced",
+    "non displaced",
+    "nondisplaced",
+    "no displacement",
+    "little displacement",
+    "not displaced",
+    "minimal displacement"
+   ]
+  },
+  {
+   "t": "The fibula is intact",
+   "any": [
+    "fibula is intact",
+    "fibula intact",
+    "no fibula",
+    "normal fibula",
+    "fibula is normal"
+   ]
+  },
+  {
+   "t": "The growth plates",
+   "any": [
+    "growth plate",
+    "physis",
+    "physes",
+    "physeal"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Spiral fracture of the tibial shaft",
+   "ok": true,
+   "why": "A twist breaks the bone in a long spiral. The thick skin of the bone (periosteum) and the whole fibula hold it in place.",
+   "for": [
+    "Twist",
+    "Long slanted line"
+   ]
+  },
+  {
+   "t": "Nutrient canal",
+   "why": "A nutrient canal usually follows a short, smooth oblique course in one cortex. This much longer line winds across the shaft.",
+   "for": [
+    "Slanted line"
+   ],
+   "against": [
+    "Long spiral course across the shaft"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Bone infection",
+   "why": "A bone infection may also stop a child from standing, sometimes without fever. Early films can be normal. A spiral line after a twist explains this story better.",
+   "for": [
+    "Will not stand"
+   ],
+   "against": [
+    "Clear twisting injury",
+    "Spiral fracture line"
+   ]
+  },
+  {
+   "t": "Growth plate fracture at the ankle",
+   "why": "The break is in the shaft, far from the plate."
+  }
+ ],
+ "next": [
+  {
+   "t": "Long leg cast and an early check film, and make sure that the story fits the age and the injury",
+   "ok": true,
+   "why": "Most heal in a cast. In children who do not walk yet, a spiral fracture without a clear story needs a child protection check."
+  },
+  {
+   "t": "Plate and screws today",
+   "why": "A stable break in a child of this age usually needs no surgery."
+  },
+  {
+   "t": "Bandage only",
+   "why": "The leg needs a cast for comfort and position."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The line runs down and across the shaft like the stripe on a barber’s pole.",
+   "find": 0
+  },
+  {
+   "t": "On the side view the upper end of the spiral lies near the back.",
+   "find": 1
+  },
+  {
+   "t": "The lower end crosses to the other cortex. One spiral can look like two breaks.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "A spiral means twisting. A straight line across means bending or a blow.",
+  "With an intact fibula the tibia can drift into bowing. Check the position after a week.",
+  "Ask if the story explains the injury. In a baby who cannot walk, ask for help from the child protection team."
+ ],
+ "links": [
+  {
+   "t": "Tibia",
+   "href": "/library/tibia"
+  },
+  {
+   "t": "Fibula",
+   "href": "/library/fibula"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Child Abuse and Neglect. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK459146/"
+  },
+  {
+   "text": "Fractures (non-complex): assessment and management. NICE guideline NG38",
+   "url": "https://www.nice.org.uk/guidance/ng38"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  },
+  {
+   "text": "Tibial shaft (diaphyseal) fracture, Emergency Department. The Royal Children’s Hospital Melbourne",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_emergency/"
+  }
+ ]
+}

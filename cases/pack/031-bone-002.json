@@ -1,0 +1,208 @@
+{
+ "id": "bone-002",
+ "title": "A cyclist lands on the back of the hand",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 34-year-old went over the handlebars and landed on a bent wrist. The wrist is swollen and deformed.",
+ "ask": "Use the pisiform to find the palm side. Mark the displaced fragment and describe its position. Which other view do you need?",
+ "studies": [
+  {
+   "title": "Wrist X-ray, side view",
+   "media": "bone-002-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Distal radius fracture with the fragment on the palm side",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     230,
+     310
+    ],
+    [
+     270,
+     340
+    ],
+    [
+     400,
+     420
+    ],
+    [
+     365,
+     500
+    ],
+    [
+     320,
+     485
+    ],
+    [
+     255,
+     480
+    ],
+    [
+     220,
+     390
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The distal radius fragment lies on the palm side of the shaft",
+   "ok": true
+  },
+  {
+   "t": "The carpal bones have moved together with the fragment",
+   "ok": true
+  },
+  {
+   "t": "The distal fragment lies on the back side of the shaft",
+   "ok": false
+  },
+  {
+   "t": "The lunate has left the radius",
+   "ok": false
+  }
+ ],
+ "describe": "Side view of the wrist. There is a comminuted fracture of the distal radius with marked displacement towards the palm and shortening. The carpus has moved with the distal fragment. This is a Smith type pattern. A front view is needed to judge the joint surface and the distal ulna.",
+ "words": [
+  {
+   "t": "Fracture of the distal radius",
+   "any": [
+    "distal radius",
+    "distal radial",
+    "radius fracture",
+    "fracture of the radius"
+   ]
+  },
+  {
+   "t": "Displaced towards the palm",
+   "any": [
+    "volar",
+    "palmar",
+    "anterior",
+    "towards the palm",
+    "toward the palm",
+    "palm side"
+   ]
+  },
+  {
+   "t": "The carpus moved with the fragment",
+   "any": [
+    "carpus",
+    "carpal"
+   ]
+  },
+  {
+   "t": "Shortening",
+   "any": [
+    "shortening",
+    "shortened",
+    "shorter",
+    "loss of length",
+    "loss of radial height",
+    "overlap",
+    "moved up",
+    "overrid",
+    "proximal migration",
+    "proximal displacement"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Distal radius fracture displaced to the palm (Smith type)",
+   "ok": true,
+   "why": "The distal fragment and the carpus lie on the palm side, where the pisiform is. Look at the joint surface on more views before you rule out a fracture of the palmar rim.",
+   "for": [
+    "Fragment on the palm side",
+    "Fall on the bent wrist"
+   ]
+  },
+  {
+   "t": "Distal radius fracture displaced to the back (Colles type)",
+   "why": "In a Colles fracture the fragment moves towards the back of the hand. Here it lies towards the palm.",
+   "for": [
+    "Break in the distal radius"
+   ],
+   "against": [
+    "The fragment is on the palm side"
+   ]
+  },
+  {
+   "t": "Lunate dislocation",
+   "why": "The lunate would tip out of the row towards the palm like a spilled cup. Here the lunate still faces the radius fragment.",
+   "for": [
+    "Change on the palm side"
+   ],
+   "against": [
+    "Radius fragment and lunate stay together"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Wrist sprain",
+   "why": "The outline of the bone is broken, so this is more than a sprain."
+  }
+ ],
+ "next": [
+  {
+   "t": "Check circulation and nerves, give pain relief, splint, and ask orthopaedics urgently about reduction and fixation. Add a front view",
+   "ok": true,
+   "why": "Palmar displacement is unstable. Check the position, the nerves and the circulation again after reduction. Think of CT if it stays unclear whether the joint is involved."
+  },
+  {
+   "t": "Cast and discharge",
+   "why": "The position is poor and tends to get worse."
+  },
+  {
+   "t": "Bone scan",
+   "why": "The break is visible. A scan adds nothing now."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The pisiform marks the palm side. The broken end of the radius lies on that side, in front of the shaft.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "On a side view find the pisiform. It marks the palm side. The thumb can turn and mislead you.",
+  "Palmar displacement is unstable. Say so in the report.",
+  "If the break enters the joint and the carpus slides with the front rim, call it a palmar Barton fracture. CT shows this best."
+ ],
+ "links": [
+  {
+   "t": "Radius",
+   "href": "/library/radius"
+  },
+  {
+   "t": "Ulna",
+   "href": "/library/ulna"
+  },
+  {
+   "t": "Median nerve",
+   "href": "/library/median-nerve"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Smith Fracture Review. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK547714/"
+  },
+  {
+   "text": "Distal Radius Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK536916/"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}

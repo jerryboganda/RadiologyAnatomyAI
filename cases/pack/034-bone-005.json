@@ -1,0 +1,271 @@
+{
+ "id": "bone-005",
+ "title": "A child falls from the monkey bars",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Children",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Child",
+ "history": "A 5-year-old fell from the monkey bars onto the left arm. The forearm is still painful and visibly bent.",
+ "ask": "Look at both bones and at both joints. Mark every break.",
+ "studies": [
+  {
+   "title": "Left forearm X-ray, front view",
+   "media": "bone-005-ap"
+  },
+  {
+   "title": "Left forearm X-ray, side view",
+   "media": "bone-005-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fracture of the shaft of the ulna",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     471,
+     694
+    ],
+    [
+     435,
+     777
+    ],
+    [
+     364,
+     706
+    ],
+    [
+     395,
+     590
+    ],
+    [
+     452,
+     639
+    ]
+   ]
+  },
+  {
+   "n": "Fracture of the shaft of the radius",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     487,
+     668
+    ],
+    [
+     549,
+     623
+    ],
+    [
+     499,
+     540
+    ],
+    [
+     416,
+     578
+    ]
+   ]
+  },
+  {
+   "n": "Both breaks from the side",
+   "study": 1,
+   "near": 25,
+   "p": [
+    [
+     303,
+     832
+    ],
+    [
+     352,
+     830
+    ],
+    [
+     416,
+     882
+    ],
+    [
+     438,
+     773
+    ],
+    [
+     388,
+     707
+    ],
+    [
+     324,
+     697
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The radius is broken",
+   "ok": true
+  },
+  {
+   "t": "The ulna is broken",
+   "ok": true
+  },
+  {
+   "t": "The breaks lie at about the same level of the shaft",
+   "ok": true
+  },
+  {
+   "t": "The radial head points past the capitellum",
+   "ok": false
+  }
+ ],
+ "describe": "There are fractures of both bones of the left forearm just beyond the middle of the shafts. On the side view both are angulated with the apex towards the front. There may be early callus at the ulna. The radial head is in line with the capitellum. There is no obvious malalignment at the wrist.",
+ "words": [
+  {
+   "t": "The radius is broken",
+   "any": [
+    "radius",
+    "radial shaft",
+    "both bones",
+    "both forearm bones"
+   ]
+  },
+  {
+   "t": "The ulna is broken",
+   "any": [
+    "ulna",
+    "both bones",
+    "both forearm bones"
+   ]
+  },
+  {
+   "t": "Angulation or displacement",
+   "any": [
+    "angulat",
+    "displace",
+    "bent",
+    "tilt"
+   ]
+  },
+  {
+   "t": "The elbow is checked",
+   "any": [
+    "radial head",
+    "capitell",
+    "elbow",
+    "radiocapitellar"
+   ]
+  },
+  {
+   "t": "The wrist is checked",
+   "any": [
+    "wrist",
+    "distal radioulnar",
+    "distal radio ulnar",
+    "druj",
+    "no wrist dislocation",
+    "no dislocation at the wrist",
+    "no obvious wrist dislocation",
+    "no obvious malalignment at the wrist",
+    "no druj",
+    "no distal radioulnar"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Fractures of both forearm bones",
+   "ok": true,
+   "why": "Both shafts are broken at about the same level.",
+   "for": [
+    "Break in the radius",
+    "Break in the ulna"
+   ]
+  },
+  {
+   "t": "Monteggia injury",
+   "why": "This is a break of the ulna with a dislocated radial head. The radial head here points at the capitellum.",
+   "for": [
+    "Break in the ulna"
+   ],
+   "against": [
+    "Radial head in line with the capitellum"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Galeazzi injury",
+   "why": "A Galeazzi injury is a break of the radial shaft with disruption of the joint between radius and ulna at the wrist. There is no obvious dislocation at the wrist here.",
+   "for": [
+    "Break in the radius"
+   ],
+   "against": [
+    "No obvious dislocation at the wrist"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Buckle fracture",
+   "why": "In a buckle fracture the cortex only bulges near the end of the bone. Here both shafts are broken and bent."
+  }
+ ],
+ "next": [
+  {
+   "t": "Check nerves and blood supply, give pain relief, splint, and ask orthopaedics about straightening",
+   "ok": true,
+   "why": "Children remodel well, but turning of the forearm depends on the shape of both shafts."
+  },
+  {
+   "t": "Sling only",
+   "why": "These bent shaft fractures need support in a splint and a decision by orthopaedics."
+  },
+  {
+   "t": "CT of the forearm",
+   "why": "Two plain views are enough here."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The ulna is broken with a small tilt.",
+   "find": 0
+  },
+  {
+   "t": "The radius is broken straight across at nearly the same level.",
+   "find": 1
+  },
+  {
+   "t": "The side view shows both fractures bent with the apex towards the front. Never judge a forearm on one view.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Radius and ulna form a ring. If one breaks, look for a second break or a dislocation.",
+  "Follow the neck of the radius towards the capitellum on both views. In young children allow for the position of the arm and for bone that has not formed yet.",
+  "Show both joints on a forearm film."
+ ],
+ "links": [
+  {
+   "t": "Radius",
+   "href": "/library/radius"
+  },
+  {
+   "t": "Ulna",
+   "href": "/library/ulna"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Forearm Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK574580/"
+  },
+  {
+   "text": "Monteggia Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470575/"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "id": "bone-008",
+ "title": "A swollen elbow and a cool hand",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Children",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Child",
+ "history": "A 7-year-old fell from a trampoline onto the right hand. The elbow is very swollen. The hand feels cooler than the other one.",
+ "ask": "Mark the break on both views. Then think about what lies in front of it.",
+ "studies": [
+  {
+   "title": "Right elbow X-ray, front view",
+   "media": "bone-008-ap"
+  },
+  {
+   "title": "Right elbow X-ray, side view",
+   "media": "bone-008-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Supracondylar fracture on the front view",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     443,
+     242
+    ],
+    [
+     573,
+     322
+    ],
+    [
+     566,
+     370
+    ],
+    [
+     448,
+     386
+    ],
+    [
+     315,
+     362
+    ],
+    [
+     287,
+     308
+    ],
+    [
+     320,
+     251
+    ],
+    [
+     374,
+     280
+    ]
+   ]
+  },
+  {
+   "n": "The lower fragment is displaced backwards",
+   "study": 1,
+   "near": 25,
+   "p": [
+    [
+     321,
+     288
+    ],
+    [
+     396,
+     435
+    ],
+    [
+     472,
+     428
+    ],
+    [
+     501,
+     387
+    ],
+    [
+     465,
+     333
+    ],
+    [
+     420,
+     271
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A break across the humerus above both condyles",
+   "ok": true
+  },
+  {
+   "t": "A gap at the front cortex on the side view",
+   "ok": true
+  },
+  {
+   "t": "The lower fragment has moved back",
+   "ok": true
+  },
+  {
+   "t": "The radial neck is broken",
+   "ok": false
+  }
+ ],
+ "describe": "There is a displaced supracondylar fracture of the right humerus with posterior tilt and displacement of the lower fragment, a gap at the front cortex and marked soft tissue swelling. The radial head stays in line with the capitellum. The cool hand needs orthopaedic assessment now.",
+ "words": [
+  {
+   "t": "Supracondylar fracture",
+   "any": [
+    "supracondylar",
+    "distal humer",
+    "above the condyles",
+    "lower humerus"
+   ]
+  },
+  {
+   "t": "It is displaced",
+   "any": [
+    "displaced",
+    "posterior displacement",
+    "gap",
+    "offset",
+    "moved back",
+    "with displacement",
+    "backward displacement"
+   ]
+  },
+  {
+   "t": "Backwards",
+   "any": [
+    "posterior",
+    "backward",
+    "behind",
+    "extension"
+   ]
+  },
+  {
+   "t": "The radial head is in line",
+   "any": [
+    "radial head",
+    "radiocapitellar",
+    "radio capitellar",
+    "radial neck",
+    "radius points at",
+    "radius aligns with",
+    "no radial head dislocation",
+    "no radiocapitellar dislocation"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Displaced supracondylar fracture of the humerus",
+   "ok": true,
+   "why": "The break crosses above both condyles and the lower part has moved back. The cool hand makes this an emergency.",
+   "for": [
+    "Break above both condyles",
+    "Gap at the front"
+   ]
+  },
+  {
+   "t": "Elbow dislocation",
+   "why": "In a dislocation the ulna leaves the trochlea. Here the ulna and radius stay with the lower fragment.",
+   "for": [
+    "Deformed elbow"
+   ],
+   "against": [
+    "Joint surfaces stay together"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fracture of the inner epicondyle",
+   "why": "This is a small piece on the inner side, not a break across the whole bone.",
+   "against": [
+    "The break crosses the whole bone"
+   ]
+  },
+  {
+   "t": "Olecranon fracture",
+   "why": "The olecranon outline is whole."
+  }
+ ],
+ "next": [
+  {
+   "t": "Call orthopaedics now: check pulse and nerves, splint without strong bending, and go to theatre",
+   "ok": true,
+   "why": "The brachial artery may be kinked or trapped. Reduce and hold the bone urgently, then check the blood flow again at once. If the hand stays without good flow, the artery has to be explored urgently."
+  },
+  {
+   "t": "Cast and see in clinic next week",
+   "why": "A displaced break with a cool hand cannot wait."
+  },
+  {
+   "t": "CT angiogram before anything else",
+   "why": "It costs time. The first treatment is to put the bone back in place."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The break runs across the distal humerus just above both condyles.",
+   "find": 0
+  },
+  {
+   "t": "The front cortex has opened and the lower fragment lies behind the line of the shaft.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "In this type of fracture check on the side view if the back cortex still touches. Look for tilt or sideways shift on the front view.",
+  "The sharp upper end points at the brachial artery and the median nerve.",
+  "Write pulse and hand colour next to your report call: the team needs both."
+ ],
+ "links": [
+  {
+   "t": "Humerus",
+   "href": "/library/humerus"
+  },
+  {
+   "t": "Brachial artery",
+   "href": "/library/brachial-artery"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Supracondylar Humerus Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560933/"
+  },
+  {
+   "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
+   "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  }
+ ]
+}

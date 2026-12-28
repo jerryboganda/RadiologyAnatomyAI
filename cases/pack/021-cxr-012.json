@@ -1,0 +1,225 @@
+{
+ "id": "cxr-012",
+ "title": "A hoarse voice and a swollen face",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Advanced",
+ "minutes": 6,
+ "age": "Older adult",
+ "history": "A 65-year-old who smokes has had a swollen face and full neck veins for two weeks, worse on bending forward. They are more breathless than before.",
+ "ask": "Follow the right edge of the mediastinum from the neck to the heart.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-012"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Mass at the right upper mediastinum",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     399,
+     245
+    ],
+    [
+     333,
+     312
+    ],
+    [
+     302,
+     385
+    ],
+    [
+     298,
+     440
+    ],
+    [
+     328,
+     487
+    ],
+    [
+     371,
+     476
+    ],
+    [
+     409,
+     470
+    ],
+    [
+     442,
+     440
+    ],
+    [
+     447,
+     330
+    ],
+    [
+     432,
+     255
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The right upper mediastinum is wide with a bulging edge",
+   "ok": true
+  },
+  {
+   "t": "The edge of the opacity against the lung is sharp",
+   "ok": true
+  },
+  {
+   "t": "The left lung is collapsed",
+   "ok": false
+  },
+  {
+   "t": "Free air under the right diaphragm",
+   "ok": false
+  }
+ ],
+ "describe": "There is a large opacity at the right side of the upper mediastinum. Its outer edge bulges into the lung and is sharp. The right hilum is obscured and the right diaphragm is raised. A small rounded density in the left mid zone needs review on CT. No large pleural effusion. With a swollen face and full neck veins, a tumour that presses on the superior vena cava has to be suspected.",
+ "words": [
+  {
+   "t": "A mass or a wide mediastinum",
+   "any": [
+    "mass",
+    "widen",
+    "wide mediastinum",
+    "opacity",
+    "bulg",
+    "enlarged mediastin"
+   ]
+  },
+  {
+   "t": "On the right",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "Where it lies",
+   "any": [
+    "mediastin",
+    "paratracheal",
+    "perihilar",
+    "right upper"
+   ]
+  },
+  {
+   "t": "What it may press on",
+   "any": [
+    "superior vena cava",
+    "svc",
+    "vena cava",
+    "venous obstruction"
+   ]
+  },
+  {
+   "t": "What it most likely means",
+   "any": [
+    "cancer",
+    "carcinoma",
+    "tumour",
+    "malignan",
+    "lymphoma",
+    "neoplas"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Lung cancer that presses on the superior vena cava",
+   "ok": true,
+   "why": "A mass at the right upper mediastinum in a smoker with a swollen face and full neck veins fits this best. Cell type needs a biopsy.",
+   "for": [
+    "Mass next to the superior vena cava",
+    "Smoker",
+    "Swollen face and neck veins"
+   ]
+  },
+  {
+   "t": "Lymphoma",
+   "why": "Lymphoma can also obstruct this vein at any age. CT and tissue sampling are needed to distinguish it from lung cancer.",
+   "for": [
+    "Mediastinal mass",
+    "Swollen face"
+   ],
+   "against": [
+    "Smoking and the dominant right hilar mass favour lung cancer"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Aneurysm of the aorta",
+   "why": "An ascending aortic aneurysm can bulge to the right and compress the vein. Exclude a vascular cause on contrast CT before biopsy.",
+   "for": [
+    "Wide mediastinum"
+   ],
+   "against": [
+    "The mass also involves the right hilar region"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Goitre behind the sternum",
+   "why": "It goes on into the neck and usually pushes the trachea to one side.",
+   "for": [
+    "Upper mediastinum"
+   ],
+   "against": [
+    "Does not reach the neck here"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Assess breathing at once, sit the person up, arrange urgent CT with contrast and call the cancer team",
+   "ok": true,
+   "why": "CT shows the mass, the narrowed vein and any clot. Noisy breathing or confusion is an emergency. A biopsy guides the treatment."
+  },
+  {
+   "t": "Start diuretics for heart failure and review in a month",
+   "why": "Swelling of the face with full neck veins and this film point to a blocked vein, not to the heart."
+  },
+  {
+   "t": "Lie the person flat for an MRI",
+   "why": "Lying flat can make breathing worse. CT is faster."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The normal right edge here is thin and straight. This one bulges far into the lung.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "The superior vena cava runs along the right edge of the upper mediastinum.",
+  "A thin right paratracheal stripe and a clear edge of the vein speak against a mass there.",
+  "Swollen face, neck and arms, full neck veins: think of the superior vena cava."
+ ],
+ "links": [
+  {
+   "t": "Aortic arch",
+   "href": "/library/aortic-arch"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Superior Vena Cava Syndrome. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441981/"
+  },
+  {
+   "text": "Lung Cancer. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK482357/"
+  }
+ ]
+}

@@ -13,7 +13,6 @@ export const SCANS: ScanInfo[] = [
   { id: 'abdomen-mr', title: 'Upper abdomen MRI', mod: 'MR', seq: 'T1 after contrast', region: 'abdomen', about: 'The same organs as the CT, in a different language: fat is dark here and vessels are bright.', count: 25, mb: 8.9, source: 'TotalSegmentator MRI s1236', best: 'a', preset: 'Standard', pro: true },
   { id: 'aorta', title: 'CT angiogram of the trunk', mod: 'CT', seq: 'Arterial contrast', region: 'thorax', about: 'Arterial contrast from the neck to the thighs, with 103 labelled structures and one important finding.', count: 103, mb: 16.5, source: 'TotalSegmentator s1387', best: 'c', preset: 'Vessels', pro: true },
 ]
-export const CASE_SCANS: Record<string, string> = { 'case-glioma': 'Brain MRI, T1 with contrast', 'case-lung': 'Chest CT', 'case-liver': 'Abdomen CT', 'case-colon': 'Pelvis CT', aorta: 'CT angiogram' }
 export const scanInfo = (id: string) => SCANS.find((s) => s.id === id)
 export const thumb = (id: string, v = scanInfo(id)?.best ?? 'a') => `/data/scans/${id}/${v}.webp`
 

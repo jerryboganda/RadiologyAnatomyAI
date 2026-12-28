@@ -1,0 +1,232 @@
+{
+ "id": "breast-001",
+ "title": "A smooth lump that came up quickly",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A woman noticed a smooth, movable lump in her breast two weeks ago. It is a little sore before her period. No fever.",
+ "ask": "Mark the finding, then describe its shape, edge, inside and the tissue behind it.",
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-001",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "finds": [
+  {
+   "n": "Simple cyst",
+   "study": 0,
+   "near": 14,
+   "p": [
+    [
+     388,
+     266
+    ],
+    [
+     360,
+     256
+    ],
+    [
+     344,
+     243
+    ],
+    [
+     336,
+     209
+    ],
+    [
+     336,
+     191
+    ],
+    [
+     340,
+     180
+    ],
+    [
+     400,
+     124
+    ],
+    [
+     444,
+     122
+    ],
+    [
+     469,
+     132
+    ],
+    [
+     480,
+     147
+    ],
+    [
+     488,
+     172
+    ],
+    [
+     482,
+     212
+    ],
+    [
+     472,
+     233
+    ],
+    [
+     448,
+     256
+    ],
+    [
+     423,
+     264
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Rounded with a smooth visible margin",
+   "ok": true
+  },
+  {
+   "t": "Almost black inside",
+   "ok": true
+  },
+  {
+   "t": "Brighter tissue behind it",
+   "ok": true
+  },
+  {
+   "t": "A solid part inside",
+   "ok": false
+  },
+  {
+   "t": "A thick wall",
+   "ok": false
+  },
+  {
+   "t": "Calcifications",
+   "ok": false
+  }
+ ],
+ "describe": "There is a rounded, smooth, thin-walled cyst about 11 mm across with posterior enhancement. It is nearly anechoic with a few faint echoes and no convincing solid part. A simple cyst is likely if the echoes prove to be artefact.",
+ "words": [
+  {
+   "t": "Round or oval with a smooth edge",
+   "any": [
+    "round",
+    "oval",
+    "smooth",
+    "circumscribed",
+    "well defined",
+    "well-defined"
+   ]
+  },
+  {
+   "t": "Black inside",
+   "any": [
+    "anechoic",
+    "black",
+    "no echoes",
+    "echo free",
+    "without internal echoes"
+   ]
+  },
+  {
+   "t": "Brighter tissue behind",
+   "any": [
+    "posterior enhancement",
+    "acoustic enhancement",
+    "enhancement",
+    "brighter",
+    "bright behind",
+    "through transmission"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Simple cyst",
+   "ok": true,
+   "why": "The smooth thin wall, nearly black contents and enhancement favour a simple cyst. Check the faint echoes in real time. Follow-up supported this diagnosis.",
+   "for": [
+    "Nearly black inside",
+    "Enhancement behind"
+   ]
+  },
+  {
+   "t": "Fibroadenoma",
+   "why": "A fibroadenoma usually has more internal echoes and looks solid.",
+   "against": [
+    "Nearly anechoic contents"
+   ]
+  },
+  {
+   "t": "Invasive breast cancer",
+   "why": "Some cancers look cystic. A mural nodule, thick wall or other solid component would be concerning.",
+   "against": [
+    "No solid part",
+    "Smooth edge"
+   ]
+  },
+  {
+   "t": "Breast abscess",
+   "why": "An abscess often has debris and a thick or irregular wall. The smooth thin wall and lack of fever make it less likely.",
+   "against": [
+    "No fever",
+    "Thin wall"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Reassure her if full assessment confirms a simple cyst that accounts for the lump",
+   "ok": true,
+   "why": "A confirmed simple cyst needs no specific surveillance or biopsy. Aspiration can relieve troublesome symptoms."
+  },
+  {
+   "t": "Core biopsy",
+   "why": "There is no solid tissue to take. A simple cyst needs no biopsy."
+  },
+  {
+   "t": "Another ultrasound every six months",
+   "why": "A simple cyst does not become cancer, so follow-up brings worry and no gain. She should come back if a new lump appears."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The dark centre suggests fluid. Clear fluid returns very few echoes.",
+   "find": 0
+  },
+  {
+   "t": "Sound loses little strength in fluid, so the tissue behind the cyst looks brighter than the tissue next to it."
+  },
+  {
+   "t": "Check the faint specks in another plane and adjust the gain. Persistent echoes may be debris."
+  }
+ ],
+ "teach": [
+  "Three features make a simple cyst: thin smooth edge, black inside, bright behind.",
+  "If one of the three is missing, do not call it simple. Look for a solid part and use colour Doppler.",
+  "A simple cyst needs no biopsy and no follow-up."
+ ],
+ "sources": [
+  {
+   "text": "Breast Ultrasound. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557837/"
+  },
+  {
+   "text": "New Palpable Breast Mass. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560757/"
+  },
+  {
+   "text": "Cystic Breast Masses and the ACRIN 6666 Experience",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3020576/"
+  }
+ ]
+}

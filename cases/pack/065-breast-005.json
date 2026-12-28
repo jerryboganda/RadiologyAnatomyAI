@@ -1,0 +1,240 @@
+{
+ "id": "breast-005",
+ "title": "A small dark area on ultrasound",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Older adult",
+ "history": "A woman aged 62 was called back after a screening mammogram, because the tissue in one place looked pulled together. She feels no lump. She has never had breast surgery.",
+ "ask": "Mark the finding, then describe its shape, edge, inside and the tissue behind it.",
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-005",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "finds": [
+  {
+   "n": "Invasive cancer",
+   "study": 0,
+   "near": 14,
+   "p": [
+    [
+     234,
+     218
+    ],
+    [
+     220,
+     218
+    ],
+    [
+     194,
+     196
+    ],
+    [
+     176,
+     146
+    ],
+    [
+     208,
+     83
+    ],
+    [
+     237,
+     68
+    ],
+    [
+     250,
+     72
+    ],
+    [
+     258,
+     86
+    ],
+    [
+     258,
+     102
+    ],
+    [
+     282,
+     123
+    ],
+    [
+     282,
+     138
+    ],
+    [
+     268,
+     150
+    ],
+    [
+     264,
+     159
+    ],
+    [
+     258,
+     198
+    ],
+    [
+     250,
+     208
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Taller than wide",
+   "ok": true
+  },
+  {
+   "t": "Dark inside with a blurred edge",
+   "ok": true
+  },
+  {
+   "t": "Dense shadow behind it",
+   "ok": true
+  },
+  {
+   "t": "It crosses the layers of the breast",
+   "ok": true
+  },
+  {
+   "t": "Smooth edge all around",
+   "ok": false
+  },
+  {
+   "t": "Brighter tissue behind it",
+   "ok": false
+  }
+ ],
+ "describe": "There is an irregular hypoechoic mass of about 11 by 16 mm that is taller than wide. Its edge is indistinct, and there is a dense shadow behind it. It crosses the normal layers. This is highly suspicious for invasive breast cancer.",
+ "words": [
+  {
+   "t": "Taller than wide",
+   "any": [
+    "taller than",
+    "not parallel",
+    "vertical",
+    "crosses the",
+    "antiparallel"
+   ]
+  },
+  {
+   "t": "Dark with a blurred edge",
+   "any": [
+    "hypoechoic",
+    "indistinct",
+    "blurred",
+    "ill defined",
+    "ill-defined",
+    "irregular"
+   ]
+  },
+  {
+   "t": "Shadow behind",
+   "any": [
+    "shadow"
+   ]
+  },
+  {
+   "t": "Suspicious for cancer",
+   "any": [
+    "cancer",
+    "carcinoma",
+    "malignan",
+    "suspicious"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Invasive breast cancer",
+   "ok": true,
+   "why": "The orientation, blurred edge and dense shadow are highly suspicious. Biopsy showed invasive lobular carcinoma.",
+   "for": [
+    "Taller than wide",
+    "Shadow behind",
+    "Pulled tissue on the mammogram"
+   ]
+  },
+  {
+   "t": "Surgical scar",
+   "why": "A scar can pull the tissue and cast a shadow, but she has had no operation.",
+   "for": [
+    "Shadow",
+    "Pulled tissue"
+   ],
+   "against": [
+    "No surgery"
+   ]
+  },
+  {
+   "t": "Fibroadenoma",
+   "why": "Most fibroadenomas are smooth and parallel to the skin. The orientation and margin here are atypical.",
+   "against": [
+    "Taller than wide",
+    "Blurred edge"
+   ]
+  },
+  {
+   "t": "Simple cyst",
+   "why": "A cyst makes the tissue behind it brighter, not darker.",
+   "against": [
+    "Shadow behind"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Core biopsy guided by ultrasound",
+   "ok": true,
+   "why": "The images are suspicious, so tissue comes next, even when nobody can feel a lump."
+  },
+  {
+   "t": "Tell her that all is well, because nothing can be felt",
+   "why": "Many cancers found by screening cannot be felt."
+  },
+  {
+   "t": "Another mammogram in one year",
+   "why": "A suspicious mass must not wait."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "A narrow dark mass that stands upright and cuts through the layers.",
+   "find": 0
+  },
+  {
+   "t": "The shadow obscures the deep margin. Scan in another plane and change the probe angle. Shadowing from a ligament may disappear."
+  },
+  {
+   "t": "Lobular cancer grows in single lines between normal cells. It often makes no clear lump, so it can be missed on the mammogram and is often larger than it looks."
+  }
+ ],
+ "teach": [
+  "Taller than wide is a suspicious sign.",
+  "Persistent focal shadowing warrants assessment alongside the appearance of the overlying tissue.",
+  "Offer breast MRI to assess the extent of invasive lobular cancer when breast-conserving surgery is being considered."
+ ],
+ "sources": [
+  {
+   "text": "Invasive Lobular Carcinoma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK554578/"
+  },
+  {
+   "text": "Breast Ultrasound. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557837/"
+  },
+  {
+   "text": "NICE NG101. Early and locally advanced breast cancer",
+   "url": "https://www.nice.org.uk/guidance/ng101/resources/early-and-locally-advanced-breast-cancer-diagnosis-and-management-pdf-66141532913605#page=8"
+  }
+ ]
+}

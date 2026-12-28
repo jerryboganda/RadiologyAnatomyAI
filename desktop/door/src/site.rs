@@ -8,6 +8,8 @@ pub struct Site { root: PathBuf, policy: String }
 
 /// The same rules the server sends to browsers: the app's own files and its small theme script, nothing else.
 fn policy(html: &str) -> String {
+    // a browser reads every line end as \n before it takes the fingerprint, so a page built on Windows must be read the same way
+    let html = html.replace("\r\n", "\n");
     let inline: String = html.split("<script>").skip(1).filter_map(|s| s.split("</script>").next()).map(|s| format!(" 'sha256-{}'", BASE64_STANDARD.encode(Sha256::digest(s.as_bytes())))).collect();
     format!("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'{inline}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 }
@@ -45,6 +47,7 @@ mod tests {
     fn files_and_pages() {
         let s = site("files"); let w = s.answer("/assets/e.wasm");
         assert_eq!((w.headers()["content-type"].to_str().unwrap(), w.body().as_slice()), ("application/wasm", &b"w"[..]));
+        assert_eq!(policy("<script>\r\na()\r\n</script>"), policy("<script>\na()\n</script>"));
         for p in ["/", "/atlas", "/library/talus"] { assert_eq!(s.answer(p).headers()["content-type"], "text/html; charset=utf-8", "{p}") }
         assert!(s.answer("/").headers()["content-security-policy"].to_str().unwrap().contains(&format!("'sha256-{}'", BASE64_STANDARD.encode(Sha256::digest(b"a()")))));
     }

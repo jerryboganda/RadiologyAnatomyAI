@@ -8,15 +8,19 @@ import { setLessons } from '../content/words'
 import { type Change, changesOf, type Content, LISTED, MAPPED, put, rowsOf, type Saved, stack } from './changes'
 import { blank, db, type DB, freshDays, setDb, through } from './db'
 import { loadBody, topics } from './body'
+import type { ScanLabel } from '../engine/scan'
+import type { AuthorDoor, AuthorRow, Draft, MediaRow, Past, Saved as Kept } from './author'
+import { type CaseDoor, type Room, setCases } from './cases'
 import { AI, type Clash, seals, setClash } from './checked'
 import { ApiError, DOWN, OFFLINE } from './fault'
+import type { FilmMeta } from './film'
 import { addDays, iso } from './plan'
 import { labelTitle, scanInfo } from './scans'
 import type { Audit, ReviewItem, Role, User } from './shapes'
 
 /** Somebody looking around without an account. Their work stays in this browser until they make one. */
 export const [guest, setGuest] = createSignal(false)
-const GUEST = 'strata.guest', LATER = 'strata.unsent'
+const GUEST = 'strata.guest', LATER = 'strata.unsent', VISITS = 'strata.cases'
 let who = '', rev = 0, seen = 0, fresh = 0
 const keep = (k: string, v: unknown) => { try { if (v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)) } catch { /* private mode: memory only */ } }
 const kept = <T>(k: string) => { try { return JSON.parse(localStorage.getItem(k) ?? 'null') as T | null } catch { return null } }
@@ -78,7 +82,7 @@ if (!__PREVIEW__) {
 }
 
 /** What reviewers published and administrators hid, for everybody including visitors. */
-function show(c: Content | null | undefined) { if (!c) return; seen = c.rev; setDb('hidden', c.hidden); setFixed(c.pins); setPatches(c.text); setLessons(c.lessons); seals(c.checked, c.changed, c.cites) }
+function show(c: Content | null | undefined) { if (!c) return; seen = c.rev; setDb('hidden', c.hidden); setFixed(c.pins); setPatches(c.text); setLessons(c.lessons); seals(c.checked, c.changed, c.cites); setCases(c.cases) }
 function fill(s: Saved) {
   who = s.id; rev = s.rev; fresh = performance.now(); keyed({ classes: s.classes, notices: s.notices }); show(s.content); setDb('invites', reconcile(s.invites, { key: 'id' }))
   setDb('me', reconcile(s.me)); setDb('study', reconcile(s.study)); setDb('prefs', reconcile(s.prefs))
@@ -87,11 +91,15 @@ function fill(s: Saved) {
   setDb(produce((d) => { d.role = s.role; d.plan.tier = s.plan === 'Free' ? 'Free' : 'Pro'; d.onboarded = s.onboarded; d.signedIn = true; put(d, [...later.values()]) }))
   if (db.onboarded && db.study.days[0]?.date !== iso(new Date())) through.run((d) => { d.study.days = freshDays(d) })
 }
-function forget() { who = ''; rev = 0; later.clear(); store(); keep(GUEST, undefined); setGuest(false); setDb(reconcile({ ...blank(), hidden: [...db.hidden] })); try { sessionStorage.clear() } catch { /* nothing kept */ } }
+/** Cases somebody opened without an account. This browser keeps only the random keys; the work itself is on the server and moves into the account. */
+type Visits = Record<string, { key: string; done: boolean }>
+const visits = () => kept<Visits>(VISITS) ?? {}
+function claim(v: Visits) { const ids = Object.values(v).map((x) => x.key); if (!ids.length) return; keep(VISITS, v); void turn(() => call('/attempts/claim', { ids })).then(() => { keep(VISITS, undefined); return pull() }).catch(() => {}) }
+function forget() { who = ''; rev = 0; later.clear(); store(); keep(GUEST, undefined); keep(VISITS, undefined); setGuest(false); setDb(reconcile({ ...blank(), hidden: [...db.hidden] })); try { sessionStorage.clear() } catch { /* nothing kept */ } }
 /** Work done while looking around moves into the account. */
 async function enter(s: Saved, first = false) {
-  const mine = guest() ? unwrap(db) : undefined, list = mine && changesOf(blank(), (d) => { for (const t of ['cards', 'sessions', 'notes', 'views', 'physio', 'cases'] as const) Object.assign(d, { [t]: mine[t] }); if (first) Object.assign(d.study, { mastery: mine.study.mastery, active: mine.study.active }) }).send
-  forget(); fill(s)
+  const mine = guest() ? unwrap(db) : undefined, list = mine && changesOf(blank(), (d) => { for (const t of ['cards', 'sessions', 'notes', 'views', 'physio'] as const) Object.assign(d, { [t]: mine[t] }); if (first) Object.assign(d.study, { mastery: mine.study.mastery, active: mine.study.active }) }).send
+  const v = visits(); forget(); fill(s); claim(v)
   if (list?.length) { stack(later, list); laterKey = crypto.randomUUID(); store(); setDb(produce((d) => put(d, list))); drain() }
 }
 
@@ -99,7 +107,7 @@ async function enter(s: Saved, first = false) {
 export async function boot(): Promise<boolean> {
   try {
     const { user: s, content } = (await call<{ user: Saved | null; content?: Content }>('/session'))!; show(content)
-    if (s) { const l = kept<{ who: string; key: string; changes: Change[] }>(LATER); if (l?.who === s.id) { stack(later, l.changes); laterKey = l.key } fill(s); drain() } else { const g = kept<DB>(GUEST); if (g?.v === db.v) { setGuest(true); setDb(reconcile({ ...g, hidden: [...db.hidden], study: { ...g.study, days: freshDays(g) } })) } }
+    if (s) { const l = kept<{ who: string; key: string; changes: Change[] }>(LATER); if (l?.who === s.id) { stack(later, l.changes); laterKey = l.key } fill(s); drain(); claim(visits()) } else { const g = kept<DB>(GUEST); if (g?.v === db.v) { setGuest(true); setDb(reconcile({ ...g, hidden: [...db.hidden], study: { ...g.study, days: freshDays(g) } })) } }
     return true
   } catch { return false }
 }
@@ -134,6 +142,38 @@ const pull = (): Promise<void> => turn(async () => { if (!who) return; const s =
 const refresh = () => (guest() || !who || performance.now() - fresh < 3000 ? Promise.resolve() : pull())
 if (!__PREVIEW__) document.addEventListener('visibilitychange', () => { if (!document.hidden && who && performance.now() - fresh > 30_000) void refresh().catch(() => {}) })
 
+async function bytes(path: string) { const r = await fetch(`/api${path}`).catch(() => { throw new ApiError(OFFLINE, 'offline') }); if (!r.ok || !r.body) throw new ApiError(DOWN, 'server'); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) }
+/** The server marks a case and writes the result. A visitor's result stays in this browser until there is an account. */
+const door: CaseDoor = {
+  async start(id, o = {}) { const v = visits()[id], r = (await call<Room>(`/cases/${encodeURIComponent(id)}/start`, { ...o, ...(guest() && v && !v.done && !o.again ? { resume: v.key } : {}) }))!; if (guest()) keep(VISITS, { ...visits(), [id]: { key: r.attempt, done: r.stage === 'done' } }); return r },
+  look: async (r, a) => (await call<Room>(`/attempts/${r.attempt}/look`, a))!,
+  async decide(r, a) {
+    const x = (await call<Room>(`/attempts/${r.attempt}/decide`, a))!, d = x.done!, today = iso(new Date())
+    if (guest()) keep(VISITS, { ...visits(), [r.id]: { key: r.attempt, done: true } })
+    if (x.n) through.run((s) => { if (!s.study.active.includes(today)) s.study.active.unshift(today); if (guest() && x.counts) { s.cases[r.id] = { at: Date.now(), score: d.score.total }; s.cards = [...s.cards.filter((c) => !d.cards.some((k) => k.id === c.id)), ...d.cards] } })
+    if (!guest() && x.counts) void pull().catch(() => {}); return x
+  },
+  outlines: (r, study) => bytes(`/attempts/${r.attempt}/labels/${study}`), about: async (media) => (await call<FilmMeta>(`/media/${encodeURIComponent(media)}/about`))!,
+}
+/** Writing cases. Saving is not queued with a learner's own records, because a working copy belongs to all reviewers and has its own order. */
+const desk = (id: string) => `/author/cases/${encodeURIComponent(id)}`, film = (id: string) => `/author/media/${encodeURIComponent(id)}`
+const author: AuthorDoor = {
+  list: async () => (await call<AuthorRow[]>('/author/cases')) ?? [], create: async (title) => (await call<{ id: string }>('/author/cases', { title }))!.id, read: async (id) => (await call<Draft>(desk(id)))!, versions: async (id) => (await call<Past[]>(`${desk(id)}/versions`)) ?? [],
+  save: async (id, base, doc, o = {}) => (await call<Kept>(desk(id), { base, doc, over: !!o.over }, o.leaving && JSON.stringify(doc).length < 60_000))!, async step(id, from, to, base, text = '') { await call(`${desk(id)}/step`, { from, to, base, text }); if (from === 'published' || to === 'published') await pull().catch(() => {}) }, async say(id, text) { await call(`${desk(id)}/say`, { text }) },
+  media: async () => (await call<MediaRow[]>('/author/media')) ?? [], one: async (id) => (await call<MediaRow>(film(id)))!, async drop(id) { await call(`${film(id)}/remove`, {}) }, async change(id, c) { await call(film(id), c) },
+  async scan(id) { if (!id.startsWith('case-')) return; const u = `/author/scans/${encodeURIComponent(id)}`, [names, lab] = await Promise.all([call<ScanLabel[]>(`${u}/names`), bytes(`${u}/outlines`)]); return { names: names ?? [], lab } },
+  async upload(name, files, on) {
+    const { id } = (await call<{ id: string }>('/author/media', { name }))!, all = files.reduce((n, f) => n + f.size, 0) || 1; let sent = 0, k = 0
+    const one = async (n: number) => {
+      for (let i = 0; ; i++) {
+        const r = await fetch(`/api${film(id)}/file?n=${n}`, { method: 'POST', headers: { 'x-strata': '1', 'x-strata-user': who, 'content-type': 'application/octet-stream' }, body: files[n] }).catch(() => undefined); if (r?.ok) break
+        if (r && r.status < 500) throw new ApiError(((await r.json().catch(() => null)) as { message?: string } | null)?.message ?? (r.status === 413 ? 'One of the files is too large. Strata takes up to 96 MB a file.' : DOWN), 'invalid'); if (i === 3) throw new ApiError(OFFLINE, 'offline'); await new Promise((f) => setTimeout(f, 800 * 2 ** i))
+      }
+      sent += files[n]!.size; on(sent / all)
+    }
+    const lane = async () => { while (k < files.length) await one(k++) }; await Promise.all(Array.from({ length: Math.min(4, files.length) }, lane)); await call(`${film(id)}/finish`, {}); return id
+  },
+}
 export type Version = { id: string; ver: number; by: string; at: number; aside: boolean; work: Pick<ReviewItem, 'pins' | 'text' | 'checks' | 'cites'> }
 export const live = {
   /** `id` names one item, for lists that do not hold everything. */
@@ -149,6 +189,7 @@ export const live = {
     async leave(id: string) { await turn(() => call('/classes/leave', { id })); await pull() },
     async nudge(id: string, students: string[], task?: string) { return (await turn(() => call<{ sent: number }>('/classes/nudge', { class: id, students, task })))!.sent },
   },
+  cases: door, author,
   /** Earlier work on an item, and drafts that were set aside. */
   async versions(id: string) { return (await turn(() => call<Version[]>(`/reviews/versions?id=${encodeURIComponent(id)}`))) ?? [] },
   /** Who is signed in, so that a list can tell which row is theirs. */
@@ -159,7 +200,7 @@ export const live = {
     async again(u: { id: string; name: string }) { return (await turn(() => call<{ link: string }>('/admin/invite-again', { id: u.id })))!.link },
   },
   account: {
-    async signUp(p: { name: string; mail: string; pass: string }) { await enter((await call<Saved>('/auth/sign-up', p))!, true) },
+    async signUp(p: { name: string; mail: string; pass: string; code?: string }) { await enter((await call<Saved>('/auth/sign-up', p))!, true) },
     async signIn(p: { mail: string; pass: string }) { await enter((await call<Saved>('/auth/sign-in', p))!) },
     async signOut() { if (guest()) { forget(); return } if (later.size) { drain(); await line } await call('/auth/sign-out', {}); forget() },
     async forgot(mail: string) { await call('/auth/forgot', { mail }) },

@@ -1,0 +1,253 @@
+{
+ "id": "cxr-020",
+ "title": "Forty years of smoking",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "A 69-year-old who has smoked for forty years gets out of breath on the flat. There is a morning cough. No fever and no weight loss.",
+ "ask": "Judge the size of the lungs and the shape of the diaphragm. Then make sure that nothing else is there.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-020"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Flat right diaphragm",
+   "study": 0,
+   "near": 40,
+   "p": [
+    [
+     165,
+     666
+    ],
+    [
+     300,
+     639
+    ],
+    [
+     420,
+     656
+    ],
+    [
+     420,
+     699
+    ],
+    [
+     300,
+     690
+    ],
+    [
+     165,
+     728
+    ]
+   ]
+  },
+  {
+   "n": "Flat left diaphragm",
+   "study": 0,
+   "near": 40,
+   "p": [
+    [
+     580,
+     656
+    ],
+    [
+     715,
+     635
+    ],
+    [
+     802,
+     647
+    ],
+    [
+     860,
+     699
+    ],
+    [
+     840,
+     728
+    ],
+    [
+     780,
+     699
+    ],
+    [
+     700,
+     687
+    ],
+    [
+     580,
+     699
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The diaphragm lies low and is flat",
+   "ok": true
+  },
+  {
+   "t": "The lungs are large and dark",
+   "ok": true
+  },
+  {
+   "t": "A mass in the right upper zone",
+   "ok": false
+  },
+  {
+   "t": "The heart is much enlarged",
+   "ok": false
+  }
+ ],
+ "describe": "The lungs are large and darker than usual. The diaphragm lies low and is flat on both sides. The heart is narrow. No consolidation, no pleural effusion and no obvious mass. A small round shadow in the right mid zone may be a nipple shadow. Compare with old films and investigate if it remains uncertain. The hyperinflation fits emphysema in a long-term smoker. Check for persistent airflow obstruction with post-bronchodilator spirometry.",
+ "words": [
+  {
+   "t": "Large lungs",
+   "any": [
+    "hyperinflat",
+    "overinflat",
+    "large lungs",
+    "lungs are large",
+    "hyperexpan",
+    "increased volume",
+    "big lungs"
+   ]
+  },
+  {
+   "t": "The flat diaphragm",
+   "any": [
+    "flat",
+    "flattened",
+    "low diaphragm"
+   ]
+  },
+  {
+   "t": "No mass",
+   "any": [
+    "no mass",
+    "no obvious mass",
+    "no nodule",
+    "no focal lesion",
+    "no focal opacity"
+   ]
+  },
+  {
+   "t": "No infection or fluid",
+   "any": [
+    "no consolidation",
+    "no effusion",
+    "no pleural effusion",
+    "no infection"
+   ]
+  },
+  {
+   "t": "What it means",
+   "any": [
+    "emphysema",
+    "copd",
+    "obstructive"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Emphysema",
+   "ok": true,
+   "why": "Loss of lung tissue traps air. The lungs get large and press the diaphragm flat.",
+   "for": [
+    "Large dark lungs",
+    "Flat diaphragm",
+    "Long-term smoker"
+   ]
+  },
+  {
+   "t": "Asthma",
+   "why": "Lungs can be large during an attack and normal between attacks. The story and the lung function tests decide.",
+   "for": [
+    "Large lungs"
+   ],
+   "against": [
+    "Steady breathlessness",
+    "Forty years of smoking"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Pneumothorax on both sides",
+   "why": "No lung edge is visible, and lung markings reach the chest wall.",
+   "for": [
+    "Dark lungs"
+   ],
+   "against": [
+    "Markings reach the edge"
+   ]
+  },
+  {
+   "t": "Normal film",
+   "why": "A deep breath can flatten the diaphragms. The combination of large lucent lungs, reduced vascular markings and progressive symptoms favours emphysema.",
+   "against": [
+    "Flat diaphragm"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Arrange post-bronchodilator spirometry, offer help to stop smoking and check the right mid zone shadow against old films",
+   "ok": true,
+   "why": "Spirometry tests for airflow obstruction. Offer treatment as indicated. If the shadow remains a possible lung nodule, arrange thin-section chest CT."
+  },
+  {
+   "t": "CT with contrast for every smoker with this film",
+   "why": "CT is useful for some questions, such as surgery, or for people in a screening programme. It is not the first step here."
+  },
+  {
+   "t": "Long-term oxygen at once",
+   "why": "It helps people with proven low blood oxygen. Measure first."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The right dome is shallow and almost flat centrally.",
+   "find": 0
+  },
+  {
+   "t": "The same on the left. Compare it with a normal film.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "Signs of large lungs: flat diaphragm, more than ten ribs at the back above it, a narrow heart.",
+  "A normal film does not exclude COPD.",
+  "In every smoker look once more for a small nodule, above all at the apices."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Diaphragm",
+   "href": "/library/diaphragm"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Bullous Emphysema. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK537243/"
+  },
+  {
+   "text": "Chronic Obstructive Pulmonary Disease (COPD). StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/"
+  },
+  {
+   "text": "Solitary Pulmonary Nodule. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK556143/"
+  }
+ ]
+}

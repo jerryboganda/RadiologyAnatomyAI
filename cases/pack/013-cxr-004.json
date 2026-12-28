@@ -1,0 +1,260 @@
+{
+ "id": "cxr-004",
+ "title": "Breathless after a week of fever",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 58-year-old has had fever, a dry cough and aching muscles for eight days. Since yesterday they are breathless. Several people at work were ill. Oxygen saturation is 89% on air.",
+ "ask": "Compare the outer parts of both lungs. Mark what you see, then describe where it lies.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-004"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Hazy opacity in the outer part of the right lung",
+   "study": 0,
+   "near": 45,
+   "p": [
+    [
+     125,
+     439
+    ],
+    [
+     222,
+     359
+    ],
+    [
+     355,
+     392
+    ],
+    [
+     358,
+     516
+    ],
+    [
+     288,
+     650
+    ],
+    [
+     226,
+     766
+    ],
+    [
+     112,
+     808
+    ],
+    [
+     87,
+     665
+    ]
+   ]
+  },
+  {
+   "n": "Hazy opacity in the outer part of the left lung",
+   "study": 0,
+   "near": 45,
+   "p": [
+    [
+     1130,
+     560
+    ],
+    [
+     1230,
+     520
+    ],
+    [
+     1340,
+     560
+    ],
+    [
+     1390,
+     700
+    ],
+    [
+     1390,
+     860
+    ],
+    [
+     1290,
+     920
+    ],
+    [
+     1170,
+     860
+    ],
+    [
+     1120,
+     700
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Hazy opacities in both lungs",
+   "ok": true
+  },
+  {
+   "t": "They lie mostly in the outer parts",
+   "ok": true
+  },
+  {
+   "t": "A large pleural effusion",
+   "ok": false
+  },
+  {
+   "t": "Free air beside the lung edge",
+   "ok": false
+  }
+ ],
+ "describe": "There are hazy, ill-defined opacities in both lungs, mostly in the outer middle and lower zones. No pleural effusion or pneumothorax is visible. A thin line projects over the left upper chest and may be external. The lung changes fit viral pneumonia such as COVID-19 in this setting.",
+ "words": [
+  {
+   "t": "Opacities in both lungs",
+   "any": [
+    "bilateral",
+    "both lungs",
+    "both sides",
+    "right and left"
+   ]
+  },
+  {
+   "t": "Hazy or ground-glass",
+   "any": [
+    "hazy",
+    "haze",
+    "ground glass",
+    "ill defined",
+    "patchy",
+    "indistinct"
+   ]
+  },
+  {
+   "t": "Mostly at the outer edge",
+   "any": [
+    "peripher",
+    "outer",
+    "lateral",
+    "subpleural"
+   ]
+  },
+  {
+   "t": "No pleural effusion",
+   "any": [
+    "no effusion",
+    "no pleural effusion",
+    "costophrenic angles are clear",
+    "no pleural fluid"
+   ]
+  },
+  {
+   "t": "What it most likely means",
+   "any": [
+    "viral",
+    "covid",
+    "sars cov 2",
+    "virus"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Viral pneumonia, such as COVID-19",
+   "ok": true,
+   "why": "Hazy opacities at the outer edge of both lungs after a week of fever fit viral pneumonia. A swab names the virus; the film cannot.",
+   "for": [
+    "Both lungs",
+    "Outer parts",
+    "Eight days of fever and dry cough"
+   ]
+  },
+  {
+   "t": "Pulmonary oedema from heart failure",
+   "why": "Fluid from heart failure collects more in the middle, often with septal lines, effusions and a large heart.",
+   "for": [
+    "Breathless",
+    "Both lungs"
+   ],
+   "against": [
+    "Outer pattern",
+    "No effusion",
+    "Fever"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Lobar pneumonia from bacteria",
+   "why": "It usually fills one lobe with denser shadowing.",
+   "for": [
+    "Fever",
+    "Cough"
+   ],
+   "against": [
+    "Both lungs",
+    "Hazy, not dense"
+   ]
+  },
+  {
+   "t": "Pneumothorax",
+   "why": "There is no visible lung edge with empty space outside it.",
+   "for": [
+    "Breathless"
+   ],
+   "against": [
+    "Lung markings reach the chest wall"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Give oxygen, isolate, send a swab, and watch for a pulmonary embolism if the oxygen need does not fit the film",
+   "ok": true,
+   "why": "Low oxygen comes first. In COVID-19 clots in the lung arteries are common enough to keep in mind."
+  },
+  {
+   "t": "Send home without a check of oxygen",
+   "why": "The saturation is already low."
+  },
+  {
+   "t": "Drain the chest",
+   "why": "There is no fluid or air in the pleural space."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The outer right lung is hazy. You can still see vessels through it, but less clearly.",
+   "find": 0
+  },
+  {
+   "t": "The outer left lung shows the same. The two sides together make the pattern.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "Compare the outer thirds of both lungs, zone by zone. Faint haze is easy to miss.",
+  "The film may be normal early in viral pneumonia. A normal film does not rule it out.",
+  "Describe how much and where. Leave the name of the virus to the swab."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Features, Evaluation, and Treatment of Coronavirus (COVID-19). StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK554776/"
+  }
+ ]
+}

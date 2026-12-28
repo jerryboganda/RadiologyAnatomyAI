@@ -28,6 +28,12 @@ impl Scan {
         let second = second.map(|s| up(Gl::R8, true, Gl::RED, d, Some(&s))).transpose()?; let mask = up(Gl::RG8, true, Gl::RG, v.mask_dim(), None)?;
         self.d = Some(Data { v, image, second, labels: lab, mask, zoom: three(zoom), ct }); Ok(())
     }
+    /// New outlines on the same pictures. A case shows them only when looking for them is over.
+    pub fn relabel(&mut self, labels: &Uint8Array) -> Res {
+        let Some(d) = &mut self.d else { return Ok(()) }; let n = d.v.dim; let v = Volume::new(n, labels.to_vec()).ok_or_else(|| fail("The outlines arrived incomplete."))?;
+        self.gl.bind_texture(Gl::TEXTURE_3D, Some(&d.labels)); self.gl.pixel_storei(Gl::UNPACK_ALIGNMENT, 1);
+        self.gl.tex_sub_image_3d_with_opt_array_buffer_view(Gl::TEXTURE_3D, 0, 0, 0, 0, n[0] as i32, n[1] as i32, n[2] as i32, Gl::RED_INTEGER, Gl::UNSIGNED_BYTE, Some(labels))?; d.v = v; Ok(())
+    }
     fn close(&mut self) { if let Some(d) = self.d.take() { for t in [Some(&d.image), d.second.as_ref(), Some(&d.labels), Some(&d.mask)] { self.gl.delete_texture(t) } } }
     /// Which labels the 3D pane shows (255) or not (0), and which one is chosen. Only what changed goes to the graphics card.
     pub fn show(&mut self, vis: &[u8], sel: u8, all: bool) -> Res {

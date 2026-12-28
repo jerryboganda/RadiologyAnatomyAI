@@ -12,7 +12,7 @@ const Library = lazy(() => import('./screens/Library')), Structure = lazy(() => 
 const Cases = lazy(() => import('./screens/Cases')), CaseView = lazy(() => import('./screens/CaseView')), Voxel = lazy(() => import('./screens/Voxel'))
 const Practice = lazy(() => import('./screens/Practice')), Run = lazy(() => import('./screens/Run')), Cards = lazy(() => import('./screens/Cards')), Build = lazy(() => import('./screens/Build')), Results = lazy(() => import('./screens/Results')), Mistakes = lazy(() => import('./screens/Mistakes'))
 const Account = lazy(() => import('./screens/Account')), Pricing = lazy(() => import('./screens/Pricing')), Checkout = lazy(() => import('./screens/Checkout')), Credits = lazy(() => import('./screens/Credits'))
-const Review = lazy(() => import('./screens/Review')), ReviewItem = lazy(() => import('./screens/ReviewItem'))
+const Review = lazy(() => import('./screens/Review')), ReviewItem = lazy(() => import('./screens/ReviewItem')), Author = lazy(() => import('./screens/Author')), AuthorCase = lazy(() => import('./screens/AuthorCase'))
 const Teach = lazy(() => import('./screens/Teach')), Klass = lazy(() => import('./screens/Klass')), Assign = lazy(() => import('./screens/Assign')), Assignment = lazy(() => import('./screens/Assignment'))
 const Admin = lazy(() => import('./screens/Admin')), NotFound = lazy(() => import('./screens/NotFound'))
 
@@ -37,7 +37,7 @@ export const App = () => (
       <Route path="/physiology" component={Physiology} /><Route path="/physiology/:id" component={Lesson} /><Route path="/cases" component={Cases} /><Route path="/cases/:id" component={CaseView} /><Route path="/voxel" component={Voxel} />
       <Route path="/practice" component={Practice} /><Route path="/practice/run" component={Run} /><Route path="/practice/cards" component={Cards} /><Route path="/practice/build" component={Build} /><Route path="/practice/results/:id" component={Results} /><Route path="/practice/mistakes" component={Mistakes} />
       <Route path="/account/:tab?" component={Account} /><Route path="/checkout" component={Checkout} />
-      <Route component={Only('reviewer')}><Route path="/review" component={Review} /><Route path="/review/published" component={Review} /><Route path="/review/:id" component={ReviewItem} /></Route>
+      <Route component={Only('reviewer')}><Route path="/review" component={Review} /><Route path="/review/published" component={Review} /><Route path="/review/:id" component={ReviewItem} /><Route path="/author" component={Author} /><Route path="/author/cases/:id" component={AuthorCase} /></Route>
       <Route component={Only('educator')}><Route path="/teach" component={Teach} /><Route path="/teach/:id" component={Klass} /><Route path="/teach/:id/new" component={Assign} /><Route path="/teach/:id/a/:aid" component={Assignment} /></Route>
       <Route component={Only('admin')}><Route path="/admin/:tab?" component={Admin} /></Route>
     </Route>

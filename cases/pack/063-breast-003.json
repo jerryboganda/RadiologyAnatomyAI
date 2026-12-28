@@ -1,0 +1,329 @@
+{
+ "id": "breast-003",
+ "title": "A large lump that keeps growing",
+ "region": "thorax",
+ "modality": "Ultrasound",
+ "specialty": "Breast",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A woman aged 23 has had a lump for a year. In the last three months it has grown quickly, and she can now see it when she stands in front of the mirror. The skin is normal.",
+ "ask": "Mark the finding, then describe its shape, edge, inside and the tissue behind it.",
+ "studies": [
+  {
+   "title": "Breast ultrasound",
+   "media": "breast-003",
+   "win": {
+    "c": 128,
+    "w": 256
+   }
+  }
+ ],
+ "finds": [
+  {
+   "n": "Large solid lump",
+   "study": 0,
+   "near": 16,
+   "p": [
+    [
+     329,
+     290
+    ],
+    [
+     264,
+     282
+    ],
+    [
+     257,
+     276
+    ],
+    [
+     233,
+     270
+    ],
+    [
+     227,
+     262
+    ],
+    [
+     219,
+     260
+    ],
+    [
+     190,
+     262
+    ],
+    [
+     177,
+     268
+    ],
+    [
+     136,
+     256
+    ],
+    [
+     96,
+     230
+    ],
+    [
+     86,
+     220
+    ],
+    [
+     78,
+     199
+    ],
+    [
+     58,
+     185
+    ],
+    [
+     56,
+     174
+    ],
+    [
+     62,
+     142
+    ],
+    [
+     89,
+     108
+    ],
+    [
+     118,
+     88
+    ],
+    [
+     138,
+     78
+    ],
+    [
+     254,
+     86
+    ],
+    [
+     262,
+     80
+    ],
+    [
+     272,
+     82
+    ],
+    [
+     317,
+     70
+    ],
+    [
+     338,
+     74
+    ],
+    [
+     355,
+     72
+    ],
+    [
+     375,
+     80
+    ],
+    [
+     380,
+     88
+    ],
+    [
+     397,
+     94
+    ],
+    [
+     413,
+     108
+    ],
+    [
+     426,
+     114
+    ],
+    [
+     430,
+     125
+    ],
+    [
+     454,
+     147
+    ],
+    [
+     456,
+     167
+    ],
+    [
+     432,
+     204
+    ],
+    [
+     426,
+     220
+    ],
+    [
+     414,
+     232
+    ],
+    [
+     368,
+     274
+    ],
+    [
+     351,
+     284
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Oval with gentle lobes",
+   "ok": true
+  },
+  {
+   "t": "Smooth edge",
+   "ok": true
+  },
+  {
+   "t": "Even grey inside",
+   "ok": true
+  },
+  {
+   "t": "Brighter tissue behind it",
+   "ok": true
+  },
+  {
+   "t": "Black fluid inside",
+   "ok": false
+  },
+  {
+   "t": "Spikes and a dark shadow behind",
+   "ok": false
+  }
+ ],
+ "describe": "There is a large oval solid mass with gentle lobes, about 37 by 20 mm. It has a smooth margin, fairly even grey echoes and brighter tissue behind it. A fibroepithelial lesion is likely. Rapid growth raises concern for a phyllodes tumour.",
+ "words": [
+  {
+   "t": "Large",
+   "any": [
+    "large",
+    "big",
+    "37 mm",
+    "37 by 20",
+    "37 x 20",
+    "3.7 cm",
+    "over 3 cm",
+    "more than 3 cm",
+    "3.7 x 2",
+    "3.7 by 2"
+   ]
+  },
+  {
+   "t": "Oval with lobes and a smooth edge",
+   "any": [
+    "smooth",
+    "circumscribed",
+    "lobulated",
+    "lobes",
+    "oval",
+    "well defined",
+    "well-defined"
+   ]
+  },
+  {
+   "t": "Solid",
+   "any": [
+    "solid",
+    "grey inside",
+    "homogeneous",
+    "even grey"
+   ]
+  },
+  {
+   "t": "Fibroadenoma or phyllodes",
+   "any": [
+    "phyllodes",
+    "fibroepithelial",
+    "fibroadenoma"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Fibroepithelial lesion: a fibroadenoma or a phyllodes tumour",
+   "ok": true,
+   "why": "Both come from the same tissue and look alike on ultrasound. The scan cannot tell them apart. The biopsy in this case showed a phyllodes tumour.",
+   "for": [
+    "Oval, smooth and solid",
+    "Fast growth",
+    "More than 3 cm"
+   ]
+  },
+  {
+   "t": "Simple cyst",
+   "why": "The internal echoes are atypical for a simple cyst. Posterior enhancement can also occur with solid masses.",
+   "against": [
+    "Grey inside"
+   ]
+  },
+  {
+   "t": "Invasive breast cancer",
+   "why": "Her age, the smooth edge and the even inside speak against it. The biopsy settles it.",
+   "against": [
+    "Smooth edge",
+    "Age 23"
+   ]
+  },
+  {
+   "t": "Lymph node in the breast",
+   "why": "A typical intramammary node is small with a bright fatty centre. Neither feature is present here.",
+   "against": [
+    "Far too large",
+    "No fatty centre"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Core biopsy, and discuss the result in the breast team",
+   "ok": true,
+   "why": "Size and fast growth are reasons to take tissue, even when the lump looks benign. A phyllodes tumour has to be removed completely."
+  },
+  {
+   "t": "Tell her it is a fibroadenoma and see her in a year",
+   "why": "A lump that grows quickly must not be followed without tissue."
+  },
+  {
+   "t": "Drain it with a needle",
+   "why": "It is solid. There is nothing to drain."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The smooth lobulated mass has fairly even internal echoes, favouring solid tissue.",
+   "find": 0
+  },
+  {
+   "t": "The brighter tissue behind it does not make it a cyst."
+  },
+  {
+   "t": "Phyllodes tumours may be benign, borderline or malignant. Grading often requires examination of the excised tumour."
+  }
+ ],
+ "teach": [
+  "Fibroadenomas and phyllodes tumours can look alike on ultrasound.",
+  "Rapid growth of a solid mass warrants assessment and biopsy even if the edge looks smooth.",
+  "Bright tissue behind a lump does not prove that it is a cyst. Look at the inside."
+ ],
+ "sources": [
+  {
+   "text": "Phyllodes Tumor of the Breast. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK541138/"
+  },
+  {
+   "text": "Breast Fibroadenoma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK535345/"
+  }
+ ]
+}

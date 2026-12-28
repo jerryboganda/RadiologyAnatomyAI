@@ -1,0 +1,206 @@
+{
+ "id": "cxr-014",
+ "title": "Film before a hernia operation",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 49-year-old is planned for a hernia operation. They smoke and have no new symptoms.",
+ "ask": "Compare both lungs zone by zone, between the ribs and along the edge.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-014"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Nodular opacity over the left upper zone",
+   "study": 0,
+   "near": 28,
+   "p": [
+    [
+     716,
+     287
+    ],
+    [
+     745,
+     267
+    ],
+    [
+     778,
+     280
+    ],
+    [
+     780,
+     310
+    ],
+    [
+     752,
+     329
+    ],
+    [
+     718,
+     318
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A small opacity in the left upper zone near the chest wall",
+   "ok": true
+  },
+  {
+   "t": "Its edge is irregular",
+   "ok": true
+  },
+  {
+   "t": "A cavity with a fluid level",
+   "ok": false
+  },
+  {
+   "t": "Both hila are lumpy and enlarged",
+   "ok": false
+  }
+ ],
+ "describe": "There is a small opacity with an irregular edge in the left upper zone, close to the chest wall. No pleural effusion. The heart is not enlarged. The opacity contains very dense foci that may be calcium. Compare with old films and arrange thin-section chest CT to establish its origin and exclude malignancy.",
+ "words": [
+  {
+   "t": "A nodule or small opacity",
+   "any": [
+    "nodule",
+    "opacity",
+    "focal",
+    "lesion",
+    "shadow"
+   ]
+  },
+  {
+   "t": "On the left",
+   "any": [
+    "left"
+   ]
+  },
+  {
+   "t": "In the upper zone, near the edge",
+   "any": [
+    "upper zone",
+    "upper lobe",
+    "peripher",
+    "near the chest wall",
+    "upper lung"
+   ]
+  },
+  {
+   "t": "Its edge",
+   "any": [
+    "irregular",
+    "ill defined",
+    "spicul",
+    "lobulat",
+    "uneven",
+    "indistinct"
+   ]
+  },
+  {
+   "t": "What has to follow",
+   "any": [
+    "ct",
+    "old films",
+    "previous",
+    "compare",
+    "comparison"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Indeterminate nodular opacity that needs assessment for lung cancer",
+   "ok": true,
+   "why": "An irregular upper zone opacity in a smoker warrants investigation. One film cannot establish its age or origin.",
+   "for": [
+    "Irregular edge",
+    "Upper zone",
+    "Smoker"
+   ]
+  },
+  {
+   "t": "Healed infection",
+   "why": "An old scar or granuloma looks the same on one film. It stays the same over years and often holds calcium.",
+   "for": [
+    "Upper zone"
+   ],
+   "against": [
+    "No evidence of long-term stability"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Healing rib fracture",
+   "why": "New bone around a rib can look like a nodule. It moves with the rib on another view.",
+   "for": [
+    "Lies over a rib"
+   ],
+   "against": [
+    "No definite fracture line or rib deformity"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Nipple shadow",
+   "why": "It lies in the lower zones, often on both sides.",
+   "against": [
+    "Upper zone"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Look for old films, and arrange CT of the chest",
+   "ok": true,
+   "why": "CT shows whether this arises in lung or bone and assesses any calcium. Two years of stability is reassuring for a solid lung nodule, but subsolid nodules may grow more slowly."
+  },
+  {
+   "t": "Operate on the hernia and do nothing about the film",
+   "why": "A finding by chance still has to be followed."
+  },
+  {
+   "t": "Give antibiotics",
+   "why": "There are no signs of infection."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "It lies where ribs and shoulder blade overlap. Compare the same spot on the right.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "A nodule is up to 3 cm across. Anything larger is called a mass.",
+  "The most useful next picture is often an old one.",
+  "After you find one nodule, search for the second."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Solitary Pulmonary Nodule. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK556143/"
+  },
+  {
+   "text": "Lung Cancer. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK482357/"
+  }
+ ]
+}

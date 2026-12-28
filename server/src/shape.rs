@@ -30,7 +30,7 @@ trait Shape { fn ok(&self) -> bool; }
 #[derive(Deserialize)] #[serde(deny_unknown_fields)]
 struct Mem { s: f64, d: f64, last: f64, due: f64, reps: u32, lapses: u32 }
 #[derive(Deserialize)] #[serde(rename_all = "lowercase")]
-enum CardKind { Structure, Scan, Plate, Fact }
+enum CardKind { Structure, Scan, Plate, Fact, Case }
 #[derive(Deserialize)] #[serde(deny_unknown_fields)]
 struct Card { id: String, #[serde(rename = "kind")] _kind: CardKind, #[serde(rename = "ref")] to: String, #[serde(default, rename = "label")] _label: Option<u16>, front: String, back: String, #[serde(rename = "region")] _region: Region, #[serde(default)] mem: Option<Mem>, added: f64 }
 impl Shape for Card { fn ok(&self) -> bool { text(&self.id, 80) && text(&self.to, 200) && text(&self.front, 600) && text(&self.back, 600) && when(self.added) && self.mem.as_ref().is_none_or(|m| m.s > 0.0 && m.s < 1e6 && (0.0..=10.0).contains(&m.d) && when(m.last) && when(m.due) && m.reps < 1_000_000 && m.lapses <= m.reps) } }
@@ -68,9 +68,6 @@ impl Shape for Chat { fn ok(&self) -> bool { text(&self.id, 80) && text(&self.te
 #[derive(Deserialize)] #[serde(deny_unknown_fields)]
 struct Physio { done: Vec<u32> }
 impl Shape for Physio { fn ok(&self) -> bool { self.done.len() <= 50 && self.done.iter().all(|x| *x < 50) } }
-#[derive(Deserialize)] #[serde(deny_unknown_fields)]
-struct Case { at: f64, score: f64 }
-impl Shape for Case { fn ok(&self) -> bool { when(self.at) && (0.0..=100.0).contains(&self.score) } }
 
 #[derive(Deserialize)] #[serde(rename_all = "lowercase")]
 enum TaskKind { Review, Learn, Scan, Plate, Physio, Test }
@@ -91,16 +88,16 @@ impl Shape for Prefs { fn ok(&self) -> bool { let b = self.reminder_at.as_bytes(
 
 fn is<T: Shape + DeserializeOwned>(v: &Value) -> Result<bool, serde_json::Error> { T::deserialize(v).map(|x| x.ok()) }
 
-/// Record kinds a learner may write, with how many of each one account may hold.
+/// Kinds of records, with how many of each one account may hold. A learner writes all of them but `cases`: those results come from the server that marked the case.
 pub const KINDS: [(&str, i64); 8] = [("cards", 20_000), ("sessions", 20_000), ("notes", 5_000), ("views", 1_000), ("recent", 60), ("chat", 200), ("physio", 500), ("cases", 1_000)];
 
 /// Is `v` a well-formed record of this kind? Its own id, when it has one, must be the id it is filed under.
 pub fn check(kind: &str, id: &str, v: &Value) -> Res<()> {
     let bad = || Fail::invalid("That could not be saved. Refresh the page and try again.");
     if !text(id, 2000) || id.is_empty() { return Err(bad()) }
-    let own = match kind { "recent" => v.get("href"), "physio" | "cases" | "study" | "prefs" => None, _ => v.get("id") };
+    let own = match kind { "recent" => v.get("href"), "physio" | "study" | "prefs" => None, _ => v.get("id") };
     if own.is_some_and(|x| x != id) { return Err(bad()) }
-    let r = match kind { "cards" => is::<Card>(v), "sessions" => is::<Session>(v), "notes" => is::<Note>(v), "views" => is::<View>(v), "recent" => is::<Recent>(v), "chat" => is::<Chat>(v), "physio" => is::<Physio>(v), "cases" => is::<Case>(v), "study" => is::<Study>(v), "prefs" => is::<Prefs>(v), _ => return Err(Fail::denied("This cannot be changed here.")) };
+    let r = match kind { "cards" => is::<Card>(v), "sessions" => is::<Session>(v), "notes" => is::<Note>(v), "views" => is::<View>(v), "recent" => is::<Recent>(v), "chat" => is::<Chat>(v), "physio" => is::<Physio>(v), "study" => is::<Study>(v), "prefs" => is::<Prefs>(v), _ => return Err(Fail::denied("This cannot be changed here.")) };
     match r { Ok(true) => Ok(()), Ok(false) => { tracing::warn!(kind, "record out of range"); Err(bad()) } Err(e) => { tracing::warn!(kind, error = %e, "record refused"); Err(bad()) } }
 }
 

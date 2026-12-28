@@ -1,0 +1,35 @@
+{
+ "name": "Chest X-ray, front",
+ "meta": {
+  "w": 1024,
+  "h": 839,
+  "n": 1,
+  "ch": 1,
+  "ext": "webp",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "was": [
+   2500,
+   2048
+  ],
+  "mm": [
+   0.4102,
+   0.4102
+  ],
+  "detector": true
+ },
+ "source": {
+  "title": "NIH ChestX-ray14, picture 00011157_001.png",
+  "author": "NIH Clinical Center. Wang X, Peng Y, Lu L, Lu Z, Bagheri M, Summers RM, CVPR 2017",
+  "url": "https://nihcc.app.box.com/v/ChestXray-NIHCC",
+  "licence": "Unrestricted use",
+  "note": "Made smaller by the NIH, shape restored. Label in the set, read from the report by software: mass. A radiologist marked the place.",
+  "checked": "2026-12-29"
+ }
+}

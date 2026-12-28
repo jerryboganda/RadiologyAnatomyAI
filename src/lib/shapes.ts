@@ -5,7 +5,7 @@ import { addDays, buildPlan, type PlanDay } from './plan'
 import { DAY, type Memory } from './srs'
 
 export type Role = 'learner' | 'reviewer' | 'educator' | 'admin'
-export type Card = { id: string; kind: 'structure' | 'scan' | 'plate' | 'fact'; ref: string; label?: number; front: string; back: string; region: Region; mem?: Memory; added: number }
+export type Card = { id: string; kind: 'structure' | 'scan' | 'plate' | 'fact' | 'case'; ref: string; label?: number; front: string; back: string; region: Region; mem?: Memory; added: number }
 export type QItem = { prompt: string; ref: string; answer: string; given: string; ok: boolean; kind: string; region: Region }
 export type Session = { id: string; at: number; mode: string; title: string; total: number; correct: number; seconds: number; items: QItem[] }
 export type Upload = { id: string; name: string; size: number; at: number; status: 'uploading' | 'cleaning' | 'segmenting' | 'ready' | 'failed'; progress: number; scan: string; error?: string }

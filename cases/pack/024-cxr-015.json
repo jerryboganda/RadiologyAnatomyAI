@@ -1,0 +1,237 @@
+{
+ "id": "cxr-015",
+ "title": "Check of a chest drain",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "A 64-year-old had a small drain put into the right side of the chest this morning. The team asks if the lung is up again. They are breathing comfortably with stable observations.",
+ "ask": "Follow the drain first. Then look for the edge of the lung.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-015"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Air between the right lung and the chest wall",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     460,
+     150
+    ],
+    [
+     400,
+     125
+    ],
+    [
+     320,
+     135
+    ],
+    [
+     250,
+     185
+    ],
+    [
+     205,
+     250
+    ],
+    [
+     180,
+     350
+    ],
+    [
+     175,
+     450
+    ],
+    [
+     185,
+     540
+    ],
+    [
+     205,
+     500
+    ],
+    [
+     228,
+     412
+    ],
+    [
+     262,
+     318
+    ],
+    [
+     327,
+     269
+    ],
+    [
+     421,
+     231
+    ],
+    [
+     470,
+     215
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A drain in the right side of the chest",
+   "ok": true
+  },
+  {
+   "t": "A thin line, the edge of the right lung, with no lung markings outside it",
+   "ok": true
+  },
+  {
+   "t": "The mediastinum is pushed to the left",
+   "ok": false
+  },
+  {
+   "t": "The drain lies in the left side",
+   "ok": false
+  }
+ ],
+ "describe": "A right chest drain curves over the lateral chest and its tip projects over the right mid zone. Its connection to the drainage system is not visible. The edge of the right lung is visible at the top and at the side, with no lung markings outside it, so a right pneumothorax remains. The mediastinum is not shifted. There is slight blunting of the right costophrenic angle. The left lung is expanded.",
+ "words": [
+  {
+   "t": "The drain",
+   "any": [
+    "drain",
+    "tube",
+    "catheter",
+    "pigtail"
+   ]
+  },
+  {
+   "t": "Air in the pleural space",
+   "any": [
+    "pneumothorax",
+    "air in the pleural",
+    "pleural air"
+   ]
+  },
+  {
+   "t": "On the right",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "The edge of the lung",
+   "any": [
+    "lung edge",
+    "edge of the right lung",
+    "edge of the lung",
+    "pleural line",
+    "visceral pleur"
+   ]
+  },
+  {
+   "t": "No shift",
+   "any": [
+    "no shift",
+    "no mediastinal shift",
+    "not shifted",
+    "midline",
+    "central"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "A right pneumothorax that remains, with a drain in place",
+   "ok": true,
+   "why": "The lung edge is still away from the chest wall at the top and at the side.",
+   "for": [
+    "Visible lung edge",
+    "No lung markings outside it",
+    "Drain in place"
+   ]
+  },
+  {
+   "t": "The lung is fully up",
+   "why": "Then lung markings would reach the ribs everywhere and no edge would be visible.",
+   "for": [
+    "Drain in place"
+   ],
+   "against": [
+    "Visible lung edge"
+   ]
+  },
+  {
+   "t": "Tension pneumothorax",
+   "why": "Tension is a clinical diagnosis. If severe respiratory distress or circulatory compromise develops, treat suspected tension immediately without waiting for further imaging.",
+   "for": [
+    "Air in the pleural space"
+   ],
+   "against": [
+    "Stable breathing and circulation"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Skin fold",
+   "why": "A fold makes an edge that fades on one side, and lung markings go on beyond it.",
+   "for": [
+    "A line at the side"
+   ],
+   "against": [
+    "No markings outside the line"
+   ],
+   "keep": true
+  }
+ ],
+ "next": [
+  {
+   "t": "Assess the patient now, check the drain connections, position and patency, and seek prompt chest team review",
+   "ok": true,
+   "why": "A kinked, blocked or misplaced drain is a common reason. The chest team decides about suction or another drain."
+  },
+  {
+   "t": "Take the drain out, because the lung is up",
+   "why": "The lung is not up yet."
+  },
+  {
+   "t": "Clamp the drain and send the person home",
+   "why": "A clamped drain with a leak can lead to a tension pneumothorax."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Follow the thin white lung edge down the right side. There are no lung markings between this line and the chest wall. The drain crosses this area.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "For every tube say three things: where it enters, where it ends, what it has done.",
+  "On an upright film air collects at the top first. Look above the clavicle.",
+  "Compare with the film before the drain. Is the lung larger now?"
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Pneumothorax Overview. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538316/"
+  },
+  {
+   "text": "Care of a Chest Tube. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK556088/"
+  }
+ ]
+}

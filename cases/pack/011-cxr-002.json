@@ -1,0 +1,265 @@
+{
+ "id": "cxr-002",
+ "title": "Ten weeks of cough and weight loss",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 6,
+ "age": "Young adult",
+ "history": "A 27-year-old has had a cough for ten weeks, night sweats and 8 kg of weight loss. Twice there was blood in the sputum.",
+ "ask": "Mark the main abnormality on the right and the opacity at the outer edge of the left middle zone. Then describe the changes in both lungs.",
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-002"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Consolidation with cavities in the right upper zone",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     110,
+     190
+    ],
+    [
+     200,
+     160
+    ],
+    [
+     300,
+     170
+    ],
+    [
+     400,
+     230
+    ],
+    [
+     420,
+     330
+    ],
+    [
+     380,
+     410
+    ],
+    [
+     260,
+     420
+    ],
+    [
+     150,
+     400
+    ],
+    [
+     100,
+     310
+    ]
+   ]
+  },
+  {
+   "n": "A smaller patchy opacity on the left",
+   "study": 0,
+   "near": 45,
+   "p": [
+    [
+     800,
+     420
+    ],
+    [
+     850,
+     410
+    ],
+    [
+     880,
+     460
+    ],
+    [
+     870,
+     540
+    ],
+    [
+     820,
+     560
+    ],
+    [
+     790,
+     500
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Patchy consolidation in an upper zone",
+   "ok": true
+  },
+  {
+   "t": "A ring with air inside: a cavity",
+   "ok": true
+  },
+  {
+   "t": "A second, smaller area in the other lung",
+   "ok": true
+  },
+  {
+   "t": "A smooth fluid level in the pleural space",
+   "ok": false
+  }
+ ],
+ "describe": "There is right upper zone consolidation with cavities, and there are smaller patchy opacities in the left upper and middle zones. No large pleural effusion and no pneumothorax. In a person with weeks of cough, sweats and weight loss, suspect active pulmonary tuberculosis. Arrange urgent assessment and sputum tests.",
+ "words": [
+  {
+   "t": "Consolidation or patchy opacity",
+   "any": [
+    "consolidation",
+    "opacity",
+    "opacities",
+    "infiltrate",
+    "air space",
+    "airspace"
+   ]
+  },
+  {
+   "t": "In the right upper zone or lobe",
+   "any": [
+    "right upper",
+    "right apex",
+    "right apical",
+    "rul"
+   ]
+  },
+  {
+   "t": "A cavity",
+   "any": [
+    "cavity",
+    "cavities",
+    "cavitation",
+    "cavitating",
+    "cavitary"
+   ]
+  },
+  {
+   "t": "The other lung is involved too",
+   "any": [
+    "left lung",
+    "left mid",
+    "left middle",
+    "left upper",
+    "bilateral",
+    "both lungs",
+    "contralateral"
+   ]
+  },
+  {
+   "t": "What it most likely means",
+   "any": [
+    "tuberculosis",
+    "tb",
+    "tuberculous"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Active pulmonary tuberculosis",
+   "ok": true,
+   "why": "Upper zone cavities, opacities in both lungs and symptoms for weeks strongly suggest tuberculosis. Send sputum to confirm it.",
+   "for": [
+    "Upper zone",
+    "Cavities",
+    "Weeks of cough, sweats and weight loss"
+   ]
+  },
+  {
+   "t": "Squamous cell lung cancer",
+   "why": "It can form a cavity, but usually as one thick-walled mass in an older person who smokes.",
+   "for": [
+    "Cavity",
+    "Weight loss",
+    "Blood in the sputum"
+   ],
+   "against": [
+    "Age 27",
+    "Patchy change in both lungs"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Granulomatosis with polyangiitis",
+   "why": "It gives nodules and cavities, often in both lungs, with nose, sinus or kidney disease. It is less common than tuberculosis.",
+   "for": [
+    "Cavities",
+    "Both lungs"
+   ],
+   "against": [
+    "Upper zone pattern",
+    "No nose, sinus or kidney signs in the history"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Simple lobar pneumonia",
+   "why": "It starts over days, not weeks, and seldom forms cavities of this kind.",
+   "for": [
+    "Consolidation"
+   ],
+   "against": [
+    "Ten weeks of symptoms",
+    "Cavities"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Move to a single room, tell the team today, and send sputum for microscopy, rapid molecular testing and culture",
+   "ok": true,
+   "why": "Cavities often mean that the sputum carries many bacteria. Isolation protects others while tests are done."
+  },
+  {
+   "t": "Give a course of standard antibiotics and see the person in six weeks",
+   "why": "This delays the diagnosis and other people stay at risk."
+  },
+  {
+   "t": "Go straight to a lung biopsy",
+   "why": "Sputum is quicker and safer and usually gives the answer."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Upper zone consolidation with dark holes in it. The holes are cavities: dead lung was coughed out and air took its place.",
+   "find": 0
+  },
+  {
+   "t": "This is one of several smaller opacities in the left lung. Tuberculosis can spread through the airways.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "Tuberculosis in adults likes the apical and posterior segments of the upper lobes and the apical segment of the lower lobes.",
+  "Always look behind the clavicles and first ribs. Compare left with right.",
+  "A cavity on the film is urgent news. Phone it through."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Trachea",
+   "href": "/library/trachea"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Tuberculosis. World Health Organization fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  },
+  {
+   "text": "Tuberculosis: diagnosis, management, prevention and control. NICE guideline NG33",
+   "url": "https://www.nice.org.uk/guidance/ng33"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 /** Turns "what a screen did to the store" into the short list of records the server has to save, and back again. */
 import { produce, setAutoFreeze } from 'immer'
+import type { CaseRow } from './cases'
 import type { Cite } from './checked'
 import { ApiError } from './fault'
 import { scanInfo } from './scans'
@@ -112,7 +113,7 @@ export function stack(queue: Map<string, Change>, list: Change[]) {
 }
 export type Saved = { id: string; rev: number; role: DB['role']; onboarded: boolean; me: DB['me']; study: DB['study']; prefs: DB['prefs']; own: Record<string, Record<string, Row>>; classes: Klass[]; invites: NonNullable<DB['invites']>; notices: Notice[]; plan: User['plan']; content: Content | null }
 /** What reviewers and administrators changed for everybody, on top of the files that ship with the app. */
-export type Content = { rev: number; pins: Record<string, { n: string; x: number; y: number }[]>; text: Record<string, Record<string, string>>; lessons: Record<string, Record<string, string>>; cites: Record<string, Record<string, Cite[]>>; /** published with other words than the app ships */ changed: string[]; /** signed by a radiologist */ checked: Record<string, { name: string; at: number }>; hidden: string[] }
+export type Content = { rev: number; pins: Record<string, { n: string; x: number; y: number }[]>; text: Record<string, Record<string, string>>; lessons: Record<string, Record<string, string>>; cites: Record<string, Record<string, Cite[]>>; /** published with other words than the app ships */ changed: string[]; /** signed by a radiologist */ checked: Record<string, { name: string; at: number }>; hidden: string[]; cases: CaseRow[] }
 /** Records arrive by id; screens expect them in order. */
 export const rowsOf = (s: Saved, t: string) => Object.values(s.own[t] ?? {}).sort(LISTS[t]!.order)
 export const LISTED = Object.keys(LISTS), MAPPED = MAPS
