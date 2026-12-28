@@ -1,6 +1,7 @@
 // The live app in a real browser against the real server with a database of its own.
 //   npm run build && node server/dev.mjs try     (leave it running)
 //   node tests/live.mjs [parts]             (start the test server again before the next full run)
+//   STRATA_URL and STRATA_ROLE point it at a server elsewhere, such as staging through a tunnel
 //   SOFT_GL=1 draws without a graphics card; WAIT=45000 is for slow machines
 import { chromium } from 'playwright-core'
 import { spawnSync } from 'node:child_process'
@@ -15,14 +16,16 @@ let bad = 0
 const say = (part, ok, what) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${part}: ${what}`) }
 /** A person at a browser of their own. Page errors count as failures. */
 async function person(part, o = {}) {
-  const c = await b.newContext({ viewport: SIZE, colorScheme: 'dark', ...o }), p = await c.newPage(); p.setDefaultTimeout(+(process.env.WAIT ?? 12_000))
+  const c = await b.newContext({ viewport: SIZE, colorScheme: 'dark', /* through a tunnel this test is the proxy, and everybody has an address of their own */ ...(process.env.STRATA_ROLE ? { extraHTTPHeaders: { 'x-forwarded-for': `10.${[0, 0, 0].map(() => Math.floor(Math.random() * 250) + 1).join('.')}` } } : {}), ...o }), p = await c.newPage(); p.setDefaultTimeout(+(process.env.WAIT ?? 12_000))
   p.on('pageerror', (e) => say(part, false, `page error ${e.message}`)); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|ERR_INTERNET|net::/.test(m.text())) say(part, false, `console ${m.text().slice(0, 200)}`) })
   return { c, p, btn: (n, i = {}) => p.getByRole('button', { name: n, ...i }).first(), at: (r) => p.waitForURL(r), go: (u) => p.goto(URL0 + u), state: () => p.evaluate(() => fetch('/api/state').then((r) => (r.ok ? r.json() : r.status))) }
 }
 async function signUp(x, name, mail) { await x.go('/signin?new=1'); await x.p.fill('#si-name', name); await x.p.fill('#si-mail', mail); await x.p.fill('#si-pass', PASS); await x.btn('Create account').click(); await x.at(/\/start/) }
 async function setUp(x) { await x.btn('Resident or fellow').or(x.p.getByRole('radio', { name: 'Resident or fellow' })).first().click(); await x.btn('Continue').click(); await x.btn('Continue').click(); await x.btn('Make my plan').click(); await x.at((u) => u.pathname === '/'); await x.p.getByRole('heading', { name: 'Today', level: 1 }).waitFor() }
 async function signIn(x, mail, pass = PASS) { await x.go('/signin'); await x.p.fill('#si-mail', mail); await x.p.fill('#si-pass', pass); await x.btn('Sign in').click() }
-const role = (mail, r) => spawnSync(process.execPath, [join(import.meta.dirname, '../server/dev.mjs'), 'role', mail, r, '--try'], { encoding: 'utf8' }).stdout.includes('done')
+/** STRATA_ROLE is the command that gives a role on a server elsewhere, such as `ssh vps docker exec strata-staging-web strata-server role`. */
+const FAR = process.env.STRATA_ROLE?.split(' ')
+const role = (mail, r) => (FAR ? spawnSync(FAR[0], [...FAR.slice(1), mail, r], { encoding: 'utf8' }) : spawnSync(process.execPath, [join(import.meta.dirname, '../server/dev.mjs'), 'role', mail, r, '--try'], { encoding: 'utf8' })).stdout.includes('done')
 const until = async (f, ms = +(process.env.WAIT ?? 8000)) => { const t = Date.now(); for (;;) { const v = await f(); if (v) return v; if (Date.now() - t > ms) return v; await new Promise((r) => setTimeout(r, 120)) } }
 
 /** Fifteen minutes in a moment: coming back to the tab asks for news. */
@@ -137,12 +140,12 @@ const PARTS = {
   // an answer that was already on its way must not undo what was just done
   async race(t) {
     const x = await person(t); await signUp(x, 'Race Test', `race.${run}@example.edu`); await setUp(x); await x.p.getByRole('checkbox').first().waitFor()
-    let hold; const held = new Promise((r) => { hold = r }); let caught = 0; await x.p.route('**/api/state*', async (r) => { const a = await r.fetch(); caught++; await held; await r.fulfill({ response: a }) })
+    let hold; const held = new Promise((r) => { hold = r }); let caught = 0, asked = 0, open = 0; await x.p.route('**/api/state*', async (r) => { asked++; open++; const a = await r.fetch(); caught++; await held; await r.fulfill({ response: a }); open-- })
     await x.p.evaluate(() => fetch('/api/changes', { method: 'POST', headers: { 'x-strata': '1', 'content-type': 'application/json' }, body: JSON.stringify({ key: crypto.randomUUID(), changes: [{ t: 'prefs', id: '', v: { product: true } }] }) }))
     // coming back to the tab after a while asks for news
     await x.p.evaluate(() => { const n = performance.now.bind(performance); performance.now = () => n() + 40_000; document.dispatchEvent(new Event('visibilitychange')) }); await until(() => caught); await x.p.getByRole('checkbox').first().click(); const on = () => x.p.getByRole('checkbox').first().getAttribute('aria-checked'); const seen = []; const watch = setInterval(async () => { seen.push(await on().catch(() => null)) }, 40); await x.p.waitForTimeout(200); hold(); await x.p.waitForTimeout(1500); clearInterval(watch)
     say(t, caught > 0 && !seen.includes('false') && (await on()) === 'true', `a tick stays while an older answer arrives (${caught} held)`)
-    const n = caught; await x.p.waitForTimeout(4000); say(t, caught === n, 'a quiet page asks for nothing more')
+    let n = -1; await until(async () => { const was = n; n = asked; await x.p.waitForTimeout(1500); return !open && was === asked }) /* on a slow line the last answer comes late */; n = asked; await x.p.waitForTimeout(4000); say(t, asked === n, `a quiet page asks for nothing more (${asked} asked)`)
   },
   // every learner page, on a new account: opens, one heading, no errors, nothing from elsewhere, no preview wording
   async pagesA(t) { await pages(t, ['/', '/plan', '/atlas', '/atlas?s=supraspinatus-muscle', '/scans', '/scans/thorax', '/my-scans', '/plates', '/plates/119-1', '/library', '/library/supraspinatus-muscle', '/learn', '/physiology', '/physiology/action-potential', '/physiology/pv-loop']) },
@@ -208,6 +211,18 @@ const PARTS = {
     await x.p.locator('.pane canvas').first().focus(); await x.p.keyboard.press('w'); await x.p.locator('[aria-label="Brightness and contrast"][aria-pressed=true]').waitFor(); await x.p.keyboard.press('Escape'); await x.p.locator('[aria-label="Browse"][aria-pressed=true]').waitFor(); say(t, true, 'tools answer to the keyboard')
     const v = await person(t); await v.go('/welcome'); await v.btn('Look around first').click(); await v.at(/atlas/); await look(v, 'glioma'); await wrong(v); await v.p.getByRole('radio', { name: 'Meningioma' }).check(); await v.btn('Commit to it').click(); await v.p.locator('.case-sc').waitFor(); await v.go('/practice/cards?all=1'); await v.p.locator('.res-l li').nth(2).waitFor(); say(t, true, 'a visitor gets cards too')
     await v.go('/account/profile'); await v.p.getByRole('link', { name: 'Create a free account' }).first().click(); await v.p.fill('#si-name', 'Vera Case'); await v.p.fill('#si-mail', `vcase.${run}@example.edu`); await v.p.fill('#si-pass', PASS); await v.btn('Create account').click(); await v.at(/start/); const kept = await until(async () => { const o = (await v.state()).own; return o?.cases?.glioma && Object.keys(o.cards).length === 3 && o }); say(t, !!kept, 'the case and its cards move into the new account')
+  },
+  // a trainee reads a chest X-ray, gets it marked and sees the miss come back, on a computer whose clock is ten minutes behind
+  async film(t) {
+    const shot = shoot(t), x = await person(t); await x.p.addInitScript(() => { const n = Date.now; Date.now = () => n() - 600_000 }); await signUp(x, 'Tara Trainee', `film.${run}@example.edu`); await setUp(x)
+    await x.go('/cases/cxr-001'); await x.p.locator('.scan-host[aria-busy=false]').first().waitFor(); await x.p.getByText('Oxygen saturation is 91% on air').waitFor(); await shot(x, 'look')
+    const tap = async () => { const b = await x.p.locator('.pane canvas').first().boundingBox(); await x.p.mouse.click(b.x + b.width / 2, b.y + b.height * 0.94); await x.btn('Check my mark').click() }
+    await tap(); await x.p.locator('.case-say', { hasText: /One more try|once more/ }).waitFor(); await tap(); await x.p.locator('#case-w').fill('There is consolidation on the left. No pleural effusion.'); await shot(x, 'write'); await x.btn('Next', { exact: true }).click()
+    await x.p.getByRole('radio', { name: 'Collapse of the left upper lobe' }).check(); await x.p.locator('input[name=next]').first().check(); await x.p.getByRole('radio', { name: 'Fairly sure' }).click(); await shot(x, 'decide'); await x.btn('Commit to it').click(); await x.p.locator('.case-sc').waitFor(); await shot(x, 'answer')
+    const hit = await x.p.locator('.case-y li', { hasText: ', in your text' }).count(), out = await x.p.locator('.case-y li', { hasText: 'not in your text' }).count(); say(t, hit === 3 && out === 2, `a report is compared with the key points (${hit} said, ${out} left out)`); say(t, await x.p.getByText('Reviewed by AI').count() === 1 && await x.p.getByText('Checked by a radiologist').count() === 0, 'an AI review is shown as one')
+    const own = await until(async () => { const o = (await x.state()).own; return o.cases['cxr-001'] && o }); say(t, own.cases['cxr-001'].score < 50 && Object.keys(own.cards).length > 0, `the film is marked and the miss becomes cards (${own.cases['cxr-001'].score}%, ${Object.keys(own.cards).length} cards)`)
+    await x.p.getByRole('link', { name: 'Review them' }).click(); await x.btn('Show the answer').waitFor(); await x.btn('Show the answer').click(); await x.p.getByRole('link', { name: 'Read the case again' }).waitFor(); await shot(x, 'card'); say(t, true, 'the miss is due at once, with its picture')
+    await x.btn('Good').click(); await until(async () => Object.values((await x.state()).own.cards).some((c) => c.mem.reps === 2)); await x.go('/'); await x.p.getByRole('heading', { name: 'Today', level: 1 }).waitFor(); say(t, Object.values((await x.state()).own.cards).some((c) => c.mem.due > Date.now()), 'a card that was known waits for another day')
   },
   // a new case from an uploaded picture to the learner's screen, without touching code
   async author(t) {

@@ -36,9 +36,11 @@ fn merge(mut old: Value, new: &Value) -> Res<Value> {
 
 /// Asked once when the app opens. A visitor gets no user, which is an answer and not an error, and what has been published.
 pub async fn session(State(app): State<App>, me: Result<Me, Fail>) -> Res<Json<Value>> {
+    // a computer's own clock can be off, so it is told the time here
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
     match me {
-        Ok(m) => Ok(Json(json!({ "user": load(&app.db, m.id, None).await? }))),
-        Err(f) if f.status == StatusCode::UNAUTHORIZED => Ok(Json(json!({ "user": null, "content": content::content(&mut *app.db.acquire().await?, None).await? }))),
+        Ok(m) => Ok(Json(json!({ "user": load(&app.db, m.id, None).await?, "now": now }))),
+        Err(f) if f.status == StatusCode::UNAUTHORIZED => Ok(Json(json!({ "user": null, "now": now, "content": content::content(&mut *app.db.acquire().await?, None).await? }))),
         Err(f) => Err(f),
     }
 }

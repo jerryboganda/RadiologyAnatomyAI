@@ -4,7 +4,7 @@
 set -u
 cd "$(dirname "$0")" || exit 1
 NEW=${1:?which version?}; NAME=$(sed -n 's/^NAME=//p' .env); DB=$(sed -n 's/^DB=//p' .env); PREV=$(sed -n 's/^TAG=//p' .env | tail -n 1)
-tag() { grep -v '^TAG=' .env > .env.new; echo "TAG=$1" >> .env.new; chmod 600 .env.new; mv .env.new .env; }
+tag() { install -m 600 /dev/null .env.new; grep -v '^TAG=' .env > .env.new; echo "TAG=$1" >> .env.new; mv .env.new .env; }
 well() { [ "$(docker inspect -f '{{.State.Health.Status}}' "$NAME-web" 2>/dev/null)" = healthy ]; }
 wait_well() { for _ in $(seq 1 60); do well && return 0; sleep 2; done; return 1; }
 back() {

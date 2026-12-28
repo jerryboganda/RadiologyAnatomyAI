@@ -12,6 +12,7 @@ import type { ScanLabel } from '../engine/scan'
 import type { AuthorDoor, AuthorRow, Draft, MediaRow, Past, Saved as Kept } from './author'
 import { type CaseDoor, type Room, setCases } from './cases'
 import { AI, type Clash, seals, setClash } from './checked'
+import { setClock } from './clock'
 import { ApiError, DOWN, OFFLINE } from './fault'
 import type { FilmMeta } from './film'
 import { addDays, iso } from './plan'
@@ -106,7 +107,7 @@ async function enter(s: Saved, first = false) {
 /** Called once before the first screen. False when the server could not be reached. */
 export async function boot(): Promise<boolean> {
   try {
-    const { user: s, content } = (await call<{ user: Saved | null; content?: Content }>('/session'))!; show(content)
+    const sent = Date.now(), { user: s, content, now } = (await call<{ user: Saved | null; content?: Content; now: number }>('/session'))!; setClock(now, sent); show(content)
     if (s) { const l = kept<{ who: string; key: string; changes: Change[] }>(LATER); if (l?.who === s.id) { stack(later, l.changes); laterKey = l.key } fill(s); drain(); claim(visits()) } else { const g = kept<DB>(GUEST); if (g?.v === db.v) { setGuest(true); setDb(reconcile({ ...g, hidden: [...db.hidden], study: { ...g.study, days: freshDays(g) } })) } }
     return true
   } catch { return false }
@@ -139,7 +140,9 @@ const publishes = (l: Change[]) => l.some((c) => c.t === 'decide' || c.t === 'hi
 let flying = 0, missed = false
 /** An answer asked for before a change went out must not put the old state back on screen, so it is asked for again afterwards. */
 const pull = (): Promise<void> => turn(async () => { if (!who) return; const s = await call<Saved>(`/state?rev=${rev}&content=${seen}`); if (!s) fresh = performance.now(); else if (flying) missed = true; else fill(s) })
-const refresh = () => (guest() || !who || performance.now() - fresh < 3000 ? Promise.resolve() : pull())
+/** Two screens that ask at the same moment share one answer. */
+let asked: Promise<void> | undefined
+const refresh = () => (guest() || !who || performance.now() - fresh < 3000 ? Promise.resolve() : (asked ??= pull().finally(() => { asked = undefined })))
 if (!__PREVIEW__) document.addEventListener('visibilitychange', () => { if (!document.hidden && who && performance.now() - fresh > 30_000) void refresh().catch(() => {}) })
 
 async function bytes(path: string) { const r = await fetch(`/api${path}`).catch(() => { throw new ApiError(OFFLINE, 'offline') }); if (!r.ok || !r.body) throw new ApiError(DOWN, 'server'); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) }

@@ -4,6 +4,7 @@ import { createEffect, createMemo, createSignal, For, on, onCleanup, onMount, Sh
 import { atlas } from '../engine/atlas'
 import { api, useQuery } from '../lib/api'
 import { bodyReady, type Region, regionLabel, topicOf } from '../lib/body'
+import { clock } from '../lib/clock'
 import { db } from '../lib/db'
 import { daysUntil, iso, type PlanTask } from '../lib/plan'
 import { dueText, taskHref } from '../lib/teach'
@@ -18,7 +19,7 @@ export default function Today() {
   const plan = useQuery(() => api.read('today', (d) => d.study.days.find((x) => x.date === iso(new Date()))?.tasks ?? [], [] as PlanTask[]), () => db.study.days.length)
   const tasks = () => db.study.days.find((x) => x.date === iso(new Date()))?.tasks ?? []
   const next = createMemo(() => tasks().find((t) => !t.done)), left = () => tasks().filter((t) => !t.done).reduce((s, t) => s + t.minutes, 0)
-  const due = createMemo(() => db.cards.filter((c) => c.mem && c.mem.due <= Date.now()).length)
+  const due = createMemo(() => db.cards.filter((c) => c.mem && c.mem.due <= clock()).length)
   const set = createMemo(() => db.classes.filter((k) => k.students.some((s) => s.id === 'me')).flatMap((k) => k.assignments.filter((a) => a.status === 'open' && !a.results.me).map((a) => ({ k, a }))).sort((x, y) => x.a.due.localeCompare(y.a.due)))
   onMount(() => {
     createEffect(on(bodyReady, (r) => r && untrack(() => { setView({ peel: 2.4, systems: { genital: false } }); const a = atlas(), s = innerWidth < 900; a.locked = s; a.setInsets(s ? { l: 0, r: 0, t: 56, b: innerHeight * 0.56 } : { l: Math.min(640, innerWidth * 0.5), r: 20, t: 70, b: 20 }); a.frame([], { yaw: 0.32, pad: 1.16 }); a.setSpin(0.1); a.onFrame = undefined; a.onHover = undefined; a.onPick = (id) => { if (id >= 0) go(`/atlas?s=${topicOf(id)?.slug ?? ''}`) } })))

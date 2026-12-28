@@ -4,6 +4,7 @@ import { entryFor } from '../content/structures'
 import { atlas } from '../engine/atlas'
 import { api } from '../lib/api'
 import { B, bodyReady, loadBody, neighbours, regionLabel, SYS_LABEL, SYSTEMS, topicList, topics } from '../lib/body'
+import { clock } from '../lib/clock'
 import { db, newId, planFor, rng, write } from '../lib/db'
 import { addDays, daysUntil, followUp, iso } from '../lib/plan'
 import { from3d, grade, mistakes, type Answer, type Q, shift } from '../lib/quiz'
@@ -14,7 +15,7 @@ import { type Act, type Chip, type Env, low, type Say, think } from './brain'
 
 export const env = (): Env => {
   const today = db.study.days.find((d) => d.date === iso(new Date()))?.tasks.filter((t) => !t.done) ?? []
-  return { now: new Date(), due: db.cards.filter((c) => c.mem && c.mem.due <= Date.now()).length, weak: [...db.study.focus].sort((a, b) => db.study.mastery[a] - db.study.mastery[b])[0] ?? 'thorax', exam: db.study.exam, days: Math.max(0, daysUntil(db.study.exam)), minutes: db.study.minutes, left: today.reduce((s, t) => s + t.minutes, 0), next: today[0]?.title, missed: mistakes(db.sessions).map((m) => m.answer), scans: scanIndex, scanName: (id) => scanInfo(id)?.title ?? 'scan' }
+  return { now: new Date(), due: db.cards.filter((c) => c.mem && c.mem.due <= clock()).length, weak: [...db.study.focus].sort((a, b) => db.study.mastery[a] - db.study.mastery[b])[0] ?? 'thorax', exam: db.study.exam, days: Math.max(0, daysUntil(db.study.exam)), minutes: db.study.minutes, left: today.reduce((s, t) => s + t.minutes, 0), next: today[0]?.title, missed: mistakes(db.sessions).map((m) => m.answer), scans: scanIndex, scanName: (id) => scanInfo(id)?.title ?? 'scan' }
 }
 const until = async (f: () => boolean, ms = 6000) => { const t = performance.now(); while (!f() && performance.now() - t < ms) await new Promise((r) => setTimeout(r, 30)); return f() }
 /** Make sure the 3D page is up before steering it. */
