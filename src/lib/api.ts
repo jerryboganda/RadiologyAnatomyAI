@@ -39,6 +39,8 @@ const mock: typeof live = {
     async nudge(_id, students) { await trip('write', 'nudge'); return students.length },
   },
   cases: /* @__PURE__ */ mockCases(trip),
+  /** Writing cases needs the real server, so the preview does not offer it. */
+  author: new Proxy({} as (typeof live)['author'], { get: () => async () => { throw new ApiError('Writing cases needs the real server.', 'invalid') } }),
   async versions() { return [] },
   id: () => 'u40',
   people: {

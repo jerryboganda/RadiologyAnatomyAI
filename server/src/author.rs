@@ -1,6 +1,6 @@
 //! Writing cases: a working copy with history, a check of what is missing, and the step that gives learners a new version.
 use crate::{App, admin::{self, note}, auth::Me, casedoc::{self, Doc}, content::{bump, reviews}, fail::{Fail, Res}, media};
-use axum::{Json, extract::{Path, State}};
+use axum::{Json, extract::{Path, State}, http::header, response::{IntoResponse, Response}};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sqlx::PgConnection;
@@ -41,14 +41,14 @@ pub async fn read(State(app): State<App>, me: Me, Path(id): Path<String>) -> Res
         from cases c left join case_docs d on d.case_id = c.id and d.n = c.live left join users u on u.id = c.signed_by and u.radiologist left join users s on s.id = c.saved_by where c.id = $1").bind(&id).fetch_optional(&mut *tx).await?.ok_or_else(gone)?;
     let doc: Doc = casedoc::read(&v["doc"])?; v["missing"] = json!(missing(&mut tx, &doc).await?); v["doc"] = json!(doc); tx.commit().await?; Ok(Json(v))
 }
-#[derive(Deserialize)] #[serde(deny_unknown_fields)] pub struct Save { base: i64, doc: Value }
+#[derive(Deserialize)] #[serde(deny_unknown_fields)] pub struct Save { base: i64, doc: Value, #[serde(default)] over: bool }
 /// Keeps a working copy. When somebody else saved first, theirs stays and this one is put aside, not lost.
 pub async fn save(State(app): State<App>, me: Me, Path(id): Path<String>, Json(b): Json<Save>) -> Res<Json<Value>> {
     let doc = casedoc::read(&b.doc)?; let mut tx = app.db.begin().await?; staff(&mut tx, &me).await?;
     let (ver, by, old, was): (i64, Option<Uuid>, bool, Value) = sqlx::query_as("select ver, saved_by, saved_at < now() - interval '10 minutes', doc from cases where id = $1 for update").bind(&id).fetch_optional(&mut *tx).await?.ok_or_else(gone)?; let new = json!(doc); let lack = missing(&mut tx, &doc).await?;
     if ver != b.base { keep(&mut tx, &id, Some(me.id), Some(&new)).await?; let who: Option<String> = sqlx::query_scalar("select name from users where id = $1").bind(by).fetch_optional(&mut *tx).await?; tx.commit().await?; return Ok(Json(json!({ "ver": ver, "aside": { "by": who.unwrap_or_else(|| "Somebody else".into()) } }))) }
     if new == was { return Ok(Json(json!({ "ver": ver, "missing": lack }))) }
-    if by != Some(me.id) || old { keep(&mut tx, &id, None, None).await?; }
+    if by != Some(me.id) || old || b.over { keep(&mut tx, &id, None, None).await?; }
     let ver: i64 = sqlx::query_scalar("update cases set doc = $2, ver = ver + 1, saved_by = $3, saved_at = now() where id = $1 returning ver").bind(&id).bind(&new).bind(me.id).fetch_one(&mut *tx).await?; tx.commit().await?; Ok(Json(json!({ "ver": ver, "missing": lack })))
 }
 #[derive(Deserialize)] #[serde(deny_unknown_fields)] pub struct Step { from: String, to: String, base: i64, #[serde(default)] text: String }
@@ -71,4 +71,10 @@ pub async fn say(State(app): State<App>, me: Me, Path(id): Path<String>, Json(b)
 pub async fn versions(State(app): State<App>, me: Me, Path(id): Path<String>) -> Res<Json<Vec<Value>>> {
     let mut db = app.db.acquire().await?; staff(&mut db, &me).await?;
     Ok(Json(sqlx::query_scalar("select jsonb_build_object('id', v.n::text, 'ver', v.ver, 'by', coalesce(u.name, 'Strata'), 'at', (extract(epoch from v.at) * 1000)::bigint, 'aside', v.aside, 'doc', v.doc) from case_versions v left join users u on u.id = v.user_id where v.case_id = $1 order by v.n desc limit 100").bind(id).fetch_all(&mut *db).await?))
+}
+/// Names and outlines of a case scan, for the person who writes about it. Learners get them only with the answer; atlas scans carry theirs already.
+pub async fn scan(State(app): State<App>, me: Me, Path((id, what)): Path<(String, String)>) -> Res<Response> {
+    let mut db = app.db.acquire().await?; staff(&mut db, &me).await?; drop(db); if !casedoc::key(&id) { return Err(gone()) }
+    let (file, kind) = match what.as_str() { "names" => ("labels.json", "application/json"), "outlines" => ("lab.bin", "application/octet-stream"), _ => return Err(gone()) };
+    let b = tokio::fs::read(app.cfg.pack.join("scans").join(&id).join(file)).await.map_err(|_| gone())?; Ok(([(header::CONTENT_TYPE, kind)], b).into_response())
 }

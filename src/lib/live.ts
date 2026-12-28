@@ -8,6 +8,8 @@ import { setLessons } from '../content/words'
 import { type Change, changesOf, type Content, LISTED, MAPPED, put, rowsOf, type Saved, stack } from './changes'
 import { blank, db, type DB, freshDays, setDb, through } from './db'
 import { loadBody, topics } from './body'
+import type { ScanLabel } from '../engine/scan'
+import type { AuthorDoor, AuthorRow, Draft, MediaRow, Past, Saved as Kept } from './author'
 import { type CaseDoor, type Room, setCases } from './cases'
 import { AI, type Clash, seals, setClash } from './checked'
 import { ApiError, DOWN, OFFLINE } from './fault'
@@ -153,6 +155,25 @@ const door: CaseDoor = {
   },
   outlines: (r, study) => bytes(`/attempts/${r.attempt}/labels/${study}`), about: async (media) => (await call<FilmMeta>(`/media/${encodeURIComponent(media)}/about`))!,
 }
+/** Writing cases. Saving is not queued with a learner's own records, because a working copy belongs to all reviewers and has its own order. */
+const desk = (id: string) => `/author/cases/${encodeURIComponent(id)}`, film = (id: string) => `/author/media/${encodeURIComponent(id)}`
+const author: AuthorDoor = {
+  list: async () => (await call<AuthorRow[]>('/author/cases')) ?? [], create: async (title) => (await call<{ id: string }>('/author/cases', { title }))!.id, read: async (id) => (await call<Draft>(desk(id)))!, versions: async (id) => (await call<Past[]>(`${desk(id)}/versions`)) ?? [],
+  save: async (id, base, doc, o = {}) => (await call<Kept>(desk(id), { base, doc, over: !!o.over }, o.leaving && JSON.stringify(doc).length < 60_000))!, async step(id, from, to, base, text = '') { await call(`${desk(id)}/step`, { from, to, base, text }); if (from === 'published' || to === 'published') await pull().catch(() => {}) }, async say(id, text) { await call(`${desk(id)}/say`, { text }) },
+  media: async () => (await call<MediaRow[]>('/author/media')) ?? [], one: async (id) => (await call<MediaRow>(film(id)))!, async drop(id) { await call(`${film(id)}/remove`, {}) }, async change(id, c) { await call(film(id), c) },
+  async scan(id) { if (!id.startsWith('case-')) return; const u = `/author/scans/${encodeURIComponent(id)}`, [names, lab] = await Promise.all([call<ScanLabel[]>(`${u}/names`), bytes(`${u}/outlines`)]); return { names: names ?? [], lab } },
+  async upload(name, files, on) {
+    const { id } = (await call<{ id: string }>('/author/media', { name }))!, all = files.reduce((n, f) => n + f.size, 0) || 1; let sent = 0, k = 0
+    const one = async (n: number) => {
+      for (let i = 0; ; i++) {
+        const r = await fetch(`/api${film(id)}/file?n=${n}`, { method: 'POST', headers: { 'x-strata': '1', 'x-strata-user': who, 'content-type': 'application/octet-stream' }, body: files[n] }).catch(() => undefined); if (r?.ok) break
+        if (r && r.status < 500) throw new ApiError(((await r.json().catch(() => null)) as { message?: string } | null)?.message ?? (r.status === 413 ? 'One of the files is too large. Strata takes up to 96 MB a file.' : DOWN), 'invalid'); if (i === 3) throw new ApiError(OFFLINE, 'offline'); await new Promise((f) => setTimeout(f, 800 * 2 ** i))
+      }
+      sent += files[n]!.size; on(sent / all)
+    }
+    const lane = async () => { while (k < files.length) await one(k++) }; await Promise.all(Array.from({ length: Math.min(4, files.length) }, lane)); await call(`${film(id)}/finish`, {}); return id
+  },
+}
 export type Version = { id: string; ver: number; by: string; at: number; aside: boolean; work: Pick<ReviewItem, 'pins' | 'text' | 'checks' | 'cites'> }
 export const live = {
   /** `id` names one item, for lists that do not hold everything. */
@@ -168,7 +189,7 @@ export const live = {
     async leave(id: string) { await turn(() => call('/classes/leave', { id })); await pull() },
     async nudge(id: string, students: string[], task?: string) { return (await turn(() => call<{ sent: number }>('/classes/nudge', { class: id, students, task })))!.sent },
   },
-  cases: door,
+  cases: door, author,
   /** Earlier work on an item, and drafts that were set aside. */
   async versions(id: string) { return (await turn(() => call<Version[]>(`/reviews/versions?id=${encodeURIComponent(id)}`))) ?? [] },
   /** Who is signed in, so that a list can tell which row is theirs. */

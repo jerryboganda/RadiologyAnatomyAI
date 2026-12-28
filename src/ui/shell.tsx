@@ -1,5 +1,5 @@
 import { A, useBeforeLeave, useLocation } from '@solidjs/router'
-import { Activity, BarChart3, Bell, BookCheck, Boxes, ClipboardList, Compass, CreditCard, FileClock, GraduationCap, LogOut, Moon, PersonStanding, ScanLine, Search, Settings2, Sun, Target, UserPlus, UserRound, Users } from 'lucide-solid'
+import { Activity, BarChart3, Bell, BookCheck, Boxes, ClipboardList, Compass, CreditCard, FileClock, GraduationCap, Images, LogOut, Moon, PersonStanding, ScanLine, Search, Settings2, Sun, Target, UserPlus, UserRound, Users } from 'lucide-solid'
 import { createEffect, createMemo, ErrorBoundary, lazy, onCleanup, onMount, type ParentProps, Show, Suspense } from 'solid-js'
 import { atlas } from '../engine/atlas'
 import { api, guest } from '../lib/api'
@@ -24,6 +24,7 @@ const NAV: Record<Role, Item[]> = {
   ],
   reviewer: [
     { value: 'queue', label: 'Queue', href: '/review', icon: () => <ClipboardList />, match: /^\/review(?!\/published)/ }, { value: 'published', label: 'Published', href: '/review/published', icon: () => <BookCheck />, match: /^\/review\/published/ },
+    ...(__PREVIEW__ ? [] : [{ value: 'cases', label: 'Cases', href: '/author', icon: () => <Images />, match: /^\/(author|cases)/ }]),
     { value: 'atlas', label: 'Atlas', href: '/atlas', icon: () => <PersonStanding />, match: /^\/atlas/ }, { value: 'scans', label: 'Scans', href: '/scans', icon: () => <ScanLine />, match: /^\/scans/ },
   ],
   educator: [
@@ -32,7 +33,7 @@ const NAV: Record<Role, Item[]> = {
   ],
   admin: [
     { value: 'overview', label: 'Overview', href: '/admin', icon: () => <BarChart3 />, match: /^\/admin$/ }, { value: 'users', label: 'Users', href: '/admin/users', icon: () => <Users />, match: /^\/admin\/users/ },
-    { value: 'content', label: 'Content', href: '/admin/content', icon: () => <Boxes />, match: /^\/(admin\/content|review)/ }, { value: 'billing', label: 'Billing', href: '/admin/billing', icon: () => <CreditCard />, match: /^\/admin\/billing/ },
+    { value: 'content', label: 'Content', href: '/admin/content', icon: () => <Boxes />, match: /^\/(admin\/content|review|author)/ }, { value: 'billing', label: 'Billing', href: '/admin/billing', icon: () => <CreditCard />, match: /^\/admin\/billing/ },
     { value: 'log', label: 'Audit log', href: '/admin/log', icon: () => <FileClock />, match: /^\/admin\/log/ },
   ],
 }

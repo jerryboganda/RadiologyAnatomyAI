@@ -27,7 +27,7 @@ fn text(o: &DefaultDicomObject, t: Tag) -> String { o.get(t).and_then(|e| e.to_s
 fn broken(e: impl std::fmt::Display) -> String { tracing::warn!(error = %e, "picture refused"); "One of the files is damaged or in a form Strata cannot read.".into() }
 
 fn dicom(files: &[PathBuf]) -> Out<(Vec<Head>, Look)> {
-    let (mut l, mut look, mut top): (Vec<Head>, Option<Look>, (f64, f64)) = (vec![], None, (0.0, 0.0));
+    let (mut l, mut look, mut top, mut fine): (Vec<Head>, Option<Look>, (f64, f64), f64) = (vec![], None, (0.0, 0.0), f64::MAX);
     for p in files {
         let o = OpenFileOptions::new().read_until(tags::PIXEL_DATA).open_file(p).map_err(broken)?; let one = |t| nums(&o, t).first().copied();
         let (rows, cols) = (one(tags::ROWS).unwrap_or(0.0) as u32, one(tags::COLUMNS).unwrap_or(0.0) as u32); if rows == 0 || cols == 0 { return Err("One of the DICOM files holds no picture.".into()) }
@@ -35,7 +35,7 @@ fn dicom(files: &[PathBuf]) -> Out<(Vec<Head>, Look)> {
         let (at, dir) = (nums(&o, tags::IMAGE_POSITION_PATIENT), nums(&o, tags::IMAGE_ORIENTATION_PATIENT));
         let pos = (at.len() == 3 && dir.len() == 6).then(|| (dir[1] * dir[5] - dir[2] * dir[4]) * at[0] + (dir[2] * dir[3] - dir[0] * dir[5]) * at[1] + (dir[0] * dir[4] - dir[1] * dir[3]) * at[2]);
         // what the numbers can reach, over all files, says how they fit into 16 bits
-        let (bits, signed, slope, inter) = (one(tags::BITS_STORED).unwrap_or(16.0), one(tags::PIXEL_REPRESENTATION) == Some(1.0), one(tags::RESCALE_SLOPE).unwrap_or(1.0), one(tags::RESCALE_INTERCEPT).unwrap_or(0.0)); let full = 2f64.powf(bits);
+        let (bits, signed, slope, inter) = (one(tags::BITS_STORED).unwrap_or(16.0), one(tags::PIXEL_REPRESENTATION) == Some(1.0), one(tags::RESCALE_SLOPE).unwrap_or(1.0), one(tags::RESCALE_INTERCEPT).unwrap_or(0.0)); let full = 2f64.powf(bits); if slope != 0.0 { fine = fine.min(slope.abs()) }
         for v in if signed { [-full / 2.0, full / 2.0 - 1.0] } else { [0.0, full - 1.0] } { let v = v * slope + inter; top = (top.0.min(v), top.1.max(v)) }
         if look.is_none() {
             let (sp, det) = (nums(&o, tags::PIXEL_SPACING), nums(&o, tags::IMAGER_PIXEL_SPACING)); let (sp, detector) = if sp.len() == 2 { (sp, false) } else { (det, true) };
@@ -47,7 +47,8 @@ fn dicom(files: &[PathBuf]) -> Out<(Vec<Head>, Look)> {
     let mut look = look.ok_or("There are no files.")?; if l.iter().any(|h| h.size != l[0].size || h.series != l[0].series) { return Err("The files do not belong to one series. Upload each series on its own.".into()) }
     if l.iter().map(|h| h.frames as usize).sum::<usize>() > FRAMES { return Err(format!("A series can have up to {FRAMES} pictures.")) }
     if l.iter().all(|h| h.pos.is_some()) { l.sort_by(|a, b| a.pos.partial_cmp(&b.pos).unwrap_or(std::cmp::Ordering::Equal)); let mut gaps: Vec<f64> = l.windows(2).filter_map(|w| Some(w[1].pos? - w[0].pos?)).filter(|g| *g > 1e-3).collect(); gaps.sort_by(f64::total_cmp); look.dz = gaps.get(gaps.len() / 2).copied() } else { l.sort_by_key(|h| h.inst) }
-    if top.0 < 0.0 { look.base = -32_768.0 } let room = if top.0 < 0.0 { (-top.0).max(top.1) / 32_767.0 } else { top.1 / 65_535.0 }; if room > 1.0 { look.k = room as f32 }
+    // one stored step is one step of the original wherever 16 bits hold them all, so a CT keeps its Hounsfield units exactly
+    let k = fine.max((top.1 - top.0) / 65_535.0); let k = if k.is_finite() && k < 1e30 { k } else { 1.0 }; look.k = k as f32; look.base = (top.0 / k).floor() as f32;
     Ok((l, look))
 }
 fn picture(p: &Path) -> Out<DynamicImage> {
