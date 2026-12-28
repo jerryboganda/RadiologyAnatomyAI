@@ -65,7 +65,9 @@ pub async fn draft(db: &mut PgConnection, id: &str, v: &Value) -> Res<()> {
     if d.text.as_ref().is_some_and(|t| i.kind != "text" || t.iter().any(|(k, s)| !FIELDS.contains(&k.as_str()) || !words(s, 3000))) { return Err(Fail::invalid("A text cannot be empty or longer than 3,000 characters.")) }
     if d.checks.as_ref().is_some_and(|c| c.keys().any(|k| match i.kind.as_str() { "labels" => !PLANES.contains(&k.as_str()), "text" => !FIELDS.contains(&k.as_str()), _ => true })) { return Err(bad()) }
     if !i.work.is_object() { i.work = json!({}) }
-    if let Some(p) = d.pins { i.work["pins"] = json!(p) } if let Some(t) = d.text { i.work["text"] = json!(t) } if let Some(c) = d.checks { i.work["checks"] = json!(c) }
+    if let Some(p) = d.pins { i.work["pins"] = json!(p) }
+    if let Some(t) = d.text { i.work["text"] = json!(t) }
+    if let Some(c) = d.checks { i.work["checks"] = json!(c) }
     sqlx::query("update reviews set work = $2 where id = $1").bind(id).bind(&i.work).execute(&mut *db).await?;
     // a correction to something published reaches learners as soon as it is complete
     if i.status == "published" && ready(&i).is_ok() { sqlx::query("update reviews set live = $2 where id = $1").bind(id).bind(public(&i)).execute(&mut *db).await?; bump(db).await?; }
@@ -87,7 +89,7 @@ pub async fn decide(db: &mut PgConnection, me: Uuid, id: &str, v: &Value) -> Res
     };
     if matches!(d.to.as_str(), "approved" | "published") { ready(&i)?; }
     let live = (d.to == "published").then(|| public(&i));
-    if d.to == "published" && i.kind == "text" { if let Some(l) = &live { i.work["text"] = l["text"].clone() } }
+    if d.to == "published" && i.kind == "text" && let Some(l) = &live { i.work["text"] = l["text"].clone() }
     sqlx::query("update reviews set status = $2, prev = $3, at = now(), work = $4, live = $5 where id = $1").bind(id).bind(&d.to).bind(&d.from).bind(&i.work).bind(live).execute(&mut *db).await?;
     sqlx::query("insert into review_notes (review_id, user_id, said, text) values ($1, $2, false, $3)").bind(id).bind(me).bind(text).execute(&mut *db).await?;
     note(&mut *db, me, if d.undo { "Undid a decision" } else { text }, &i.title, None).await?;
@@ -113,13 +115,18 @@ pub async fn content(db: &mut PgConnection, have: Option<i64>) -> Res<Option<Val
 /// Everything reviewers have worked on, with comments and history.
 pub async fn list(State(app): State<App>, me: Me) -> Res<Json<Value>> {
     let mut db = app.db.acquire().await?; if !reviews(&admin::role(&mut db, me.id).await?) { return Err(Fail::denied("Only reviewers can open this.")) }
-    let l: Vec<(String, String, String, Option<i32>, String, String, String, i64, Value)> = sqlx::query_as("select id, kind, ref, label, title, region, status, (extract(epoch from at) * 1000)::bigint, work from reviews").fetch_all(&mut *db).await?;
-    let notes: Vec<(String, String, i64, bool, String, Option<Value>, Option<String>)> = sqlx::query_as("select n.review_id, coalesce(u.name, 'Former reviewer'), (extract(epoch from n.at) * 1000)::bigint, n.said, n.text, n.vox, n.place from review_notes n left join users u on u.id = n.user_id order by n.n").fetch_all(&mut *db).await?;
+    type Row = (String, String, String, Option<i32>, String, String, String, i64, Value);
+    type Line = (String, String, i64, bool, String, Option<Value>, Option<String>);
+    let l: Vec<Row> = sqlx::query_as("select id, kind, ref, label, title, region, status, (extract(epoch from at) * 1000)::bigint, work from reviews").fetch_all(&mut *db).await?;
+    let notes: Vec<Line> = sqlx::query_as("select n.review_id, coalesce(u.name, 'Former reviewer'), (extract(epoch from n.at) * 1000)::bigint, n.said, n.text, n.vox, n.place from review_notes n left join users u on u.id = n.user_id order by n.n").fetch_all(&mut *db).await?;
     let mut said: BTreeMap<String, (Vec<Value>, Vec<Value>)> = BTreeMap::new();
-    for (id, by, at, is, text, vox, place) in notes { let e = said.entry(id).or_default(); let mut v = json!({ "by": by, "at": at, "text": text }); if let Some(x) = vox { v["vox"] = x; v["where"] = json!(place) } if is { e.0.push(v) } else { e.1.push(v) } }
+    for (id, by, at, is, text, vox, place) in notes { let e = said.entry(id).or_default(); let mut v = json!({ "by": by, "at": at, "text": text }); if let Some(x) = vox { v["vox"] = x; v["where"] = json!(place) }
+        if is { e.0.push(v) } else { e.1.push(v) } }
     Ok(Json(l.into_iter().map(|(id, kind, to, label, title, region, status, at, work)| {
         let (comments, history) = said.remove(&id).unwrap_or_default();
         let mut v = json!({ "id": id, "type": kind, "ref": to, "title": title, "region": region, "status": status, "at": at, "comments": comments, "history": history });
-        if let Some(l) = label { v["label"] = json!(l) } if let Some(w) = work.as_object() { for (k, x) in w { v[k] = x.clone() } } v
+        if let Some(l) = label { v["label"] = json!(l) }
+        if let Some(w) = work.as_object() { for (k, x) in w { v[k] = x.clone() } }
+        v
     }).collect()))
 }

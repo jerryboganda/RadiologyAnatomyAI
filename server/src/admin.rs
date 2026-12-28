@@ -52,7 +52,8 @@ pub async fn line(db: &mut PgConnection, me: Uuid, v: &Value) -> Res<()> {
 
 pub async fn people(State(app): State<App>, me: Me) -> Res<Json<Value>> {
     let mut db = app.db.acquire().await?; only_admin(&mut db, me.id).await?;
-    let l: Vec<(Uuid, String, String, String, String, String, i64, i64)> = sqlx::query_as("select id, name, email, role, plan, status, (extract(epoch from created_at) * 1000)::bigint, (extract(epoch from seen_at) * 1000)::bigint from users order by seen_at desc limit 20000").fetch_all(&mut *db).await?;
+    type Row = (Uuid, String, String, String, String, String, i64, i64);
+    let l: Vec<Row> = sqlx::query_as("select id, name, email, role, plan, status, (extract(epoch from created_at) * 1000)::bigint, (extract(epoch from seen_at) * 1000)::bigint from users order by seen_at desc limit 20000").fetch_all(&mut *db).await?;
     Ok(Json(l.into_iter().map(|(id, name, email, role, plan, status, joined, last)| json!({ "id": id, "name": name, "email": email, "role": role, "plan": plan, "status": status, "joined": joined, "last": last, "country": "" })).collect()))
 }
 pub async fn log(State(app): State<App>, me: Me) -> Res<Json<Value>> {
@@ -65,7 +66,8 @@ pub async fn log(State(app): State<App>, me: Me) -> Res<Json<Value>> {
 /// Makes the account and answers with a link for its owner. Only that link opens it, because an address alone proves nothing.
 pub async fn invite(State(app): State<App>, me: Me, Json(b): Json<New>) -> Res<Json<Value>> {
     let mut tx = app.db.begin().await?; only_admin(&mut tx, me.id).await?;
-    if !shape::name(&b.name) { return Err(Fail::invalid("Enter their name.").on("name")) } if !known(&b.role) { return Err(Fail::invalid("Choose a role.").on("role")) }
+    if !shape::name(&b.name) { return Err(Fail::invalid("Enter their name.").on("name")) }
+    if !known(&b.role) { return Err(Fail::invalid("Choose a role.").on("role")) }
     let mail = auth::address(&b.mail)?; let id = Uuid::now_v7();
     let made = sqlx::query("insert into users (id, email, name, pass_hash, role, status, onboarded, study, prefs) values ($1, $2, $3, '', $4, 'invited', $4 <> 'learner', jsonb_set($5, '{exam}', to_jsonb(to_char(now() + interval '60 days', 'YYYY-MM-DD'))), $6) on conflict do nothing").bind(id).bind(&mail).bind(b.name.trim()).bind(&b.role).bind(state::new_study()).bind(state::new_prefs()).execute(&mut *tx).await?;
     if made.rows_affected() == 0 { return Err(Fail::conflict("This address already has an account.").on("mail")) }
