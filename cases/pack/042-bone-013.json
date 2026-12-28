@@ -50,7 +50,7 @@
    "ok": true
   },
   {
-   "t": "The joint surface is spared",
+   "t": "On this view the line does not reach the joint at the base of the thumb",
    "ok": true
   },
   {
@@ -84,13 +84,15 @@
    "any": [
     "extra articular",
     "extraarticular",
-    "extra-articular",
     "does not reach",
     "not intra",
     "no intra",
     "joint is spared",
-    "joint surface",
-    "does not enter"
+    "joint surface is spared",
+    "does not enter",
+    "no articular extension",
+    "no joint involvement",
+    "no extension into the joint"
    ]
   },
   {
@@ -104,12 +106,12 @@
  ],
  "dx": [
   {
-   "t": "Fracture of the base of the first metacarpal outside the joint",
+   "t": "Fracture of the base of the first metacarpal that appears to spare the joint",
    "ok": true,
-   "why": "The line runs straight across below the joint surface.",
+   "why": "The line crosses the base below the visible joint surface. Dedicated thumb views are needed to confirm this.",
    "for": [
     "Line across the base",
-    "Joint surface whole"
+    "No clear line into the joint on this view"
    ]
   },
   {
@@ -120,7 +122,7 @@
     "Same injury"
    ],
    "against": [
-    "Joint surface whole"
+    "No clear split of the joint surface and no shift of the shaft"
    ],
    "keep": true
   },
@@ -131,13 +133,13 @@
     "Same place"
    ],
    "against": [
-    "One line, joint whole"
+    "No clear break into the joint with several pieces"
    ],
    "keep": true
   },
   {
-   "t": "Tear of the inner thumb ligament",
-   "why": "It hurts at the middle joint of the thumb and the film may show a small chip there.",
+   "t": "Tear of the ligament on the inner side of the thumb (ulnar collateral ligament) alone",
+   "why": "It hurts on the ulnar side of the metacarpophalangeal joint of the thumb. A small chip may show at the base of the proximal phalanx.",
    "against": [
     "Break is at the base"
    ]
@@ -145,9 +147,9 @@
  ],
  "next": [
   {
-   "t": "Straighten if needed, then a thumb cast, and take a true thumb view to make sure that the joint is spared",
+   "t": "Support the thumb in a spica splint, get dedicated thumb views with a true side view, and refer to the hand team",
    "ok": true,
-   "why": "Breaks outside the joint do well in a cast. Breaks into the joint are unstable and often need pins or screws."
+   "why": "First judge the joint, the position and the stability. Then decide on reduction, a cast or fixation. Unstable fractures outside the joint may need fixation too."
   },
   {
    "t": "Surgery without more views",

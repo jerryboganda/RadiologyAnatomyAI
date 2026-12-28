@@ -8,7 +8,7 @@
  "minutes": 4,
  "age": "Child",
  "history": "A 5-year-old fell while running and landed on the right hand. The wrist is a little sore. There is no deformity and the fingers move well.",
- "ask": "There is no dark line here. Look at the shape of the cortex.",
+ "ask": "Trace the cortex on both sides of each bone, on each view. Mark what is abnormal and say where it lies in relation to the growth plate.",
  "studies": [
   {
    "title": "Right wrist X-ray, front view",
@@ -93,7 +93,7 @@
    "ok": false
   }
  ],
- "describe": "There is a small bulge of the cortex of the distal radius, a few centimetres above the growth plate, on both views. No line crosses the whole bone and there is no displacement. The ulna and the growth plate look normal. This is a buckle fracture.",
+ "describe": "Both views show a small buckle in the cortex of the distal radius, above the growth plate. The cortex is not visibly broken through and there is no displacement. The ulna looks normal. The growth plate of the radius looks normal. This is a buckle fracture.",
  "words": [
   {
    "t": "A bulge or buckle of the cortex",
@@ -109,8 +109,11 @@
   {
    "t": "Distal radius",
    "any": [
-    "radius",
-    "radial"
+    "distal radius",
+    "distal radial",
+    "lower end of the radius",
+    "lower radius",
+    "radial metaphys"
    ]
   },
   {
@@ -127,9 +130,19 @@
   {
    "t": "The growth plate is normal",
    "any": [
-    "growth plate",
-    "physis",
-    "physeal"
+    "growth plate appears normal",
+    "growth plate looks normal",
+    "growth plate is normal",
+    "normal growth plate",
+    "growth plate of the radius looks normal",
+    "physis is normal",
+    "normal physis",
+    "no physeal",
+    "growth plate is spared",
+    "intact physis",
+    "growth plate is intact",
+    "growth plate not involved",
+    "growth plate is not involved"
    ]
   }
  ],

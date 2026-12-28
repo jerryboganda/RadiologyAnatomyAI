@@ -7,8 +7,8 @@
  "level": "Advanced",
  "minutes": 5,
  "age": "Adult",
- "history": "A 34-year-old went over the handlebars and landed with the wrist bent forwards. The wrist is swollen and looks like a garden spade.",
- "ask": "One side view is enough for the main point. Find the thumb first, then decide which side is the palm.",
+ "history": "A 34-year-old went over the handlebars and landed on a bent wrist. The wrist is swollen and deformed.",
+ "ask": "Use the pisiform to find the palm side. Mark the displaced fragment and describe its position. Which other view do you need?",
  "studies": [
   {
    "title": "Wrist X-ray, side view",
@@ -70,7 +70,7 @@
    "ok": false
   }
  ],
- "describe": "Side view of the wrist. There is a fracture of the distal radius. The distal fragment is displaced towards the palm and has moved up along the shaft. The carpus has gone with it. The ulna now stands out at the back. This is a distal radius fracture with palmar displacement, a Smith type injury.",
+ "describe": "Side view of the wrist. There is a comminuted fracture of the distal radius with marked displacement towards the palm and shortening. The carpus has moved with the distal fragment. This is a Smith type pattern. A front view is needed to judge the joint surface and the distal ulna.",
  "words": [
   {
    "t": "Fracture of the distal radius",
@@ -114,7 +114,7 @@
   {
    "t": "Distal radius fracture displaced to the palm (Smith type)",
    "ok": true,
-   "why": "The thumb shows the palm side. The distal fragment and the hand lie on that side of the shaft.",
+   "why": "The distal fragment and the carpus lie on the palm side, where the pisiform is. Look at the joint surface on more views before you rule out a fracture of the palmar rim.",
    "for": [
     "Fragment on the palm side",
     "Fall on the bent wrist"
@@ -122,7 +122,7 @@
   },
   {
    "t": "Distal radius fracture displaced to the back (Colles type)",
-   "why": "Here the fragment would lie away from the thumb side.",
+   "why": "In a Colles fracture the fragment moves towards the back of the hand. Here it lies towards the palm.",
    "for": [
     "Break in the distal radius"
    ],
@@ -148,9 +148,9 @@
  ],
  "next": [
   {
-   "t": "Immobilise, check the nerves and refer to orthopaedics: this pattern is unstable and often needs a plate",
+   "t": "Check circulation and nerves, give pain relief, splint, and ask orthopaedics urgently about reduction and fixation. Add a front view",
    "ok": true,
-   "why": "The flexor muscles pull the fragment towards the palm, so a cast alone often fails to hold it."
+   "why": "Palmar displacement is unstable. Check the position, the nerves and the circulation again after reduction. Think of CT if it stays unclear whether the joint is involved."
   },
   {
    "t": "Cast and discharge",
@@ -163,12 +163,12 @@
  ],
  "reveal": [
   {
-   "t": "The thumb metacarpal lies on the palm side. The broken end of the radius lies on the same side as the thumb, in front of the shaft.",
+   "t": "The pisiform marks the palm side. The broken end of the radius lies on that side, in front of the shaft.",
    "find": 0
   }
  ],
  "teach": [
-  "On a side view find the thumb and the pisiform. They mark the palm side.",
+  "On a side view find the pisiform. It marks the palm side. The thumb can turn and mislead you.",
   "Palmar displacement is unstable. Say so in the report.",
   "If the break enters the joint and the carpus slides with the front rim, call it a palmar Barton fracture. CT shows this best."
  ],
@@ -188,7 +188,7 @@
  ],
  "sources": [
   {
-   "text": "Smith Fracture. StatPearls, NCBI Bookshelf",
+   "text": "Smith Fracture Review. StatPearls, NCBI Bookshelf",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK547714/"
   },
   {

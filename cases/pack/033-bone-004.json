@@ -74,7 +74,7 @@
    "ok": false
   },
   {
-   "t": "The patella is broken",
+   "t": "A displaced fracture of the patella is visible",
    "ok": false
   }
  ],
@@ -86,7 +86,6 @@
     "proximal tibia",
     "tibial metaphys",
     "upper tibia",
-    "tibial plateau",
     "fracture of the tibia",
     "tibia fracture"
    ]
@@ -115,8 +114,10 @@
    "any": [
     "joint surface",
     "articular",
-    "depression",
-    "plateau"
+    "plateau",
+    "no depression",
+    "no visible depression",
+    "not depressed"
    ]
   }
  ],
@@ -132,7 +133,7 @@
   },
   {
    "t": "Stress fracture",
-   "why": "It builds up over weeks and shows a dense band or new bone. This line is sharp and dark after one event.",
+   "why": "A stress fracture usually follows repeated load. Early films can be normal. Later films may show a dense band or new bone. A single crash favours a fresh fracture.",
    "for": [
     "Same place is typical"
    ],
@@ -156,9 +157,9 @@
  ],
  "next": [
   {
-   "t": "CT to see if the break reaches the joint, and a check of pulses and calf pressure",
+   "t": "Check circulation, nerves and the calf muscles now, splint, keep weight off the leg and refer urgently. Add a side view and CT to see if the joint is involved",
    "ok": true,
-   "why": "The front view can hide a split into the joint. A crash can injure the popliteal artery or raise the pressure in the calf (compartment syndrome)."
+   "why": "A crash can injure the popliteal artery or raise the pressure in the calf (compartment syndrome). Repeat the checks. If the person cannot be examined reliably, think of measuring the pressure. Call for help at once if the foot is pale, cold or without a pulse."
   },
   {
    "t": "Physiotherapy at once",
@@ -176,8 +177,8 @@
   }
  ],
  "teach": [
-  "Look at the whole film, also 5 cm above and below the joint.",
-  "Fat and blood in the joint make a level on a side view taken lying down. It means a break into the joint.",
+  "Trace the visible bones to the edges of the film.",
+  "On a side view taken with a horizontal beam, a level of fat on fluid after an injury strongly suggests a fracture into the joint.",
   "After a high-energy crash think of the popliteal artery and the calf muscles."
  ],
  "links": [

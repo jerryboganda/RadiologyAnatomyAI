@@ -7,7 +7,7 @@
  "level": "Core",
  "minutes": 5,
  "age": "Adult",
- "history": "A 52-year-old slipped on ice and landed on the right palm. The wrist is swollen and bent like a fork. The fingers move and feel normal.",
+ "history": "A 52-year-old slipped on ice and landed on the right palm. The wrist is swollen and deformed. The fingers move and feel normal.",
  "ask": "Look at both views. Mark the injury on each. Then say which way the hand side has moved.",
  "studies": [
   {
@@ -121,7 +121,7 @@
    "ok": false
   },
   {
-   "t": "The scaphoid is broken",
+   "t": "A fracture of the scaphoid is visible",
    "ok": false
   }
  ],
@@ -163,7 +163,11 @@
    "t": "Small fragments",
    "any": [
     "comminut",
-    "fragment"
+    "small fragments",
+    "multiple fragments",
+    "several fragments",
+    "small pieces",
+    "multifragment"
    ]
   },
   {
@@ -236,7 +240,7 @@
    "find": 0
   },
   {
-   "t": "From the side: the palm is where the thumb points. The distal piece sits further back than the shaft.",
+   "t": "On this view the pisiform lies on the palm side, to the right of the picture. The distal piece of the radius lies towards the back of the hand, to the left of the shaft.",
    "find": 1
   }
  ],

@@ -172,9 +172,9 @@
     "both hila",
     "bihilar",
     "hila are enlarged",
-    "hilar enlargement",
-    "hilar lymph",
-    "hilar aden"
+    "symmetrical hilar",
+    "symmetric hilar",
+    "bilaterally enlarged hila"
    ]
   },
   {
@@ -190,10 +190,11 @@
    "any": [
     "lungs are clear",
     "clear lungs",
-    "no consolidation",
     "no parenchymal",
     "lungs clear",
-    "no lung"
+    "no lung involvement",
+    "clear lung fields",
+    "lung fields are clear"
    ]
   },
   {
@@ -280,7 +281,7 @@
    "find": 2
   },
   {
-   "t": "On the side view the nodes make a dense, lumpy ring around the central airways.",
+   "t": "The side view shows more soft tissue than normal, with a lumpy outline, around the central airways.",
    "find": 3
   }
  ],

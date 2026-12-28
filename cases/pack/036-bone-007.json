@@ -26,28 +26,28 @@
    "near": 25,
    "p": [
     [
-     356,
-     496
+     307,
+     435
     ],
     [
-     366,
-     415
+     319,
+     386
     ],
     [
-     432,
-     321
-    ],
-    [
-     399,
+     396,
      278
     ],
     [
-     321,
-     384
+     423,
+     308
     ],
     [
-     297,
-     479
+     362,
+     396
+    ],
+    [
+     337,
+     440
     ]
    ]
   },
@@ -101,7 +101,7 @@
    "ok": false
   }
  ],
- "describe": "There is a supracondylar fracture of the left distal humerus with slight backward tilt of the lower fragment. The radial head points at the capitellum. The olecranon is intact.",
+ "describe": "There is a left supracondylar fracture of the humerus with slight posterior tilt of the lower fragment and soft tissue swelling. The line along the front of the humerus passes in front of the centre of the capitellum. The radial head is in line with the capitellum. No fracture of the olecranon is visible.",
  "words": [
   {
    "t": "Supracondylar fracture",
@@ -117,9 +117,8 @@
    "any": [
     "posterior",
     "backward",
-    "tilt",
-    "angulat",
-    "extension"
+    "extension",
+    "dorsal"
    ]
   },
   {
@@ -180,7 +179,7 @@
   {
    "t": "Check pulse, hand colour, and the median, radial and ulnar nerves, then splint and call orthopaedics",
    "ok": true,
-   "why": "The brachial artery and the median nerve lie just in front of the break. The amount of tilt decides between a cast and pins."
+   "why": "The brachial artery and the median nerve are at risk. Displacement, position on both views, stability and circulation guide the treatment."
   },
   {
    "t": "Bend the elbow fully and wait a week",
@@ -197,13 +196,13 @@
    "find": 0
   },
   {
-   "t": "The front line of the humerus should pass through the middle third of the capitellum. When the fragment tilts back, the line passes in front of it.",
+   "t": "At this age the line along the front of the humerus normally crosses the middle third of the capitellum. Here it runs too far to the front.",
    "find": 1
   }
  ],
  "teach": [
   "Three checks for a child’s elbow: fat pads, the line along the front of the humerus, the line along the radial neck.",
-  "A raised fat pad at the back means blood in the joint, even when no line is seen.",
+  "A visible fat pad at the back on a true side view suggests fluid in the joint. After an injury, suspect a fracture even if you see no line.",
   "Growth centres appear in the order: capitellum, radial head, inner epicondyle, trochlea, olecranon, outer epicondyle."
  ],
  "links": [

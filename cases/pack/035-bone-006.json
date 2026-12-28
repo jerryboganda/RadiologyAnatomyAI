@@ -6,8 +6,8 @@
  "specialty": "Bones and joints",
  "level": "Core",
  "minutes": 4,
- "age": "Young adult",
- "history": "A 20-year-old was kicked on the outer side of the left leg at football. They can walk, but it hurts halfway up the leg. The ankle does not hurt.",
+ "age": "Adolescent",
+ "history": "A teenager was kicked on the outer side of the left leg at football. Walking hurts halfway up the leg. The ankle does not hurt.",
  "ask": "Both views are on one film. Follow the cortex of both bones from top to bottom.",
  "studies": [
   {
@@ -77,7 +77,7 @@
    "ok": true
   },
   {
-   "t": "The tibia is intact",
+   "t": "The visible tibia is intact",
    "ok": true
   },
   {
@@ -89,7 +89,7 @@
    "ok": false
   }
  ],
- "describe": "There is a transverse fracture of the middle of the left fibula with a small step. The tibia is intact. The ankle joint looks normal on this film.",
+ "describe": "There is a minimally displaced fracture of the middle of the left fibular shaft. The visible tibia is intact. There is no obvious malalignment at the ankle on these views.",
  "words": [
   {
    "t": "Fracture of the fibula",
@@ -115,7 +115,9 @@
     "no tibial",
     "tibia is normal",
     "normal tibia",
-    "no fracture of the tibia"
+    "no fracture of the tibia",
+    "visible tibia is intact",
+    "tibial shaft is intact"
    ]
   },
   {
@@ -131,10 +133,10 @@
   {
    "t": "Isolated fracture of the shaft of the fibula",
    "ok": true,
-   "why": "One break in the fibula after a direct blow, with an intact tibia and a normal looking ankle.",
+   "why": "A direct blow and a break of the fibular shaft without a visible break of the tibia favour an isolated injury. Examine the knee and the ankle before you call it isolated.",
    "for": [
     "Direct blow at this level",
-    "Tibia intact",
+    "Visible tibia intact",
     "No ankle pain"
    ]
   },
@@ -152,7 +154,7 @@
   },
   {
    "t": "Stress fracture",
-   "why": "It comes with weeks of running and shows new bone along the cortex.",
+   "why": "A stress fracture usually hurts more and more over weeks of activity. New bone along the cortex can appear later.",
    "against": [
     "One event",
     "No new bone"
@@ -193,7 +195,7 @@
  ],
  "teach": [
   "A break of the fibula is a reason to examine the ankle on both sides.",
-  "A twist breaks the bone high up and tears the ligaments low down. A blow breaks it where it hits.",
+  "A twist can tear the ligaments at the ankle and break the fibula high up. A direct blow often breaks the bone where it hits.",
   "Trace each cortex with your eye. A small step is enough."
  ],
  "links": [

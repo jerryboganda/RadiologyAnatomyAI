@@ -73,48 +73,44 @@
    "near": 40,
    "p": [
     [
-     430,
-     520
+     440,
+     505
     ],
     [
-     560,
-     700
+     525,
+     411
     ],
     [
-     680,
-     870
+     655,
+     425
     ],
     [
-     790,
-     1060
+     839,
+     536
+    ],
+    [
+     959,
+     608
     ],
     [
      1000,
-     1040
+     725
     ],
     [
-     1090,
-     900
+     933,
+     808
     ],
     [
-     1080,
-     740
+     754,
+     832
     ],
     [
-     960,
-     600
+     621,
+     723
     ],
     [
-     820,
-     540
-    ],
-    [
-     640,
-     430
-    ],
-    [
-     520,
-     420
+     533,
+     623
     ]
    ]
   }
@@ -155,17 +151,15 @@
   {
    "t": "On the left",
    "any": [
-    "left"
+    "left",
+    "lul"
    ]
   },
   {
    "t": "In the upper lobe",
    "any": [
     "upper lobe",
-    "lul",
-    "upper zone",
-    "upper and mid",
-    "lingula"
+    "lul"
    ]
   },
   {
@@ -211,7 +205,7 @@
   },
   {
    "t": "Lung cancer without infection",
-   "why": "A tumour can look like consolidation and can hide behind it. Four days of fever make infection more likely now. Follow-up decides.",
+   "why": "A tumour can look like consolidation or lie under it. A short illness with fever favours infection. An opacity that stays needs more tests.",
    "for": [
     "Age",
     "Opacity in one lobe"
@@ -232,13 +226,13 @@
  ],
  "next": [
   {
-   "t": "Treat as pneumonia, test for Legionella, and repeat the film after about six weeks if symptoms last or cancer risk is high",
+   "t": "Assess urgently, give oxygen as needed and start antibiotics that also cover Legionella. Send urine and sputum tests. Consider a chest X-ray six weeks after discharge",
    "ok": true,
-   "why": "The film and the story are enough to start treatment. A urine test or a respiratory sample looks for Legionella. Guidelines advise a later film for people with lasting symptoms or a higher risk of cancer."
+   "why": "A urine test and a sputum culture or PCR look for Legionella, but do not wait for them before the first antibiotic dose. Discuss a later film because this person is over 50, and more so if symptoms last or get worse."
   },
   {
    "t": "Wait for a CT scan before any treatment",
-   "why": "Low oxygen and a clear film are reason to treat now. CT helps when the film does not explain the illness or the person does not get better."
+   "why": "The film shows consolidation and the oxygen level is low. Start treatment now. CT may help if recovery is poor."
   },
   {
    "t": "No treatment and no follow-up",
@@ -276,7 +270,7 @@
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK430807/"
   },
   {
-   "text": "Pneumonia in adults: diagnosis and management. NICE guideline NG250",
+   "text": "Pneumonia: diagnosis and management. NICE guideline NG250",
    "url": "https://www.nice.org.uk/guidance/ng250"
   }
  ]

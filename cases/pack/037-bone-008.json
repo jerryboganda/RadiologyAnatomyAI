@@ -109,7 +109,7 @@
    "ok": false
   }
  ],
- "describe": "There is a displaced supracondylar fracture of the right humerus. The lower fragment is tilted and displaced backwards, with a gap at the front cortex. The radial head stays in line with the capitellum.",
+ "describe": "There is a displaced supracondylar fracture of the right humerus with posterior tilt and displacement of the lower fragment, a gap at the front cortex and marked soft tissue swelling. The radial head stays in line with the capitellum. The cool hand needs orthopaedic assessment now.",
  "words": [
   {
    "t": "Supracondylar fracture",
@@ -123,10 +123,13 @@
   {
    "t": "It is displaced",
    "any": [
-    "displace",
+    "displaced",
+    "posterior displacement",
     "gap",
-    "moved",
-    "offset"
+    "offset",
+    "moved back",
+    "with displacement",
+    "backward displacement"
    ]
   },
   {
@@ -184,7 +187,7 @@
   {
    "t": "Call orthopaedics now: check pulse and nerves, splint without strong bending, and go to theatre",
    "ok": true,
-   "why": "A cool hand may mean that the brachial artery is trapped or kinked. Straightening the bone usually brings the flow back."
+   "why": "The brachial artery may be kinked or trapped. Reduce and hold the bone urgently, then check the blood flow again at once. If the hand stays without good flow, the artery has to be explored urgently."
   },
   {
    "t": "Cast and see in clinic next week",
@@ -197,7 +200,7 @@
  ],
  "reveal": [
   {
-   "t": "The break crosses the thin bone between the two condyles.",
+   "t": "The break runs across the distal humerus just above both condyles.",
    "find": 0
   },
   {
@@ -206,7 +209,7 @@
   }
  ],
  "teach": [
-  "Grade a supracondylar fracture by the side view: no displacement, tilted with the back cortex holding, or fully displaced.",
+  "In this type of fracture check on the side view if the back cortex still touches. Look for tilt or sideways shift on the front view.",
   "The sharp upper end points at the brachial artery and the median nerve.",
   "Write pulse and hand colour next to your report call: the team needs both."
  ],

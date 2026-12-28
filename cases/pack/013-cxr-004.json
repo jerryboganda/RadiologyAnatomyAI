@@ -22,32 +22,36 @@
    "near": 45,
    "p": [
     [
-     95,
-     560
+     125,
+     439
     ],
     [
-     170,
-     520
+     222,
+     359
     ],
     [
-     260,
-     560
+     355,
+     392
     ],
     [
-     290,
-     700
+     358,
+     516
     ],
     [
-     270,
-     850
+     288,
+     650
     ],
     [
-     180,
-     900
+     226,
+     766
     ],
     [
-     95,
-     850
+     112,
+     808
+    ],
+    [
+     87,
+     665
     ]
    ]
   },
@@ -124,13 +128,11 @@
    "t": "Hazy or ground-glass",
    "any": [
     "hazy",
+    "haze",
     "ground glass",
-    "ground-glass",
     "ill defined",
-    "ill-defined",
     "patchy",
-    "opacit",
-    "infiltrate"
+    "indistinct"
    ]
   },
   {
@@ -157,7 +159,7 @@
     "viral",
     "covid",
     "atypical pneumonia",
-    "pneumonia"
+    "sars cov 2"
    ]
   }
  ],

@@ -105,11 +105,11 @@
    "ok": false
   },
   {
-   "t": "The clavicle is broken",
+   "t": "A fracture is visible in the part of the clavicle that is shown",
    "ok": false
   }
  ],
- "describe": "There is a comminuted fracture of the surgical neck of the left humerus with a long fragment on the outer side. The humeral head still faces the glenoid. The clavicle and the acromioclavicular joint look intact.",
+ "describe": "There is a comminuted fracture of the surgical neck of the left humerus with a long fragment on the outer side. The humeral head appears aligned with the glenoid on these front views. The visible clavicle and the acromioclavicular joint look intact.",
  "words": [
   {
    "t": "Fracture of the proximal humerus",
@@ -134,12 +134,13 @@
    "any": [
     "not dislocated",
     "no dislocation",
-    "head is in",
-    "located",
+    "head is in the socket",
+    "joint is located",
     "congruent",
-    "glenohumeral joint",
     "faces the glenoid",
-    "head remains"
+    "aligned with the glenoid",
+    "head remains in the socket",
+    "still faces the glenoid"
    ]
   },
   {
@@ -190,7 +191,7 @@
   {
    "t": "Test the axillary nerve and the pulses, support the arm in a sling, and ask orthopaedics",
    "ok": true,
-   "why": "The axillary nerve winds round the surgical neck. Numb skin over the deltoid may mean that it is hurt. A second view or CT shows how far the pieces have moved."
+   "why": "Numb skin over the deltoid suggests an injury of the axillary nerve. Ask orthopaedics urgently and add a view from another direction, such as a scapular Y view. CT can clarify a complex fracture."
   },
   {
    "t": "Pull the shoulder to put it back in place",

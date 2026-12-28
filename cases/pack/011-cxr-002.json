@@ -8,7 +8,7 @@
  "minutes": 6,
  "age": "Young adult",
  "history": "A 27-year-old has had a cough for ten weeks, night sweats and 8 kg of weight loss. Twice there was blood in the sputum.",
- "ask": "Read the film from the apices down. Mark each abnormal area, then describe it.",
+ "ask": "Mark the main abnormality on the right and the opacity at the outer edge of the left middle zone. Then describe the changes in both lungs.",
  "studies": [
   {
    "title": "Chest X-ray, front view",
@@ -109,7 +109,7 @@
    "ok": false
   }
  ],
- "describe": "There is patchy consolidation in the right upper zone with air-filled cavities. A smaller patchy opacity lies in the left lung. No large pleural effusion and no pneumothorax. In a person with weeks of cough, sweats and weight loss, this is active pulmonary tuberculosis until tests show something else.",
+ "describe": "There is right upper zone consolidation with cavities, and there are smaller patchy opacities in the left upper and middle zones. No large pleural effusion and no pneumothorax. In a person with weeks of cough, sweats and weight loss, suspect active pulmonary tuberculosis. Arrange urgent assessment and sputum tests.",
  "words": [
   {
    "t": "Consolidation or patchy opacity",
@@ -158,7 +158,7 @@
    "any": [
     "tuberculosis",
     "tb",
-    "mycobacteri"
+    "tuberculous"
    ]
   }
  ],
@@ -166,7 +166,7 @@
   {
    "t": "Active pulmonary tuberculosis",
    "ok": true,
-   "why": "Upper zone consolidation with cavities, spread to the other lung and a story of weeks fit tuberculosis. Sputum tests confirm it.",
+   "why": "Upper zone cavities, opacities in both lungs and symptoms for weeks strongly suggest tuberculosis. Send sputum to confirm it.",
    "for": [
     "Upper zone",
     "Cavities",
@@ -233,7 +233,7 @@
    "find": 0
   },
   {
-   "t": "Bacteria spread through the airways to the other lung and start a second area.",
+   "t": "This is one of several smaller opacities in the left lung. Tuberculosis can spread through the airways.",
    "find": 1
   }
  ],

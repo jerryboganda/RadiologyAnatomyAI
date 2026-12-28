@@ -81,6 +81,37 @@
    "near": 40,
    "p": [
     [
+     460,
+     425
+    ],
+    [
+     575,
+     243
+    ],
+    [
+     677,
+     165
+    ],
+    [
+     656,
+     245
+    ],
+    [
+     574,
+     344
+    ],
+    [
+     510,
+     407
+    ]
+   ]
+  },
+  {
+   "n": "The long spike of the outer fragment",
+   "study": 1,
+   "near": 40,
+   "p": [
+    [
      247,
      674
     ],
@@ -105,45 +136,6 @@
      625
     ]
    ]
-  },
-  {
-   "n": "The long spike of the outer fragment",
-   "study": 1,
-   "near": 40,
-   "p": [
-    [
-     573,
-     267
-    ],
-    [
-     550,
-     424
-    ],
-    [
-     550,
-     509
-    ],
-    [
-     540,
-     570
-    ],
-    [
-     644,
-     495
-    ],
-    [
-     744,
-     412
-    ],
-    [
-     838,
-     374
-    ],
-    [
-     670,
-     168
-    ]
-   ]
   }
  ],
  "signs": [
@@ -164,7 +156,7 @@
    "ok": false
   }
  ],
- "describe": "There is a displaced fracture of the proximal right femur. The line runs from the region of the lesser trochanter downwards and outwards through the outer cortex, a reverse oblique pattern. The shaft has moved up and inwards. The femoral neck and the hip joint are intact.",
+ "describe": "There is a displaced reverse oblique fracture of the proximal right femur. It runs downwards and outwards from the region of the lesser trochanter. The shaft has moved up and inwards. The femoral head is in the socket. No separate fracture of the femoral neck is evident on these views.",
  "words": [
   {
    "t": "Fracture of the proximal femur",
@@ -179,12 +171,11 @@
   {
    "t": "Reverse oblique direction",
    "any": [
-    "reverse",
-    "oblique",
+    "reverse obli",
     "downwards and outwards",
+    "down and out",
     "inferolateral",
-    "lateral cortex",
-    "outer cortex"
+    "superomedial to inferolateral"
    ]
   },
   {
@@ -271,7 +262,7 @@
    "find": 0
   },
   {
-   "t": "With the leg turned out the shaft passes in front of the upper fragment.",
+   "t": "The upper end of the shaft overlaps the upper fragment, so the femur is shorter.",
    "find": 1
   },
   {
@@ -282,7 +273,7 @@
  "teach": [
   "Give the direction of the line in every trochanteric fracture. It changes the implant.",
   "Inside the capsule: danger for the blood supply of the head. Outside the capsule: danger of bleeding and poor position.",
-  "In a young person this break means high energy. Look for more injuries. After a small fall, look for a tumour or long treatment with bisphosphonates."
+  "After a high-energy crash look for more injuries. In a young adult with only a small fall, think of a disease of the bone."
  ],
  "links": [
   {

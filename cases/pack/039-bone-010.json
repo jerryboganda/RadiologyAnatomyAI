@@ -162,7 +162,7 @@
   },
   {
    "t": "Weber C fracture",
-   "why": "It lies above the ligaments between the bones, which are then torn.",
+   "why": "It lies above the ligaments that join tibia and fibula (the syndesmosis) and often comes with an injury of these ligaments.",
    "against": [
     "The line starts at the joint, not above it"
    ],
@@ -175,7 +175,7 @@
  ],
  "next": [
   {
-   "t": "Examine the inner side, and take a film under load or stress if it is unclear whether the joint is stable",
+   "t": "Examine both sides of the ankle, support it and get a mortise view. If it is unclear whether the ankle is stable, review within two weeks with weight-bearing films if they can be tolerated",
    "ok": true,
    "why": "If the talus does not shift, a boot or cast is enough. If it shifts, the ankle is unstable and may need a plate."
   },
@@ -190,7 +190,7 @@
  ],
  "reveal": [
   {
-   "t": "The line climbs from the joint level on the inner side to the outer cortex.",
+   "t": "Follow the slanted dark line to the small step in the outer cortex of the fibula. The side view helps to fix the level.",
    "find": 0
   },
   {
@@ -200,8 +200,8 @@
  ],
  "teach": [
   "Weber A is below, B is at, C is above the syndesmosis.",
-  "Stability is the main question. The space between talus and medial malleolus should be the same as the space above the talus.",
-  "Ottawa rules: film the ankle when bone is tender at the back edge or tip of a malleolus, or when four steps are impossible."
+  "Judge the space between the talus and the medial malleolus on a mortise view. If it is wider than the space above the talus, the talus may have shifted.",
+  "Ottawa rules: with pain around a malleolus, film the ankle if bone is tender at the tip or along the last 6 cm of the back edge of either malleolus, or if the person could not take four steps both right after the injury and at the examination."
  ],
  "links": [
   {

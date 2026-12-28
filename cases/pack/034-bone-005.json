@@ -7,7 +7,7 @@
  "level": "Core",
  "minutes": 5,
  "age": "Child",
- "history": "A 5-year-old fell from the monkey bars onto the left arm. The forearm is bent and very painful.",
+ "history": "A 5-year-old fell from the monkey bars onto the left arm. The forearm is still painful and visibly bent.",
  "ask": "Look at both bones and at both joints. Mark every break.",
  "studies": [
   {
@@ -120,7 +120,7 @@
    "ok": false
   }
  ],
- "describe": "There are fractures of the shafts of the left radius and ulna, a little below the middle, at about the same level. There is slight angulation. The radial head points at the capitellum. The wrist joint line looks normal.",
+ "describe": "There are fractures of both bones of the left forearm just beyond the middle of the shafts. On the side view both are angulated with the apex towards the front. There may be early callus at the ulna. The radial head is in line with the capitellum. There is no obvious malalignment at the wrist.",
  "words": [
   {
    "t": "The radius is broken",
@@ -190,18 +190,18 @@
   },
   {
    "t": "Galeazzi injury",
-   "why": "This is a break of the radius with a dislocation of the joint between radius and ulna at the wrist. Here both shafts are broken.",
+   "why": "A Galeazzi injury is a break of the radial shaft with disruption of the joint between radius and ulna at the wrist. There is no obvious dislocation at the wrist here.",
    "for": [
     "Break in the radius"
    ],
    "against": [
-    "The ulna is broken as well"
+    "No obvious dislocation at the wrist"
    ],
    "keep": true
   },
   {
    "t": "Buckle fracture",
-   "why": "Only the cortex bulges in a buckle fracture. Here the breaks go right through."
+   "why": "In a buckle fracture the cortex only bulges near the end of the bone. Here both shafts are broken and bent."
   }
  ],
  "next": [
@@ -212,7 +212,7 @@
   },
   {
    "t": "Sling only",
-   "why": "The breaks are complete and need support and a decision on position."
+   "why": "These bent shaft fractures need support in a splint and a decision by orthopaedics."
   },
   {
    "t": "CT of the forearm",
@@ -229,13 +229,13 @@
    "find": 1
   },
   {
-   "t": "The side view shows how far the bones are bent. Never judge a forearm on one view.",
+   "t": "The side view shows both fractures bent with the apex towards the front. Never judge a forearm on one view.",
    "find": 2
   }
  ],
  "teach": [
   "Radius and ulna form a ring. If one breaks, look for a second break or a dislocation.",
-  "A line through the radial shaft should hit the capitellum on every view.",
+  "Follow the neck of the radius towards the capitellum on both views. In young children allow for the position of the arm and for bone that has not formed yet.",
   "Show both joints on a forearm film."
  ],
  "links": [

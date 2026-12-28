@@ -161,8 +161,7 @@
     "growth plate",
     "physis",
     "physes",
-    "physeal",
-    "joint"
+    "physeal"
    ]
   }
  ],
@@ -190,12 +189,13 @@
   },
   {
    "t": "Bone infection",
-   "why": "It starts over days with fever and changes in the bone show only after a week or more.",
+   "why": "A bone infection may also stop a child from standing, sometimes without fever. Early films can be normal. A spiral line after a twist explains this story better.",
    "for": [
     "Will not stand"
    ],
    "against": [
-    "Twist, no fever"
+    "Clear twisting injury",
+    "Spiral fracture line"
    ]
   },
   {
@@ -259,6 +259,10 @@
   {
    "text": "Abedeen I et al. FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs. Scientific Data 2023;10:521",
    "url": "https://doi.org/10.1038/s41597-023-02432-4"
+  },
+  {
+   "text": "Tibial shaft (diaphyseal) fracture, Emergency Department. The Royal Children’s Hospital Melbourne",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_emergency/"
   }
  ]
 }
