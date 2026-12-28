@@ -1,0 +1,31 @@
+{
+ "name": "FLAIR",
+ "meta": {
+  "w": 256,
+  "h": 256,
+  "n": 18,
+  "ch": 1,
+  "ext": "gz",
+  "base": 0,
+  "k": 1.0,
+  "win": {
+   "c": 198,
+   "w": 396
+  },
+  "inv": false,
+  "mod": "MRI",
+  "mm": [
+   0.8984,
+   0.8984
+  ],
+  "dz": 4.8
+ },
+ "source": {
+  "title": "ISLES 2022, stroke case 0245, FLAIR",
+  "author": "Hernandez Petzsche MR, de la Rosa E, Hanning U, and colleagues, Scientific Data 2022",
+  "url": "https://doi.org/10.5281/zenodo.7960856",
+  "licence": "CC BY 4.0",
+  "note": "Turned to the slices of the diffusion pictures. Outline from the set, drawn by radiologists.",
+  "checked": "2026-12-29"
+ }
+}

@@ -3,6 +3,7 @@ import { FileImage, PersonStanding, Play, ScanLine, Shuffle, SlidersHorizontal }
 import { createMemo, For, Show } from 'solid-js'
 import { api, useQuery } from '../lib/api'
 import { regionLabel } from '../lib/body'
+import { clock } from '../lib/clock'
 import { db, type Session } from '../lib/db'
 import { addDays, iso, streak } from '../lib/plan'
 import { mistakes } from '../lib/quiz'
@@ -14,7 +15,7 @@ const DAY = 86_400_000
 export default function Practice() {
   setTitle('Practice'); setContext({ kind: 'page', title: 'Practice' })
   const q = useQuery(() => api.read('practice', (d) => d.sessions, [] as Session[]))
-  const due = createMemo(() => queueOf(db.cards, Date.now()).length), miss = createMemo(() => mistakes(db.sessions)), past = createMemo(() => (q.data() ?? []).filter((s) => s.mode !== 'marked').slice(0, 6))
+  const due = createMemo(() => queueOf(db.cards, clock()).length), miss = createMemo(() => mistakes(db.sessions)), past = createMemo(() => (q.data() ?? []).filter((s) => s.mode !== 'marked').slice(0, 6))
   // cards due on each of the next fourteen days
   const ahead = createMemo(() => { const t0 = new Date().setHours(0, 0, 0, 0), n = Array.from({ length: 14 }, () => 0); for (const c of db.cards) { if (!c.mem) { n[0]!++; continue } const k = Math.max(0, Math.floor((c.mem.due - t0) / DAY)); if (k < 14) n[k]!++ } return n }), top = () => Math.max(1, ...ahead())
   const weeks = createMemo(() => { const on = new Set(db.study.active), t = new Date(), off = (t.getDay() + 6) % 7; return Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_, d) => { const k = (5 - w) * 7 + off - d, day = addDays(t, -k); return { k, day: iso(day), on: on.has(iso(day)), label: day.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) } })) }), studied = () => weeks().flat().filter((d) => d.on && d.k >= 0).length

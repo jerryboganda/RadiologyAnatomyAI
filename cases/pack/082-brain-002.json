@@ -1,0 +1,459 @@
+{
+ "id": "brain-002",
+ "title": "Dizzy and unable to walk",
+ "region": "head",
+ "modality": "MRI",
+ "specialty": "Brain and spine",
+ "level": "Advanced",
+ "minutes": 6,
+ "age": "Older adult",
+ "history": "A 76-year-old has been vomiting since yesterday, with bad dizziness. They cannot stand without help and fall to the left. This morning they are hard to wake.",
+ "ask": "Start at the lowest slice. Mark the main finding and look at the fluid spaces.",
+ "studies": [
+  {
+   "title": "Diffusion (DWI)",
+   "media": "brain-002-dwi"
+  },
+  {
+   "title": "ADC map",
+   "media": "brain-002-adc"
+  },
+  {
+   "title": "FLAIR",
+   "media": "brain-002-flair"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Infarct, lowest slices",
+   "study": 0,
+   "near": 4,
+   "p": [
+    [
+     69.5,
+     92.0
+    ],
+    [
+     66.5,
+     92.0
+    ],
+    [
+     61.0,
+     88.5
+    ],
+    [
+     56.0,
+     81.5
+    ],
+    [
+     59.0,
+     77.5
+    ],
+    [
+     55.0,
+     76.5
+    ],
+    [
+     55.0,
+     74.5
+    ],
+    [
+     60.0,
+     69.5
+    ],
+    [
+     60.0,
+     68.5
+    ],
+    [
+     62.5,
+     68.0
+    ],
+    [
+     64.5,
+     66.0
+    ],
+    [
+     68.5,
+     66.0
+    ],
+    [
+     71.0,
+     69.5
+    ],
+    [
+     73.5,
+     71.0
+    ],
+    [
+     79.5,
+     71.0
+    ],
+    [
+     82.0,
+     76.5
+    ],
+    [
+     79.0,
+     84.5
+    ],
+    [
+     72.5,
+     91.0
+    ],
+    [
+     70.5,
+     91.0
+    ]
+   ],
+   "f": [
+    1,
+    4
+   ]
+  },
+  {
+   "n": "Infarct, middle of the cerebellum",
+   "study": 0,
+   "near": 4,
+   "p": [
+    [
+     70.5,
+     95.0
+    ],
+    [
+     66.5,
+     95.0
+    ],
+    [
+     65.5,
+     94.0
+    ],
+    [
+     61.0,
+     94.5
+    ],
+    [
+     55.0,
+     85.5
+    ],
+    [
+     56.0,
+     84.5
+    ],
+    [
+     56.0,
+     77.5
+    ],
+    [
+     54.0,
+     76.5
+    ],
+    [
+     54.0,
+     73.5
+    ],
+    [
+     55.5,
+     71.0
+    ],
+    [
+     58.5,
+     70.0
+    ],
+    [
+     59.5,
+     68.0
+    ],
+    [
+     63.5,
+     67.0
+    ],
+    [
+     67.5,
+     63.0
+    ],
+    [
+     69.5,
+     63.0
+    ],
+    [
+     72.5,
+     65.0
+    ],
+    [
+     78.0,
+     71.5
+    ],
+    [
+     80.0,
+     75.5
+    ],
+    [
+     84.0,
+     77.5
+    ],
+    [
+     84.0,
+     82.5
+    ],
+    [
+     81.0,
+     87.5
+    ],
+    [
+     76.5,
+     92.0
+    ]
+   ],
+   "f": [
+    5,
+    8
+   ]
+  },
+  {
+   "n": "Infarct, upper cerebellum",
+   "study": 0,
+   "near": 4,
+   "p": [
+    [
+     61.5,
+     88.0
+    ],
+    [
+     60.0,
+     84.5
+    ],
+    [
+     58.0,
+     83.5
+    ],
+    [
+     58.0,
+     80.5
+    ],
+    [
+     56.0,
+     78.5
+    ],
+    [
+     58.0,
+     73.5
+    ],
+    [
+     58.0,
+     70.5
+    ],
+    [
+     59.0,
+     69.5
+    ],
+    [
+     57.0,
+     68.5
+    ],
+    [
+     61.5,
+     65.0
+    ],
+    [
+     65.5,
+     65.0
+    ],
+    [
+     70.0,
+     71.5
+    ],
+    [
+     70.0,
+     81.5
+    ],
+    [
+     65.5,
+     86.0
+    ]
+   ],
+   "f": [
+    9,
+    12
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Large bright area in the left half of the cerebellum on diffusion",
+   "ok": true
+  },
+  {
+   "t": "The left half of the cerebellum is swollen",
+   "ok": true
+  },
+  {
+   "t": "Wide ventricles above it",
+   "ok": true
+  },
+  {
+   "t": "White rims around the ventricles on FLAIR",
+   "ok": true
+  },
+  {
+   "t": "Fresh damage in the area of the left middle cerebral artery",
+   "ok": false
+  },
+  {
+   "t": "A normal fourth ventricle",
+   "ok": false
+  }
+ ],
+ "describe": "There is a large area of high signal on the diffusion pictures in the left cerebellar hemisphere, with low signal on the ADC map. FLAIR is bright there. The hemisphere is swollen and presses on the fourth ventricle. The lateral ventricles are wide, with bright FLAIR signal around them. This is a large acute infarct of the left cerebellum with swelling and possible hydrocephalus.",
+ "words": [
+  {
+   "t": "Left cerebellum",
+   "any": [
+    "left cerebell",
+    "cerebellar",
+    "cerebellum"
+   ]
+  },
+  {
+   "t": "Restricted diffusion",
+   "any": [
+    "diffusion",
+    "dwi",
+    "adc",
+    "restricted"
+   ]
+  },
+  {
+   "t": "Swelling",
+   "any": [
+    "swell",
+    "swollen",
+    "mass effect",
+    "presses",
+    "compress"
+   ]
+  },
+  {
+   "t": "Fourth ventricle",
+   "any": [
+    "fourth ventricle",
+    "4th ventricle"
+   ]
+  },
+  {
+   "t": "Wide ventricles",
+   "any": [
+    "hydrocephalus",
+    "wide",
+    "dilated",
+    "enlarged ventricles",
+    "ventriculomegaly"
+   ]
+  },
+  {
+   "t": "Infarct",
+   "any": [
+    "infarct",
+    "stroke",
+    "ischaemi",
+    "ischemi"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Large left cerebellar infarct with swelling",
+   "ok": true,
+   "why": "Restricted diffusion fills most of one half of the cerebellum, up to the midline. Dizziness, vomiting and falling to one side fit.",
+   "for": [
+    "Restricted diffusion",
+    "Falls to the left",
+    "Sudden onset"
+   ]
+  },
+  {
+   "t": "Tumour of the cerebellum",
+   "why": "A tumour grows more slowly and is seldom dark on the ADC map all through.",
+   "for": [
+    "Mass effect"
+   ],
+   "against": [
+    "Sudden onset",
+    "Even restriction"
+   ]
+  },
+  {
+   "t": "Inner ear disease",
+   "why": "It makes people dizzy and sick too, but the brain looks normal, and they can usually still stand.",
+   "for": [
+    "Dizzy and vomiting"
+   ],
+   "against": [
+    "Clear infarct"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Bleeding in the cerebellum",
+   "why": "It gives the same symptoms. Fresh blood has a mixed signal on MRI, dark on T2* pictures, and CT shows it as bright.",
+   "for": [
+    "Same symptoms"
+   ],
+   "against": [
+    "Even bright signal on DWI",
+    "Dark on ADC"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Call the neurosurgeon and the stroke unit now",
+   "ok": true,
+   "why": "The swelling can press on the brain stem and block the flow of fluid. Being hard to wake is a warning sign. Some people need a drain or an operation to make room."
+  },
+  {
+   "t": "Tablets against dizziness and home",
+   "why": "A swollen cerebellar infarct can kill within hours."
+  },
+  {
+   "t": "Lumbar puncture",
+   "why": "Taking fluid from below while the cerebellum is swollen can push it down through the skull base."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The lowest slices show the area of the artery at the back of the lower cerebellum, called PICA.",
+   "find": 0
+  },
+  {
+   "t": "In the middle the swollen half pushes over the midline and narrows the fourth ventricle.",
+   "find": 1
+  },
+  {
+   "t": "Higher up the upper cerebellum is involved too, so more than one artery is affected.",
+   "find": 2
+  },
+  {
+   "t": "The wide ventricles may be older. An earlier scan would tell. In a drowsy person, treat them as new until proved otherwise."
+  }
+ ],
+ "teach": [
+  "CT can miss a fresh infarct in the back of the brain. MRI shows it.",
+  "In every cerebellar infarct look at three things: fourth ventricle, brain stem, and the size of the ventricles above.",
+  "Swelling is worst from about the second to the fourth day."
+ ],
+ "sources": [
+  {
+   "text": "Cerebellar Infarction. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470416/"
+  },
+  {
+   "text": "Stroke Imaging. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK546635/"
+  },
+  {
+   "text": "Stroke and transient ischaemic attack in over 16s: diagnosis and initial management. NICE guideline NG128",
+   "url": "https://www.nice.org.uk/guidance/ng128"
+  }
+ ]
+}

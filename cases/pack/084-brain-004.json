@@ -1,0 +1,516 @@
+{
+ "id": "brain-004",
+ "title": "Cannot find the words",
+ "region": "head",
+ "modality": "MRI",
+ "specialty": "Brain and spine",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 58-year-old stopped in the middle of a sentence during a meeting. They understand questions but answer with single words. The right side of the mouth hangs a little.",
+ "ask": "Mark the fresh damage and explain the speech problem.",
+ "studies": [
+  {
+   "title": "Diffusion (DWI)",
+   "media": "brain-004-dwi"
+  },
+  {
+   "title": "ADC map",
+   "media": "brain-004-adc"
+  },
+  {
+   "title": "FLAIR",
+   "media": "brain-004-flair"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Infarct, lower slices",
+   "study": 0,
+   "near": 6,
+   "p": [
+    [
+     128.5,
+     83.0
+    ],
+    [
+     126.5,
+     83.0
+    ],
+    [
+     122.0,
+     79.5
+    ],
+    [
+     122.0,
+     75.5
+    ],
+    [
+     124.5,
+     73.0
+    ],
+    [
+     134.5,
+     72.0
+    ],
+    [
+     139.0,
+     68.5
+    ],
+    [
+     139.0,
+     64.5
+    ],
+    [
+     140.5,
+     63.0
+    ],
+    [
+     142.5,
+     63.0
+    ],
+    [
+     143.0,
+     66.5
+    ],
+    [
+     144.0,
+     67.5
+    ],
+    [
+     144.0,
+     74.5
+    ],
+    [
+     143.0,
+     76.5
+    ],
+    [
+     133.5,
+     82.0
+    ],
+    [
+     130.5,
+     81.0
+    ]
+   ],
+   "f": [
+    8,
+    10
+   ]
+  },
+  {
+   "n": "Infarct, middle slices",
+   "study": 0,
+   "near": 6,
+   "p": [
+    [
+     141.5,
+     83.0
+    ],
+    [
+     140.0,
+     82.5
+    ],
+    [
+     142.0,
+     80.5
+    ],
+    [
+     141.5,
+     80.0
+    ],
+    [
+     139.5,
+     82.0
+    ],
+    [
+     138.5,
+     80.0
+    ],
+    [
+     136.5,
+     80.0
+    ],
+    [
+     135.5,
+     81.0
+    ],
+    [
+     126.5,
+     81.0
+    ],
+    [
+     124.5,
+     79.0
+    ],
+    [
+     121.5,
+     78.0
+    ],
+    [
+     119.5,
+     76.0
+    ],
+    [
+     117.5,
+     76.0
+    ],
+    [
+     116.0,
+     74.5
+    ],
+    [
+     117.0,
+     71.5
+    ],
+    [
+     122.0,
+     67.5
+    ],
+    [
+     123.0,
+     63.5
+    ],
+    [
+     127.5,
+     59.0
+    ],
+    [
+     130.5,
+     59.0
+    ],
+    [
+     131.5,
+     60.0
+    ],
+    [
+     132.5,
+     59.0
+    ],
+    [
+     134.5,
+     62.0
+    ],
+    [
+     138.5,
+     63.0
+    ],
+    [
+     139.0,
+     65.5
+    ],
+    [
+     142.0,
+     67.5
+    ],
+    [
+     141.0,
+     68.5
+    ],
+    [
+     144.0,
+     71.5
+    ],
+    [
+     144.0,
+     75.5
+    ],
+    [
+     143.0,
+     76.5
+    ],
+    [
+     144.0,
+     77.5
+    ],
+    [
+     144.0,
+     81.5
+    ]
+   ],
+   "f": [
+    11,
+    14
+   ]
+  },
+  {
+   "n": "Infarct, upper slices",
+   "study": 0,
+   "near": 6,
+   "p": [
+    [
+     115.5,
+     82.0
+    ],
+    [
+     113.0,
+     81.5
+    ],
+    [
+     113.0,
+     78.5
+    ],
+    [
+     114.0,
+     77.5
+    ],
+    [
+     113.0,
+     72.5
+    ],
+    [
+     115.0,
+     70.5
+    ],
+    [
+     115.0,
+     65.5
+    ],
+    [
+     116.0,
+     64.5
+    ],
+    [
+     116.0,
+     62.5
+    ],
+    [
+     119.5,
+     60.0
+    ],
+    [
+     124.5,
+     60.0
+    ],
+    [
+     125.5,
+     59.0
+    ],
+    [
+     127.5,
+     59.0
+    ],
+    [
+     131.5,
+     61.0
+    ],
+    [
+     135.0,
+     64.5
+    ],
+    [
+     135.0,
+     66.5
+    ],
+    [
+     137.0,
+     69.5
+    ],
+    [
+     138.0,
+     75.5
+    ],
+    [
+     137.5,
+     76.0
+    ],
+    [
+     136.5,
+     75.0
+    ],
+    [
+     134.5,
+     76.0
+    ],
+    [
+     131.5,
+     74.0
+    ],
+    [
+     129.5,
+     77.0
+    ],
+    [
+     127.5,
+     77.0
+    ],
+    [
+     124.5,
+     80.0
+    ],
+    [
+     119.5,
+     80.0
+    ],
+    [
+     117.5,
+     79.0
+    ]
+   ],
+   "f": [
+    15,
+    17
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Bright cortex and white matter in the left frontal lobe on diffusion",
+   "ok": true
+  },
+  {
+   "t": "Wedge shape with its base at the surface",
+   "ok": true
+  },
+  {
+   "t": "Dark on the ADC map",
+   "ok": true
+  },
+  {
+   "t": "The deep grey nuclei are spared",
+   "ok": true
+  },
+  {
+   "t": "Fresh damage in the right frontal lobe",
+   "ok": false
+  },
+  {
+   "t": "A bright rim around both ventricles",
+   "ok": false
+  }
+ ],
+ "describe": "There is a wedge-shaped area of high signal on the diffusion pictures in the left frontal lobe. It reaches the surface of the brain. The ADC map is dark there. FLAIR is brighter than on the other side. The deep grey nuclei are spared. This is an acute infarct of a front branch of the left middle cerebral artery.",
+ "words": [
+  {
+   "t": "Left frontal lobe",
+   "any": [
+    "left frontal",
+    "frontal lobe",
+    "left inferior frontal",
+    "broca"
+   ]
+  },
+  {
+   "t": "Wedge that reaches the cortex",
+   "any": [
+    "wedge",
+    "cortex",
+    "cortical",
+    "surface"
+   ]
+  },
+  {
+   "t": "Restricted diffusion",
+   "any": [
+    "diffusion",
+    "dwi",
+    "adc",
+    "restricted"
+   ]
+  },
+  {
+   "t": "Branch of the middle cerebral artery",
+   "any": [
+    "middle cerebral",
+    "mca",
+    "branch"
+   ]
+  },
+  {
+   "t": "Infarct",
+   "any": [
+    "infarct",
+    "stroke",
+    "ischaemi",
+    "ischemi"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Acute infarct of a frontal branch of the left middle cerebral artery",
+   "ok": true,
+   "why": "The wedge reaches the surface, as in the area of one branch. In most people the left lower frontal lobe forms speech.",
+   "for": [
+    "Wedge at the surface",
+    "Restricted diffusion",
+    "Trouble speaking"
+   ]
+  },
+  {
+   "t": "Brain tumour in the left frontal lobe",
+   "why": "A tumour can disturb speech too, but slowly. It lies mainly in the white matter and is seldom a clean wedge.",
+   "for": [
+    "Same place"
+   ],
+   "against": [
+    "Sudden onset",
+    "Wedge at the surface"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Migraine with aura",
+   "why": "Speech can be disturbed for up to an hour or so, and the diffusion pictures stay normal.",
+   "against": [
+    "Restricted diffusion"
+   ]
+  },
+  {
+   "t": "Infarct between two arteries, a border zone infarct",
+   "why": "It lies between the areas of two large arteries, often as a chain of spots, after a fall in blood pressure.",
+   "against": [
+    "Lies inside the area of one branch"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Stroke team now, pictures of the arteries, and a search for the source in the heart and the neck",
+   "ok": true,
+   "why": "A blocked branch at the surface usually means a clot that travelled from the heart or the carotid artery."
+  },
+  {
+   "t": "Speech therapy first, brain vessels later",
+   "why": "Speech therapy matters, but the cause has to be found before the next clot."
+  },
+  {
+   "t": "Tablets against migraine",
+   "why": "The diffusion pictures show an infarct."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The infarct begins as a narrow band beside the insula.",
+   "find": 0
+  },
+  {
+   "t": "Higher up it widens to a wedge with its base at the surface.",
+   "find": 1
+  },
+  {
+   "t": "The top lies in the middle frontal gyrus.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Wedge at the surface: a branch is blocked, often by a clot from elsewhere.",
+  "Speech that is slow with good understanding: left lower frontal lobe. Fluent words without sense: left upper temporal lobe.",
+  "Compare left and right on FLAIR. A small difference in brightness is the first change."
+ ],
+ "sources": [
+  {
+   "text": "Middle Cerebral Artery Stroke. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK556132/"
+  },
+  {
+   "text": "Stroke Imaging. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK546635/"
+  },
+  {
+   "text": "Acute Stroke: Evaluation and Management. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK535369/"
+  }
+ ]
+}

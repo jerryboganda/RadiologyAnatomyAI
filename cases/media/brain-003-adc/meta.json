@@ -1,0 +1,31 @@
+{
+ "name": "ADC map",
+ "meta": {
+  "w": 128,
+  "h": 128,
+  "n": 18,
+  "ch": 1,
+  "ext": "gz",
+  "base": 0,
+  "k": 1.0,
+  "win": {
+   "c": 1100,
+   "w": 2200
+  },
+  "inv": false,
+  "mod": "MRI",
+  "mm": [
+   1.7969,
+   1.7969
+  ],
+  "dz": 4.8
+ },
+ "source": {
+  "title": "ISLES 2022, stroke case 0245, ADC",
+  "author": "Hernandez Petzsche MR, de la Rosa E, Hanning U, and colleagues, Scientific Data 2022",
+  "url": "https://doi.org/10.5281/zenodo.7960856",
+  "licence": "CC BY 4.0",
+  "note": "Outline from the set, drawn by radiologists.",
+  "checked": "2026-12-29"
+ }
+}

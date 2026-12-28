@@ -104,7 +104,7 @@ async fn changes_outside_the_rules_are_refused_whole(db: PgPool) {
 
 #[sqlx::test]
 async fn settings_merge_field_by_field_and_stay_in_range(db: PgPool) {
-    let a = app(&db); assert_eq!(call(&a, "GET", "/api/session", None, None).await.body["user"], Value::Null); let c = join(&a, "sara@example.edu").await;
+    let a = app(&db); let v = call(&a, "GET", "/api/session", None, None).await.body; assert_eq!(v["user"], Value::Null); assert!(v["now"].as_u64().unwrap() > 1_790_000_000_000, "the app is told the time"); let c = join(&a, "sara@example.edu").await;
     let put = |v: Value| json!([{ "t": "study", "id": "", "v": v }]);
     assert_eq!(change(&a, &c, put(json!({ "minutes": 45 }))).await.status, 200); assert_eq!(change(&a, &c, put(json!({ "exam": "2027-03-01" }))).await.status, 200); assert_eq!(change(&a, &c, json!([{ "t": "prefs", "id": "", "v": { "reminders": false } }, { "t": "me", "id": "", "v": { "goal": "Prepare for surgery" } }])).await.status, 200);
     for v in [json!({ "minutes": 9000 }), json!({ "exam": "soon" }), json!({ "focus": [] }), json!({ "mastery": { "head": 0.5 } }), json!({ "extra": 1 }), json!(7)] { assert_eq!(change(&a, &c, put(v)).await.status, 422) }

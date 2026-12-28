@@ -1,0 +1,357 @@
+{
+ "id": "brain-003",
+ "title": "Weak arm and leg, speech is normal",
+ "region": "head",
+ "modality": "MRI",
+ "specialty": "Brain and spine",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "A 68-year-old with high blood pressure noticed at breakfast that the right arm and leg were weak. They speak and understand well, and they see both sides.",
+ "ask": "Mark the fresh damage and name the part of the brain.",
+ "studies": [
+  {
+   "title": "Diffusion (DWI)",
+   "media": "brain-003-dwi"
+  },
+  {
+   "title": "ADC map",
+   "media": "brain-003-adc"
+  },
+  {
+   "title": "FLAIR",
+   "media": "brain-003-flair"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Infarct, lower slices",
+   "study": 0,
+   "near": 4,
+   "p": [
+    [
+     83.5,
+     68.0
+    ],
+    [
+     81.5,
+     68.0
+    ],
+    [
+     80.5,
+     65.0
+    ],
+    [
+     76.5,
+     64.0
+    ],
+    [
+     72.0,
+     60.5
+    ],
+    [
+     72.0,
+     58.5
+    ],
+    [
+     74.5,
+     56.0
+    ],
+    [
+     78.5,
+     55.0
+    ],
+    [
+     82.0,
+     57.5
+    ],
+    [
+     82.0,
+     60.5
+    ],
+    [
+     84.0,
+     63.5
+    ]
+   ],
+   "f": [
+    4,
+    6
+   ]
+  },
+  {
+   "n": "Infarct in the deep grey nuclei",
+   "study": 0,
+   "near": 4,
+   "p": [
+    [
+     81.5,
+     70.0
+    ],
+    [
+     79.5,
+     70.0
+    ],
+    [
+     76.5,
+     66.0
+    ],
+    [
+     75.0,
+     65.5
+    ],
+    [
+     75.0,
+     63.5
+    ],
+    [
+     73.0,
+     62.5
+    ],
+    [
+     72.0,
+     60.5
+    ],
+    [
+     72.0,
+     59.5
+    ],
+    [
+     76.5,
+     56.0
+    ],
+    [
+     83.0,
+     56.5
+    ],
+    [
+     80.0,
+     50.5
+    ],
+    [
+     76.0,
+     46.5
+    ],
+    [
+     76.5,
+     43.0
+    ],
+    [
+     81.0,
+     44.5
+    ],
+    [
+     81.0,
+     50.5
+    ],
+    [
+     84.0,
+     52.5
+    ],
+    [
+     84.0,
+     54.5
+    ],
+    [
+     85.5,
+     55.0
+    ],
+    [
+     87.5,
+     54.0
+    ],
+    [
+     89.0,
+     56.5
+    ],
+    [
+     87.0,
+     59.5
+    ],
+    [
+     87.0,
+     62.5
+    ],
+    [
+     84.0,
+     63.5
+    ],
+    [
+     83.0,
+     68.5
+    ]
+   ],
+   "f": [
+    7,
+    10
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Bright on diffusion in the left deep grey nuclei",
+   "ok": true
+  },
+  {
+   "t": "Dark on the ADC map at the same place",
+   "ok": true
+  },
+  {
+   "t": "Older white spots around the ventricles on FLAIR",
+   "ok": true
+  },
+  {
+   "t": "Fresh damage in the cortex of the whole left side",
+   "ok": false
+  },
+  {
+   "t": "A shift of the midline",
+   "ok": false
+  },
+  {
+   "t": "Swelling around a ring",
+   "ok": false
+  }
+ ],
+ "describe": "There is an area of high signal on the diffusion pictures in the left lentiform nucleus. It reaches the tissue next to the lateral ventricle. The ADC map is dark at the same place, and FLAIR is bright. Most of the cortex is spared. There are also older white matter changes around both ventricles. This is an acute infarct of the deep branches of the left middle cerebral artery.",
+ "words": [
+  {
+   "t": "Left side",
+   "any": [
+    "left"
+   ]
+  },
+  {
+   "t": "Deep grey nuclei",
+   "any": [
+    "lentiform",
+    "putamen",
+    "basal ganglia",
+    "deep grey",
+    "striat",
+    "striatocapsular",
+    "corona radiata"
+   ]
+  },
+  {
+   "t": "Restricted diffusion",
+   "any": [
+    "diffusion",
+    "dwi",
+    "adc",
+    "restricted"
+   ]
+  },
+  {
+   "t": "Older white matter changes",
+   "any": [
+    "white matter",
+    "small vessel",
+    "leukoaraiosis",
+    "periventricular",
+    "chronic"
+   ]
+  },
+  {
+   "t": "Infarct",
+   "any": [
+    "infarct",
+    "stroke",
+    "ischaemi",
+    "ischemi"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Acute infarct in the deep area of the left middle cerebral artery",
+   "ok": true,
+   "why": "The small arteries to the lentiform nucleus leave the first part of the middle cerebral artery. The fibres for arm and leg pass close by, so both are weak, and speech can stay normal.",
+   "for": [
+    "Deep grey nuclei",
+    "Restricted diffusion",
+    "Cortex spared"
+   ]
+  },
+  {
+   "t": "Lacunar infarct of one small artery",
+   "why": "A lacunar infarct is small, most often under 15 mm. This one is larger and covers the area of several small arteries, so look for a clot or a narrowing in the parent artery.",
+   "for": [
+    "Deep",
+    "High blood pressure"
+   ],
+   "against": [
+    "Too large"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Bleeding from high blood pressure",
+   "why": "It likes the same place. It would be dark on T2* pictures and bright on CT.",
+   "for": [
+    "Same place",
+    "High blood pressure"
+   ],
+   "against": [
+    "Even bright signal on DWI",
+    "Dark on ADC"
+   ]
+  },
+  {
+   "t": "Plaque of multiple sclerosis",
+   "why": "Plaques are small and oval, lie in the white matter and start in younger people over days.",
+   "against": [
+    "Age",
+    "Grey nuclei",
+    "Sudden onset"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Stroke unit now, pictures of the arteries of neck and brain, and ECG monitoring",
+   "ok": true,
+   "why": "An infarct of this size in the deep nuclei often comes from a clot in the main artery. The source has to be found to prevent the next one."
+  },
+  {
+   "t": "Treat the blood pressure and send home",
+   "why": "The cause is unknown, and people can get worse in the first days."
+  },
+  {
+   "t": "Operation to make room",
+   "why": "Small deep infarcts do not swell enough to need it."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Low down the infarct begins beside the front of the temporal lobe.",
+   "find": 0
+  },
+  {
+   "t": "The lentiform nucleus is bright on diffusion. A narrow bright band runs to the insula.",
+   "find": 1
+  },
+  {
+   "t": "The two bright spots at the back of the ventricles lie in the choroid plexus. They are on both sides and are a normal finding."
+  }
+ ],
+ "teach": [
+  "Weak arm and leg with normal speech and vision points to a deep infarct.",
+  "Small deep infarct: one small artery. Larger deep infarct: look at the main artery.",
+  "Bright spots in the choroid plexus on DWI are common and harmless."
+ ],
+ "sources": [
+  {
+   "text": "Middle Cerebral Artery Stroke. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK556132/"
+  },
+  {
+   "text": "Lacunar Stroke. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK563216/"
+  },
+  {
+   "text": "Stroke Imaging. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK546635/"
+  }
+ ]
+}

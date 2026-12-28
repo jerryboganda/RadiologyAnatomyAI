@@ -8,6 +8,7 @@ import type { ScanEngine } from '../engine/scan'
 import { api, useQuery } from '../lib/api'
 import { bodyReady, loadBody, normal, regionLabel, topics } from '../lib/body'
 import { cases } from '../lib/cases'
+import { clock } from '../lib/clock'
 import { type Card, db } from '../lib/db'
 import type { FilmMeta } from '../lib/film'
 import { type Grade, nextLabel, review } from '../lib/srs'
@@ -46,7 +47,7 @@ function Review(p: { first: string[] }) {
   createEffect(on([card, open], showScan, { defer: true })); void loadPlates().catch(() => {})
   const rate = (g: Grade) => {
     const c = card(); if (!c || !open()) return
-    const old = { ...c, mem: c.mem && { ...c.mem } }, was = ids(), mem = review(c.mem, g, Date.now()), today = iso(new Date())
+    const old = { ...c, mem: c.mem && { ...c.mem } }, was = ids(), mem = review(c.mem, g, clock()), today = iso(new Date())
     setHist([...hist(), { card: old, ids: was, g }]); setTally((t) => t.map((v, i) => v + (i === g - 1 ? 1 : 0))); setOpen(false)
     setIds(g === 1 ? [...was.slice(1, 4), c.id, ...was.slice(4)] : was.slice(1))
     void attempt(() => api.optimistic('review', (d) => { const x = d.cards.find((k) => k.id === c.id); if (x) x.mem = mem; if (!d.study.active.includes(today)) d.study.active.unshift(today); if (ids().length === 0) for (const t of d.study.days.find((k) => k.date === today)?.tasks ?? []) if (t.kind === 'review') t.done = true }, (d) => { const x = d.cards.find((k) => k.id === c.id); if (x) x.mem = old.mem }), false)
@@ -61,21 +62,21 @@ function Review(p: { first: string[] }) {
       <header class="run-h panel slim"><div class="row"><IconBtn label="Leave review" onClick={() => go('/practice')}><X /></IconBtn><span class="meter grow" style={{ '--p': start ? Math.min(1, (start - ids().length) / start) : 1 }}><i /></span><span class="num small muted">{ids().length} left</span><IconBtn label="Undo last grade" keys="Z" disabled={!hist().length} onClick={back}><Undo2 /></IconBtn></div></header>
       <section class="run-c panel" classList={{ open: open() }}><Show when={c()} keyed>{(x) => <div class="flip-q"><h1 class="run-q" classList={{ long: x.kind === 'case' }}>{x.kind === 'plate' ? 'What is marked on this plate?' : x.kind === 'scan' ? 'What is marked on this scan?' : x.front}</h1></div>}</Show>
         <Show when={open()} fallback={<Btn kind="primary" wide onClick={() => setOpen(true)}>Show the answer</Btn>}><div class="flip-a"><h2 classList={{ long: kind() === 'case' }}>{c().back}</h2><Show when={c().kind !== 'fact' && c().kind !== 'case' && entryFor(slug())}>{(e) => <p class="small muted">{e().is}</p>}</Show><Show when={from()}>{(x) => <p class="small"><A class="link" href={`/cases/${x().id}`}>Read the case again</A></p>}</Show></div>
-          <div class="grades" role="group" aria-label="How well did you remember?"><For each={GRADES}>{(x) => <button type="button" class={`grade g${x.g}`} onClick={() => rate(x.g)}><b>{x.t}</b><span class="tiny num">{nextLabel(c().mem, x.g, Date.now())}</span></button>}</For></div></Show></section></>}</Show>
+          <div class="grades" role="group" aria-label="How well did you remember?"><For each={GRADES}>{(x) => <button type="button" class={`grade g${x.g}`} onClick={() => rate(x.g)}><b>{x.t}</b><span class="tiny num">{nextLabel(c().mem, x.g, clock())}</span></button>}</For></div></Show></section></>}</Show>
   </main>
 }
 function All() {
   const [text, setText] = createSignal(''), [sort, setSort] = createSignal<'due' | 'name'>('due'), q = useQuery(() => api.read('cards', (d) => d.cards, [] as Card[]))
   const list = createMemo(() => db.cards.filter((c) => !text() || normal(`${c.front} ${c.back}`).includes(normal(text()))).sort((a, b) => (sort() === 'name' ? a.back.localeCompare(b.back) : (a.mem?.due ?? 9e15) - (b.mem?.due ?? 9e15))))
-  const when = (c: Card) => { if (!c.mem) return 'New'; const d = Math.ceil((c.mem.due - Date.now()) / 86_400_000); return d <= 0 ? 'Due now' : d === 1 ? 'Tomorrow' : `In ${d} days` }
+  const when = (c: Card) => { if (!c.mem) return 'New'; const d = Math.ceil((c.mem.due - clock()) / 86_400_000); return d <= 0 ? 'Due now' : d === 1 ? 'Tomorrow' : `In ${d} days` }
   const drop = (c: Card) => { const copy = { ...c }; void attempt(() => api.optimistic('card', (d) => { d.cards = d.cards.filter((x) => x.id !== copy.id) }, (d) => { d.cards.push(copy) }), false); toast(`${copy.back} deleted`, { act: 'Undo', on: () => void attempt(() => api.commit('card', (d) => { if (!d.cards.some((x) => x.id === copy.id)) d.cards.push(copy) })) }) }
-  return <main class="page"><div class="wrap narrow"><header class="head"><h1>Your cards</h1><Btn kind="primary" href="/practice/cards" aria-disabled={!queueOf(db.cards, Date.now()).length}><Layers2 />Review {queueOf(db.cards, Date.now()).length}</Btn></header>
+  return <main class="page"><div class="wrap narrow"><header class="head"><h1>Your cards</h1><Btn kind="primary" href="/practice/cards" aria-disabled={!queueOf(db.cards, clock()).length}><Layers2 />Review {queueOf(db.cards, clock()).length}</Btn></header>
     <div class="lib-b"><label class="find grow"><Search /><input type="search" value={text()} onInput={(e) => setText(e.currentTarget.value)} placeholder="Search your cards" aria-label="Search your cards" /></label><Glide soft label="Order" value={sort()} onChange={setSort} items={[{ value: 'due', label: 'Next due' }, { value: 'name', label: 'Name' }]} /></div>
     <Load q={q} what="Your cards" skeleton={<SkelRows n={7} h={52} />} empty={(d) => (!d.length || !db.cards.length) && <Empty icon={() => <Layers2 />} title="No cards yet" body="Add one from any structure, scan or plate. It takes one press."><Btn kind="primary" href="/atlas">Open the atlas</Btn></Empty>}>{() => <Show when={list().length} fallback={<Empty icon={() => <Search />} title={`No card matches "${text()}"`} body="Try fewer letters."><Btn onClick={() => setText('')}>Clear the search</Btn></Empty>}><ul class="res-l"><For each={list()}>{(c) => <li class="row"><A href={c.kind === 'scan' ? `/scans/${c.ref}?l=${c.label}` : c.kind === 'plate' ? `/plates/${c.ref}` : c.kind === 'case' ? `/cases/${c.ref}` : `/library/${c.ref}`} class="lrow grow"><span class="grow col" style={{ gap: 0 }}><b>{c.back}</b><span class="small muted">{c.front}</span></span><span class="small faint desk">{regionLabel(c.region)}</span><span class="small num when" classList={{ faint: when(c) !== 'Due now' }}>{when(c)}</span></A><IconBtn label={`Delete ${c.back}`} onClick={() => drop(c)}><Trash2 /></IconBtn></li>}</For></ul></Show>}</Load>
   </div></main>
 }
 export default function Cards() {
   const [qs] = useSearchParams<{ all?: string }>(); setTitle('Cards'); setContext({ kind: 'page', title: 'Card review' })
-  const q = useQuery(async () => { await loadBody(); return api.read('queue', (d) => queueOf(d.cards, Date.now()).map((c) => c.id), [] as string[]) })
+  const q = useQuery(async () => { await loadBody(); return api.read('queue', (d) => queueOf(d.cards, clock()).map((c) => c.id), [] as string[]) })
   return <Show when={!qs.all} fallback={<All />}><Load page q={q} what="Your cards" skeleton={<main class="page"><div class="run-w" role="status"><span class="spin" />Getting your cards</div></main>}>{(d) => <Show when={d()} keyed>{(ids) => <Review first={ids} />}</Show>}</Load></Show>
 }

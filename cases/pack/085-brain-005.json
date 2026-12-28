@@ -1,0 +1,418 @@
+{
+ "id": "brain-005",
+ "title": "Confused after a chest infection",
+ "region": "head",
+ "modality": "MRI",
+ "specialty": "Brain and spine",
+ "level": "Expert",
+ "minutes": 7,
+ "age": "Older adult",
+ "history": "An 80-year-old in hospital has become confused and cannot see properly. The pulse is irregular. No new weakness is found.",
+ "ask": "Go through all the slices of the diffusion pictures. Mark one of the larger fresh spots, then count the areas that are involved.",
+ "studies": [
+  {
+   "title": "Diffusion (DWI)",
+   "media": "brain-005-dwi"
+  },
+  {
+   "title": "ADC map",
+   "media": "brain-005-adc"
+  },
+  {
+   "title": "FLAIR",
+   "media": "brain-005-flair"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Infarct in the right occipital lobe",
+   "study": 0,
+   "near": 4,
+   "p": [
+    [
+     46.5,
+     108.0
+    ],
+    [
+     42.5,
+     106.0
+    ],
+    [
+     39.0,
+     102.5
+    ],
+    [
+     38.0,
+     99.5
+    ],
+    [
+     34.0,
+     95.5
+    ],
+    [
+     34.5,
+     92.0
+    ],
+    [
+     36.5,
+     92.0
+    ],
+    [
+     37.5,
+     93.0
+    ],
+    [
+     38.5,
+     92.0
+    ],
+    [
+     40.5,
+     95.0
+    ],
+    [
+     47.5,
+     94.0
+    ],
+    [
+     49.0,
+     95.5
+    ],
+    [
+     49.0,
+     97.5
+    ],
+    [
+     50.0,
+     98.5
+    ]
+   ],
+   "f": [
+    8,
+    11
+   ]
+  },
+  {
+   "n": "Infarct in the left temporal and parietal lobes",
+   "study": 0,
+   "near": 4,
+   "p": [
+    [
+     86.5,
+     81.0
+    ],
+    [
+     83.5,
+     81.0
+    ],
+    [
+     81.0,
+     78.5
+    ],
+    [
+     82.5,
+     76.0
+    ],
+    [
+     84.5,
+     77.0
+    ],
+    [
+     86.0,
+     75.5
+    ],
+    [
+     85.0,
+     72.5
+    ],
+    [
+     83.0,
+     70.5
+    ],
+    [
+     84.5,
+     69.0
+    ],
+    [
+     86.5,
+     69.0
+    ],
+    [
+     88.5,
+     67.0
+    ],
+    [
+     90.5,
+     67.0
+    ],
+    [
+     92.0,
+     68.5
+    ],
+    [
+     92.0,
+     73.5
+    ],
+    [
+     94.5,
+     74.0
+    ],
+    [
+     96.5,
+     73.0
+    ],
+    [
+     97.0,
+     76.5
+    ],
+    [
+     95.5,
+     78.0
+    ],
+    [
+     88.5,
+     79.0
+    ]
+   ],
+   "f": [
+    11,
+    15
+   ]
+  },
+  {
+   "n": "Infarct in the left parietal and occipital lobes",
+   "study": 0,
+   "near": 4,
+   "p": [
+    [
+     74.5,
+     101.0
+    ],
+    [
+     72.5,
+     101.0
+    ],
+    [
+     70.0,
+     97.5
+    ],
+    [
+     70.0,
+     95.5
+    ],
+    [
+     71.0,
+     94.5
+    ],
+    [
+     70.0,
+     93.5
+    ],
+    [
+     70.0,
+     90.5
+    ],
+    [
+     73.0,
+     88.5
+    ],
+    [
+     73.5,
+     86.0
+    ],
+    [
+     75.0,
+     87.5
+    ],
+    [
+     77.0,
+     92.5
+    ],
+    [
+     77.0,
+     96.5
+    ],
+    [
+     75.0,
+     98.5
+    ],
+    [
+     76.0,
+     99.5
+    ]
+   ],
+   "f": [
+    16,
+    19
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Many bright spots on diffusion",
+   "ok": true
+  },
+  {
+   "t": "Spots on both sides of the brain",
+   "ok": true
+  },
+  {
+   "t": "Spots in the cerebellum too",
+   "ok": true
+  },
+  {
+   "t": "Most of them reach the cortex",
+   "ok": true
+  },
+  {
+   "t": "One single wedge in one lobe",
+   "ok": false
+  },
+  {
+   "t": "A bright rim around a dark centre in every spot",
+   "ok": false
+  }
+ ],
+ "describe": "There are many areas of high signal on the diffusion pictures, on both sides. The largest lie in the right occipital lobe, the left temporal and parietal lobes and the left parietal and occipital lobes. Small ones lie in the cerebellum. They are dark on the ADC map. The areas of several arteries at the front and back are involved. This is typical of acute emboli, most likely from the heart.",
+ "words": [
+  {
+   "t": "Many areas",
+   "any": [
+    "many",
+    "multiple",
+    "several",
+    "numerous"
+   ]
+  },
+  {
+   "t": "Both sides",
+   "any": [
+    "both sides",
+    "bilateral",
+    "both hemispheres",
+    "right occipital",
+    "left and right"
+   ]
+  },
+  {
+   "t": "More than one artery",
+   "any": [
+    "several arter",
+    "territor",
+    "anterior and posterior",
+    "more than one",
+    "front and back"
+   ]
+  },
+  {
+   "t": "Restricted diffusion",
+   "any": [
+    "diffusion",
+    "dwi",
+    "adc",
+    "restricted"
+   ]
+  },
+  {
+   "t": "Emboli",
+   "any": [
+    "embol",
+    "cardioembolic",
+    "from the heart",
+    "cardiac source"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Many fresh infarcts from emboli, most likely from the heart",
+   "ok": true,
+   "why": "Spots of the same age in the areas of both carotid arteries and of the vertebral arteries can only come from upstream of them all: the heart or the arch of the aorta. The irregular pulse suggests atrial fibrillation.",
+   "for": [
+    "Several arteries",
+    "Same age",
+    "Irregular pulse"
+   ]
+  },
+  {
+   "t": "Metastases",
+   "why": "They can be many and lie at the border of grey and white matter. Most are not dark on the ADC map, and they have swelling around them. Pictures with contrast help.",
+   "for": [
+    "Many spots at the cortex"
+   ],
+   "against": [
+    "Restricted diffusion",
+    "Little swelling"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Narrow left carotid artery",
+   "why": "It explains spots on the left at the front, but not on the right or in the cerebellum.",
+   "for": [
+    "Spots on the left"
+   ],
+   "against": [
+    "Both sides and the cerebellum"
+   ]
+  },
+  {
+   "t": "Multiple sclerosis",
+   "why": "Plaques lie in the white matter around the ventricles and seldom restrict diffusion. A first attack at 80 is very rare.",
+   "against": [
+    "Age",
+    "Cortex"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "ECG monitoring, ultrasound of the heart, blood cultures if there is fever, and the stroke team",
+   "ok": true,
+   "why": "Atrial fibrillation, a clot in the heart and an infected valve all send emboli. They need different treatment. An infected valve can bleed when the blood is thinned."
+  },
+  {
+   "t": "Operation on the left carotid artery",
+   "why": "The carotid artery does not explain the spots on the other side."
+  },
+  {
+   "t": "Explain the confusion by the infection and stop here",
+   "why": "Confusion with many fresh infarcts needs its own work-up."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The largest spot lies in the right occipital lobe. It explains the trouble with seeing.",
+   "find": 0
+  },
+  {
+   "t": "A group on the left in the temporal and parietal lobes.",
+   "find": 1
+  },
+  {
+   "t": "Another on the left near the back of the midline.",
+   "find": 2
+  },
+  {
+   "t": "Look at the lowest slices as well. The small cerebellar spots prove that the arteries at the back are involved."
+  }
+ ],
+ "teach": [
+  "One area of one artery: look at that artery. Several areas: look at the heart and the aorta.",
+  "Read the diffusion pictures from the first to the last slice. Small spots hide at the bottom and at the top.",
+  "Cancer that makes the blood clot can also cause infarcts in three areas at once. Think of it when the heart is normal."
+ ],
+ "sources": [
+  {
+   "text": "Stroke Imaging. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK546635/"
+  },
+  {
+   "text": "Atrial Fibrillation. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/"
+  },
+  {
+   "text": "Posterior Cerebral Artery Stroke. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK532296/"
+  }
+ ]
+}
