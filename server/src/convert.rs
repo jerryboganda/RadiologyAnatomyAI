@@ -58,8 +58,8 @@ fn flat(i: DynamicImage) -> (Frame, bool) {
     let (w, h) = (i.width(), i.height());
     if let DynamicImage::ImageLuma16(b) = i { return (Frame { w, h, ch: 1, v: b.into_raw().into_iter().map(f32::from).collect() }, true) }
     if let DynamicImage::ImageLuma8(b) = i { return (Frame { w, h, ch: 1, v: b.into_raw().into_iter().map(f32::from).collect() }, false) }
-    let b = i.to_rgb8().into_raw(); let grey = b.chunks_exact(3).all(|p| p[0].abs_diff(p[1]).max(p[1].abs_diff(p[2])).max(p[0].abs_diff(p[2])) <= 10);
-    (if grey { Frame { w, h, ch: 1, v: b.chunks_exact(3).map(|p| f32::from(p[1])).collect() } } else { Frame { w, h, ch: 3, v: b.into_iter().map(f32::from).collect() } }, false)
+    let b = i.to_rgb8().into_raw(); let grey = b.as_chunks::<3>().0.iter().all(|p| p[0].abs_diff(p[1]).max(p[1].abs_diff(p[2])).max(p[0].abs_diff(p[2])) <= 10);
+    (if grey { Frame { w, h, ch: 1, v: b.as_chunks::<3>().0.iter().map(|p| f32::from(p[1])).collect() } } else { Frame { w, h, ch: 3, v: b.into_iter().map(f32::from).collect() } }, false)
 }
 fn decode(o: &DefaultDicomObject, frame: u32) -> Out<Frame> {
     let d = o.decode_pixel_data_frame(frame).map_err(broken)?; let (w, h) = (d.columns(), d.rows());
@@ -95,6 +95,8 @@ fn deep(f: &Frame, look: &Look) -> Out<Vec<u8>> {
 /// A window that shows the middle 98 of every 100 points.
 fn guess(f: &Frame) -> (f64, f64) { let mut s: Vec<f32> = f.v.iter().copied().step_by((f.v.len() / 60_000).max(1)).collect(); s.sort_by(f32::total_cmp); let at = |q: f64| f64::from(s[((s.len() - 1) as f64 * q) as usize]); let (a, b) = (at(0.01), at(0.99)); ((a + b) / 2.0, (b - a).max(1.0)) }
 
+/// Width, height and channels of the first picture, its size before it was made smaller, and whether it was.
+type First = (u32, u32, usize, (u32, u32), bool);
 /// Reads everything in `from` and fills `to`. The answer describes the pictures; an error is a sentence for the reviewer.
 pub fn prepare(from: &Path, to: &Path, edit: &Edit) -> Out<Value> {
     let mut files: Vec<PathBuf> = fs::read_dir(from).map_err(broken)?.filter_map(|e| e.ok().map(|e| e.path())).collect(); files.sort(); if files.is_empty() { return Err("There are no files.".into()) }
@@ -102,7 +104,7 @@ pub fn prepare(from: &Path, to: &Path, edit: &Edit) -> Out<Value> {
     if n > 0 && n < files.len() { return Err("Upload DICOM files and pictures separately.".into()) }
     let (heads, mut look) = if n > 0 { dicom(&files)? } else { (files.iter().map(|p| Head { path: p.clone(), frames: 1, pos: None, inst: 0, size: (0, 0), series: String::new() }).collect(), Look { deep: false, base: 0.0, k: 1.0, win: None, inv: false, mm: None, detector: false, dz: None, fps: None, modality: String::new() }) };
     let total: usize = heads.iter().map(|h| h.frames as usize).sum(); if total > FRAMES { return Err(format!("A series can have up to {FRAMES} pictures.")) } let most = if total == 1 { FILM } else { STACK };
-    fs::create_dir_all(to).map_err(broken)?; let (mut i, mut ext, mut first): (usize, &str, Option<(u32, u32, usize, (u32, u32), bool)>) = (0, "", None);
+    fs::create_dir_all(to).map_err(broken)?; let (mut i, mut ext, mut first): (usize, &str, Option<First>) = (0, "", None);
     for h in &heads {
         let o = if n > 0 { Some(open_file(&h.path).map_err(broken)?) } else { None };
         for k in 0..h.frames {
