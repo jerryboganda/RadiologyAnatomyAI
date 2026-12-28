@@ -1,0 +1,638 @@
+{
+ "id": "brain-001",
+ "title": "Sudden weakness on one side",
+ "region": "head",
+ "modality": "MRI",
+ "specialty": "Brain and spine",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "A 71-year-old woke up unable to lift the left arm, and the left side of the face droops. They were well when they went to bed nine hours ago.",
+ "ask": "Scroll through the diffusion pictures and mark the fresh damage. Then check the same place on the ADC map and on FLAIR.",
+ "studies": [
+  {
+   "title": "Diffusion (DWI)",
+   "media": "brain-001-dwi"
+  },
+  {
+   "title": "ADC map",
+   "media": "brain-001-adc"
+  },
+  {
+   "title": "FLAIR",
+   "media": "brain-001-flair"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Infarct, lower slices",
+   "study": 0,
+   "near": 4,
+   "p": [
+    [
+     32.5,
+     93.0
+    ],
+    [
+     30.0,
+     90.5
+    ],
+    [
+     29.0,
+     86.5
+    ],
+    [
+     27.0,
+     83.5
+    ],
+    [
+     26.0,
+     68.5
+    ],
+    [
+     30.0,
+     58.5
+    ],
+    [
+     30.0,
+     55.5
+    ],
+    [
+     32.0,
+     53.5
+    ],
+    [
+     32.0,
+     51.5
+    ],
+    [
+     35.0,
+     48.5
+    ],
+    [
+     35.0,
+     47.5
+    ],
+    [
+     35.5,
+     47.0
+    ],
+    [
+     36.5,
+     48.0
+    ],
+    [
+     37.0,
+     47.5
+    ],
+    [
+     36.0,
+     46.5
+    ],
+    [
+     37.5,
+     46.0
+    ],
+    [
+     41.5,
+     51.0
+    ],
+    [
+     45.0,
+     52.5
+    ],
+    [
+     45.0,
+     56.5
+    ],
+    [
+     46.0,
+     57.5
+    ],
+    [
+     47.0,
+     62.5
+    ],
+    [
+     50.0,
+     66.5
+    ],
+    [
+     50.0,
+     68.5
+    ],
+    [
+     48.5,
+     71.0
+    ],
+    [
+     46.5,
+     66.0
+    ],
+    [
+     45.5,
+     73.0
+    ],
+    [
+     43.5,
+     73.0
+    ],
+    [
+     41.5,
+     71.0
+    ],
+    [
+     40.5,
+     72.0
+    ],
+    [
+     39.5,
+     71.0
+    ],
+    [
+     39.0,
+     71.5
+    ],
+    [
+     39.0,
+     73.5
+    ],
+    [
+     38.0,
+     74.5
+    ],
+    [
+     41.0,
+     75.5
+    ],
+    [
+     42.0,
+     80.5
+    ],
+    [
+     39.5,
+     82.0
+    ],
+    [
+     38.0,
+     84.5
+    ],
+    [
+     40.0,
+     85.5
+    ],
+    [
+     38.0,
+     86.5
+    ],
+    [
+     36.0,
+     90.5
+    ]
+   ],
+   "f": [
+    5,
+    8
+   ]
+  },
+  {
+   "n": "Infarct, middle slices",
+   "study": 0,
+   "near": 4,
+   "p": [
+    [
+     42.5,
+     82.0
+    ],
+    [
+     41.5,
+     81.0
+    ],
+    [
+     39.5,
+     82.0
+    ],
+    [
+     35.5,
+     82.0
+    ],
+    [
+     33.5,
+     80.0
+    ],
+    [
+     31.5,
+     80.0
+    ],
+    [
+     29.0,
+     77.5
+    ],
+    [
+     29.0,
+     75.5
+    ],
+    [
+     28.0,
+     74.5
+    ],
+    [
+     29.0,
+     71.5
+    ],
+    [
+     34.0,
+     66.5
+    ],
+    [
+     31.0,
+     66.5
+    ],
+    [
+     34.0,
+     64.5
+    ],
+    [
+     33.0,
+     63.5
+    ],
+    [
+     33.0,
+     59.5
+    ],
+    [
+     34.0,
+     57.5
+    ],
+    [
+     36.0,
+     56.5
+    ],
+    [
+     34.0,
+     53.5
+    ],
+    [
+     36.5,
+     53.0
+    ],
+    [
+     38.0,
+     54.5
+    ],
+    [
+     38.0,
+     57.5
+    ],
+    [
+     36.5,
+     59.0
+    ],
+    [
+     35.5,
+     58.0
+    ],
+    [
+     35.0,
+     58.5
+    ],
+    [
+     37.5,
+     61.0
+    ],
+    [
+     39.0,
+     56.5
+    ],
+    [
+     41.0,
+     54.5
+    ],
+    [
+     39.5,
+     53.0
+    ],
+    [
+     37.5,
+     53.0
+    ],
+    [
+     36.5,
+     51.0
+    ],
+    [
+     35.5,
+     52.0
+    ],
+    [
+     34.0,
+     50.5
+    ],
+    [
+     37.5,
+     49.0
+    ],
+    [
+     38.5,
+     50.0
+    ],
+    [
+     40.5,
+     50.0
+    ],
+    [
+     41.5,
+     49.0
+    ],
+    [
+     48.0,
+     49.5
+    ],
+    [
+     47.0,
+     50.5
+    ],
+    [
+     48.0,
+     52.5
+    ],
+    [
+     48.0,
+     58.5
+    ],
+    [
+     47.0,
+     59.5
+    ],
+    [
+     48.0,
+     69.5
+    ],
+    [
+     49.0,
+     69.5
+    ],
+    [
+     49.5,
+     67.0
+    ],
+    [
+     51.0,
+     67.5
+    ],
+    [
+     51.0,
+     70.5
+    ],
+    [
+     49.0,
+     71.5
+    ],
+    [
+     49.0,
+     75.5
+    ],
+    [
+     47.0,
+     75.5
+    ],
+    [
+     48.0,
+     76.5
+    ],
+    [
+     48.0,
+     78.5
+    ],
+    [
+     47.0,
+     78.5
+    ],
+    [
+     45.5,
+     75.0
+    ],
+    [
+     44.0,
+     77.5
+    ],
+    [
+     45.0,
+     79.5
+    ]
+   ],
+   "f": [
+    9,
+    12
+   ]
+  },
+  {
+   "n": "Infarct, upper slices",
+   "study": 0,
+   "near": 4,
+   "p": [
+    [
+     38.5,
+     79.0
+    ],
+    [
+     33.0,
+     74.5
+    ],
+    [
+     31.5,
+     71.0
+    ],
+    [
+     29.5,
+     72.0
+    ],
+    [
+     29.0,
+     70.5
+    ],
+    [
+     36.5,
+     68.0
+    ],
+    [
+     39.0,
+     70.5
+    ],
+    [
+     38.0,
+     73.5
+    ],
+    [
+     40.0,
+     75.5
+    ]
+   ],
+   "f": [
+    13,
+    16
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Bright on diffusion in the right side of the brain",
+   "ok": true
+  },
+  {
+   "t": "Dark at the same place on the ADC map",
+   "ok": true
+  },
+  {
+   "t": "Also bright on FLAIR",
+   "ok": true
+  },
+  {
+   "t": "Lies in the area of the middle cerebral artery",
+   "ok": true
+  },
+  {
+   "t": "Lies on both sides of the midline",
+   "ok": false
+  },
+  {
+   "t": "A round mass with swelling around it",
+   "ok": false
+  }
+ ],
+ "describe": "There is a large area of high signal on the diffusion pictures in the right insula, the right temporal lobe and the right frontal and parietal lobes. The ADC map is dark at the same place, so diffusion is restricted. FLAIR is also bright there. This is an acute infarct in the area of the right middle cerebral artery. The midline is not shifted.",
+ "words": [
+  {
+   "t": "Right side",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "Bright on diffusion",
+   "any": [
+    "diffusion",
+    "dwi"
+   ]
+  },
+  {
+   "t": "Dark on the ADC map",
+   "any": [
+    "adc",
+    "restricted"
+   ]
+  },
+  {
+   "t": "Bright on FLAIR",
+   "any": [
+    "flair"
+   ]
+  },
+  {
+   "t": "Middle cerebral artery",
+   "any": [
+    "middle cerebral",
+    "mca"
+   ]
+  },
+  {
+   "t": "Infarct",
+   "any": [
+    "infarct",
+    "stroke",
+    "ischaemi",
+    "ischemi"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Acute infarct of the right middle cerebral artery",
+   "ok": true,
+   "why": "Bright on diffusion and dark on ADC means that water cannot move freely, as in cells that have just lost their blood supply. The shape follows one artery and involves cortex and deep tissue.",
+   "for": [
+    "Restricted diffusion",
+    "Follows one artery",
+    "Sudden onset"
+   ]
+  },
+  {
+   "t": "Old infarct",
+   "why": "An old infarct is a hole filled with fluid. It is bright on the ADC map and dark in its centre on FLAIR.",
+   "against": [
+    "Dark on ADC"
+   ]
+  },
+  {
+   "t": "Brain tumour",
+   "why": "A tumour usually grows over weeks, pushes tissue aside and does not follow the area of one artery.",
+   "against": [
+    "Sudden onset",
+    "Follows an artery"
+   ]
+  },
+  {
+   "t": "Herpes encephalitis",
+   "why": "It also likes the temporal lobe and the insula, and it can restrict diffusion. It comes with fever, confusion or fits over days, and it spares the deep grey nuclei.",
+   "for": [
+    "Insula and temporal lobe"
+   ],
+   "against": [
+    "Sudden weakness",
+    "No fever"
+   ],
+   "keep": true
+  }
+ ],
+ "next": [
+  {
+   "t": "Send to the stroke team now, with pictures of the arteries from the arch of the aorta to the brain",
+   "ok": true,
+   "why": "Even after a night asleep, some people can still have the clot removed. The pictures of the arteries and the size of the infarct decide."
+  },
+  {
+   "t": "Ask for a brain biopsy",
+   "why": "The pictures and the sudden onset explain everything. A biopsy would do harm."
+  },
+  {
+   "t": "Repeat the MRI in six weeks and wait",
+   "why": "The first hours decide the outcome."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Low down: the insula and the upper temporal lobe.",
+   "find": 0
+  },
+  {
+   "t": "In the middle: the insula and the tissue next to the deep grey nuclei.",
+   "find": 1
+  },
+  {
+   "t": "Higher up: small parts of the cortex, reached by the last branches of the artery.",
+   "find": 2
+  },
+  {
+   "t": "FLAIR is already bright. That takes some hours, most often more than about four and a half, so the stroke probably began during the night."
+  }
+ ],
+ "teach": [
+  "Fresh infarct: bright on DWI and dark on ADC at the same place.",
+  "Always look at both. A bright spot on DWI alone can be old signal shining through from T2.",
+  "DWI bright and FLAIR still normal suggests a stroke of a few hours at most. This helps when nobody saw the start."
+ ],
+ "sources": [
+  {
+   "text": "Stroke Imaging. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK546635/"
+  },
+  {
+   "text": "Middle Cerebral Artery Stroke. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK556132/"
+  },
+  {
+   "text": "Stroke and transient ischaemic attack in over 16s: diagnosis and initial management. NICE guideline NG128",
+   "url": "https://www.nice.org.uk/guidance/ng128"
+  }
+ ]
+}
