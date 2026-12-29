@@ -42,7 +42,7 @@ No radiologist has checked anything yet. The owner decided on 29 December that a
 | Writing cases | In the browser: upload DICOM or pictures, crop, window, mark, write, preview, send for review, publish. Uploads are recognised by their content; the originals stay closed |
 | Releases | One image per passed run. The script saves the database, starts, waits, tests, and goes back by itself if anything fails |
 | Backups | Every night, 7 days, on the server. A restore of both databases was done and compared, table by table. The copy to another place does not arrive: the owner's storage there is full |
-| Watching | Health check, count of failed answers and of pages that stopped, shown to administrators without names |
+| Watching | Health check, count of failed answers and of pages that stopped, shown to administrators without names. The server's watcher asks two addresses all the time and writes to the owner after five minutes without a good answer |
 | Known weaknesses in packages | `audit` runs weekly and with every change of a package list |
 | Reporting a mistake | On every page; answers reach the person inside Strata |
 | Email | Not connected, by the owner's wish for now. Invitations and new passwords are links that an administrator passes on |
