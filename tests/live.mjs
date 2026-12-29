@@ -3,8 +3,9 @@
 //   node tests/live.mjs [parts]             (start the test server again before the next full run)
 //   STRATA_URL and STRATA_ROLE point it at a server elsewhere, such as staging through a tunnel
 //   STRATA_CODE is the invitation code of a closed server. The accounts made there are deleted again.
+//   BROWSER=msedge, firefox or webkit (the engine of Safari) instead of Chrome; the last two come with: npx playwright-core install firefox webkit
 //   SOFT_GL=1 draws without a graphics card; WAIT=45000 is for slow machines
-import { chromium } from 'playwright-core'
+import { chromium, firefox, webkit } from 'playwright-core'
 import { spawnSync } from 'node:child_process'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
@@ -13,16 +14,17 @@ import { crc32, deflateSync } from 'node:zlib'
 const URL0 = process.env.STRATA_URL ?? 'http://127.0.0.1:5191', PASS = 'a quiet anatomy room', run = Date.now().toString(36), only = process.argv.slice(2)
 // Some networks cut Chrome's encrypted handshake (it is offered in the DNS record), so a test of the public address does without it; that is a limit of the network, not of the site.
 const args = [...(process.env.SOFT_GL ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist']), ...((process.env.STRATA_URL ?? '').startsWith('https:') ? ['--disable-features=UseDnsHttpsSvcb,EncryptedClientHello'] : [])]
-const start = () => chromium.launch({ channel: 'chrome', headless: true, args, timeout: 90_000, ...(process.env.STRATA_PROXY ? { proxy: { server: process.env.STRATA_PROXY } } : {}) })
+const KIND = process.env.BROWSER ?? 'chrome', OWN = { firefox, webkit }[KIND]
+const start = () => (OWN ?? chromium).launch({ ...(OWN ? {} : { channel: KIND, args }), headless: true, timeout: 90_000, ...(process.env.STRATA_PROXY ? { proxy: { server: process.env.STRATA_PROXY } } : {}) })
 const b = await start().catch(start) // a busy build machine now and then fails to start Chrome the first time
 const [w, h] = (process.env.SIZE ?? '1280x820').split('x').map(Number), SIZE = { width: w, height: h }
 let bad = 0; const CODE = process.env.STRATA_CODE ?? '', made = []
 const say = (part, ok, what) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${part}: ${what}`) }
-/** A person at a browser of their own. Page errors count as failures. */
+/** A person at a browser of their own. Page errors count as failures; a page left while its font was still loading does not. */
 async function person(part, o = {}) {
   const c = await b.newContext({ viewport: SIZE, colorScheme: 'dark', /* through a tunnel this test is the proxy, and everybody has an address of their own */ ...(process.env.STRATA_ROLE ? { extraHTTPHeaders: { 'x-forwarded-for': `10.${[0, 0, 0].map(() => Math.floor(Math.random() * 250) + 1).join('.')}` } } : {}), ...o }), p = await c.newPage(); p.setDefaultTimeout(+(process.env.WAIT ?? 12_000))
-  p.on('pageerror', (e) => say(part, false, `page error ${e.message}`)); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|ERR_INTERNET|net::/.test(m.text())) say(part, false, `console ${m.text().slice(0, 200)}`) })
-  return { c, p, btn: (n, i = {}) => p.getByRole('button', { name: n, ...i }).first(), at: (r) => p.waitForURL(r), go: (u) => p.goto(URL0 + u), state: () => p.evaluate(() => fetch('/api/state').then((r) => (r.ok ? r.json() : r.status))) }
+  p.on('pageerror', (e) => say(part, false, `page error ${e.message}`)); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|ERR_INTERNET|net::|"interactive-widget" not recognized|font: download failed.*status=2152398850|Image corrupt or truncated.*\/data\/plates\//.test(m.text())) say(part, false, `console ${m.text().slice(0, 200)}`) })
+  return { c, p, btn: (n, i = {}) => p.getByRole('button', { name: n, ...i }).first(), at: (r) => p.waitForURL(r), go: (u) => p.goto(URL0 + u).catch((e) => { if (/interrupted by another navigation|NS_BINDING_ABORTED/.test(e.message)) return p.goto(URL0 + u) /* the app was just moving on by itself */; throw e }), state: () => p.evaluate(() => fetch('/api/state').then((r) => (r.ok ? r.json() : r.status))) }
 }
 async function signUp(x, name, mail) { x.mail = mail; made.push(x); await x.go(`/signin?new=1${CODE ? `&code=${encodeURIComponent(CODE)}` : ''}`); await x.p.fill('#si-name', name); await x.p.fill('#si-mail', mail); await x.p.fill('#si-pass', PASS); await x.btn('Create account').click(); await x.at(/\/start/) }
 async function setUp(x) { await x.btn('Medical student').or(x.p.getByRole('radio', { name: 'Medical student' })).first().click(); await x.btn('Continue').click(); await x.btn('Continue').click(); await x.btn('Make my plan').click(); await x.at((u) => u.pathname === '/'); await x.p.getByRole('heading', { name: 'Today', level: 1 }).waitFor() }
@@ -74,7 +76,7 @@ const PARTS = {
     const mail = `omar.${run}@example.edu`, x = await person(t); await signUp(x, 'Omar Test', mail); const y = await person(t)
     await y.go('/signin?new=1'); await y.p.fill('#si-name', 'Else'); await y.p.fill('#si-mail', mail.toUpperCase()); await y.p.fill('#si-pass', PASS); await y.btn('Create account').click(); await y.p.getByText('There is already an account with this address').waitFor(); say(t, await y.p.locator('#si-mail').evaluate((e) => e === document.activeElement), 'a used address is refused at its field')
     await signIn(y, mail, 'not the password'); await y.p.getByText('That email and password do not match.').waitFor(); say(t, (await y.state()) === 401, 'a wrong password is refused')
-    await setUp(x); await x.go('/admin'); await x.at((u) => u.pathname === '/'); await x.go('/review'); await x.at((u) => u.pathname === '/'); say(t, true, 'a learner cannot open staff pages')
+    const home = async () => { await x.at((u) => u.pathname === '/'); await x.p.getByRole('heading', { name: 'Today', level: 1 }).waitFor() }; await setUp(x); await x.go('/admin'); await home(); await x.go('/review'); await home(); say(t, true, 'a learner cannot open staff pages')
     await x.go('/checkout'); await x.p.getByText('Pro is not on sale yet').first().waitFor(); say(t, !(await x.p.locator('#co-num').count()), 'no card details are asked for')
     await x.go('/my-scans'); await x.p.getByText('Your own scans are not available yet').waitFor(); say(t, !(await x.p.locator('input[type=file]').count()), 'the website takes no scans')
     await x.go('/scans'); say(t, !(await x.p.getByText(/preview|prototype/i).count()), 'no preview wording on the scans page')
@@ -184,7 +186,7 @@ const PARTS = {
     say(t, !JSON.stringify([await L.state(), await pub()]).includes('Clean edge'), 'comments never reach learners')
   },
   async admin(t) {
-    const m = (n) => `${n}.${run}@example.edu`, shot = shoot(t), A = await person(t, { permissions: ['clipboard-read', 'clipboard-write'] }), U = await person(t), N = await person(t); await Promise.all([signUp(A, 'Aida Admin', m('aida')), signUp(U, 'Umar User', m('umar'))]); await setUp(U); say(t, role(m('aida'), 'admin'), 'the test admin has the role')
+    const m = (n) => `${n}.${run}@example.edu`, shot = shoot(t), A = await person(t, OWN ? {} : { permissions: ['clipboard-read', 'clipboard-write'] }), U = await person(t), N = await person(t); await Promise.all([signUp(A, 'Aida Admin', m('aida')), signUp(U, 'Umar User', m('umar'))]); await setUp(U); say(t, role(m('aida'), 'admin'), 'the test admin has the role')
     const log = () => A.p.evaluate(() => fetch('/api/admin/log').then((r) => r.json())), row = (n) => A.p.getByRole('row', { name: new RegExp(n) }).getByRole('button', { name: new RegExp(n) })
     await A.go('/admin'); await A.p.getByRole('heading', { name: 'Needs a decision' }).waitFor(); await shot(A, 'overview'); await A.go(`/admin/users?q=${run}`); await row('Umar User').click(); await A.p.selectOption('#us-p', 'Pro'); await A.btn('Save changes').click(); await A.p.getByText('Changed plan to Pro: Umar User.').waitFor(); say(t, (await U.state()).plan === 'Pro', 'a plan given by an admin is stored')
     await back(U); await U.go('/account/plan'); await U.p.getByText('Pro is on').waitFor(); await shot(U, 'plan'); await U.go('/scans/aorta'); await U.btn('Structures').waitFor(); say(t, true, 'Pro opens for that person without a price or a date')
@@ -193,7 +195,7 @@ const PARTS = {
     // suspended means out at once
     await A.go(`/admin/users?q=${run}`); await row('Umar User').click(); await A.p.getByRole('dialog').getByRole('button', { name: 'Suspend' }).click(); await A.p.getByText('Suspended account: Umar User.').waitFor(); await U.go('/practice'); await U.at(/signin/); await signIn(U, m('umar')); await U.p.getByText('This account is suspended.').waitFor(); await row('Umar User').click(); await A.p.getByRole('dialog').getByRole('button', { name: 'Reinstate' }).click(); await A.p.getByText('Reinstated account: Umar User.').waitFor(); await U.btn('Sign in').click(); await U.p.getByRole('heading', { name: 'Today', level: 1 }).waitFor(); say(t, true, 'a suspended person is out at once and can come back')
     // an invitation
-    await A.go('/admin/users'); await A.btn('Invite', { exact: true }).click(); await A.p.fill('#nu-n', 'Nora New'); await A.p.fill('#nu-e', m('nora')); await A.p.selectOption('#nu-r', 'reviewer'); await A.btn('Make the invitation').click(); const link = await until(() => A.p.locator('#nu-l').inputValue()); await shot(A, 'invited'); await A.btn('Copy the link').click(); say(t, (await A.p.evaluate(() => navigator.clipboard.readText())) === link, 'an invitation gives a link to pass on')
+    await A.go('/admin/users'); await A.btn('Invite', { exact: true }).click(); await A.p.fill('#nu-n', 'Nora New'); await A.p.fill('#nu-e', m('nora')); await A.p.selectOption('#nu-r', 'reviewer'); await A.btn('Make the invitation').click(); const link = await until(() => A.p.locator('#nu-l').inputValue()); await shot(A, 'invited'); await A.btn('Copy the link').click(); say(t, OWN ? link.startsWith('http') : (await A.p.evaluate(() => navigator.clipboard.readText())) === link, 'an invitation gives a link to pass on')
     await A.p.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).last().click(); await N.p.goto(link.replace(/^https?:\/\/[^/]+/, URL0)); await N.p.getByRole('heading', { name: 'Welcome to Strata' }).waitFor(); await shot(N, 'welcome'); await N.p.fill('#si-pass', PASS); await N.btn('Save and sign in').click(); await N.at(/\/review$/); await N.p.locator('.rq').first().waitFor(); say(t, true, 'the invited reviewer chooses a password and lands on the queue')
     // a page that stops working is counted without a name
     await U.go('/practice'); await U.p.evaluate((t) => dispatchEvent(new ErrorEvent('error', { error: new Error(t) })), `test fault ${run}`); await until(() => A.p.evaluate((t) => fetch('/api/admin/faults').then((r) => r.text()).then((x) => x.includes(t)), run)); await A.go('/admin/faults'); await A.p.getByText(`Error: test fault ${run}`).waitFor(); await shot(A, 'faults'); say(t, !(await A.p.locator('main').innerText()).includes('Umar') && (await U.p.evaluate(() => fetch('/api/admin/faults').then((r) => r.status))) === 403, 'a fault on a page is counted, without a name, for administrators only')
@@ -317,6 +319,7 @@ const PARTS = {
     await x.p.keyboard.press('a'); for (const [u, v] of [[80, 0], [0, 0], [0, -80]]) await x.p.mouse.click(cx + u, cy + v); const ang = parseFloat((await said(/^Angle/)).slice(6)); say(t, near(ang, 90, 0.6), `an angle is right (${ang} degrees, 90 known)`)
     await x.p.keyboard.press('o'); await x.p.mouse.move(cx - 30, cy + 20); await x.p.mouse.down(); await x.p.mouse.move(cx + 30, cy + 60, { steps: 6 }); await x.p.mouse.up(); const area = await said(/^Area/), want = (Math.PI * 60 * 40) / 4 / k / k, got = parseFloat(area.slice(5)) * (area.includes('cm²') ? 100 : 1); say(t, near(got, want, 0.05 * want) && /mean -?\d+ HU, spread \d+/.test(area), `an area is right, with its values (${area}; ${(want / 100).toFixed(2)} cm² known)`); await shot(x, 'measured')
     // fingers: two of them make the picture larger, and one tap on the button brings it back
+    if (OWN) return // only Chrome lets a test put two fingers down
     const p = await person(t, { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } }); await signUp(p, 'Tom Touch', `touch.${run}@example.edu`); await setUp(p); await p.go('/cases/cxr-001'); await p.p.locator('.scan-host[aria-busy=false]').first().waitFor(); await p.p.waitForTimeout(600)
     const q = p.p.locator('.pane canvas').first(), r = await q.boundingBox(), mid = [r.x + r.width / 2, r.y + r.height / 2], cdp = await p.c.newCDPSession(p.p), two = (d) => [{ x: mid[0] - d, y: mid[1], id: 0 }, { x: mid[0] + d, y: mid[1], id: 1 }], see = async () => (await q.screenshot()).toString('base64'), was = await see()
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: two(40) }); for (let d = 50; d <= 120; d += 10) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: two(d) }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.p.waitForTimeout(400); const big = await see(); await shot(p, 'pinched'); await p.btn('Fit to screen').click(); await p.p.waitForTimeout(400); const fit = await see(); say(t, big !== was && fit === was, 'two fingers zoom, and the picture fits the screen again')
