@@ -8,7 +8,7 @@
  "minutes": 5,
  "age": "Older adult",
  "history": "A 71-year-old woke up unable to lift the left arm, and the left side of the face droops. They were well when they went to bed nine hours ago.",
- "ask": "Scroll through the diffusion pictures and mark the fresh damage. Then check the same place on the ADC map and on FLAIR.",
+ "ask": "Mark the abnormal area on DWI slices 8, 11 and 15. Compare it with ADC and FLAIR.",
  "studies": [
   {
    "title": "Diffusion (DWI)",
@@ -191,7 +191,7 @@
     ]
    ],
    "f": [
-    5,
+    6,
     8
    ]
   },
@@ -422,8 +422,8 @@
     ]
    ],
    "f": [
-    9,
-    12
+    10,
+    11
    ]
   },
   {
@@ -469,8 +469,8 @@
     ]
    ],
    "f": [
-    13,
-    16
+    14,
+    15
    ]
   }
  ],
@@ -500,7 +500,7 @@
    "ok": false
   }
  ],
- "describe": "There is a large area of high signal on the diffusion pictures in the right insula, the right temporal lobe and the right frontal and parietal lobes. The ADC map is dark at the same place, so diffusion is restricted. FLAIR is also bright there. This is an acute infarct in the area of the right middle cerebral artery. The midline is not shifted.",
+ "describe": "There is a large area of high signal on the diffusion pictures in the right insula, the right temporal lobe and the right frontal and parietal lobes. The ADC map is dark at the same place, so diffusion is restricted. FLAIR is also bright there. This is an acute infarct in the area of the right middle cerebral artery. There is local swelling with narrowing of the sulci but no appreciable midline shift.",
  "words": [
   {
    "t": "Right side",
@@ -511,21 +511,65 @@
   {
    "t": "Bright on diffusion",
    "any": [
-    "diffusion",
-    "dwi"
+    "high signal on the diffusion",
+    "high signal on diffusion",
+    "high signal on dwi",
+    "high dwi",
+    "bright on diffusion",
+    "bright on dwi",
+    "bright on the diffusion",
+    "dwi bright",
+    "diffusion bright",
+    "dwi hyperintens",
+    "hyperintens on dwi",
+    "hyperintense on dwi",
+    "increased dwi",
+    "restricted diffusion",
+    "diffusion restriction"
    ]
   },
   {
    "t": "Dark on the ADC map",
    "any": [
-    "adc",
-    "restricted"
+    "restricted diffusion",
+    "diffusion restriction",
+    "restricting diffusion",
+    "restricts diffusion",
+    "low adc",
+    "reduced adc",
+    "decreased adc",
+    "dark adc",
+    "adc is low",
+    "adc is reduced",
+    "adc is dark",
+    "adc map is dark",
+    "adc drop",
+    "adc reduction",
+    "hypointense on adc",
+    "dark on adc",
+    "low signal on adc",
+    "dark on the adc",
+    "low signal on the adc",
+    "low apparent diffusion"
    ]
   },
   {
    "t": "Bright on FLAIR",
    "any": [
-    "flair"
+    "flair is also bright",
+    "flair is bright",
+    "bright on flair",
+    "high flair",
+    "flair hyperintens",
+    "flair bright",
+    "flair high",
+    "increased flair",
+    "high signal on flair",
+    "hyperintense on flair",
+    "flair signal is increased",
+    "flair change",
+    "flair positive",
+    "flair is hyperintense"
    ]
   },
   {
@@ -547,18 +591,18 @@
  ],
  "dx": [
   {
-   "t": "Acute infarct of the right middle cerebral artery",
+   "t": "Acute infarct in the right middle cerebral artery territory",
    "ok": true,
    "why": "Bright on diffusion and dark on ADC means that water cannot move freely, as in cells that have just lost their blood supply. The shape follows one artery and involves cortex and deep tissue.",
    "for": [
     "Restricted diffusion",
     "Follows one artery",
-    "Sudden onset"
+    "Focal weakness on waking"
    ]
   },
   {
    "t": "Old infarct",
-   "why": "An old infarct is a hole filled with fluid. It is bright on the ADC map and dark in its centre on FLAIR.",
+   "why": "Old infarcts usually show tissue loss and increased ADC. Some leave a fluid-filled cavity.",
    "against": [
     "Dark on ADC"
    ]
@@ -567,19 +611,19 @@
    "t": "Brain tumour",
    "why": "A tumour usually grows over weeks, pushes tissue aside and does not follow the area of one artery.",
    "against": [
-    "Sudden onset",
+    "New weakness on waking",
     "Follows an artery"
    ]
   },
   {
    "t": "Herpes encephalitis",
-   "why": "It also likes the temporal lobe and the insula, and it can restrict diffusion. It comes with fever, confusion or fits over days, and it spares the deep grey nuclei.",
+   "why": "Herpes encephalitis can affect the insula and temporal lobe and restrict diffusion. Fever, confusion and seizures are common. The arterial distribution here favours infarction.",
    "for": [
     "Insula and temporal lobe"
    ],
    "against": [
-    "Sudden weakness",
-    "No fever"
+    "Focal weakness on waking",
+    "Arterial distribution"
    ],
    "keep": true
   }
@@ -588,11 +632,11 @@
   {
    "t": "Send to the stroke team now, with pictures of the arteries from the arch of the aorta to the brain",
    "ok": true,
-   "why": "Even after a night asleep, some people can still have the clot removed. The pictures of the arteries and the size of the infarct decide."
+   "why": "Activate the stroke pathway immediately. Check for bleeding with non-contrast CT or blood-sensitive MRI and obtain urgent vascular imaging. Selected patients with a large artery blockage can benefit from thrombectomy up to 24 hours after they were last known well. Clinical and imaging findings guide selection."
   },
   {
    "t": "Ask for a brain biopsy",
-   "why": "The pictures and the sudden onset explain everything. A biopsy would do harm."
+   "why": "The clinical and imaging findings favour infarction. Biopsy is invasive and would delay treatment."
   },
   {
    "t": "Repeat the MRI in six weeks and wait",
@@ -613,13 +657,13 @@
    "find": 2
   },
   {
-   "t": "FLAIR is already bright. That takes some hours, most often more than about four and a half, so the stroke probably began during the night."
+   "t": "The infarct is bright on both DWI and FLAIR. There is no clear DWI–FLAIR mismatch. The exact time of onset is unknown."
   }
  ],
  "teach": [
   "Fresh infarct: bright on DWI and dark on ADC at the same place.",
-  "Always look at both. A bright spot on DWI alone can be old signal shining through from T2.",
-  "DWI bright and FLAIR still normal suggests a stroke of a few hours at most. This helps when nobody saw the start."
+  "High T2 signal can make DWI bright even without restriction. Check for low ADC.",
+  "A DWI lesion with little or no corresponding FLAIR change can help select some patients with unknown onset for thrombolysis. It cannot tell the exact time of onset."
  ],
  "sources": [
   {
@@ -633,6 +677,10 @@
   {
    "text": "Stroke and transient ischaemic attack in over 16s: diagnosis and initial management. NICE guideline NG128",
    "url": "https://www.nice.org.uk/guidance/ng128"
+  },
+  {
+   "text": "National Clinical Guideline for Stroke, Acute care",
+   "url": "https://www.strokeguideline.org/app/uploads/2023/04/NCGS-2023_Acute-care.pdf"
   }
  ]
 }

@@ -239,7 +239,8 @@ pub async fn list(State(app): State<App>, me: Me) -> Res<Json<Value>> {
 pub async fn stats(State(app): State<App>, me: Me) -> Res<Json<Value>> {
     let l: Vec<(String, Value)> = sqlx::query_as("select mode, result->'items' from exams where user_id = $1 and ended_at is not null order by ended_at desc limit 400").bind(me.id).fetch_all(&app.db).await?;
     let mut all: Vec<Done> = vec![]; let mut pace: BTreeMap<String, (u64, u64)> = BTreeMap::new();
-    for (m, v) in l { for d in serde_json::from_value::<Vec<Done>>(v).map_err(stored)?.into_iter().filter(|d| d.answered) { if d.ms > 0 { let p = pace.entry(m.clone()).or_default(); p.0 += d.ms; p.1 += 1 } if !d.own { all.push(d) } } }
+    for (m, v) in l { for d in serde_json::from_value::<Vec<Done>>(v).map_err(stored)?.into_iter().filter(|d| d.answered) { if d.ms > 0 { let p = pace.entry(m.clone()).or_default(); p.0 += d.ms; p.1 += 1 }
+        if !d.own { all.push(d) } } }
     // cases read one at a time count as well, for the diagnosis
     let one: Vec<(String, String, Value, Option<Value>)> = sqlx::query_as("select d.doc->>'specialty', d.doc->>'modality', jsonb_build_object('normal', d.doc->'normal', 'dx', d.doc->'dx'), a.answer from attempts a join case_docs d on d.case_id = a.case_id and d.n = a.n where a.user_id = $1 and a.stage = 'done' and a.counts order by a.ended_at desc limit 400").bind(me.id).fetch_all(&app.db).await?;
     for (specialty, modality, d, a) in one { let doc: Doc = serde_json::from_value(d).map_err(stored)?; let a = a.unwrap_or_default(); let pick = a["dx"].as_u64().map(|i| i as usize); all.push(Done { ok: pick.is_some() && pick == right(&doc.dx), sure: a["sure"].as_u64().map(|s| s as u8), specialty, modality, topic: topic(&doc).into(), k: "case".into(), ..Done::default() }) }

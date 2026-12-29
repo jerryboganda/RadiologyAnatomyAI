@@ -7,8 +7,8 @@
  "level": "Expert",
  "minutes": 7,
  "age": "Older adult",
- "history": "An 80-year-old in hospital has become confused and cannot see properly. The pulse is irregular. No new weakness is found.",
- "ask": "Go through all the slices of the diffusion pictures. Mark one of the larger fresh spots, then count the areas that are involved.",
+ "history": "An 80-year-old in hospital after a chest infection suddenly becomes confused and has difficulty seeing. The pulse is irregular. There is no new weakness.",
+ "ask": "Review the whole DWI stack. Mark the large focus at the back on slice 11, the lateral cluster on slice 13 and the focus closest to the back of the midline on slice 18. Which circulations are involved?",
  "studies": [
   {
    "title": "Diffusion (DWI)",
@@ -87,8 +87,8 @@
     ]
    ],
    "f": [
-    8,
-    11
+    9,
+    10
    ]
   },
   {
@@ -174,12 +174,12 @@
     ]
    ],
    "f": [
-    11,
-    15
+    12,
+    13
    ]
   },
   {
-   "n": "Infarct in the left parietal and occipital lobes",
+   "n": "Infarct in the left posterior parietal region",
    "study": 0,
    "near": 4,
    "p": [
@@ -242,7 +242,7 @@
    ],
    "f": [
     16,
-    19
+    18
    ]
   }
  ],
@@ -260,7 +260,7 @@
    "ok": true
   },
   {
-   "t": "Most of them reach the cortex",
+   "t": "Several lesions involve the cerebral cortex",
    "ok": true
   },
   {
@@ -272,7 +272,7 @@
    "ok": false
   }
  ],
- "describe": "There are many areas of high signal on the diffusion pictures, on both sides. The largest lie in the right occipital lobe, the left temporal and parietal lobes and the left parietal and occipital lobes. Small ones lie in the cerebellum. They are dark on the ADC map. The areas of several arteries at the front and back are involved. This is typical of acute emboli, most likely from the heart.",
+ "describe": "Multiple acute infarcts involve both cerebral hemispheres and both sides of the cerebellum. Prominent sites include the right occipital, left temporoparietal and left posterior parietal regions. Many lesions are bright on DWI and FLAIR with low ADC. There is no substantial midline shift. The anterior and posterior circulations are involved. The pattern suggests emboli. The irregular pulse raises suspicion of a cardiac source.",
  "words": [
   {
    "t": "Many areas",
@@ -289,27 +289,51 @@
     "both sides",
     "bilateral",
     "both hemispheres",
-    "right occipital",
-    "left and right"
+    "both cerebral hemispheres",
+    "left and right",
+    "right and left"
    ]
   },
   {
    "t": "More than one artery",
    "any": [
     "several arter",
-    "territor",
+    "multiple arter",
+    "different arter",
+    "multiple territor",
+    "several territor",
+    "different territor",
+    "multi territory",
+    "multiterritor",
     "anterior and posterior",
-    "more than one",
-    "front and back"
+    "front and back",
+    "more than one arter",
+    "more than one territor"
    ]
   },
   {
    "t": "Restricted diffusion",
    "any": [
-    "diffusion",
-    "dwi",
-    "adc",
-    "restricted"
+    "restricted diffusion",
+    "diffusion restriction",
+    "restricting diffusion",
+    "restricts diffusion",
+    "low adc",
+    "reduced adc",
+    "decreased adc",
+    "dark adc",
+    "adc is low",
+    "adc is reduced",
+    "adc is dark",
+    "adc map is dark",
+    "adc drop",
+    "adc reduction",
+    "hypointense on adc",
+    "dark on adc",
+    "low signal on adc",
+    "dark on the adc",
+    "low signal on the adc",
+    "low apparent diffusion"
    ]
   },
   {
@@ -324,12 +348,12 @@
  ],
  "dx": [
   {
-   "t": "Many fresh infarcts from emboli, most likely from the heart",
+   "t": "Multiple acute infarcts suggesting emboli, possibly from the heart",
    "ok": true,
-   "why": "Spots of the same age in the areas of both carotid arteries and of the vertebral arteries can only come from upstream of them all: the heart or the arch of the aorta. The irregular pulse suggests atrial fibrillation.",
+   "why": "Infarcts in several arterial territories suggest embolism. An irregular pulse raises suspicion of atrial fibrillation. Other possibilities include aortic disease and increased blood clotting.",
    "for": [
     "Several arteries",
-    "Same age",
+    "Bilateral cerebral and cerebellar lesions",
     "Irregular pulse"
    ]
   },
@@ -366,9 +390,9 @@
  ],
  "next": [
   {
-   "t": "ECG monitoring, ultrasound of the heart, blood cultures if there is fever, and the stroke team",
+   "t": "Activate the stroke team now, obtain urgent vascular imaging and investigate a possible cardiac source",
    "ok": true,
-   "why": "Atrial fibrillation, a clot in the heart and an infected valve all send emboli. They need different treatment. An infected valve can bleed when the blood is thinned."
+   "why": "Check for bleeding and assess immediately for reperfusion. Obtain an ECG, rhythm monitoring and echocardiography. If infective endocarditis is suspected, alert the team immediately, take blood cultures promptly and avoid intravenous thrombolysis because of the risk of intracranial bleeding."
   },
   {
    "t": "Operation on the left carotid artery",
@@ -381,7 +405,7 @@
  ],
  "reveal": [
   {
-   "t": "The largest spot lies in the right occipital lobe. It explains the trouble with seeing.",
+   "t": "A large right occipital infarct may contribute to the visual difficulty.",
    "find": 0
   },
   {
@@ -389,7 +413,7 @@
    "find": 1
   },
   {
-   "t": "Another on the left near the back of the midline.",
+   "t": "A further focus lies high in the left posterior parietal region.",
    "find": 2
   },
   {
@@ -399,7 +423,7 @@
  "teach": [
   "One area of one artery: look at that artery. Several areas: look at the heart and the aorta.",
   "Read the diffusion pictures from the first to the last slice. Small spots hide at the bottom and at the top.",
-  "Cancer that makes the blood clot can also cause infarcts in three areas at once. Think of it when the heart is normal."
+  "Consider increased clotting, including from active cancer, when the history and investigation results suggest it."
  ],
  "sources": [
   {
@@ -413,6 +437,18 @@
   {
    "text": "Posterior Cerebral Artery Stroke. StatPearls, NCBI Bookshelf",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532296/"
+  },
+  {
+   "text": "Acute cerebral infarcts in multiple arterial territories associated with cardioembolism",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27109593/"
+  },
+  {
+   "text": "Canadian Stroke Best Practices, Emergency department evaluation and management",
+   "url": "https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-department-evaluation-and-management/"
+  },
+  {
+   "text": "European Stroke Organisation guidelines on intravenous thrombolysis for acute ischaemic stroke",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/33817340/"
   }
  ]
 }

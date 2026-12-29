@@ -7,8 +7,8 @@
  "level": "Advanced",
  "minutes": 6,
  "age": "Older adult",
- "history": "A 76-year-old has been vomiting since yesterday, with bad dizziness. They cannot stand without help and fall to the left. This morning they are hard to wake.",
- "ask": "Start at the lowest slice. Mark the main finding and look at the fluid spaces.",
+ "history": "A 76-year-old suddenly developed severe dizziness and vomiting yesterday. They cannot stand without help and fall to the left. This morning they are hard to wake.",
+ "ask": "Mark the main abnormality on DWI slices 4, 7 and 11. Check the rest of the brain and the fluid spaces.",
  "studies": [
   {
    "title": "Diffusion (DWI)",
@@ -107,7 +107,7 @@
     ]
    ],
    "f": [
-    1,
+    3,
     4
    ]
   },
@@ -207,7 +207,7 @@
    ],
    "f": [
     5,
-    8
+    6
    ]
   },
   {
@@ -273,8 +273,8 @@
     ]
    ],
    "f": [
-    9,
-    12
+    10,
+    11
    ]
   }
  ],
@@ -304,23 +304,41 @@
    "ok": false
   }
  ],
- "describe": "There is a large area of high signal on the diffusion pictures in the left cerebellar hemisphere, with low signal on the ADC map. FLAIR is bright there. The hemisphere is swollen and presses on the fourth ventricle. The lateral ventricles are wide, with bright FLAIR signal around them. This is a large acute infarct of the left cerebellum with swelling and possible hydrocephalus.",
+ "describe": "A large acute infarct involves most of the left cerebellar hemisphere. It is bright on DWI and FLAIR with areas of low ADC. Swelling narrows and displaces the fourth ventricle to the right. There are enlarged ventricles above the fourth ventricle, including the third and both lateral ventricles. Obstructive hydrocephalus is a concern. There is also volume loss and extensive periventricular white matter change. Smaller bright DWI foci in the right cerebellum, pons and both thalami suggest further posterior circulation infarcts. There is probable old right occipital infarction with tissue loss.",
  "words": [
   {
    "t": "Left cerebellum",
    "any": [
     "left cerebell",
-    "cerebellar",
-    "cerebellum"
+    "left sided cerebell",
+    "left half of the cerebellum",
+    "left inferior cerebell",
+    "left superior cerebell"
    ]
   },
   {
    "t": "Restricted diffusion",
    "any": [
-    "diffusion",
-    "dwi",
-    "adc",
-    "restricted"
+    "restricted diffusion",
+    "diffusion restriction",
+    "restricting diffusion",
+    "restricts diffusion",
+    "low adc",
+    "reduced adc",
+    "decreased adc",
+    "dark adc",
+    "adc is low",
+    "adc is reduced",
+    "adc is dark",
+    "adc map is dark",
+    "adc drop",
+    "adc reduction",
+    "hypointense on adc",
+    "dark on adc",
+    "low signal on adc",
+    "dark on the adc",
+    "low signal on the adc",
+    "low apparent diffusion"
    ]
   },
   {
@@ -362,7 +380,7 @@
  ],
  "dx": [
   {
-   "t": "Large left cerebellar infarct with swelling",
+   "t": "Large left cerebellar infarct with swelling and suspected additional posterior circulation infarcts",
    "ok": true,
    "why": "Restricted diffusion fills most of one half of the cerebellum, up to the midline. Dizziness, vomiting and falling to one side fit.",
    "for": [
@@ -379,12 +397,12 @@
    ],
    "against": [
     "Sudden onset",
-    "Even restriction"
+    "Multiple sites in the posterior circulation"
    ]
   },
   {
    "t": "Inner ear disease",
-   "why": "It makes people dizzy and sick too, but the brain looks normal, and they can usually still stand.",
+   "why": "Inner ear disease can cause severe vertigo but cannot explain these brain lesions or reduced alertness.",
    "for": [
     "Dizzy and vomiting"
    ],
@@ -395,21 +413,20 @@
   },
   {
    "t": "Bleeding in the cerebellum",
-   "why": "It gives the same symptoms. Fresh blood has a mixed signal on MRI, dark on T2* pictures, and CT shows it as bright.",
+   "why": "Acute blood can also restrict diffusion. Check urgently for haemorrhage or bleeding into the infarct with non-contrast CT or blood-sensitive MRI.",
    "for": [
     "Same symptoms"
    ],
    "against": [
-    "Even bright signal on DWI",
-    "Dark on ADC"
+    "Distribution across several posterior circulation territories"
    ]
   }
  ],
  "next": [
   {
-   "t": "Call the neurosurgeon and the stroke unit now",
+   "t": "Call the stroke and neurosurgical teams immediately, assess the airway and obtain urgent brain and vascular imaging",
    "ok": true,
-   "why": "The swelling can press on the brain stem and block the flow of fluid. Being hard to wake is a warning sign. Some people need a drain or an operation to make room."
+   "why": "Check urgently for bleeding, obstructive hydrocephalus, brainstem compression and basilar artery occlusion. Assess for reperfusion immediately. Symptomatic obstructive hydrocephalus needs urgent ventricular drainage. Deterioration from brainstem compression requires urgent posterior fossa decompression."
   },
   {
    "t": "Tablets against dizziness and home",
@@ -426,25 +443,25 @@
    "find": 0
   },
   {
-   "t": "In the middle the swollen half pushes over the midline and narrows the fourth ventricle.",
+   "t": "The swollen left hemisphere narrows the fourth ventricle and pushes it to the right.",
    "find": 1
   },
   {
-   "t": "Higher up the upper cerebellum is involved too, so more than one artery is affected.",
+   "t": "The upper left cerebellum is involved too. Look for smaller bright spots in the opposite hemisphere, brainstem and thalami. Angiography is needed to assess the arteries.",
    "find": 2
   },
   {
-   "t": "The wide ventricles may be older. An earlier scan would tell. In a drowsy person, treat them as new until proved otherwise."
+   "t": "Some ventricular enlargement may predate the stroke. Compare earlier scans if available, without delaying emergency assessment for obstruction."
   }
  ],
  "teach": [
-  "CT can miss a fresh infarct in the back of the brain. MRI shows it.",
+  "DWI is more sensitive than CT for early posterior fossa infarction, but even DWI can miss small early lesions.",
   "In every cerebellar infarct look at three things: fourth ventricle, brain stem, and the size of the ventricles above.",
-  "Swelling is worst from about the second to the fourth day."
+  "Swelling may worsen over the first few days. A fall in alertness needs immediate reassessment."
  ],
  "sources": [
   {
-   "text": "Cerebellar Infarction. StatPearls, NCBI Bookshelf",
+   "text": "Cerebellar Infarct. StatPearls, NCBI Bookshelf",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK470416/"
   },
   {
@@ -454,6 +471,10 @@
   {
    "text": "Stroke and transient ischaemic attack in over 16s: diagnosis and initial management. NICE guideline NG128",
    "url": "https://www.nice.org.uk/guidance/ng128"
+  },
+  {
+   "text": "AHA/ASA 2026 guideline for early management of acute ischaemic stroke",
+   "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
   }
  ]
 }
