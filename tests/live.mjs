@@ -248,6 +248,9 @@ const PARTS = {
     const own = await until(async () => { const o = (await x.state()).own; return o.cases['cxr-001'] && o }); say(t, own.cases['cxr-001'].score < 50 && Object.keys(own.cards).length > 0, `the film is marked and the miss becomes cards (${own.cases['cxr-001'].score}%, ${Object.keys(own.cards).length} cards)`)
     await x.p.getByRole('link', { name: 'Review them' }).click(); await x.btn('Show the answer').waitFor(); await x.btn('Show the answer').click(); await x.p.getByRole('link', { name: 'Read the case again' }).waitFor(); await shot(x, 'card'); say(t, true, 'the miss is due at once, with its picture')
     await x.btn('Good').click(); await until(async () => Object.values((await x.state()).own.cards).some((c) => c.mem.reps === 2)); await x.go('/'); await x.p.getByRole('heading', { name: 'Today', level: 1 }).waitFor(); say(t, Object.values((await x.state()).own.cards).some((c) => c.mem.due > Date.now()), 'a card that was known waits for another day')
+    // a CT saved as a picture has shades of grey, not the numbers of the scanner
+    await x.go('/cases/ct-012'); await x.p.locator('.scan-host[aria-busy=false]').first().waitFor(); const b = await x.p.locator('.pane canvas').first().boundingBox(); await x.p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await x.p.mouse.move(b.x + b.width / 2 + 9, b.y + b.height / 2 + 9, { steps: 3 }); await x.p.getByText(/^Value \d+$/).waitFor()
+    await x.btn('Standard').click(); await x.p.getByRole('menuitemradio', { name: 'High contrast' }).waitFor(); say(t, await x.p.getByRole('menuitemradio', { name: 'Bone' }).count() === 0 && await x.p.getByText(/\d HU$/).count() === 0, 'a CT saved as a picture claims no Hounsfield units and no bone window')
   },
   // practice exams: nothing leaks, everything is kept, the clock is the server's, and a teacher sets one
   async exams(t) {

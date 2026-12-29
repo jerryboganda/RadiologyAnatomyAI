@@ -2,7 +2,7 @@
  * Viewer for single pictures and series: X-rays, mammograms, ultrasound clips and stacks without an outline volume.
  * Grey values keep their 16 bits up to the graphics card, so brightness and contrast lose nothing. When a picture is larger than the screen every pixel shows the mean of what it covers, so a thin line fades but does not vanish.
  */
-import { angleOf, big, fileOf, type FilmMeta, inOval, lengthOf, measures, middle, NEED, ovalOf, type P2, type Ruler, spread, undelta, wide, type Win } from '../lib/film'
+import { angleOf, big, fileOf, type FilmMeta, inHU, inOval, lengthOf, measures, middle, NEED, ovalOf, type P2, type Ruler, spread, undelta, wide, type Win } from '../lib/film'
 import { clamp, run } from '../lib/motion'
 import { onTheme, token } from '../lib/settings'
 
@@ -172,7 +172,7 @@ export class FilmEngine {
     const m = this.meta!, mm = m.mm, [a, b, c] = t.p as [P2, P2, P2?]
     if (t.kind === 'length') return big(lengthOf(a, b, mm), mm ? 'mm' : 'points')
     if (t.kind === 'angle') return c ? `${angleOf(a, b, c, mm).toFixed(1)}°` : ''
-    const s = m.ch === 1 && t.f === this.f ? inOval(a, b, m.w, m.h, (x, y) => this.valueAt(x, y)?.[0] ?? 0) : undefined; return wide(ovalOf(a, b, mm), !!mm) + spread(s, m.mod === 'CT')
+    const s = m.ch === 1 && t.f === this.f ? inOval(a, b, m.w, m.h, (x, y) => this.valueAt(x, y)?.[0] ?? 0) : undefined; return wide(ovalOf(a, b, mm), !!mm) + spread(s, inHU(m))
   }
   private drawOver() {
     const g = this.g2, q = this.dpr, m = this.meta!, font = getComputedStyle(document.body).fontFamily; g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, this.w, this.h); g.textBaseline = 'middle'; g.lineJoin = 'round'

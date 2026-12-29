@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { angleOf, type FilmMeta, inOval, inside, lengthOf, middle, ovalOf, undelta, windowsOf } from '../src/lib/film'
+import { angleOf, type FilmMeta, inHU, inOval, inside, lengthOf, middle, ovalOf, undelta, windowsOf } from '../src/lib/film'
 
 /** What the server does before it packs a picture, see `deep` in server/src/convert.rs. */
 const delta = (v: number[], w: number) => { const s = v.map((x, i) => (x - (i % w ? v[i - 1]! : i >= w ? v[i - w]! : 0)) & 0xffff); return new Uint8Array([...s.map((x) => x >> 8), ...s.map((x) => x & 255)]) }
@@ -18,4 +18,4 @@ describe('measuring against known sizes', () => {
   })
   it('inside and middle of an outline', () => { const p: [number, number][] = [[0, 0], [10, 0], [10, 10], [0, 10]]; expect(inside(p, [5, 5])).toBe(true); expect(inside(p, [15, 5])).toBe(false); expect(middle(p)).toEqual([5, 5]) })
 })
-it('a CT keeps its usual windows, a film gets its own', () => { const m = { w: 1, h: 1, n: 1, ch: 1, ext: 'webp', base: 0, k: 1, win: { c: 128, w: 256 }, inv: false } as FilmMeta, ct = [{ label: 'Bone', c: 480, w: 2000 }]; expect(windowsOf({ ...m, mod: 'CT' }, undefined, ct).map((x) => x.label)).toEqual(['Standard', 'Bone']); expect(windowsOf(m, undefined, ct).map((x) => x.label)).toContain('Dark areas') })
+it('a CT series keeps its usual windows and HU; a film, and a CT saved as a picture, do not', () => { const m = { w: 1, h: 1, n: 1, ch: 1, ext: 'webp', base: 0, k: 1, win: { c: 128, w: 256 }, inv: false } as FilmMeta, ct = [{ label: 'Bone', c: 480, w: 2000 }]; expect(windowsOf({ ...m, mod: 'CT', ext: 'gz' }, undefined, ct).map((x) => x.label)).toEqual(['Standard', 'Bone']); for (const ext of ['webp', 'jpg'] as const) { expect(inHU({ mod: 'CT', ext })).toBe(false); expect(windowsOf({ ...m, mod: 'CT', ext }, undefined, ct).map((x) => x.label)).not.toContain('Bone') } expect(inHU({ mod: 'CT', ext: 'gz' })).toBe(true); expect(inHU({ mod: 'MRI', ext: 'gz' })).toBe(false); expect(windowsOf(m, undefined, ct).map((x) => x.label)).toContain('Dark areas') })
