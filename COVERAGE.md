@@ -1,124 +1,101 @@
-# Strata: what works, what is simulated, what is untested and what is left
+# Strata: what works, what is untested and what is left
 
-Two versions run side by side on this PC.
+Written on 29 December 2026. Every number here was measured; what was not tested is said to be so.
 
 | Version | Start | Address | Data |
 |---|---|---|---|
-| Real app | `npm run live` | http://127.0.0.1:5190/ | Accounts and work in PostgreSQL, folder `server/.data` |
+| Public site | `deploy/release.sh <commit>` on the server | https://atlas.polytronx.com | PostgreSQL 17 on the server. An invitation code is needed and search engines are kept out until the owner opens it |
+| Staging | the same script, first | only through a tunnel | A database of its own |
+| Real app on this PC | `npm run live` | http://127.0.0.1:5190/ | PostgreSQL in `server/.data` |
 | Approved prototype | `npm start` | http://127.0.0.1:5181/ | Made-up people and records in this browser only |
 
-The first administrator: sign up in the real app, then run `node server/dev.mjs role your@address admin`.
-Everybody else can be invited from Admin → Users. `node server/dev.mjs stop` stops the database.
+The first administrator signs up, then `docker exec strata-web strata-server role their@address admin` on the server. Everybody else can be invited from Admin.
 
-## Connected to the real server
+## For a radiology learner
 
-| Journey | What is real |
+| Part | What works |
 |---|---|
-| 1. Accounts and own work | Sign up, sign in, password, address, reset, delete; setup, plan, cards, quizzes, notes, views, cases, lessons, settings, tutor conversation; visitors keep their work in the browser until they make an account |
-| 2. Classes | Classes, invitations, class codes, assignments, results, reminders, notices, undo |
-| 3. Review and publishing | The whole library as a queue (24 plates, 123 texts, and any scan outline from the scan itself), drafts, comments, decisions, undo. Learners get only what is published |
-| 4. Administration | People, roles, plans given by hand, suspension, invitation links, hidden scans, audit log |
+| First page and plan | At sign-up: student, trainee by year, consultant or teacher, the exam and its date, subspecialties. A student, a trainee and a consultant get clearly different first pages, plans and search results |
+| Reading cases | 111 cases: 64 X-ray, 16 ultrasound, 13 CT, 8 MRI, 6 mammography, 2 nuclear medicine, 2 fluoroscopy; 29 of them are normal studies. Look, mark, describe, choose the diagnosis and the next step, compare with the expected answer. Misses come back as cards. A visitor can start without an account when the site is open, and keeps the work after signing up |
+| Viewer | X-ray, CT, MRI, ultrasound, mammography, fluoroscopy and nuclear medicine pictures, single or as a stack: window by dragging, presets, value under the pointer, length, angle, area, cine, linked planes, thick slabs (MIP, MinIP, mean), two studies side by side, key pictures, keyboard, two fingers |
+| Practice exams | Anatomy spotting (126 pictures), normal or abnormal, rapid reporting, single best answer, short cases, long cases, spoken exam, daily five minutes. The server picks, keeps the time and marks; answers cannot be read early or changed late. Results by subspecialty, kind of picture and finding, sensitivity and specificity, time, confidence |
+| Reading guides | 66 pages: search orders, differential diagnoses, normal values, report templates, scoring systems in our own words, physics and safety |
+| Teachers | Classes, codes, set work of every kind including cases and exams, results, weak points of the class |
+| Study record | A list of what was done, to print or save. It is not called accredited |
 
-The server is Rust (axum) with PostgreSQL 17. It checks every change and every permission itself; the screens only make it comfortable.
-A production build cannot contain the made-up data: the build stops if that code would ship.
+The formats of FRCR, EDiR and ABR were read on their official pages on 29 December 2026. Strata says "in the style of" and has no link with any exam board.
 
-## Added to the approved screens
+## Who checked the content
 
-- Profile → Classes, where a learner types a class code, answers invitations and leaves a class. The prototype had no place for it.
-- Reviewers can edit any field of a text, and reach a review from the structure, plate or scan (staff only).
-- In the real app, parts that were acted out say so or are gone: country column, "Rebuild search", refunds, card form, voice mode, offline downloads.
+No radiologist has checked anything yet. The owner decided on 29 December that a second AI model reads everything before it is published. Each item says "Reviewed by AI, not by a radiologist", with the day. A radiologist can sign an item later, and then their name stands there instead.
 
-## Rust 3D engine
+- A check holds only for the exact words that were read: one changed letter removes it (`tests/checks.test.ts`, and the server for cases).
+- Unchecked cases stay out of exams, scores and learning paths. This is tested on the server.
+- Every picture has its author, address and licence, shown after the answer and on Credits. Without them the server does not show it.
+- Two reviewers who change the same item: the second is told, and both versions are kept.
 
-All 3D drawing (body, scans, blocks) now runs in Rust, folder `engine/`, compiled to WebAssembly with WebGL2. `npm run build` and `npm run dev` build it when it changed. `tools/lod.mjs` makes the lighter copies of each structure that are used when it is small on screen.
-
-Old and new engine on this PC (AMD FirePro W2100, 1440 x 900), milliseconds; 120 fps needs 8.3 or less:
-
-| Work | Old | New |
-|---|---|---|
-| Body: skin / opening view / deep layers | 15.4 / 14.4 / 11.8 | 9.0 / 8.3 / 7.5 |
-| Body: bones / X-ray look | 9.5 / 21.2 | 6.3 / 9.5 |
-| Body: shoulder close-up / liver / hand | 19.8 / 10.4 / 11.2 | 16.5 / 10.2 / 9.8 |
-| Scan: choosing a structure (abdomen / brain) | 12.3 / 46.4 | 2.0 / 1.7 |
-| Scan: names on a slice (abdomen / brain) | 3.7 / 15 | 0.3 / 0.5 |
-| Blocks: peeling a layer | 130 | 38 |
-
-Same pictures: scans identical pixel for pixel, blocks within rounding, body at most 0.2% of pixels clearly different (thin edges). Same structure under the pointer in 1,080 of 1,080 test points.
-The first scan still waits up to about 0.9 s while the graphics card prepares its programs; this now starts while the scan downloads.
-
-## Windows and Mac apps
-
-`desktop/` is a Tauri 2 app. It holds the web app, models and scans itself, passes `/api` on to the server, and keeps the sign-in key out of the page in one file of the user. The server address is fixed when the app is built (`STRATA_SERVER`, https only). `desktop/door` is the part that reads files and talks to the server: 5 of 5 tests passed. **The app itself has never been compiled or opened.** `.github/workflows/check.yml` builds it and tries it, and runs every other check, once the project has a GitHub repository. There is no code signing and no automatic update yet.
-
-## Still not connected
+## Behind the screens
 
 | Part | State |
 |---|---|
-| Tutor and voice | The tutor gives scripted answers. Voice exists only in the prototype. Provider not chosen yet |
-| Payments | No provider chosen. Nobody can be charged; an administrator can switch Pro on |
-| Email | No service connected. Invitations are links to pass on. Reset messages are written to `server/.data/mail` |
-| Own scans | Switched off everywhere. Decided on 29 December: it becomes an AI assessment, where a vision model reads the pictures under strict written instructions. Not built; the model and its key are not chosen yet |
-| Windows and Mac apps | Written in `desktop/`, not compiled yet. See below |
-| iOS and Android apps | Not started |
+| Server | Rust (axum), PostgreSQL 17, eight database changes that only ever add. It checks every input and permission itself |
+| Writing cases | In the browser: upload DICOM or pictures, crop, window, mark, write, preview, send for review, publish. Uploads are recognised by their content; the originals stay closed |
+| Releases | One image per passed run. The script saves the database, starts, waits, tests, and goes back by itself if anything fails |
+| Backups | Every night, 7 days, on the server. A restore of both databases was done and compared, table by table. The copy to another place does not arrive: the owner's storage there is full |
+| Watching | Health check, count of failed answers and of pages that stopped, shown to administrators without names |
+| Known weaknesses in packages | `audit` runs weekly and with every change of a package list |
+| Reporting a mistake | On every page; answers reach the person inside Strata |
+| Email | Not connected, by the owner's wish for now. Invitations and new passwords are links that an administrator passes on |
 
-## Checked on 28 December 2026
+## Measured
 
-| Check | Result |
+| What | Result |
 |---|---|
-| Server tests against a real database: permissions, wrong input, two people at once, undo, deletion | 26 of 26 |
-| Unit tests | 57 of 57 |
-| Real app in Chrome against the real server, 12 parts including every page of every role | 71 of 71 |
-| Staff pages at phone size | 15 of 15 open cleanly |
-| Prototype compared with the 50 approved pictures | 45 the same; 5 differ by a random question, clock times, load timing, and the Classes section |
+| Load, staging, 1,000 people at the same time | 95 of 100 answers under 172 ms, 218 requests a second, none failed |
+| Smoothness on this PC (AMD FirePro W2100, 1440 x 900, `tests/pace.mjs`), 95 of 100 frames | 3D body 7.8 ms, scan slices 4.9 ms, three planes 6.0 ms, X-ray 0.9 ms, long lists 2.5 ms or less. 120 frames a second need 8.3 ms. The longest single frame was 75 ms, when a view had just opened |
+| Measuring tools | A known length, angle and area come out right, with values in Hounsfield units |
 
-Run them: `npm test`, `npm run test:server`, and `npm run build`, `node server/dev.mjs try`, `node tests/live.mjs`.
+## Tests
 
-After the engine change, 29 December 2026:
+`check` on GitHub runs the engine, unit, server and browser tests (19 parts against the real server) for every push, and the Windows app on `main`. The same browser parts run against staging before a release, and the harmless ones against the public address after it.
 
-| Check | Result |
+Other browsers: every part except the two that need a new server also passed in Firefox and in WebKit, the engine of Safari, and `check` runs the most used parts in Edge, Firefox and WebKit. 57 screens were opened at phone (390 x 844) and tablet (820 x 1180) size without anything too wide or broken. An automatic check of access (axe, WCAG 2.2 A and AA) on 32 screens in dark and light found two faults; both are corrected.
+
+On a slow line (1.6 Mbit/s, 150 ms, nothing stored yet) the first page was there after 2.9 s, the list of cases after 2.1 s and a chest X-ray ready to read after 7.5 s. Signing up, making the plan, opening a case and answering it were done with the keyboard alone.
+
+## Windows and Mac apps
+
+`desktop/` is a Tauri 2 app. GitHub builds the Windows app and tries it on every push to `main`. The Mac app builds on request and has not been tried by a person. Neither is signed, and there is no automatic update.
+
+## Not connected
+
+| Part | Waits for |
 |---|---|
-| Engine tests / unit tests / type check / web build | 14 of 14 / 57 of 57 / clean / built |
-| Prototype compared with the 50 approved pictures | 40 the same; 10 differ by a random question, clock times, load timing, and the removed upload |
-| Real app as a visitor in Chrome: body, scan, blocks, recovery after a graphics reset | Opens cleanly |
-| Frame pacing at 60 Hz | Orbit, scan and page scrolling: no late frames. Peel: 2 of 144 late, the worst 317 ms. Changing pages: 8 of 160 late, the worst 234 ms |
-| Real app, 12 parts in a browser | **Not passed yet.** The test server ran out of memory on this PC, so 11 parts stopped. It has to run again on GitHub |
-| Server tests | Not run again; the server code did not change |
-
-From the prototype phase: 60 fps on a 60 Hz screen for atlas, scans and scrolling (the peel drops 4 to 7 of about 155 frames), and 1,627 texts with enough contrast.
+| AI assessment of own scans, live tutor, voice | The owner's choice of model and monthly limit. Own scans are switched off everywhere |
+| Payments | The owner's choice. Nobody can be charged; an administrator can switch Pro on |
+| Email | The owner's choice of a service |
+| Signed desktop apps, Android and iOS | The owner's choice, after the web launch |
 
 ## Not tested
 
-- 120 fps. This screen is 60 Hz, so the goal is unproven. The opening view needs 8.3 ms on this old card, right at the limit; close-ups need more and drop resolution while moving.
-- The Windows and Mac apps.
-- Safari, Firefox, real phones and tablets, screen readers.
-- Many people at once, a public address, backups and recovery. The server has only run on this PC.
+- Real phones and tablets, Safari itself (its engine was tested), screen readers with a person.
+- A screen of 120 Hz. The time per frame says it is possible; it has not been seen.
+- A radiologist reading the content.
 
 ## Known limits
 
-- Texts, landmarks, lessons, cases and tutor answers were written by AI. They need review by a doctor before anyone studies from them; the review queue is where that happens. Learners can already see them.
-- Lessons and cases are not in the review queue yet.
-- Email addresses are not verified, because no email can be sent.
-- Answers are marked in the browser, so class results are practice and not exam-proof.
-- Two reviewers editing the same item at the same time: the last save wins. Decisions are protected.
-- The files of the Pro scans can be fetched by anybody who knows their address. This has to close before Pro is sold.
-- Written entries exist for 142 of 1,811 structures; landmarks for 13 of 24 plates. The body model is male.
-- `npm audit`: 0 issues in what ships; 3 high in a build tool only, with no fix through npm yet.
+- The files of the three Pro scans can be fetched by anybody who knows their address, and lie in the public repository. Sell cases, exams and tools instead.
+- Email addresses are not verified until email is connected.
+- Results of anatomy quizzes are marked in the browser. Exams and cases are marked on the server.
+- Written entries exist for 142 of 1,811 structures, landmarks for 13 of 24 plates. The body model is male.
+- Some networks cut the first contact with Cloudflare; seen on one connection, cause not proven.
 
-## Settle before launch
+## Settle before the site is open to all
 
 | Item | Issue |
 |---|---|
-| Bassett dissection photographs | Stanford's page says CC BY-SA 4.0, its sitemap data says CC BY-NC-SA 3.0. Get written confirmation before commercial use |
-| Z-Anatomy 3D model | CC BY-SA 4.0, with commercial terms in a separate document. Confirm |
-| Open3DModel | CC BY-SA. Share-alike applies to changed models |
-| Medical Segmentation Decathlon scans | CC BY-SA 4.0 per the AWS registry, not stated on the project page |
-| Brain template (MNI152, TemplateFlow, MASSP20) | Notices still to check |
-| TotalSegmentator, SPIDER | CC BY 4.0, credit given |
-| Name "Strata" | No trademark or domain search done |
-| Reading users' own scans | May count as a medical device in some countries. Needs legal advice |
-
-## Next
-
-1. Live tutor and voice, payments and email, once each provider is chosen.
-2. Build and try the Windows and Mac apps, then the AI assessment of own scans, then iOS and Android.
-3. Monitoring, backups, security and privacy review, then deployment. Deployment and any migration that removes data need separate approval.
+| Terms, privacy and the education-only notice | Drafts. A lawyer has to read them |
+| Bassett dissection photographs | Stanford's page says CC BY-SA 4.0, older data on the same site said non-commercial. Ask for written confirmation before anything is sold |
+| Z-Anatomy | CC BY-SA 4.0 per its author, with commercial terms in a separate document |
+| Name "Strata" | No trademark search done |
+| Reading users' own scans | May count as a medical device in some countries |

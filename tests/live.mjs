@@ -15,7 +15,7 @@ const URL0 = process.env.STRATA_URL ?? 'http://127.0.0.1:5191', PASS = 'a quiet 
 // Some networks cut Chrome's encrypted handshake (it is offered in the DNS record), so a test of the public address does without it; that is a limit of the network, not of the site.
 const args = [...(process.env.SOFT_GL ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist']), ...((process.env.STRATA_URL ?? '').startsWith('https:') ? ['--disable-features=UseDnsHttpsSvcb,EncryptedClientHello'] : [])]
 const KIND = process.env.BROWSER ?? 'chrome', OWN = { firefox, webkit }[KIND]
-const start = () => (OWN ?? chromium).launch({ ...(OWN ? {} : { channel: KIND, args }), ...(KIND === 'firefox' && process.env.SOFT_GL ? { firefoxUserPrefs: { 'webgl.force-enabled': true, 'webgl.disable-fail-if-major-performance-caveat': true } } : {}), headless: true, timeout: 90_000, ...(process.env.STRATA_PROXY ? { proxy: { server: process.env.STRATA_PROXY } } : {}) })
+const start = () => (OWN ?? chromium).launch({ ...(OWN ? {} : { channel: KIND, args }), headless: true, timeout: 90_000, ...(process.env.STRATA_PROXY ? { proxy: { server: process.env.STRATA_PROXY } } : {}) })
 const b = await start().catch(start) // a busy build machine now and then fails to start Chrome the first time
 const [w, h] = (process.env.SIZE ?? '1280x820').split('x').map(Number), SIZE = { width: w, height: h }
 let bad = 0; const CODE = process.env.STRATA_CODE ?? '', made = []
