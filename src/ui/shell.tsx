@@ -7,7 +7,7 @@ import { bodyReady } from '../lib/body'
 import { db, write, type Role, myNotices } from '../lib/db'
 import { lens, watchFps } from '../lib/glass'
 import { isDark, setSettings } from '../lib/settings'
-import { bindRouter, go, HOME, palette, setPalette, setTutorOpen, setVoiceOpen, tutorOpen, voiceOpen } from '../lib/ui'
+import { bindRouter, go, HOME, palette, setPalette, setTutorOpen, setVoiceOpen, sitting, tutorOpen, voiceOpen } from '../lib/ui'
 import { engine, stageHost, startAtlas } from '../lib/view'
 import { here, report, ReportDialog } from './report'
 import { ago, attempt, Avatar, Btn, Glide, type GlideItem, IconBtn, Menu, Tips, Toasts } from './kit'
@@ -85,6 +85,7 @@ function Keys() {
   onMount(() => {
     const f = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable
+      if (sitting()) return
       if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); if (db.signedIn) setPalette(true); return }
       if (typing || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || !db.signedIn) return
       if (e.key === 't' || e.key === 'T') setTutorOpen(!tutorOpen()); else if (e.key === 'Escape' && tutorOpen()) setTutorOpen(false); else if (__PREVIEW__ && (e.key === 'v' || e.key === 'V')) setVoiceOpen(!voiceOpen())
@@ -100,7 +101,7 @@ export function Shell(p: ParentProps) {
   bindRouter()
   const l = useLocation()
   const bare = createMemo(() => !db.signedIn || /^\/(welcome|signin|start)/.test(l.pathname))
-  const quiet = createMemo(() => /^\/practice\/(run|cards)/.test(l.pathname) && !l.search.includes('all=1'))
+  const quiet = createMemo(() => sitting() || (/^\/practice\/(run|cards)/.test(l.pathname) && !l.search.includes('all=1')))
   let main: HTMLDivElement | undefined
   useBeforeLeave(() => { setPalette(false) })
   createEffect((was: string | undefined) => { const now = l.pathname; if (was && was !== now) { scrollTo(0, 0); queueMicrotask(() => { if (!document.activeElement || document.activeElement === document.body) main?.focus({ preventScroll: true }) }) } return now })

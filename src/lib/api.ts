@@ -41,6 +41,7 @@ const mock: typeof live = {
   cases: /* @__PURE__ */ mockCases(trip),
   /** Writing cases needs the real server, so the preview does not offer it. */
   author: new Proxy({} as (typeof live)['author'], { get: () => async () => { throw new ApiError('Writing cases needs the real server.', 'invalid') } }),
+  exams: new Proxy({} as (typeof live)['exams'], { get: () => async () => { throw new ApiError('Practice exams need the real server.', 'invalid') } }),
   async versions() { return [] },
   id: () => 'u40',
   people: {

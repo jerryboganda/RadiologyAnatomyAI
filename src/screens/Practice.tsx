@@ -1,17 +1,19 @@
 import { A } from '@solidjs/router'
-import { FileImage, PersonStanding, Play, ScanLine, Shuffle, SlidersHorizontal } from 'lucide-solid'
+import { CalendarCheck, FileImage, FileText, ListChecks, PersonStanding, Play, ScanLine, Shuffle, SlidersHorizontal, Timer } from 'lucide-solid'
 import { createMemo, For, Show } from 'solid-js'
+import { Dynamic } from 'solid-js/web'
 import { api, useQuery } from '../lib/api'
 import { regionLabel } from '../lib/body'
 import { clock } from '../lib/clock'
 import { db, type Session } from '../lib/db'
+import { MODES } from '../lib/exams'
 import { addDays, iso, streak } from '../lib/plan'
 import { mistakes } from '../lib/quiz'
 import { setContext, setTitle } from '../lib/ui'
 import { ago, Btn, Load, SkelRows } from '../ui/kit'
 import { queueOf } from './Cards'
 
-const DAY = 86_400_000
+const DAY = 86_400_000, ICONS: Record<string, typeof Timer> = { daily: CalendarCheck, rapid: Timer, best: ListChecks, short: FileText }, EXAMS = MODES.filter((m) => m.id in ICONS)
 export default function Practice() {
   setTitle('Practice'); setContext({ kind: 'page', title: 'Practice' })
   const q = useQuery(() => api.read('practice', (d) => d.sessions, [] as Session[]))
@@ -29,6 +31,7 @@ export default function Practice() {
     <section class="panel prac-c"><div class="col gap3"><Show when={db.cards.length} fallback={<><h2>No cards yet</h2><p class="muted">Press Add to cards on any structure, scan or plate. It comes back just before you would forget it.</p><div class="row"><Btn kind="primary" href="/atlas"><PersonStanding />Open the atlas</Btn></div></>}><div class="prac-n"><b class="num">{due()}</b><span>{due() === 1 ? 'card is' : 'cards are'} ready.<br />About {Math.max(1, Math.round(due() * 0.25))} {due() * 0.25 < 1.5 ? 'minute' : 'minutes'}.</span></div><div class="row wrap"><Btn kind="primary" href="/practice/cards" aria-disabled={!due()}><Play />Review now</Btn><Btn kind="plain" href="/practice/cards?all=1">All {db.cards.length} cards</Btn></div></Show></div>
       <Show when={db.cards.length}><figure class="ahead"><div class="ahead-b" role="img" aria-label={`Cards due over the next 14 days: ${ahead().join(', ')}`}><For each={ahead()}>{(v, i) => <span data-tip={`${i() ? addDays(new Date(), i()).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : 'Today'}: ${v}`}><i style={{ '--p': v / top() }} classList={{ now: !i() }} /></span>}</For></div><figcaption class="tiny faint row between"><span>Today</span><span>Cards due over two weeks</span></figcaption></figure></Show></section>
     <section><h2 class="shelf">Test yourself</h2><ul class="ways"><For each={WAYS()}>{(w) => <li><A href={w.href} class="way"><w.i /><span class="grow col" style={{ gap: 0 }}><b>{w.t}</b><span class="small muted">{w.s}</span></span></A></li>}</For></ul></section>
+    <Show when={!__PREVIEW__}><section><div class="shelf-h"><h2>Practice exams</h2><A class="link small" href="/practice/exams">All of them</A></div><ul class="ways"><For each={EXAMS}>{(m) => <li><A href={m.id === 'daily' ? '/practice/exams' : `/practice/exams?mode=${m.id}`} class="way"><Dynamic component={ICONS[m.id]} /><span class="grow col" style={{ gap: 0 }}><b>{m.t}</b><span class="small muted">{m.s}</span></span></A></li>}</For></ul></section></Show>
     <div class="prac-2"><section><div class="shelf-h"><h2>What you keep missing</h2><Show when={miss().length > 5}><A class="link small" href="/practice/mistakes">All {miss().length}</A></Show></div>
         <Show when={miss().length} fallback={<p class="muted small">Nothing right now. Wrong answers collect here until you get them right.</p>}><ul class="res-l"><For each={miss().slice(0, 5)}>{(x) => <li><A href="/practice/mistakes" class="lrow"><span class="grow trunc">{x.answer}</span><span class="small faint trunc">not {x.given}</span></A></li>}</For></ul><Btn sm href="/practice/run?mode=mistakes" class="prac-b">Fix these now</Btn></Show></section>
       <section><div class="shelf-h"><h2>Last sessions</h2></div><Load q={q} what="Your sessions" skeleton={<SkelRows n={4} h={40} />} empty={(d) => !d.length && <p class="muted small">Your results collect here after the first session.</p>}>{() => <ul class="res-l"><For each={past()}>{(s) => <li><A href={`/practice/results/${s.id}`} class="lrow"><span class="grow trunc">{s.title}</span><span class="num small faint">{ago(s.at)}</span><b class="num prac-s">{Math.round((100 * s.correct) / Math.max(1, s.total))}%</b></A></li>}</For></ul>}</Load></section></div>

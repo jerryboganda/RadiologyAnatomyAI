@@ -13,6 +13,8 @@ export const [context, setContext] = createSignal<{ kind: 'atlas' | 'scan' | 'pl
 export const [asked, setAsked] = createSignal<{ text: string; n: number }>()
 /** True while the tutor asks "what is this?", so no label gives the answer away. */
 export const [secret, setSecret] = createSignal(false)
+/** True while somebody sits an exam: menus, search and the tutor stay away until it is handed in. */
+export const [sitting, setSitting] = createSignal(false)
 let n = 0
 export const askTutor = (text: string) => { setTutorOpen(true); setAsked({ text, n: ++n }) }
 

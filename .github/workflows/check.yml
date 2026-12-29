@@ -73,7 +73,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      matrix: { part: [account, refusals, offline, reset, classes, race, pagesA, pagesB, pagesC, review, cases, film, viewer, author, admin, reports, guest] }
+      matrix: { part: [account, refusals, offline, reset, classes, race, pagesA, pagesB, pagesC, review, cases, film, exams, viewer, author, admin, reports, guest] }
     env: { WAIT: 45000, SOFT_GL: 1, PG_BIN: /usr/lib/postgresql/16/bin, STRATA_BIN: "${{ github.workspace }}/bin/strata-server", SHOTS: "${{ github.workspace }}/shots" }
     steps:
       - uses: actions/checkout@v7

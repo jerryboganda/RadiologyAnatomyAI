@@ -1,19 +1,19 @@
 import { A, useParams, useSearchParams } from '@solidjs/router'
-import { Check, ChevronLeft, CircleDashed, ExternalLink, Eye, Info, Layers2, MessageCircle, RotateCcw, Search, X } from 'lucide-solid'
+import { Check, ChevronLeft, CircleDashed, Eye, Info, Layers2, MessageCircle, RotateCcw, Search } from 'lucide-solid'
 import { batch, createEffect, createMemo, createSignal, For, on, onCleanup, Show } from 'solid-js'
 import { createStore } from 'solid-js/store'
 import { api, useQuery } from '../lib/api'
-import { cases, type Choice, type Mark, type Room, setShownCase } from '../lib/cases'
+import { cases, type Mark, type Room, setShownCase } from '../lib/cases'
 import { db } from '../lib/db'
 import { askTutor, setContext, setTitle } from '../lib/ui'
 import { visited } from '../lib/view'
+import { Choices, PictureCredits, Points, SURE } from '../ui/answers'
 import { Cites, Stamp } from '../ui/checked'
 import { attempt, Btn, Empty, Glide, IconBtn, Load } from '../ui/kit'
 import { ProGate } from '../ui/pro'
 import { type Lit, Reader } from '../ui/reader'
 import { ReportLink } from '../ui/report'
 
-const SURE = [{ value: '1', label: 'A guess' }, { value: '2', label: 'Fairly sure' }, { value: '3', label: 'Certain' }]
 /** What the last look came to, in words. */
 function said(r: Room): string {
   const m = r.marks.at(-1), some = !!r.think?.finds.length
@@ -21,9 +21,6 @@ function said(r: Room): string {
   if (r.found) return m?.none ? 'Right, there is nothing abnormal to find.' : 'That is it.'
   return !some ? 'There is nothing abnormal to mark here.' : !m ? 'The abnormality is outlined on the picture.' : m.none ? 'There is something to find. It is outlined on the picture now.' : 'Not there. The picture now shows you where it was.'
 }
-function Reasons(p: { c: Choice }) { return <><p class="small muted">{p.c.why}</p><Show when={p.c.for?.length || p.c.against?.length}><ul class="case-y small"><For each={p.c.for}>{(t) => <li><Check />{t}</li>}</For><For each={p.c.against}>{(t) => <li class="no"><X />{t}</li>}</For></ul></Show></> }
-const Choices = (p: { l: Choice[]; mine?: number | null; also?: number[] }) => <ul class="case-o"><For each={p.l}>{(o, i) => <li classList={{ ok: o.ok, bad: !o.ok && p.mine === i() }}><b class="row">{o.ok ? <Check /> : p.mine === i() ? <X /> : null}{o.t}</b><Reasons c={o} /><Show when={o.keep && !o.ok}><p class="small faint">{p.also?.includes(i()) ? 'You kept this in mind, and it belongs on the list.' : 'This one belongs on the list too.'}</p></Show></li>}</For></ul>
-
 function Play(p: { first: Room; preview: boolean; again: () => void }) {
   const [r, setR] = createSignal(p.first), id = p.first.id, seal = createMemo(() => cases().find((c) => c.id === id)?.seal)
   const [st, set] = createStore({ mark: undefined as Mark | undefined, ready: false, busy: '', hint: '', wrote: false, text: '', signs: [] as number[], dx: -1, also: [] as number[], next: -1, sure: '' as '' | '1' | '2' | '3', err: {} as { dx?: string; next?: string }, lit: undefined as Lit | undefined })
@@ -43,7 +40,7 @@ function Play(p: { first: Room; preview: boolean; again: () => void }) {
     void step('decide', () => api.cases.decide(r(), { signs: [...st.signs], dx: st.dx, also: st.also.filter((i) => i !== st.dx), next: st.next < 0 ? null : st.next, text: st.text.trim(), sure: st.sure ? +st.sure : null }))
   }
   const next = () => { const l = cases(), i = l.findIndex((c) => c.id === id); return l[(i + 1) % l.length] }, at = () => ({ look: 0, think: 1, done: 2 })[r().stage]
-  const tone = () => (r().found ? 'good' : 'warn'), films = createMemo(() => r().studies.flatMap((s) => (s.media?.source ? [{ t: s.title, ...s.media.source }] : [])))
+  const tone = () => (r().found ? 'good' : 'warn')
   return <main class="scanv casev list">
     <header class="scanv-h"><A href={p.preview ? `/author/cases/${id}` : '/cases'} class="icon-btn" aria-label={p.preview ? 'Back to the draft' : 'All cases'}><ChevronLeft /></A><h1 class="grow trunc">{p.first.title}</h1><Show when={p.preview}><span class="tag warn">Preview, nothing is saved</span></Show><ol class="case-n" aria-label="Progress"><For each={['Find it', 'Decide', 'Answer']}>{(t, i) => <li aria-current={at() === i() ? 'step' : undefined} classList={{ on: at() >= i() }}>{t}</li>}</For></ol></header>
     <Reader room={r()} mark={st.mark} lit={st.lit} onReady={(ok) => set('ready', ok)} onMark={(m) => { if (r().stage === 'look' && !st.busy) set({ mark: m, hint: '' }) }} />
@@ -68,13 +65,13 @@ function Play(p: { first: Room; preview: boolean; again: () => void }) {
         <Choices l={d().dx} mine={mine.dx} also={mine.also} />
         <Show when={d().reveal.length || off.length}><section class="col"><h2>{r().studies.some((s) => s.media) ? 'On the picture' : 'On the scan'}</h2><ul class="col"><For each={d().reveal}>{(x) => <li><Show when={x.label || typeof x.find === 'number'} fallback={<p class="lrow">{x.t}</p>}><button type="button" class="lrow" aria-current={x.label ? st.lit?.label === x.label : st.lit?.find === x.find} onClick={() => show(x.label ? { label: x.label } : { find: x.find! })}><Eye /><span class="grow">{x.t}</span></button></Show></li>}</For></ul>
           <Show when={off.length}><p class="small muted">Signs you missed or added: {off.map((s) => `${s.t.toLowerCase()} (${s.ok ? 'present' : 'not present'})`).join('; ')}.</p></Show></section></Show>
-        <Show when={d().describe}><section class="col gap3"><h2>In a report</h2><p>{d().describe}</p><Show when={mine.text}><div class="case-m small"><b>You wrote</b><p>{mine.text}</p></div></Show><Show when={d().words.length}><ul class="case-y small"><For each={d().words}>{(w) => <li class={w.hit ? '' : 'no'}>{w.hit ? <Check /> : <X />}{w.t}<span class="vh">{w.hit ? ', in your text' : ', not in your text'}</span></li>}</For></ul></Show></section></Show>
+        <Show when={d().describe}><section class="col gap3"><h2>In a report</h2><p>{d().describe}</p><Show when={mine.text}><div class="case-m small"><b>You wrote</b><p>{mine.text}</p></div></Show><Show when={d().words.length}><Points l={d().words} yes=", in your text" no=", not in your text" /></Show></section></Show>
         <Show when={d().next.length}><section class="col gap3"><h2>What to do next</h2><Choices l={d().next} mine={mine.next} /></section></Show>
         <Show when={d().teach.length}><section class="col"><h2>Take away</h2><ul class="case-t"><For each={d().teach}>{(t) => <li>{t}</li>}</For></ul></section></Show>
         <Show when={d().cards.length}><p class="note"><Layers2 /><span>{d().cards.length === 1 ? 'What you missed is a card now.' : `What you missed is on ${d().cards.length} cards now.`} <A class="link" href="/practice/cards">Review them</A></span></p></Show>
         <Show when={d().links.length}><div class="chips" style={{ 'margin-top': 0 }}><For each={d().links}>{(l) => <A class="chip" href={l.href}>{l.t}</A>}</For></div></Show>
         <div class="row wrap"><Show when={!p.preview && next()} fallback={<Btn kind="primary" href={p.preview ? `/author/cases/${id}` : '/cases'}>{p.preview ? 'Back to the draft' : 'All cases'}</Btn>}>{(n) => <Btn kind="primary" href={`/cases/${n().id}`}>Next case</Btn>}</Show><Btn onClick={p.again}><RotateCcw />Try again</Btn><IconBtn label="Ask about this case" onClick={() => askTutor(`Why is this ${d().dx.find((o) => o.ok)!.t.toLowerCase()}?`)}><MessageCircle /></IconBtn></div>
-        <Cites list={d().sources} /><Show when={films().length}><section class="col gap1 src"><h4>Pictures</h4><ul class="col gap1 small"><For each={films()}>{(f) => <li>{f.t}: {f.author}, <Show when={f.url} fallback={f.licence}><a class="link" href={f.url} target="_blank" rel="noreferrer">{f.licence}<ExternalLink /></a></Show><Show when={f.note}>. {f.note}</Show></li>}</For></ul></section></Show>
+        <Cites list={d().sources} /><PictureCredits studies={r().studies} />
         <Stamp seal={seal()} /><Show when={!p.preview}><ReportLink id={`case-${id}`} /></Show><p class="tiny faint">For learning only. The story is fiction and the {r().studies.some((s) => s.media) ? 'pictures belong' : 'scan belongs'} to someone else.</p></div> }}</Show>
     </aside>
   </main>

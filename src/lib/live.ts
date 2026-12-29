@@ -13,6 +13,7 @@ import type { AuthorDoor, AuthorRow, Draft, MediaRow, Past, Saved as Kept } from
 import { type CaseDoor, type Room, setCases } from './cases'
 import { AI, type Clash, seals, setClash } from './checked'
 import { setClock } from './clock'
+import type { ExamDoor, Item, Shelf, Sitting, Stats } from './exams'
 import { ApiError, DOWN, OFFLINE } from './fault'
 import type { FilmMeta } from './film'
 import { addDays, iso } from './plan'
@@ -160,6 +161,13 @@ const door: CaseDoor = {
   },
   outlines: (r, study) => bytes(`/attempts/${r.attempt}/labels/${study}`), about: async (media) => (await call<FilmMeta>(`/media/${encodeURIComponent(media)}/about`))!,
 }
+/** The server chooses the questions, keeps the time and marks. When an exam is over, its cards and class results are there already. */
+const sit = (id: string) => `/exams/${encodeURIComponent(id)}`
+const exams: ExamDoor = {
+  list: async () => (await call<Shelf>('/exams'))!, start: async (a) => (await call<Sitting>('/exams', a))!, read: async (id) => (await call<Sitting>(sit(id)))!, answer: async (id, a) => (await call<Item>(`${sit(id)}/answer`, a))!, stats: async () => (await call<Stats>('/exams/stats'))!,
+  async finish(id) { const x = (await call<Sitting>(`${sit(id)}/finish`, {}))!, today = iso(new Date()); through.run((s) => { if (!s.study.active.includes(today)) s.study.active.unshift(today) }); void pull().catch(() => {}); return x },
+  async drop(id) { await call(`${sit(id)}/drop`, {}) },
+}
 /** Writing cases. Saving is not queued with a learner's own records, because a working copy belongs to all reviewers and has its own order. */
 const desk = (id: string) => `/author/cases/${encodeURIComponent(id)}`, film = (id: string) => `/author/media/${encodeURIComponent(id)}`
 const author: AuthorDoor = {
@@ -194,7 +202,7 @@ export const live = {
     async leave(id: string) { await turn(() => call('/classes/leave', { id })); await pull() },
     async nudge(id: string, students: string[], task?: string) { return (await turn(() => call<{ sent: number }>('/classes/nudge', { class: id, students, task })))!.sent },
   },
-  cases: door, author,
+  cases: door, author, exams,
   /** Earlier work on an item, and drafts that were set aside. */
   async versions(id: string) { return (await turn(() => call<Version[]>(`/reviews/versions?id=${encodeURIComponent(id)}`))) ?? [] },
   /** Who is signed in, so that a list can tell which row is theirs. */
