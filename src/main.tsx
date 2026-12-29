@@ -13,7 +13,7 @@ import './styles/work.css'
 import { render } from 'solid-js/web'
 import { createSignal, Show } from 'solid-js'
 import { App } from './App'
-import { fault } from './lib/fault'
+import { away, fault, leave } from './lib/fault'
 import { boot } from './lib/live'
 import { Failed } from './ui/kit'
 import './lib/publish'
@@ -25,8 +25,8 @@ function Open() {
   return <><Show when={up()}><App /></Show><Show when={up() === false}><main class="auth"><Failed what="Strata" error={new Error('The server cannot be reached right now.')} retry={() => void go()} /></main></Show></>
 }
 if (!__PREVIEW__) {
-  addEventListener('error', (e) => fault(e.error ?? e.message)); addEventListener('unhandledrejection', (e) => fault(e.reason))
+  addEventListener('error', (e) => fault(e.error ?? e.message)); addEventListener('unhandledrejection', (e) => fault(e.reason)); addEventListener('beforeunload', leave)
   // a page that was open during a release asks for parts that are gone; one fresh start brings the new ones
-  addEventListener('vite:preloadError', (e) => { const k = 'strata-fresh', was = +(sessionStorage.getItem(k) ?? 0); if (Date.now() - was > 60_000) { sessionStorage.setItem(k, String(Date.now())); e.preventDefault(); location.reload() } })
+  addEventListener('vite:preloadError', (e) => { if (away()) return; const k = 'strata-fresh', was = +(sessionStorage.getItem(k) ?? 0); if (Date.now() - was > 60_000) { sessionStorage.setItem(k, String(Date.now())); e.preventDefault(); location.reload() } })
 }
 render(() => (__PREVIEW__ ? <App /> : <Open />), document.getElementById('root')!)
