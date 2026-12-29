@@ -94,6 +94,29 @@
    "sum": "a7a5aa52c96c8a59"
   },
   {
+   "id": "aqueduct",
+   "media": "an-brain-2",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    432,
+    622
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Cerebral aqueduct",
+    "Third ventricle",
+    "Fourth ventricle",
+    "Interpeduncular cistern",
+    "Quadrigeminal cistern"
+   ],
+   "note": "This narrow channel runs through the midbrain and connects the third and fourth ventricles. A blockage can cause the third and lateral ventricles to enlarge.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "bef2410c89a43e49"
+  },
+  {
    "id": "ascending-aorta",
    "media": "an-chest-4",
    "title": "Chest CT, axial",
@@ -345,6 +368,29 @@
    "modality": "X-ray",
    "seen": "2026-12-29",
    "sum": "4bfb499f76e07679"
+  },
+  {
+   "id": "corpus-callosum-cor",
+   "media": "an-brain-5",
+   "title": "Brain MRI, T1, coronal",
+   "at": [
+    432,
+    392
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Corpus callosum",
+    "Fornix",
+    "Anterior commissure",
+    "Cingulate gyrus",
+    "Septum pellucidum"
+   ],
+   "note": "It is the largest band of white matter between the two halves of the brain and forms the roof of the lateral ventricles.",
+   "slug": "corpus-callosum",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "b24bd01b32b310ef"
   },
   {
    "id": "csf",
@@ -1129,6 +1175,29 @@
    "sum": "cc25fe83da8a3116"
   },
   {
+   "id": "left-brachiocephalic-vein",
+   "media": "an-chest-2",
+   "title": "Chest CT, axial",
+   "at": [
+    518,
+    210
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left brachiocephalic vein",
+    "Superior vena cava",
+    "Brachiocephalic trunk",
+    "Aortic arch",
+    "Azygos vein"
+   ],
+   "note": "The left brachiocephalic vein crosses behind the manubrium and in front of the branches of the aortic arch. It joins the right brachiocephalic vein to form the superior vena cava. Contrast makes the vein look bright here.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "466d4cd0898795e6"
+  },
+  {
    "id": "left-common-carotid",
    "media": "an-chest-2",
    "title": "Chest CT, axial",
@@ -1796,6 +1865,29 @@
    "sum": "53acecb807d81ae3"
   },
   {
+   "id": "posterior-angle",
+   "media": "cxr-043-lat",
+   "title": "Chest X-ray, side view",
+   "at": [
+    1208,
+    2150
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Posterior costophrenic angle",
+    "Retrosternal space",
+    "Cardiophrenic angle",
+    "Oblique fissure",
+    "Retrocardiac space"
+   ],
+   "note": "When a patient stands, this is the deepest part of the pleural recess. A small pleural effusion can blunt this angle on the side view before it is visible on the front view.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "bff2006c49f80a90"
+  },
+  {
    "id": "precentral",
    "media": "an-brain-4",
    "title": "Brain MRI, T1, axial",
@@ -2024,6 +2116,29 @@
    "modality": "CT",
    "seen": "2026-12-29",
    "sum": "f0439020c250aa01"
+  },
+  {
+   "id": "right-atrium-border",
+   "media": "cxr-036",
+   "title": "Chest X-ray, front view",
+   "at": [
+    413,
+    680
+   ],
+   "q": "Which chamber or vessel forms the border that is marked?",
+   "opts": [
+    "Right atrium",
+    "Right ventricle",
+    "Superior vena cava",
+    "Left atrium",
+    "Ascending aorta"
+   ],
+   "note": "The right border of the heart is the right atrium. If this border is lost, look for disease in the middle lobe.",
+   "slug": "right-atrium",
+   "region": "thorax",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "ff524b7fa8383829"
   },
   {
    "id": "right-brachiocephalic-vein",
@@ -2509,6 +2624,29 @@
    "sum": "aefd0487708499de"
   },
   {
+   "id": "symphysis-ct",
+   "media": "an-pelvis-3",
+   "title": "Pelvis CT, axial",
+   "at": [
+    490,
+    254
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Pubic symphysis",
+    "Right sacroiliac joint",
+    "Obturator canal",
+    "Pubic tubercle",
+    "Sacrococcygeal joint"
+   ],
+   "note": "It is a joint of fibrous cartilage between the two pubic bones.",
+   "slug": "",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "8e64379e89263a81"
+  },
+  {
    "id": "talar-dome",
    "media": "bone-019-ap",
    "title": "Left ankle X-ray, front view",
@@ -2714,6 +2852,29 @@
    "modality": "X-ray",
    "seen": "2026-12-29",
    "sum": "62b3b944927459b5"
+  },
+  {
+   "id": "ulnar-styloid",
+   "media": "bone-016-pa",
+   "title": "Left wrist X-ray, front view",
+   "at": [
+    160,
+    722
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Styloid process of the ulna",
+    "Styloid process of the radius",
+    "Ulnar notch of the radius",
+    "Pisiform",
+    "Triquetrum"
+   ],
+   "note": "It is the small point on the little finger side. It often breaks together with the end of the radius.",
+   "slug": "ulna",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "d36acb6188d6e7a3"
   },
   {
    "id": "vermis",

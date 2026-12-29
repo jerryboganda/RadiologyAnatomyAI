@@ -1,6 +1,258 @@
 {
  "name": "GPT-6.3 Astra",
  "items": {
+  "guide-diff-adrenal": {
+   "sum": "58a7a6f9e51fc4c4",
+   "at": "2026-12-29"
+  },
+  "guide-diff-bone-dense": {
+   "sum": "062c353ad60f649e",
+   "at": "2026-12-29"
+  },
+  "guide-diff-bone-lucency": {
+   "sum": "461e66cd88915936",
+   "at": "2026-12-29"
+  },
+  "guide-diff-brain-bleed": {
+   "sum": "6cdb5d7a8d814dce",
+   "at": "2026-12-29"
+  },
+  "guide-diff-cavity": {
+   "sum": "7e3e01be8141c0f6",
+   "at": "2026-12-29"
+  },
+  "guide-diff-dilated-bowel": {
+   "sum": "f693d1237de97e9d",
+   "at": "2026-12-29"
+  },
+  "guide-diff-ground-glass": {
+   "sum": "de9679afb75eef36",
+   "at": "2026-12-29"
+  },
+  "guide-diff-hilum": {
+   "sum": "ac9f2756c89dfd8a",
+   "at": "2026-12-29"
+  },
+  "guide-diff-kidney": {
+   "sum": "36d5b71c9dc38e7a",
+   "at": "2026-12-29"
+  },
+  "guide-diff-liver": {
+   "sum": "20bbaf77b3eb2d3b",
+   "at": "2026-12-29"
+  },
+  "guide-diff-lung-lines": {
+   "sum": "97b6dafa3fcb1d82",
+   "at": "2026-12-29"
+  },
+  "guide-diff-lung-nodule": {
+   "sum": "bacdfa08991e0d95",
+   "at": "2026-12-29"
+  },
+  "guide-diff-many-nodules": {
+   "sum": "b28cf07281c36f5a",
+   "at": "2026-12-29"
+  },
+  "guide-diff-mediastinum": {
+   "sum": "3860b98cdc2fdc54",
+   "at": "2026-12-29"
+  },
+  "guide-diff-ovary": {
+   "sum": "a197474cc49413eb",
+   "at": "2026-12-29"
+  },
+  "guide-diff-periosteum": {
+   "sum": "e5efa8e4374629b3",
+   "at": "2026-12-29"
+  },
+  "guide-diff-ring-brain": {
+   "sum": "fdab703749bb9df1",
+   "at": "2026-12-29"
+  },
+  "guide-diff-white-out": {
+   "sum": "8d0cddf27d37f442",
+   "at": "2026-12-29"
+  },
+  "guide-normal-abdomen": {
+   "sum": "b06cac9939da3eac",
+   "at": "2026-12-29"
+  },
+  "guide-normal-bones": {
+   "sum": "0460fd037a4ef336",
+   "at": "2026-12-29"
+  },
+  "guide-normal-brain-spine": {
+   "sum": "4c7082eb17f5a84c",
+   "at": "2026-12-29"
+  },
+  "guide-normal-chest": {
+   "sum": "5aff518baf4df6cc",
+   "at": "2026-12-29"
+  },
+  "guide-physics-ct": {
+   "sum": "8bc73bbdaafe4044",
+   "at": "2026-12-29"
+  },
+  "guide-physics-ct-artefacts": {
+   "sum": "626470ef4bf77bbd",
+   "at": "2026-12-29"
+  },
+  "guide-physics-mri": {
+   "sum": "5cb7f8abcd5a7bdf",
+   "at": "2026-12-29"
+  },
+  "guide-physics-pet": {
+   "sum": "026595caa1f016e5",
+   "at": "2026-12-29"
+  },
+  "guide-physics-ultrasound": {
+   "sum": "852183d617fed68f",
+   "at": "2026-12-29"
+  },
+  "guide-physics-xray": {
+   "sum": "25c16e53007d01f3",
+   "at": "2026-12-29"
+  },
+  "guide-report-basics": {
+   "sum": "b5bd94c883fb3aad",
+   "at": "2026-12-29"
+  },
+  "guide-report-bone-film": {
+   "sum": "4209aaf110795be4",
+   "at": "2026-12-29"
+  },
+  "guide-report-chest-film": {
+   "sum": "cd98ab30a2176cc0",
+   "at": "2026-12-29"
+  },
+  "guide-report-ct-abdomen": {
+   "sum": "0c60ed1029a86df8",
+   "at": "2026-12-29"
+  },
+  "guide-report-ct-head": {
+   "sum": "be28fe7125f49a2d",
+   "at": "2026-12-29"
+  },
+  "guide-report-mri-lumbar": {
+   "sum": "2c0a797f54a5afb9",
+   "at": "2026-12-29"
+  },
+  "guide-safety-dose": {
+   "sum": "a2c9ff8b78f95a52",
+   "at": "2026-12-29"
+  },
+  "guide-safety-kidney": {
+   "sum": "77afe9abd6e2b6fd",
+   "at": "2026-12-29"
+  },
+  "guide-safety-mri": {
+   "sum": "c5308add8536671b",
+   "at": "2026-12-29"
+  },
+  "guide-safety-pregnancy": {
+   "sum": "444a0fdb7dd6613a",
+   "at": "2026-12-29"
+  },
+  "guide-score-aspects": {
+   "sum": "5df995fc15a91bd7",
+   "at": "2026-12-29"
+  },
+  "guide-score-birads": {
+   "sum": "828fa002bf185015",
+   "at": "2026-12-29"
+  },
+  "guide-score-fleischner": {
+   "sum": "0ac306db26782641",
+   "at": "2026-12-29"
+  },
+  "guide-score-fractures": {
+   "sum": "9eef555e5c3faf4b",
+   "at": "2026-12-29"
+  },
+  "guide-score-lirads": {
+   "sum": "eb149ff08f75095f",
+   "at": "2026-12-29"
+  },
+  "guide-score-lungrads": {
+   "sum": "cb10e3c514c3b692",
+   "at": "2026-12-29"
+  },
+  "guide-score-orads": {
+   "sum": "73bd00a4308b8807",
+   "at": "2026-12-29"
+  },
+  "guide-score-pancreatitis": {
+   "sum": "f5cdec0d8d7ffb31",
+   "at": "2026-12-29"
+  },
+  "guide-score-pirads": {
+   "sum": "34a8334d7061e334",
+   "at": "2026-12-29"
+  },
+  "guide-score-spleen": {
+   "sum": "e903ac4518aa4cf6",
+   "at": "2026-12-29"
+  },
+  "guide-score-tirads": {
+   "sum": "187e81abaa13c61e",
+   "at": "2026-12-29"
+  },
+  "guide-search-abdomen-film": {
+   "sum": "d71bc6e6d78901f3",
+   "at": "2026-12-29"
+  },
+  "guide-search-bone": {
+   "sum": "e276ad76e93d0ae4",
+   "at": "2026-12-29"
+  },
+  "guide-search-cervical": {
+   "sum": "2ed9cc2955c1e31b",
+   "at": "2026-12-29"
+  },
+  "guide-search-chest-front": {
+   "sum": "41e81d022849dec9",
+   "at": "2026-12-29"
+  },
+  "guide-search-chest-side": {
+   "sum": "495f4e2231800366",
+   "at": "2026-12-29"
+  },
+  "guide-search-ct-abdomen": {
+   "sum": "0013a59e92088f22",
+   "at": "2026-12-29"
+  },
+  "guide-search-ct-chest": {
+   "sum": "2e849816686de537",
+   "at": "2026-12-29"
+  },
+  "guide-search-ct-head": {
+   "sum": "27f816c850f72dc8",
+   "at": "2026-12-29"
+  },
+  "guide-search-ctpa": {
+   "sum": "278b7acbc853c57f",
+   "at": "2026-12-29"
+  },
+  "guide-search-mammogram": {
+   "sum": "a87967ed4f8a7a24",
+   "at": "2026-12-29"
+  },
+  "guide-search-mri-brain": {
+   "sum": "2aa4cf48f5714ced",
+   "at": "2026-12-29"
+  },
+  "guide-search-mri-knee": {
+   "sum": "2531f2be90f3a82c",
+   "at": "2026-12-29"
+  },
+  "guide-search-mri-lumbar": {
+   "sum": "487745cb025ad2d2",
+   "at": "2026-12-29"
+  },
+  "guide-search-us-abdomen": {
+   "sum": "326586c3e991b781",
+   "at": "2026-12-29"
+  },
   "lesson-accommodation": {
    "sum": "baa2c3d9f0fb010f",
    "at": "2026-12-29",
