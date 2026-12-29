@@ -30,7 +30,7 @@ export type Done = { k: Kind; n: string; ok: boolean; got: number; own: boolean;
 export type Result = { total: number; right: number; of: number; items: Done[] }
 /** Times are the server's. `now` says what its clock showed when it answered. */
 export type Sitting = { id: string; mode: Mode; started: number; ends: number | null; now: number; done: boolean; task: boolean; result: Result | null; items: Item[] }
-export type Row = { id: string; mode: Mode; of: number; answered: number; started: number; ends: number | null; ended: number | null; total: number | null; today: boolean }
+export type Row = { id: string; mode: Mode; of: number; answered: number; started: number; ends: number | null; ended: number | null; total: number | null; today: boolean; /** time spent on it, in seconds */ secs?: number }
 export type Shelf = { list: Row[]; have: { specialty: string; modality: string; n: number }[]; spots: number }
 type Share = { k: string; n: number; ok: number }
 export type Stats = { n: number; ok: number; specialty: Share[]; modality: Share[]; topic: Share[]; read: { tp: number; fn: number; tn: number; fp: number; placed: number }; sure: { sure: number; n: number; ok: number }[]; pace: { mode: Mode; seconds: number }[] }

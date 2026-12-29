@@ -12,7 +12,7 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .link { color: var(--accent-text); text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.link:hover { text-decoration-color: currentColor; }
+.link:hover { text-decoration-color: currentColor; } .link > svg { display: inline; width: 0.92em; height: 0.92em; margin-left: 3px; vertical-align: -0.1em; }
 img, svg, canvas, video { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 :focus { outline: none; }

@@ -2,7 +2,7 @@
 import { createSignal } from 'solid-js'
 import type { Region } from './body'
 import type { Cite, Seal } from './checked'
-import type { Card } from './shapes'
+import { type Card, shelf } from './shapes'
 import { type FilmMeta, type P2, thumbOf, type Win } from './film'
 import { thumb } from './scans'
 import type { ScanLabel } from '../engine/scan'
@@ -10,6 +10,7 @@ import type { ScanLabel } from '../engine/scan'
 /** What the list shows. It says nothing about the diagnosis, and no `seal` means that nobody has checked it. */
 export type CaseRow = { id: string; n: number; title: string; region: Region; modality: string; specialty: string; level: 'Core' | 'Advanced' | 'Expert'; minutes: number; pro?: boolean; age: string; history: string; scan?: string; media?: string; at: number; seal?: Seal }
 export const [cases, setCases] = createSignal<CaseRow[]>([])
+shelf.list = cases
 export const caseThumb = (c: Pick<CaseRow, 'scan' | 'media'>) => (c.media ? thumbOf(c.media) : thumb(c.scan ?? '', 'a'))
 
 export type Source = { title: string; author: string; url: string; licence: string; note: string; checked: string }

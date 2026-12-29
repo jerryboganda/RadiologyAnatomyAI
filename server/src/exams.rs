@@ -189,7 +189,7 @@ pub async fn start(State(app): State<App>, me: Me, Json(mut w): Json<Want>) -> R
     let v = see(&mut tx, &app, me.id, id).await?; tx.commit().await?; Ok(Json(v))
 }
 /// Senior trainees and consultants start with the harder cases.
-pub fn senior(stage: &str) -> bool { stage.starts_with("Consultant") || stage.starts_with("Senior") }
+pub fn senior(stage: &str) -> bool { stage.starts_with("Consultant") || matches!(stage, "Radiology trainee, year 4" | "Radiology trainee, year 5" | "Radiology fellow") }
 
 /// The exam as it stands. One whose time ran out is marked on the way.
 async fn see(db: &mut PgConnection, app: &App, me: Uuid, id: Uuid) -> Res<Value> { let mut e = open(db, me, id).await?; let b = books(db, &app.cfg.pack, &e.items).await?; if e.late { end(db, &mut e, &b).await? } let t = now(db).await?; Ok(room(&e, &b, t)) }
@@ -230,7 +230,7 @@ pub async fn discard(State(app): State<App>, me: Me, Path(id): Path<Uuid>) -> Re
 pub async fn list(State(app): State<App>, me: Me) -> Res<Json<Value>> {
     let mut tx = app.db.begin().await?;
     for id in sqlx::query_scalar::<_, Uuid>("select id from exams where user_id = $1 and ended_at is null and now() > ends_at + interval '5 seconds' limit 20").bind(me.id).fetch_all(&mut *tx).await? { see(&mut tx, &app, me.id, id).await?; }
-    let l: Vec<Value> = sqlx::query_scalar("select jsonb_build_object('id', id, 'mode', mode, 'of', jsonb_array_length(items), 'answered', (select count(*) from jsonb_array_elements(given) g where g ? 'normal' or g ? 'pick' or g ? 'said'), 'started', (extract(epoch from started_at) * 1000)::bigint, 'ends', (extract(epoch from ends_at) * 1000)::bigint, 'ended', (extract(epoch from ended_at) * 1000)::bigint, 'total', result->'total', 'today', day is not null and day = current_date) from exams where user_id = $1 order by started_at desc limit 60").bind(me.id).fetch_all(&mut *tx).await?;
+    let l: Vec<Value> = sqlx::query_scalar("select jsonb_build_object('id', id, 'mode', mode, 'of', jsonb_array_length(items), 'answered', (select count(*) from jsonb_array_elements(given) g where g ? 'normal' or g ? 'pick' or g ? 'said'), 'started', (extract(epoch from started_at) * 1000)::bigint, 'ends', (extract(epoch from ends_at) * 1000)::bigint, 'ended', (extract(epoch from ended_at) * 1000)::bigint, 'total', result->'total', 'secs', (select round(coalesce(sum((g->>'ms')::numeric), 0) / 1000)::bigint from jsonb_array_elements(given) g), 'today', day is not null and day = current_date) from exams where user_id = $1 order by started_at desc limit 60").bind(me.id).fetch_all(&mut *tx).await?;
     let (role, plan): (String, String) = sqlx::query_as("select role, plan from users where id = $1").bind(me.id).fetch_one(&mut *tx).await?;
     let have: Vec<(String, String, i64)> = sqlx::query_as("select d.doc->>'specialty', d.doc->>'modality', count(*) from cases c join case_docs d on d.case_id = c.id and d.n = c.live left join users u on u.id = c.signed_by and u.radiologist where c.status = 'published' and (u.id is not null or c.ai is not null) and ($1 or not coalesce((d.doc->>'pro')::boolean, false)) group by 1, 2 order by 1, 2").bind(plan != "Free" || reviews(&role)).fetch_all(&mut *tx).await?;
     tx.commit().await?; Ok(Json(json!({ "list": l, "have": have.into_iter().map(|(s, m, n)| json!({ "specialty": s, "modality": m, "n": n })).collect::<Vec<_>>(), "spots": spots(&app.cfg.pack).len() })))

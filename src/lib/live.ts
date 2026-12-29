@@ -16,7 +16,7 @@ import { setClock } from './clock'
 import type { ExamDoor, Item, Shelf, Sitting, Stats } from './exams'
 import { ApiError, DOWN, OFFLINE } from './fault'
 import type { FilmMeta } from './film'
-import { addDays, iso } from './plan'
+import { addDays, iso, type PlanTask } from './plan'
 import { labelTitle, scanInfo } from './scans'
 import type { Audit, Report, ReviewItem, Role, User } from './shapes'
 
@@ -149,6 +149,8 @@ const refresh = () => (guest() || !who || performance.now() - fresh < 3000 ? Pro
 if (!__PREVIEW__) document.addEventListener('visibilitychange', () => { if (!document.hidden && who && performance.now() - fresh > 30_000) void refresh().catch(() => {}) })
 
 async function bytes(path: string) { const r = await fetch(`/api${path}`).catch(() => { throw new ApiError(OFFLINE, 'offline') }); if (!r.ok || !r.body) throw new ApiError(DOWN, 'server'); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) }
+/** What was done anyway is ticked off in today's plan. */
+const tickOff = (s: DB, f: (t: PlanTask) => boolean) => { const t = s.study.days.find((d) => d.date === iso(new Date()))?.tasks.find((t) => !t.done && f(t)); if (t) t.done = true }
 /** The server marks a case and writes the result. A visitor's result stays in this browser until there is an account. */
 const door: CaseDoor = {
   async start(id, o = {}) { const v = visits()[id], r = (await call<Room>(`/cases/${encodeURIComponent(id)}/start`, { ...o, ...(guest() && v && !v.done && !o.again ? { resume: v.key } : {}) }))!; if (guest()) keep(VISITS, { ...visits(), [id]: { key: r.attempt, done: r.stage === 'done' } }); return r },
@@ -156,7 +158,7 @@ const door: CaseDoor = {
   async decide(r, a) {
     const x = (await call<Room>(`/attempts/${r.attempt}/decide`, a))!, d = x.done!, today = iso(new Date())
     if (guest()) keep(VISITS, { ...visits(), [r.id]: { key: r.attempt, done: true } })
-    if (x.n) through.run((s) => { if (!s.study.active.includes(today)) s.study.active.unshift(today); if (guest() && x.counts) { s.cases[r.id] = { at: Date.now(), score: d.score.total }; s.cards = [...s.cards.filter((c) => !d.cards.some((k) => k.id === c.id)), ...d.cards] } })
+    if (x.n) through.run((s) => { if (!s.study.active.includes(today)) s.study.active.unshift(today); tickOff(s, (t) => t.href === `/cases/${r.id}`); if (guest() && x.counts) { s.cases[r.id] = { at: Date.now(), score: d.score.total }; s.cards = [...s.cards.filter((c) => !d.cards.some((k) => k.id === c.id)), ...d.cards] } })
     if (!guest() && x.counts) void pull().catch(() => {}); return x
   },
   outlines: (r, study) => bytes(`/attempts/${r.attempt}/labels/${study}`), about: async (media) => (await call<FilmMeta>(`/media/${encodeURIComponent(media)}/about`))!,
@@ -165,7 +167,7 @@ const door: CaseDoor = {
 const sit = (id: string) => `/exams/${encodeURIComponent(id)}`
 const exams: ExamDoor = {
   list: async () => (await call<Shelf>('/exams'))!, start: async (a) => (await call<Sitting>('/exams', a))!, read: async (id) => (await call<Sitting>(sit(id)))!, answer: async (id, a) => (await call<Item>(`${sit(id)}/answer`, a))!, stats: async () => (await call<Stats>('/exams/stats'))!,
-  async finish(id) { const x = (await call<Sitting>(`${sit(id)}/finish`, {}))!, today = iso(new Date()); through.run((s) => { if (!s.study.active.includes(today)) s.study.active.unshift(today) }); void pull().catch(() => {}); return x },
+  async finish(id) { const x = (await call<Sitting>(`${sit(id)}/finish`, {}))!, today = iso(new Date()); through.run((s) => { if (!s.study.active.includes(today)) s.study.active.unshift(today); tickOff(s, (t) => t.kind === 'exam' && t.href.split(/[?&]/).includes(`mode=${x.mode}`)) }); void pull().catch(() => {}); return x },
   async drop(id) { await call(`${sit(id)}/drop`, {}) },
 }
 /** Writing cases. Saving is not queued with a learner's own records, because a working copy belongs to all reviewers and has its own order. */

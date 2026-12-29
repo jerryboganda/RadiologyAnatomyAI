@@ -26,7 +26,7 @@ export function newLearner(d: DB, name: string, email: string) {
 const KEY = 'strata.preview'
 const load = (): DB => { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null') as DB | null; if (d?.v === 6) { d.study.days = freshDays(d); for (const u of d.uploads) if (u.status !== 'ready' && u.status !== 'failed') { u.status = 'failed'; u.error = 'The upload stopped when the page closed.' } return d } } catch { /* fall through to a clean seed */ } return seed() }
 /** A plan made yesterday still has to start today; ticks on days we keep are preserved. */
-export function freshDays(d: DB) { const t = iso(new Date()); if (d.study.days[0]?.date === t) return d.study.days; const old = new Map(d.study.days.map((x) => [x.date, x])); return planFor(d.study, d.cards).map((x) => old.get(x.date) ?? x) }
+export function freshDays(d: DB) { const t = iso(new Date()); if (d.study.days[0]?.date === t) return d.study.days; const old = new Map(d.study.days.map((x) => [x.date, x])); return planFor(d).map((x) => old.get(x.date) ?? x) }
 
 /** Nobody signed in, nothing stored. */
 export const blank = (): DB => ({

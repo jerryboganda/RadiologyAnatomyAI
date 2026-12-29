@@ -1,7 +1,8 @@
 /** What Strata keeps for a person, and the plan made from it. */
 import type { Region } from './body'
 import type { Cite } from './checked'
-import { addDays, buildPlan, type PlanDay } from './plan'
+import { pathOf } from './level'
+import { addDays, buildPlan, type PlanCase, type PlanDay, readingPlan } from './plan'
 import { DAY, type Memory } from './srs'
 
 export type Role = 'learner' | 'reviewer' | 'educator' | 'admin'
@@ -27,7 +28,7 @@ export type DB = {
   /** the people behind the other roles in this preview */
   others: Partial<Record<Role, DB['me']>>
   plan: { tier: 'Free' | 'Pro'; cycle: 'month' | 'year'; renews: string | null; card: string | null; cancelled: boolean; invoices: { id: string; at: number; amount: string; status: 'Paid' | 'Refunded' }[] }
-  study: { exam: string; minutes: number; rest: number[]; focus: Region[]; mastery: Record<Region, number>; days: PlanDay[]; streak: number; active: string[] }
+  study: { exam: string; minutes: number; rest: number[]; focus: Region[]; mastery: Record<Region, number>; days: PlanDay[]; streak: number; active: string[]; /** fields of radiology somebody cares about, and the exam they work towards */ subs?: string[]; target?: string }
   cards: Card[]; sessions: Session[]; recent: { ref: string; title: string; kind: string; href: string; at: number }[]; notes: Note[]; views: SavedView[]; uploads: Upload[]; notices: Notice[]
   chat: { id: string; who: 'me' | 'tutor'; text: string; at: number; chips?: { label: string; say?: string; href?: string }[]; did?: string }[]
   physio: Record<string, { done: number[] }>; cases: Record<string, { at: number; score: number }>; offline: Record<string, 'saved' | number>
@@ -40,8 +41,13 @@ export const rng = (a: number) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let 
 const R: Region[] = ['head', 'neck', 'thorax', 'back', 'abdomen', 'pelvis', 'upper-limb', 'lower-limb']
 export const REGION_IDS = R
 
-export function planFor(s: DB['study'], cards: Card[], today = new Date()) {
-  const due = Array.from({ length: 14 }, (_, i) => { const end = addDays(today, i).setHours(23, 59, 59), start = i ? addDays(today, i).setHours(0, 0, 0) : 0; return cards.filter((c) => c.mem && c.mem.due >= start && c.mem.due <= end).length || (i && cards.length ? 6 + ((i * 5) % 9) : 0) })
-  return buildPlan({ today, days: 14, exam: s.exam, minutes: s.minutes, restDays: s.rest, focus: s.focus, mastery: s.mastery, dueByDay: due })
+/** The cases a plan can choose from. The list of cases hands itself in once it is loaded. */
+export const shelf = { list: (): (PlanCase & { seal?: unknown; pro?: boolean })[] => [] }
+/** A plan for this person: what they study, their cards, who they are and what they have read. */
+export function planFor(d: { study: DB['study']; cards: Card[]; me?: Pick<DB['me'], 'stage'>; cases?: DB['cases']; plan?: Pick<DB['plan'], 'tier'> }, today = new Date()) {
+  const { study: s, cards } = d, stage = d.me?.stage ?? '', reads = pathOf(stage) !== 'student'
+  const due = Array.from({ length: 14 }, (_, i) => { const end = addDays(today, i).setHours(23, 59, 59), start = i ? addDays(today, i).setHours(0, 0, 0) : 0; return cards.filter((c) => c.mem && c.mem.due >= start && c.mem.due <= end).length || (i && cards.length && !reads ? 6 + ((i * 5) % 9) : 0) })
+  const base = { today, days: 14, exam: s.exam, minutes: s.minutes, restDays: s.rest, focus: s.focus, mastery: s.mastery, dueByDay: due }
+  return reads ? readingPlan({ ...base, stage, subs: s.subs ?? [], target: s.target, shelf: shelf.list().filter((c) => c.seal && !d.cases?.[c.id] && (!c.pro || d.plan?.tier === 'Pro')) }) : buildPlan(base)
 }
 export { DAY }

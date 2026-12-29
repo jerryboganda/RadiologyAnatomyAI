@@ -1,10 +1,12 @@
-import { A } from '@solidjs/router'
+import { A, useSearchParams } from '@solidjs/router'
 import { Check, ScanLine, Search } from 'lucide-solid'
 import { createMemo, createSignal, For, onMount, Show } from 'solid-js'
 import { api, useQuery } from '../lib/api'
 import { normal } from '../lib/body'
 import { type CaseRow, cases, caseThumb } from '../lib/cases'
 import { db } from '../lib/db'
+import { pathOf } from '../lib/level'
+import { caseOrder } from '../lib/plan'
 import { open, restoreScroll, setContext, setTitle } from '../lib/ui'
 import { Btn, Empty, Load, SkelRows } from '../ui/kit'
 import { ProTag } from '../ui/pro'
@@ -14,8 +16,11 @@ const [text, setText] = createSignal(''), [kind, setKind] = createSignal(''), [p
 const Pick = (p: { label: string; all: string; value: string; on: (v: string) => void; list: string[] }) => <select class="input cs-p" aria-label={p.label} value={p.value} onChange={(e) => p.on(e.currentTarget.value)}><option value="">{p.all}</option><For each={p.list}>{(x) => <option value={x}>{x}</option>}</For></select>
 export default function Cases() {
   setTitle('Cases'); setContext({ kind: 'page', title: 'Radiology cases' })
+  const [qs] = useSearchParams<{ part?: string }>(); if (qs.part && cases().some((c) => c.specialty === qs.part)) { setText(''); setKind(''); setLevel(''); setLeft(false); setPart(qs.part) }
+  // somebody who reads pictures gets the new ones of their own fields first; the order holds while the list is open
+  const line = pathOf(db.me.stage) === 'student' ? undefined : new Map([...caseOrder(cases().filter((c) => !db.cases[c.id]), db.me.stage, db.study.subs ?? []), ...cases().filter((c) => db.cases[c.id])].map((c, i) => [c.id, i])), rows = () => (line ? [...cases()].sort((a, b) => (line.get(a.id) ?? 1e6) - (line.get(b.id) ?? 1e6)) : cases())
   const q = useQuery(() => api.read('cases', () => cases(), [] as CaseRow[])), of = (k: 'modality' | 'specialty') => [...new Set(cases().map((c) => c[k]))].sort()
-  const list = createMemo(() => { const s = normal(text()); return cases().filter((c) => (!kind() || c.modality === kind()) && (!part() || c.specialty === part()) && (!level() || c.level === level()) && (!left() || !db.cases[c.id]) && (!s || normal(`${c.title} ${c.history} ${c.modality} ${c.specialty}`).includes(s))) })
+  const list = createMemo(() => { const s = normal(text()); return rows().filter((c) => (!kind() || c.modality === kind()) && (!part() || c.specialty === part()) && (!level() || c.level === level()) && (!left() || !db.cases[c.id]) && (!s || normal(`${c.title} ${c.history} ${c.modality} ${c.specialty}`).includes(s))) })
   const clear = () => { setText(''); setKind(''); setPart(''); setLevel(''); setLeft(false) }
   onMount(() => requestAnimationFrame(restoreScroll))
   return <main class="page"><div class="wrap mid">

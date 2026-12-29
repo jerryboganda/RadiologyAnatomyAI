@@ -4,7 +4,8 @@ import { createEffect, createMemo, createSignal, For, type JSX, Match, on, type 
 import { createStore } from 'solid-js/store'
 import { api, type ApiError, guest } from '../lib/api'
 import { type Cycle, longDate, money, nextDate, perMonth, PRICE, saving } from '../lib/billing'
-import { db, type DB, write, myNotices } from '../lib/db'
+import { db, type DB, planFor, write, myNotices } from '../lib/db'
+import { early, pathOf, STAGES } from '../lib/level'
 import { drop, fetchPack, type Pack, PACKS, pause, running, used } from '../lib/offline'
 import { iso } from '../lib/plan'
 import { thumb } from '../lib/scans'
@@ -26,7 +27,6 @@ export default function Account() {
 const Row = (p: ParentProps<{ label: string; hint?: string }>) => <div class="set-r"><div class="grow"><b>{p.label}</b><Show when={p.hint}><p class="small muted">{p.hint}</p></Show></div>{p.children}</div>
 const Sec = (p: ParentProps<{ title: string; body?: string; act?: JSX.Element }>) => <section class="set"><div class="shelf-h"><div class="col gap1"><h2>{p.title}</h2><Show when={p.body}><p class="small muted">{p.body}</p></Show></div>{p.act}</div>{p.children}</section>
 
-const STAGES = ['Medical student', 'Resident or fellow', 'Radiographer', 'Nurse or midwife', 'Physiotherapist', 'Dentistry student', 'Teacher', 'Curious person']
 /** Somebody looking around: what they did is only in this browser. */
 const Visitor = () => <section class="set"><h2 class="big">You are looking around without an account</h2><p class="muted">Your {db.cards.length} {db.cards.length === 1 ? 'card' : 'cards'}, {db.sessions.length} {db.sessions.length === 1 ? 'result' : 'results'} and notes are kept in this browser only. A free account keeps them safe and opens them on your other devices.</p><div class="row wrap"><Btn kind="primary" href="/signin?new=1">Create a free account</Btn><Btn href="/signin">Sign in</Btn></div></section>
 function Profile() {
@@ -41,7 +41,7 @@ function Profile() {
     setErr(x); if (x.name || x.email || x.pass) { document.getElementById(x.name ? 'ac-n' : x.email ? 'ac-e' : 'ac-v')?.focus(); return }
     setBusy(true); const v = { ...f, name: f.name.trim(), email: f.email.trim() }
     if (!__PREVIEW__ && moved) try { await api.account.email(v.email, proof()); setProof('') } catch (k) { const w = (k as ApiError).field; if (w) setErr({ [w === 'mail' ? 'email' : 'pass']: (k as Error).message }); else toast((k as Error).message, { bad: true }); setBusy(false); return }
-    if (await attempt(() => api.commit('profile', (d) => { Object.assign(d.me, v) }), false)) setSaved(true); setBusy(false)
+    if (await attempt(() => api.commit('profile', (d) => { const was = d.me.stage; Object.assign(d.me, v); if (was !== v.stage && (pathOf(was) !== pathOf(v.stage) || early(was) !== early(v.stage))) { const done = new Set(d.study.days[0]?.tasks.filter((t) => t.done).map((t) => t.id)); d.study.days = planFor(d); for (const t of d.study.days[0]?.tasks ?? []) if (done.has(t.id)) t.done = true } }), false)) setSaved(true); setBusy(false)
   }
   const change = async (e: Event) => {
     e.preventDefault(); if (pb()) return
