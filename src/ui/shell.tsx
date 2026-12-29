@@ -5,6 +5,7 @@ import { atlas } from '../engine/atlas'
 import { api, guest } from '../lib/api'
 import { bodyReady } from '../lib/body'
 import { db, write, type Role, myNotices } from '../lib/db'
+import { fault } from '../lib/fault'
 import { lens, watchFps } from '../lib/glass'
 import { isDark, setSettings } from '../lib/settings'
 import { bindRouter, go, HOME, palette, setPalette, setTutorOpen, setVoiceOpen, sitting, tutorOpen, voiceOpen } from '../lib/ui'
@@ -95,7 +96,10 @@ function Keys() {
   return null
 }
 
-const Crash = (p: { error: Error; reset: () => void }) => <main class="page"><div class="wrap narrow"><div class="state" role="alert"><h1>This screen stopped working</h1><p class="muted">{p.error.message}</p><div class="row"><Btn kind="primary" onClick={p.reset}>Try again</Btn><Btn onClick={() => { go(HOME[db.role]); p.reset() }}>Go home</Btn></div></div></div></main>
+function Crash(p: { error: Error; reset: () => void }) {
+  onMount(() => fault(p.error))
+  return <main class="page"><div class="wrap narrow"><div class="state" role="alert"><h1>This screen stopped working</h1><p class="muted">{p.error.message}</p><div class="row"><Btn kind="primary" onClick={p.reset}>Try again</Btn><Btn onClick={() => { go(HOME[db.role]); p.reset() }}>Go home</Btn></div></div></div></main>
+}
 
 export function Shell(p: ParentProps) {
   bindRouter()

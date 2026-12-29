@@ -1,0 +1,27 @@
+{
+ "name": "Abdomen X-ray, lying on the left side",
+ "meta": {
+  "w": 1136,
+  "h": 1150,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "Sigmavolvulus Roentgen Abdomen LSL",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Sigmavolvulus_Roentgen_Abdomen_LSL.jpg",
+  "licence": "CC BY-SA 3.0",
+  "note": "Letters covered",
+  "checked": "2026-12-29"
+ }
+}

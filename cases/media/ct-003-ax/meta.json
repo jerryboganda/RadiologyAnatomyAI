@@ -1,0 +1,27 @@
+{
+ "name": "CT of the chest with contrast, axial",
+ "meta": {
+  "w": 766,
+  "h": 793,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "CT",
+  "lossy": true
+ },
+ "source": {
+  "title": "Perikarderguss 78M - CT axial KM arteriell und coronar pv - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Perikarderguss_78M_-_CT_axial_KM_arteriell_und_coronar_pv_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}

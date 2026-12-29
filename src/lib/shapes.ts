@@ -20,6 +20,7 @@ export type Klass = { id: string; name: string; term: string; code: string; stud
 export type User = { id: string; name: string; email: string; role: Role; plan: 'Free' | 'Pro' | 'Campus'; status: 'active' | 'invited' | 'suspended'; joined: number; last: number; country: string; radiologist?: boolean }
 /** A mistake somebody found, or a question. `mail` is there for administrators only; `member` says an answer can reach them inside Strata. */
 export type Report = { id: string; about: string; title: string; href: string; text: string; at: number; by: string; member: boolean; mail: string; done: boolean; answer: string; closer: string }
+export type Fault = { kind: 'server' | 'page'; place: string; said: string; n: number; first: number; last: number }
 export type Audit = { id: string; at: number; who: string; action: string; target: string }
 export type Payment = { id: string; user: string; at: number; amount: number; cycle: 'month' | 'year'; status: 'Paid' | 'Failed' | 'Refunded' }
 export type DB = {

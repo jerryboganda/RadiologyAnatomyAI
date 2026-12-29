@@ -1,0 +1,336 @@
+{
+ "id": "ct-004",
+ "title": "Pain that goes through to the back",
+ "region": "abdomen",
+ "modality": "CT",
+ "specialty": "Abdomen",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 45-year-old has had severe pain in the upper abdomen for two days. It goes through to the back, and they keep vomiting. The lipase in the blood is very high.",
+ "ask": "One slice with contrast. Look at the pancreas and at the fat around it. Mark what is wrong.",
+ "studies": [
+  {
+   "title": "CT of the abdomen with contrast, axial",
+   "media": "ct-004"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fluid behind the pancreas and on the left",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     698,
+     470
+    ],
+    [
+     755,
+     507
+    ],
+    [
+     855,
+     520
+    ],
+    [
+     905,
+     515
+    ],
+    [
+     945,
+     535
+    ],
+    [
+     1000,
+     606
+    ],
+    [
+     1050,
+     650
+    ],
+    [
+     1040,
+     690
+    ],
+    [
+     926,
+     640
+    ],
+    [
+     798,
+     575
+    ],
+    [
+     741,
+     550
+    ]
+   ]
+  },
+  {
+   "n": "Fluid in front of the pancreas",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     720,
+     240
+    ],
+    [
+     798,
+     262
+    ],
+    [
+     890,
+     330
+    ],
+    [
+     935,
+     410
+    ],
+    [
+     956,
+     505
+    ],
+    [
+     925,
+     505
+    ],
+    [
+     903,
+     415
+    ],
+    [
+     853,
+     352
+    ],
+    [
+     769,
+     302
+    ],
+    [
+     698,
+     288
+    ]
+   ]
+  },
+  {
+   "n": "Swollen pancreas",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     620,
+     345
+    ],
+    [
+     698,
+     315
+    ],
+    [
+     798,
+     329
+    ],
+    [
+     869,
+     386
+    ],
+    [
+     890,
+     450
+    ],
+    [
+     869,
+     502
+    ],
+    [
+     798,
+     478
+    ],
+    [
+     755,
+     428
+    ],
+    [
+     698,
+     414
+    ],
+    [
+     620,
+     421
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Grey fluid and streaks around the pancreas",
+   "ok": true
+  },
+  {
+   "t": "A thick, swollen pancreas",
+   "ok": true
+  },
+  {
+   "t": "The pancreas takes up contrast on this slice",
+   "ok": true
+  },
+  {
+   "t": "Gas bubbles inside the pancreas",
+   "ok": false
+  },
+  {
+   "t": "White stones all through the pancreas",
+   "ok": false
+  }
+ ],
+ "describe": "The pancreas is swollen. Fluid and grey streaks lie around it, in front of it and along the left side in front of the kidney. The visible pancreas takes up contrast evenly, so no dead tissue is visible on this slice. No gas lies in the fluid. The gallbladder is full. This is acute pancreatitis with fluid around the pancreas.",
+ "words": [
+  {
+   "t": "The pancreas is swollen",
+   "any": [
+    "swollen",
+    "enlarged",
+    "swell",
+    "oedema",
+    "edema",
+    "bulky"
+   ]
+  },
+  {
+   "t": "Fluid around it",
+   "any": [
+    "fluid",
+    "collection",
+    "streak",
+    "strand"
+   ]
+  },
+  {
+   "t": "It takes up contrast",
+   "any": [
+    "takes up contrast",
+    "enhanc",
+    "no necrosis",
+    "no dead tissue"
+   ]
+  },
+  {
+   "t": "No gas",
+   "any": [
+    "no gas",
+    "no air"
+   ]
+  },
+  {
+   "t": "Acute pancreatitis",
+   "any": [
+    "pancreatitis"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Acute pancreatitis with fluid around the pancreas",
+   "ok": true,
+   "why": "Typical pain, a very high lipase, a swollen pancreas and fluid around it.",
+   "for": [
+    "Swollen pancreas",
+    "Fluid around it",
+    "High lipase"
+   ]
+  },
+  {
+   "t": "Acute pancreatitis with dead tissue",
+   "why": "Dead pancreas stays dark after contrast. Here the visible part is even and bright. The first days can still hide it.",
+   "for": [
+    "Same story",
+    "Much fluid"
+   ],
+   "against": [
+    "Even contrast in the pancreas"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Cancer of the pancreas",
+   "why": "It is usually a dark lump with a wide duct behind it, and the pain builds up over weeks.",
+   "for": [
+    "Pain through to the back"
+   ],
+   "against": [
+    "No lump on this slice",
+    "Started two days ago"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Hole in a stomach ulcer",
+   "why": "A perforated ulcer may give sudden pain and free gas. The fluid here centres on the pancreas. One slice cannot exclude a leak.",
+   "for": [
+    "Severe pain in the upper abdomen"
+   ],
+   "against": [
+    "Fluid centred on the pancreas"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Tell the team, let them treat with fluid and pain relief, and look for gallstones with ultrasound",
+   "ok": true,
+   "why": "Gallstones and alcohol are the most common causes. A stone in the bile duct may have to be removed."
+  },
+  {
+   "t": "Put a drain into the fluid today",
+   "why": "Fresh fluid usually goes away by itself. A needle can bring in germs. Drains are for infected collections or pressure, mostly after weeks."
+  },
+  {
+   "t": "Give antibiotics to prevent infection of the pancreas",
+   "why": "They do not help when there is no sign of infection."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Fluid runs along the left side, in front of the kidney.",
+   "find": 0
+  },
+  {
+   "t": "A thinner layer lies in front.",
+   "find": 1
+  },
+  {
+   "t": "The swollen body and tail of the pancreas. It is evenly bright.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Acute pancreatitis needs two of three findings. These are typical pain, lipase or amylase at least three times the upper limit of normal, and typical imaging.",
+  "CT is not needed in the first days when pain and lipase are clear. Use it when the diagnosis is open or the person gets worse.",
+  "In the first four weeks fluid without dead tissue is called an acute fluid collection. Later, with a wall, it is a pseudocyst."
+ ],
+ "links": [
+  {
+   "t": "Pancreas",
+   "href": "/library/pancreas"
+  },
+  {
+   "t": "Gallbladder",
+   "href": "/library/gallbladder"
+  },
+  {
+   "t": "Pancreatitis: names and scores",
+   "href": "/guides/score-pancreatitis"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Acute Pancreatitis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/"
+  },
+  {
+   "text": "Pancreatitis. NICE guideline NG104",
+   "url": "https://www.nice.org.uk/guidance/ng104"
+  }
+ ]
+}

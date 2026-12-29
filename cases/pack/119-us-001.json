@@ -1,0 +1,231 @@
+{
+ "id": "us-001",
+ "title": "Pain that moved to the right",
+ "region": "abdomen",
+ "modality": "Ultrasound",
+ "specialty": "Abdomen",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Young adult",
+ "history": "A 19-year-old had pain around the navel yesterday. Today it sits in the right lower abdomen. They have no appetite and a temperature of 37.9 °C.",
+ "ask": "Two pictures of the place that hurts. The probe pressed on it, and the shape did not change. Mark the abnormal tube where it is cut across.",
+ "studies": [
+  {
+   "title": "Ultrasound, right lower abdomen, across",
+   "media": "us-001-tr"
+  },
+  {
+   "title": "Ultrasound, right lower abdomen, along",
+   "media": "us-001-lo"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Thick, round tube cut across",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     378,
+     503
+    ],
+    [
+     369,
+     542
+    ],
+    [
+     344,
+     574
+    ],
+    [
+     308,
+     592
+    ],
+    [
+     268,
+     592
+    ],
+    [
+     232,
+     574
+    ],
+    [
+     207,
+     542
+    ],
+    [
+     198,
+     503
+    ],
+    [
+     207,
+     464
+    ],
+    [
+     232,
+     432
+    ],
+    [
+     268,
+     414
+    ],
+    [
+     308,
+     414
+    ],
+    [
+     344,
+     432
+    ],
+    [
+     369,
+     464
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A round target with several rings",
+   "ok": true
+  },
+  {
+   "t": "A thick-walled tube in the long view",
+   "ok": true
+  },
+  {
+   "t": "Several loops filled with gas obscuring the target",
+   "ok": false
+  },
+  {
+   "t": "A large fluid collection surrounding the target",
+   "ok": false
+  }
+ ],
+ "describe": "In the right lower abdomen there is a round target with a thick wall when cut across. Along its length it is a thick tube. It could not be pressed flat. No collection of fluid is visible beside it on these pictures. This is acute appendicitis.",
+ "words": [
+  {
+   "t": "Thick tube",
+   "any": [
+    "thick",
+    "wide",
+    "swollen",
+    "enlarged",
+    "dilat"
+   ]
+  },
+  {
+   "t": "Target",
+   "any": [
+    "target",
+    "round",
+    "rings",
+    "tubular",
+    "tube"
+   ]
+  },
+  {
+   "t": "Could not be pressed flat",
+   "any": [
+    "not be pressed",
+    "non compress",
+    "noncompress",
+    "not compress",
+    "incompress",
+    "cannot be compress"
+   ]
+  },
+  {
+   "t": "Appendicitis",
+   "any": [
+    "appendic"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Acute appendicitis",
+   "ok": true,
+   "why": "A thick tube that cannot be pressed flat, right where it hurts, after pain that moved.",
+   "for": [
+    "Target with a thick wall",
+    "Cannot be pressed flat",
+    "Pain moved to the right"
+   ]
+  },
+  {
+   "t": "Inflamed last part of the small bowel",
+   "why": "Inflamed ileum can also be thick and hard to compress. Trace the tube to the caecum and look for a blind end to confirm the appendix.",
+   "for": [
+    "Thick wall",
+    "Same place"
+   ],
+   "against": [
+    "The focal target and migrating pain favour appendicitis"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Swollen lymph nodes in the mesentery",
+   "why": "They are solid ovals, usually several, and most often in children after a cold.",
+   "for": [
+    "Pain on the right"
+   ],
+   "against": [
+    "A tube, not a solid oval"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Stone in the right ureter",
+   "why": "Look for a wide kidney pelvis and a bright spot with a shadow. The pain comes in waves.",
+   "for": [
+    "Pain on the right"
+   ],
+   "against": [
+    "Thick tube"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Call the surgeons today. Tell them if you saw fluid, pus or a stone in the appendix",
+   "ok": true,
+   "why": "Treatment is usually an operation. Some people with simple appendicitis can choose antibiotics."
+  },
+  {
+   "t": "Wait a week and repeat the ultrasound",
+   "why": "An inflamed appendix can burst within a day or two."
+  },
+  {
+   "t": "Do a barium enema",
+   "why": "It adds nothing and can be harmful."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The rings are the layers of the wall. The normal appendix is thin and soft.",
+   "find": 0
+  },
+  {
+   "t": "On the second picture the dotted line measures the whole width of the tube, from outer edge to outer edge."
+  }
+ ],
+ "teach": [
+  "Signs: a blind tube more than 6 mm wide that cannot be pressed flat, with bright, swollen fat around it.",
+  "Ask the person to point with one finger. Start there.",
+  "If the appendix is not seen, report that. Reassess the clinical risk. If concern persists, consider further imaging such as MRI or CT."
+ ],
+ "links": [
+  {
+   "t": "Vermiform appendix",
+   "href": "/library/appendix"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Appendicitis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/"
+  }
+ ]
+}

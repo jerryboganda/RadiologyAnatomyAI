@@ -1,0 +1,277 @@
+{
+ "id": "ct-002",
+ "title": "Hurt on the right side",
+ "region": "thorax",
+ "modality": "CT",
+ "specialty": "Emergency",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 38-year-old was hit on the right side of the chest and is short of breath. They could only be X-rayed lying down, and that film was hard to read.",
+ "ask": "One slice in the lung window. Compare the two sides and mark what does not belong there.",
+ "studies": [
+  {
+   "title": "CT of the chest, lung window",
+   "media": "ct-002"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Air in the right pleural space",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     75,
+     330
+    ],
+    [
+     110,
+     225
+    ],
+    [
+     180,
+     135
+    ],
+    [
+     260,
+     98
+    ],
+    [
+     335,
+     115
+    ],
+    [
+     320,
+     160
+    ],
+    [
+     265,
+     230
+    ],
+    [
+     250,
+     310
+    ],
+    [
+     200,
+     400
+    ],
+    [
+     150,
+     490
+    ],
+    [
+     133,
+     600
+    ],
+    [
+     145,
+     705
+    ],
+    [
+     110,
+     700
+    ],
+    [
+     70,
+     600
+    ],
+    [
+     50,
+     450
+    ]
+   ]
+  },
+  {
+   "n": "Denser lung at the back of the right side",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     170,
+     690
+    ],
+    [
+     230,
+     680
+    ],
+    [
+     300,
+     650
+    ],
+    [
+     390,
+     650
+    ],
+    [
+     395,
+     740
+    ],
+    [
+     330,
+     780
+    ],
+    [
+     240,
+     770
+    ],
+    [
+     180,
+     740
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A dark area without vessels at the front of the right side",
+   "ok": true
+  },
+  {
+   "t": "The right lung has moved away from the chest wall",
+   "ok": true
+  },
+  {
+   "t": "Denser lung at the back of the right side",
+   "ok": true
+  },
+  {
+   "t": "The same dark area on the left side",
+   "ok": false
+  },
+  {
+   "t": "A large amount of fluid on the left side",
+   "ok": false
+  }
+ ],
+ "describe": "There is a large amount of air in the right pleural space, mainly at the front and at the side. The right lung has moved away from the chest wall, and its back part is denser. The left lung reaches the chest wall on this slice. The heart is not clearly pushed to the left on this slice. This is a large right pneumothorax with some collapsed lung.",
+ "words": [
+  {
+   "t": "Air in the pleural space",
+   "any": [
+    "pneumothorax",
+    "air in the right pleural",
+    "pleural air"
+   ]
+  },
+  {
+   "t": "Right side",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "The lung has moved away",
+   "any": [
+    "moved away",
+    "collaps",
+    "retract",
+    "atelecta",
+    "separated"
+   ]
+  },
+  {
+   "t": "The heart is not pushed away",
+   "any": [
+    "not clearly pushed",
+    "not pushed",
+    "no shift",
+    "no mediastinal shift",
+    "not shifted",
+    "no midline shift",
+    "not displaced",
+    "no clear shift"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Large pneumothorax on the right",
+   "ok": true,
+   "why": "A black space without any vessels lies outside the edge of the lung.",
+   "for": [
+    "No vessels in the dark area",
+    "Edge of the lung visible"
+   ]
+  },
+  {
+   "t": "Large air bubble inside the lung (bulla)",
+   "why": "A bulla lies inside the lung and has a thin wall of its own. This air follows the inside of the ribs and lies outside the lung.",
+   "for": [
+    "Black area without vessels"
+   ],
+   "against": [
+    "The air lies outside the lung"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Emphysema",
+   "why": "It spreads small dark holes through both lungs. The edge of the lung stays at the chest wall.",
+   "against": [
+    "Only outside one lung"
+   ]
+  },
+  {
+   "t": "Collapse of the right lung by a plug in the bronchus",
+   "why": "The lung gets small, but other tissue fills the room, not air.",
+   "for": [
+    "Smaller right lung"
+   ],
+   "against": [
+    "Air around the lung"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Tell the team at once. This person needs a chest drain or a similar release of the air, and the ribs and the lung have to be checked for more damage",
+   "ok": true,
+   "why": "A large pneumothorax with breathlessness after an injury needs treatment now."
+  },
+  {
+   "t": "Repeat the CT in the morning",
+   "why": "It can grow, above all if the person is put on a ventilator."
+  },
+  {
+   "t": "Give antibiotics for pneumonia",
+   "why": "The dense area at the back fits collapsed or bruised lung, and air is the main problem."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Air rises. In a person who lies on the back it collects at the front, where a film can miss it.",
+   "find": 0
+  },
+  {
+   "t": "This part of the lung is less filled with air. After an injury it can also be bruised.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "A film taken lying down can miss a pneumothorax. Look for a deep, dark angle at the side.",
+  "CT finds small amounts of air that a film cannot show.",
+  "Suspect tension if breathing or circulation deteriorates. With severe respiratory compromise or haemodynamic instability, decompress immediately without waiting for imaging or a shift of the heart."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Pneumothorax Overview. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538316/"
+  },
+  {
+   "text": "Tension Pneumothorax. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559090/"
+  }
+ ]
+}

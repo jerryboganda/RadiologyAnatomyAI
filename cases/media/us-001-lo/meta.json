@@ -1,0 +1,27 @@
+{
+ "name": "Ultrasound, right lower abdomen, along",
+ "meta": {
+  "w": 572,
+  "h": 919,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "Ultrasound",
+  "lossy": true
+ },
+ "source": {
+  "title": "Appendizitis Sonographie",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Appendizitis_Sonographie.jpg",
+  "licence": "CC BY-SA 3.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}

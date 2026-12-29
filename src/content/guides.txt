@@ -659,10 +659,10 @@ see: Brain and spine
 - The endplates lose their sharp line. Fluid or pus lies beside the spine or in the canal.
 - But: the disc can look normal early. Tuberculosis can spare it for a long time and can spread below the ligament to several levels.
 ## Call at once
-- New weakness, numbness in the saddle area, or new trouble passing urine or holding urine or stool: urgent MRI of the whole spine for pressure on the cord or the cauda equina.
-- Fever with back pain and new weakness: think of an abscess in the canal. This needs MRI with contrast and the spinal surgeons now.
+- New weakness, saddle numbness or new bladder or bowel trouble needs emergency assessment and MRI. For suspected cauda equina compression, scan the lumbar spine urgently. If metastatic cord compression is suspected, scan the whole spine urgently.
+- Back pain with new weakness can mean an epidural abscess even without fever. Call the spinal team now and arrange emergency MRI with contrast if possible.
 ## Remember
-- If the pattern is mixed, say so. Suggest contrast, CT, a repeat scan or a biopsy.
+- If the pattern is mixed, say so. Consider contrast, CT or biopsy. Reserve interval imaging for stable cases without urgent warning signs.
 - Write "fracture from weak bone" in the report when that is the likely cause, so that somebody treats the bone.
 src: Review of the Imaging Features of Benign Osteoporotic and Malignant Vertebral Compression Fractures, Mauch and others, AJNR 2018 | 10.3174/ajnr.A5528
 src: Vertebral Compression Fractures, StatPearls | NBK448171
@@ -1054,25 +1054,26 @@ see: Urinary tract
 - Only for a cystic mass: less than about a quarter of it is tissue that takes up contrast.
 - First exclude infection, inflammation, a vessel problem and a solid mass with a dead centre.
 - It was not made for people with an inherited kidney cancer syndrome.
+- Use the highest class that applies. Assess uptake on renal mass protocol scans before and after contrast. If thick calcium hides tissue, consider MRI with subtraction.
 ## The classes
 | Class | What you see |
-| I | Water inside, -9 to 20 HU. A smooth wall of up to 2 mm. No septa and no calcification |
-| II | One to three thin septa, which may take up contrast. Or any number of septa that do not. Calcification of any type is allowed |
-| II | Also some even masses: 70 HU or more without contrast, or above 20 HU without any uptake, or too small to measure but dark |
+| I | Uniform fluid, -9 to 20 HU. A smooth wall up to 2 mm may enhance. No septa or calcification |
+| II | Smooth wall up to 2 mm. Up to three smooth thin enhancing septa and any number of non-enhancing septa. Any type of calcification is allowed |
+| II | Also well-defined homogeneous masses with a smooth thin wall. On plain CT, -9 to 20 HU or at least 70 HU. On portal venous CT, 21 to 30 HU. On renal mass protocol CT, above 20 HU without enhancement. Also uniform low-density masses too small to characterise |
 | IIF | Four or more thin septa that take up contrast. Or a smooth wall or septum of 3 mm that takes up contrast |
 | III | A wall or septum that takes up contrast and is 4 mm or thicker, or uneven with blunt bumps of up to 3 mm |
-| IV | A nodule that takes up contrast: a blunt bump of 4 mm or more, or a bump of any size with sharp angles to the wall |
-- On MRI there is one more way into IIF: an uneven bright signal on T1 with fat suppression, before contrast.
+| IV | An enhancing bump on a wall or septum, at least 4 mm with obtuse angles or any size with acute angles |
+- On MRI, unevenly high signal on fat-suppressed T1 before contrast also qualifies for IIF unless a higher class applies.
 ## What often follows
 | Class | Usual advice |
 | I and II | No follow-up for the cyst |
 | IIF | Repeat scans over several years |
 | III | A choice between treatment and close watching. Some of these are benign |
-| IV | Most are cancer. Treatment is the usual advice. Watching can suit a small mass or a frail person |
-- The class does not decide alone. Size, health and the wishes of the person count. The urology team decides with the person.
+| IV | Most are cancer. Discuss treatment and surveillance with urology |
+- For III and IV, Canadian guidance favours surveillance up to 2 cm, surveillance or surgery above 2 to 4 cm, and surgery above 4 cm. Health and personal preferences matter.
 ## Remember
 - Ask if the part takes up contrast. Dense is not the same as enhancing.
-- Thin means up to 2 mm. Measure at the thickest place.
+- Thin means up to 2 mm. Measure perpendicular to the wall or septum at the thickest point. Measure bumps from their base, excluding the underlying wall or septum.
 src: Bosniak Classification of Cystic Renal Masses, Version 2019, Silverman and others, Radiology 2019 | 10.1148/radiol.2019182646
 src: Canadian Urological Association guideline, Management of cystic renal lesions, 2023 | 10.5489/cuaj.8389
 src: Renal Mass and Localized Renal Cancer, AUA Guideline, Part I, 2021 | 10.1097/JU.0000000000001911
@@ -1382,10 +1383,11 @@ in: Severe reactions are rare and most start within minutes. Know where the adre
 - It is a sudden problem with airway, breathing or circulation. Skin signs are common but can be missing.
 - Wheeze alone after contrast can be the first sign, before the oxygen falls. If you suspect anaphylaxis, treat it. Do not wait.
 - Call the emergency team.
-- Give adrenaline into the muscle of the outer thigh. Adult: 0.5 mg, which is 0.5 ml of the solution of 1 mg in 1 ml. Repeat after 5 minutes if there is no improvement.
-- Lay the person flat. Raising the legs can help when the pressure is low. Let a person who struggles to breathe sit up. Do not let them stand or walk.
-- Give oxygen, and fluid into the vein early. Attach a monitor.
-- No breathing or no pulse: start resuscitation.
+- Give adrenaline immediately into the outer thigh muscle. For adults give 0.5 mg (0.5 ml of 1 mg/ml). Repeat every 5 minutes while airway, breathing or circulation problems persist.
+- If breathing or circulation problems persist after two doses, get expert critical care help immediately for a monitored intravenous adrenaline infusion. Continue intramuscular doses until the infusion starts.
+- Lie the person flat, raising the legs if blood pressure is low. If breathing is difficult, support them half sitting with legs extended. In pregnancy, use the left side. Avoid sudden changes in position. Do not let them stand or walk.
+- Give high-flow oxygen and monitor oxygen saturation, ECG and blood pressure. Give rapid intravenous crystalloid for shock or a poor response to adrenaline.
+- If unresponsive and not breathing normally, start CPR and use a defibrillator as soon as available unless a definite pulse is present. With a pulse but no effective breathing, ventilate and recheck the pulse.
 - Antihistamines help the itch later. They do not treat anaphylaxis.
 ## Other reactions
 | What you see | What it may be | What to do |
@@ -1400,6 +1402,7 @@ in: Severe reactions are rare and most start within minutes. Know where the adre
 ## Remember
 - Doses here are for adults, from the guideline of Resuscitation Council UK. Other countries use slightly different doses. Children have their own doses.
 - Follow the written plan of your own hospital. This page is for learning.
+src: Emergency treatment of anaphylaxis, Resuscitation Council UK | https://www.resus.org.uk/media/337/download
 src: 2025 Resuscitation Guidelines, Special circumstances, Resuscitation Council UK | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines
 src: Manual on Contrast Media, American College of Radiology | https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual
 src: ESUR Guidelines on Contrast Agents | https://www.esur.org/esur-guidelines-on-contrast-agents/

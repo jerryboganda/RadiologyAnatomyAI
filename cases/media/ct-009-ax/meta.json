@@ -1,0 +1,27 @@
+{
+ "name": "CT of the head, axial",
+ "meta": {
+  "w": 958,
+  "h": 993,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "CT",
+  "lossy": true
+ },
+ "source": {
+  "title": "Parafalzines Subduralhaematom 74M - CT - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Parafalzines_Subduralhaematom_74M_-_CT_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}

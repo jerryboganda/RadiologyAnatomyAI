@@ -1,0 +1,26 @@
+{
+ "name": "CT of the chest, lung window",
+ "meta": {
+  "w": 986,
+  "h": 936,
+  "n": 1,
+  "ch": 1,
+  "ext": "webp",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "CT"
+ },
+ "source": {
+  "title": "PneumoCT",
+  "author": "James Heilman, MD",
+  "url": "https://commons.wikimedia.org/wiki/File:PneumoCT.png",
+  "licence": "CC BY-SA 4.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

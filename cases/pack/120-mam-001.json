@@ -1,0 +1,318 @@
+{
+ "id": "mam-001",
+ "title": "A lump in a soft breast",
+ "region": "thorax",
+ "modality": "Mammography",
+ "specialty": "Breast",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Older adult",
+ "history": "A 68-year-old has felt a small, hard lump in the left breast for a month. A metal dot was stuck on the skin over it.",
+ "ask": "Two views of the left breast. Find the lump on both, and look closely at its edge.",
+ "studies": [
+  {
+   "title": "Left breast, from above (CC)",
+   "media": "mam-001-cc"
+  },
+  {
+   "title": "Left breast, oblique view (MLO)",
+   "media": "mam-001-mlo"
+  }
+ ],
+ "finds": [
+  {
+   "n": "White mass, from above",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     717,
+     1301
+    ],
+    [
+     702,
+     1353
+    ],
+    [
+     661,
+     1394
+    ],
+    [
+     600,
+     1417
+    ],
+    [
+     534,
+     1417
+    ],
+    [
+     473,
+     1394
+    ],
+    [
+     432,
+     1353
+    ],
+    [
+     417,
+     1301
+    ],
+    [
+     432,
+     1249
+    ],
+    [
+     473,
+     1208
+    ],
+    [
+     534,
+     1185
+    ],
+    [
+     600,
+     1185
+    ],
+    [
+     661,
+     1208
+    ],
+    [
+     702,
+     1249
+    ]
+   ]
+  },
+  {
+   "n": "White mass, oblique view",
+   "study": 1,
+   "near": 30,
+   "p": [
+    [
+     634,
+     1632
+    ],
+    [
+     623,
+     1681
+    ],
+    [
+     594,
+     1720
+    ],
+    [
+     551,
+     1742
+    ],
+    [
+     504,
+     1742
+    ],
+    [
+     461,
+     1720
+    ],
+    [
+     432,
+     1681
+    ],
+    [
+     421,
+     1632
+    ],
+    [
+     432,
+     1584
+    ],
+    [
+     461,
+     1545
+    ],
+    [
+     504,
+     1523
+    ],
+    [
+     551,
+     1523
+    ],
+    [
+     594,
+     1545
+    ],
+    [
+     623,
+     1584
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A white mass with lines that run out from its edge",
+   "ok": true
+  },
+  {
+   "t": "The mass is visible on both views",
+   "ok": true
+  },
+  {
+   "t": "The rest of the breast is mostly dark fat",
+   "ok": true
+  },
+  {
+   "t": "The mass has a thin dark rim and a smooth edge all round",
+   "ok": false
+  },
+  {
+   "t": "Large, smooth calcifications like popcorn",
+   "ok": false
+  }
+ ],
+ "describe": "The breast is mostly fat. A dense mass lies in the lower part of the left breast, behind the nipple. Thin lines run out from its edge, so it is spiculated. It is visible on both views. The small round white dot is a marker on the skin. This mass is highly suspicious of breast cancer.",
+ "words": [
+  {
+   "t": "Mass",
+   "any": [
+    "mass",
+    "lump",
+    "lesion"
+   ]
+  },
+  {
+   "t": "Edge with spikes",
+   "any": [
+    "spicul",
+    "spik",
+    "lines run out",
+    "stellate",
+    "radiating"
+   ]
+  },
+  {
+   "t": "Lower part of the breast",
+   "any": [
+    "lower",
+    "inferior"
+   ]
+  },
+  {
+   "t": "On both views",
+   "any": [
+    "both views",
+    "two views"
+   ]
+  },
+  {
+   "t": "Cancer is likely",
+   "any": [
+    "cancer",
+    "malignan",
+    "suspicious",
+    "carcinoma"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Breast cancer",
+   "ok": true,
+   "why": "A dense mass with spikes on two views is the most suspicious sign on a mammogram.",
+   "for": [
+    "Edge with spikes",
+    "New hard lump",
+    "Age"
+   ]
+  },
+  {
+   "t": "Scar after an operation",
+   "why": "A scar can have the same spikes. Ask about earlier operations and compare with old films.",
+   "for": [
+    "Lines run out from it"
+   ],
+   "against": [
+    "New lump",
+    "No operation in the story"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fibroadenoma",
+   "why": "It has a smooth edge and is most common in young people. Old ones hold coarse calcium.",
+   "for": [
+    "Round mass"
+   ],
+   "against": [
+    "Edge with spikes",
+    "Age"
+   ]
+  },
+  {
+   "t": "Cyst",
+   "why": "A cyst has a smooth edge. Ultrasound shows it as black.",
+   "for": [
+    "Round mass"
+   ],
+   "against": [
+    "Edge with spikes"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Urgent breast assessment with breast and axillary ultrasound and image-guided core biopsy",
+   "ok": true,
+   "why": "Target the mass with ultrasound if visible or mammography if needed. Check that the tissue result explains the imaging."
+  },
+  {
+   "t": "Repeat the mammogram in six months",
+   "why": "This is far too suspicious to wait."
+  },
+  {
+   "t": "Tell the person that fat breasts do not get cancer",
+   "why": "Any breast can. In a breast full of fat it is only easier to see."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "From above: a dense mass with fine lines at its edge.",
+   "find": 0
+  },
+  {
+   "t": "On the oblique view it lies low in the breast.",
+   "find": 1
+  },
+  {
+   "t": "In this person a biopsy proved cancer."
+  }
+ ],
+ "teach": [
+  "Spiculation is suspicious. Even at an old scar, a new or changing mass needs assessment.",
+  "A mass is a finding on two views. Something on one view only may be tissue that overlaps.",
+  "Always look at the skin, the nipple, the armpit and the other breast as well."
+ ],
+ "links": [
+  {
+   "t": "How to read a mammogram",
+   "href": "/guides/search-mammogram"
+  }
+ ],
+ "sources": [
+  {
+   "text": "BI-RADS Mammography Reporting and Assessment Categories. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK539816/"
+  },
+  {
+   "text": "Breast Cancer. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/"
+  },
+  {
+   "text": "Suspected cancer: recognition and referral. NICE guideline NG12",
+   "url": "https://www.nice.org.uk/guidance/ng12"
+  },
+  {
+   "text": "CBIS-DDSM mass training records. The Cancer Imaging Archive",
+   "url": "https://www.cancerimagingarchive.net/wp-content/uploads/mass_case_description_train_set.csv"
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "id": "mam-004",
+ "title": "Called back after screening",
+ "region": "thorax",
+ "modality": "Mammography",
+ "specialty": "Breast",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 51-year-old feels well. After a first screening mammogram they are asked to come back because of the right breast.",
+ "ask": "Two views of the right breast. Find the oval shape on both views and judge its edge.",
+ "studies": [
+  {
+   "title": "Right breast, from above (CC)",
+   "media": "mam-004-cc"
+  },
+  {
+   "title": "Right breast, oblique view (MLO)",
+   "media": "mam-004-mlo"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Oval mass with a smooth edge, from above",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     1057,
+     700
+    ],
+    [
+     1049,
+     730
+    ],
+    [
+     1027,
+     753
+    ],
+    [
+     996,
+     767
+    ],
+    [
+     961,
+     767
+    ],
+    [
+     930,
+     753
+    ],
+    [
+     908,
+     730
+    ],
+    [
+     900,
+     700
+    ],
+    [
+     908,
+     670
+    ],
+    [
+     930,
+     647
+    ],
+    [
+     961,
+     633
+    ],
+    [
+     996,
+     633
+    ],
+    [
+     1027,
+     647
+    ],
+    [
+     1049,
+     670
+    ]
+   ]
+  },
+  {
+   "n": "Oval mass with a smooth edge, oblique view",
+   "study": 1,
+   "near": 30,
+   "p": [
+    [
+     838,
+     1085
+    ],
+    [
+     832,
+     1114
+    ],
+    [
+     814,
+     1137
+    ],
+    [
+     788,
+     1149
+    ],
+    [
+     759,
+     1149
+    ],
+    [
+     733,
+     1137
+    ],
+    [
+     715,
+     1114
+    ],
+    [
+     709,
+     1085
+    ],
+    [
+     715,
+     1056
+    ],
+    [
+     733,
+     1033
+    ],
+    [
+     759,
+     1021
+    ],
+    [
+     788,
+     1021
+    ],
+    [
+     814,
+     1033
+    ],
+    [
+     832,
+     1056
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "An oval mass with a mostly smooth edge",
+   "ok": true
+  },
+  {
+   "t": "It lies in the upper outer part of the breast",
+   "ok": true
+  },
+  {
+   "t": "Lines run out from the mass in all directions",
+   "ok": false
+  },
+  {
+   "t": "The skin over the mass is pulled in",
+   "ok": false
+  }
+ ],
+ "describe": "A small oval mass with a mostly smooth edge lies in the upper outer part of the right breast. It is visible on both views. It has no spikes and no suspicious calcifications. A cyst or fibroadenoma is possible. The mass needs diagnostic assessment with ultrasound and comparison with any earlier films before a final decision.",
+ "words": [
+  {
+   "t": "Mass",
+   "any": [
+    "mass",
+    "lump",
+    "lesion"
+   ]
+  },
+  {
+   "t": "Smooth edge",
+   "any": [
+    "smooth",
+    "circumscribed",
+    "well defined",
+    "sharp"
+   ]
+  },
+  {
+   "t": "Oval",
+   "any": [
+    "oval",
+    "round",
+    "ovoid"
+   ]
+  },
+  {
+   "t": "Upper outer part",
+   "any": [
+    "upper outer",
+    "outer upper",
+    "upper lateral",
+    "superolateral",
+    "uoq"
+   ]
+  },
+  {
+   "t": "Further assessment",
+   "any": [
+    "assessment",
+    "ultrasound",
+    "work up",
+    "workup",
+    "biopsy",
+    "sampling",
+    "recall",
+    "diagnostic imaging"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "An oval mass needing assessment, possibly a fibroadenoma or cyst",
+   "ok": true,
+   "why": "It is oval with a smooth edge. Ultrasound tells solid from fluid.",
+   "for": [
+    "Oval",
+    "Smooth edge"
+   ]
+  },
+  {
+   "t": "Breast cancer",
+   "why": "Few cancers have a smooth edge, but some do. This is why a new mass is not ignored.",
+   "for": [
+    "First screening film with no proof of stability"
+   ],
+   "against": [
+    "Oval with a smooth edge"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Lymph node inside the breast",
+   "why": "It is common in the upper outer part. It is usually below 1 cm and has a dark notch of fat.",
+   "for": [
+    "Upper outer part",
+    "Smooth edge"
+   ],
+   "against": [
+    "No dark notch visible"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Scar after an operation",
+   "why": "A scar pulls the tissue and has spikes.",
+   "against": [
+    "No spikes",
+    "No operation in the story"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Look for older films and do an ultrasound now",
+   "ok": true,
+   "why": "Compare prior films and check for a matching simple cyst. Biopsy a suspicious solid mass. Short follow-up is reserved for probably benign findings after full assessment."
+  },
+  {
+   "t": "Remove the breast",
+   "why": "Nothing here proves a cancer."
+  },
+  {
+   "t": "Nothing until the next screening in two years",
+   "why": "A new mass has to be looked at fully before anybody calls it harmless."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "From above it lies near the outer edge of the gland tissue.",
+   "find": 0
+  },
+  {
+   "t": "On the oblique view it lies in the upper half.",
+   "find": 1
+  },
+  {
+   "t": "In the set it was rated as suspicious enough for a biopsy. The biopsy showed a harmless lesion."
+  }
+ ],
+ "teach": [
+  "Smooth and oval speaks for harmless. Uneven, blurred or spiked speaks for cancer.",
+  "\"Probably harmless\" is a final result only after all pictures are done, never from screening alone.",
+  "After a biopsy, ask if the result fits the picture. If not, take another sample."
+ ],
+ "links": [
+  {
+   "t": "How to read a mammogram",
+   "href": "/guides/search-mammogram"
+  }
+ ],
+ "sources": [
+  {
+   "text": "BI-RADS Mammography Reporting and Assessment Categories. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK539816/"
+  },
+  {
+   "text": "Breast Fibroadenoma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK535345/"
+  },
+  {
+   "text": "CBIS-DDSM mass training records. The Cancer Imaging Archive",
+   "url": "https://www.cancerimagingarchive.net/wp-content/uploads/mass_case_description_train_set.csv"
+  }
+ ]
+}

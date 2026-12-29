@@ -1,0 +1,175 @@
+{
+ "id": "bone-034",
+ "title": "Down from the skateboard",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Emergency",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 20-year-old fell from a skateboard onto the right hand. The elbow is stiff, but it can be stretched out.",
+ "ask": "Two views. Check the fat in front of and behind the humerus, then the head of the radius. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Right elbow, front view",
+   "media": "bone-034-ap"
+  },
+  {
+   "title": "Right elbow, side view",
+   "media": "bone-034-lat"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The middle of the radius points to the capitellum",
+   "ok": true
+  },
+  {
+   "t": "No dark fat is visible behind the humerus",
+   "ok": true
+  },
+  {
+   "t": "A dark triangle of fat behind the humerus",
+   "ok": false
+  },
+  {
+   "t": "A step in the head of the radius",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture is visible. The outline of the head and the neck of the radius is smooth, and the radius points to the capitellum. No fat is visible behind the humerus, so there is no sign of fluid in the joint. Normal right elbow X-ray.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent",
+    "points to the capitellum",
+    "radius points"
+   ]
+  },
+  {
+   "t": "No fluid in the joint",
+   "any": [
+    "no sign of fluid",
+    "no effusion",
+    "no joint effusion",
+    "no fluid",
+    "no fat is visible behind",
+    "no posterior fat",
+    "no fat pad",
+    "no raised fat"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal",
+    "nothing abnormal",
+    "no abnormality",
+    "unremarkable"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal elbow X-ray",
+   "ok": true,
+   "why": "Smooth outlines, normal lines, and no raised fat.",
+   "for": [
+    "No fat behind the humerus",
+    "Smooth head of the radius"
+   ]
+  },
+  {
+   "t": "Fracture of the head of the radius",
+   "why": "A radial head fracture can cause a step or a raised fat pad. A small fracture may be hidden even without these signs.",
+   "for": [
+    "Fall on the hand"
+   ],
+   "against": [
+    "Smooth outline",
+    "No raised fat"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Dislocated head of the radius",
+   "why": "The radius would point past the capitellum.",
+   "against": [
+    "Points to the capitellum"
+   ]
+  },
+  {
+   "t": "Fracture of the olecranon",
+   "why": "A displaced fracture may leave a gap and impair active extension. A small fracture can preserve extension.",
+   "against": [
+    "No gap",
+    "Can stretch the elbow"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no fracture and no sign of fluid. Early movement, and a check if it is not better in a week",
+   "ok": true,
+   "why": "An elbow that can be stretched out fully and shows no fluid rarely hides a fracture."
+  },
+  {
+   "t": "Plaster for four weeks to be safe",
+   "why": "An elbow gets stiff fast. Without a fracture it needs movement."
+  },
+  {
+   "t": "Needle into the joint to drain blood",
+   "why": "There is no sign of fluid."
+  }
+ ],
+ "teach": [
+  "Fat behind the humerus on a side view with a bent elbow is never normal. After an injury it means a fracture until shown otherwise.",
+  "A small dark strip of fat in front of the humerus is normal. A raised, sail-shaped one is not.",
+  "Draw the line through the middle of the radius on both views."
+ ],
+ "links": [
+  {
+   "t": "Radius",
+   "href": "/library/radius"
+  },
+  {
+   "t": "Humerus",
+   "href": "/library/humerus"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Elbow Fractures Overview. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441976/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  }
+ ]
+}

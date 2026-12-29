@@ -18,7 +18,7 @@ import { ApiError, DOWN, OFFLINE } from './fault'
 import type { FilmMeta } from './film'
 import { addDays, iso, type PlanTask } from './plan'
 import { labelTitle, scanInfo } from './scans'
-import type { Audit, Report, ReviewItem, Role, User } from './shapes'
+import type { Audit, Fault, Report, ReviewItem, Role, User } from './shapes'
 
 /** Somebody looking around without an account. Their work stays in this browser until they make one. */
 export const [guest, setGuest] = createSignal(false)
@@ -220,6 +220,7 @@ export const live = {
     list: async () => (await call<Report[]>('/reports')) ?? [],
     async close(id: string, answer: string) { await call(`/reports/${id}/close`, { answer }) },
   },
+  faults: async () => (await call<Fault[]>('/admin/faults')) ?? [],
   account: {
     async signUp(p: { name: string; mail: string; pass: string; code?: string }) { await enter((await call<Saved>('/auth/sign-up', p))!, true) },
     async signIn(p: { mail: string; pass: string }) { await enter((await call<Saved>('/auth/sign-in', p))!) },

@@ -1,4 +1,4 @@
-import { A, useSearchParams } from '@solidjs/router'
+import { A, useBeforeLeave, useSearchParams } from '@solidjs/router'
 import { Search, X } from 'lucide-solid'
 import { createMemo, createSignal, For, onCleanup, onMount, Show } from 'solid-js'
 import { findGuides, GUIDES, type Kind, KINDS } from '../content/guides'
@@ -10,6 +10,8 @@ export default function Guides() {
   setTitle('Reading guides'); setContext({ kind: 'page', title: 'Reading guides' })
   const [qs, setQs] = useSearchParams<{ q?: string; kind?: string }>(), [text, setText] = createSignal(qs.q ?? ''), kind = () => KINDS.find((k) => k === qs.kind) ?? 'all'
   let timer = 0; const type = (v: string) => { setText(v); clearTimeout(timer); timer = window.setTimeout(() => setQs({ q: v || undefined }, { replace: true }), 250) }
+  // a page opened right after typing wins over the address of the search
+  useBeforeLeave((e) => { if (new URL(String(e.to), location.href).pathname !== e.from.pathname) clearTimeout(timer) })
   onCleanup(() => clearTimeout(timer)); onMount(() => requestAnimationFrame(restoreScroll))
   const list = createMemo(() => (text().trim() ? findGuides(text()) : GUIDES).filter((g) => kind() === 'all' || g.kind === kind())), groups = createMemo(() => KINDS.map((k) => ({ k, l: list().filter((g) => g.kind === k) })).filter((x) => x.l.length))
   return <main class="page"><div class="wrap mid">

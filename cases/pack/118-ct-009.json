@@ -1,0 +1,300 @@
+{
+ "id": "ct-009",
+ "title": "A fall and a blood thinner",
+ "region": "head",
+ "modality": "CT",
+ "specialty": "Brain and spine",
+ "level": "Advanced",
+ "minutes": 6,
+ "age": "Older adult",
+ "history": "A 74-year-old who takes an oral anticoagulant fell in the bathroom and hit the head. They are awake but confused.",
+ "ask": "Three planes without contrast. Mark the main bleeding on the axial and the coronal picture. Then search the grooves of the brain for more.",
+ "studies": [
+  {
+   "title": "CT of the head without contrast, axial",
+   "media": "ct-009-ax"
+  },
+  {
+   "title": "CT of the head, coronal",
+   "media": "ct-009-co"
+  },
+  {
+   "title": "CT of the head, sagittal",
+   "media": "ct-009-sa"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Blood beside the falx, axial",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     425,
+     265
+    ],
+    [
+     455,
+     275
+    ],
+    [
+     485,
+     320
+    ],
+    [
+     494,
+     420
+    ],
+    [
+     482,
+     520
+    ],
+    [
+     462,
+     610
+    ],
+    [
+     430,
+     610
+    ],
+    [
+     424,
+     450
+    ]
+   ]
+  },
+  {
+   "n": "Blood beside the falx, coronal",
+   "study": 1,
+   "near": 20,
+   "p": [
+    [
+     455,
+     115
+    ],
+    [
+     500,
+     135
+    ],
+    [
+     533,
+     190
+    ],
+    [
+     533,
+     265
+    ],
+    [
+     508,
+     320
+    ],
+    [
+     488,
+     395
+    ],
+    [
+     468,
+     395
+    ],
+    [
+     460,
+     260
+    ]
+   ]
+  },
+  {
+   "n": "Thin blood in the grooves of the right frontal lobe",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     280,
+     180
+    ],
+    [
+     335,
+     185
+    ],
+    [
+     335,
+     260
+    ],
+    [
+     325,
+     340
+    ],
+    [
+     285,
+     345
+    ],
+    [
+     275,
+     260
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A bright layer along the left side of the falx",
+   "ok": true
+  },
+  {
+   "t": "Thin bright blood in some grooves of the brain",
+   "ok": true
+  },
+  {
+   "t": "The midline is not pushed to one side",
+   "ok": true
+  },
+  {
+   "t": "A lens-shaped layer of blood under the temporal bone",
+   "ok": false
+  },
+  {
+   "t": "Wide side ventricles full of blood",
+   "ok": false
+  }
+ ],
+ "describe": "A bright, thick layer of blood lies along the left side of the falx, between the two halves of the brain. This is an acute subdural haematoma. Thin blood also lies in the grooves of the right frontal lobe, so there is subarachnoid blood as well. The source also reports left temporal subarachnoid blood, less clear here. The midline is not pushed to one side. The soft tissue is swollen with pockets of gas on the left side of the head.",
+ "words": [
+  {
+   "t": "Beside the falx",
+   "any": [
+    "falx",
+    "interhemispheric",
+    "between the two halves",
+    "between the hemispheres",
+    "parafalcine"
+   ]
+  },
+  {
+   "t": "Subdural blood",
+   "any": [
+    "subdural"
+   ]
+  },
+  {
+   "t": "Left side",
+   "any": [
+    "left"
+   ]
+  },
+  {
+   "t": "Subarachnoid blood",
+   "any": [
+    "subarachnoid",
+    "grooves",
+    "sulci",
+    "sulcal"
+   ]
+  },
+  {
+   "t": "No shift",
+   "any": [
+    "no shift",
+    "not pushed",
+    "no midline shift",
+    "not shifted"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Acute subdural haematoma beside the falx with some subarachnoid blood",
+   "ok": true,
+   "why": "The bright layer has one flat side at the falx and follows it. Thin lines in the grooves are subarachnoid blood.",
+   "for": [
+    "Bright layer along the falx",
+    "Fall and blood thinner"
+   ]
+  },
+  {
+   "t": "Normal falx with calcium",
+   "why": "A normal falx is a thin line. Calcium in it is as white as bone and does not bulge to one side.",
+   "for": [
+    "White line in the middle"
+   ],
+   "against": [
+    "Several times thicker",
+    "Bulges to the left"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Tumour of the meninges at the falx",
+   "why": "It is a rounded lump that takes up contrast and grows for years. An old scan would show it.",
+   "for": [
+    "Bright mass at the falx"
+   ],
+   "against": [
+    "Long, flat layer",
+    "Fresh fall"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Epidural haematoma",
+   "why": "It is lens-shaped and lies between bone and dura, often with a fracture.",
+   "for": [
+    "Injury"
+   ],
+   "against": [
+    "Lies at the falx, not at the bone"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Phone the team and neurosurgeons now. Stop the anticoagulant and arrange urgent reversal according to the drug and local protocol. Monitor closely and repeat CT urgently if the person deteriorates",
+   "ok": true,
+   "why": "Bleeding with a blood thinner can grow fast. Many bleeds beside the falx heal without an operation, but the person has to be watched."
+  },
+  {
+   "t": "Home with a leaflet about head injury",
+   "why": "There is intracranial bleeding and anticoagulation may increase the risk of expansion. Admission and observation are needed."
+  },
+  {
+   "t": "MRI in two weeks to see what it is",
+   "why": "The CT is clear. The danger is in the next hours."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The blood bulges to the left and has a flat side at the falx.",
+   "find": 0
+  },
+  {
+   "t": "The coronal picture shows how high it reaches.",
+   "find": 1
+  },
+  {
+   "t": "Thin bright lines follow the grooves here.",
+   "find": 2
+  },
+  {
+   "t": "The person who made the picture public also describes subarachnoid blood near the left temporal lobe."
+  }
+ ],
+ "teach": [
+  "Look at the midline in every head injury. Compare the thickness of the falx in front and behind.",
+  "Subdural blood runs along the falx and the tentorium. It does not cross them.",
+  "In an older person on a blood thinner, a small fall can cause a large bleed."
+ ],
+ "links": [
+  {
+   "t": "Bleeding in the head",
+   "href": "/guides/diff-brain-bleed"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Subdural Hematoma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK532970/"
+  },
+  {
+   "text": "Head injury: assessment and early management. NICE guideline NG232",
+   "url": "https://www.nice.org.uk/guidance/ng232"
+  }
+ ]
+}

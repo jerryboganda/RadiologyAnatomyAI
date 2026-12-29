@@ -414,3 +414,17 @@ async fn while_it_is_closed_an_account_needs_the_invitation_code(db: PgPool) {
     assert_eq!(call(&a, "GET", "/api/session", None, None).await.body["closed"], true); assert_eq!(post(&a, "/api/cases/glioma/start", None, json!({})).await.status, 403); assert_eq!(call(&app(&db), "GET", "/api/session", None, None).await.body["closed"], false);
     assert_eq!(sqlx::query_scalar::<_, i64>("select count(*) from users").fetch_one(&db).await.unwrap(), 0); assert_eq!(up(json!(" pilot-27 ")).await.status, 201); assert_eq!(enter(&a, "sara@example.edu", PASS).await.status, 200);
 }
+
+/// Faults are counted without names, only administrators read them, and the watchman hears of a server that keeps failing.
+#[sqlx::test]
+async fn faults_are_counted_and_the_watchman_hears_of_them(db: PgPool) {
+    let a = app(&db); let (m, s) = (as_role(&db, &a, "m@example.edu", "admin").await, join(&a, "s@example.edu").await); let list = |who: Option<String>| { let a = a.clone(); async move { call(&a, "GET", "/api/admin/faults", who.as_deref(), None).await } };
+    let crash = |place: &str, said: &str| json!({ "place": place, "said": said }); for _ in 0..2 { assert_eq!(post(&a, "/api/faults", None, crash("/exams/01a2bfd2-de91-73fc-ae20-68a042ff2977?mail=x@example.edu", "x is undefined")).await.status, 204) }
+    for bad in [crash("https://evil.example", "x"), crash("/", " "), json!({ "place": "/", "said": "x", "who": "me" })] { assert_eq!(post(&a, "/api/faults", Some(&s), bad).await.status, 422) }
+    assert_eq!((list(None).await.status.as_u16(), list(Some(s.clone())).await.status.as_u16()), (401, 403)); let l = list(Some(m.clone())).await.body; assert_eq!((l.as_array().unwrap().len(), &l[0]["place"], &l[0]["kind"]), (1, &json!("/exams/:id"), &json!("page"))); assert_eq!(call(&a, "GET", "/api/health/calm", None, None).await.status, 200, "a page that fails is not a server that fails");
+    // a table that is gone makes the server fail; one time is noted, five times are an alarm
+    sqlx::query("alter table reports rename to reports_away").execute(&db).await.unwrap(); let fall = || { let (a, m) = (a.clone(), m.clone()); async move { call(&a, "GET", "/api/reports", Some(&m), None).await.status } };
+    assert_eq!(fall().await, 500); assert_eq!(call(&a, "GET", "/api/health/calm", None, None).await.status, 200); let l = list(Some(m.clone())).await.body; assert!(l.as_array().unwrap().iter().any(|x| x["kind"] == "server" && x["place"] == "GET /reports" && x["said"] == "500"), "{l}");
+    for _ in 0..4 { fall().await; } assert_eq!(call(&a, "GET", "/api/health/calm", None, None).await.status, 500); sqlx::query("update faults set at = at - interval '11 minutes'").execute(&db).await.unwrap(); assert_eq!(call(&a, "GET", "/api/health/calm", None, None).await.status, 200);
+    for _ in 0..20 { post(&a, "/api/faults", None, crash("/", "again")).await; } assert_eq!(post(&a, "/api/faults", None, crash("/", "again")).await.status, 429);
+}

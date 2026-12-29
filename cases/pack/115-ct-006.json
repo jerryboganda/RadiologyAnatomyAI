@@ -1,0 +1,262 @@
+{
+ "id": "ct-006",
+ "title": "Fever two weeks after belly pain",
+ "region": "abdomen",
+ "modality": "CT",
+ "specialty": "Abdomen",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Young adult",
+ "history": "A 24-year-old had pain in the right lower abdomen two weeks ago and did not see a doctor. Now they have a high fever with shaking and pain under the right ribs.",
+ "ask": "One slice with contrast. Mark the two largest groups of dark areas in the liver.",
+ "studies": [
+  {
+   "title": "CT of the upper abdomen with contrast, axial",
+   "media": "ct-006"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Dark areas in the back of the right liver lobe",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     110,
+     350
+    ],
+    [
+     165,
+     325
+    ],
+    [
+     225,
+     340
+    ],
+    [
+     240,
+     420
+    ],
+    [
+     290,
+     450
+    ],
+    [
+     305,
+     530
+    ],
+    [
+     270,
+     600
+    ],
+    [
+     200,
+     612
+    ],
+    [
+     145,
+     580
+    ],
+    [
+     125,
+     500
+    ],
+    [
+     105,
+     420
+    ]
+   ]
+  },
+  {
+   "n": "Another dark area beside it",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     270,
+     350
+    ],
+    [
+     315,
+     325
+    ],
+    [
+     385,
+     322
+    ],
+    [
+     437,
+     345
+    ],
+    [
+     432,
+     400
+    ],
+    [
+     390,
+     450
+    ],
+    [
+     320,
+     455
+    ],
+    [
+     275,
+     420
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Several dark areas close together in the right lobe of the liver",
+   "ok": true
+  },
+  {
+   "t": "The edges of the dark areas are blurred",
+   "ok": true
+  },
+  {
+   "t": "Dark areas spread evenly through both lobes",
+   "ok": false
+  },
+  {
+   "t": "Gas in the veins at the edge of the liver",
+   "ok": false
+  }
+ ],
+ "describe": "Several dark areas with blurred edges lie close together in the right lobe of the liver. The largest is at the back. Between them the liver takes up contrast. With fever and shaking this fits a liver abscess made of several parts. No gas is visible in it.",
+ "words": [
+  {
+   "t": "Dark areas",
+   "any": [
+    "dark",
+    "low density",
+    "hypodens",
+    "low attenuation",
+    "hypoattenuat"
+   ]
+  },
+  {
+   "t": "Right lobe of the liver",
+   "any": [
+    "right lobe",
+    "right hepatic",
+    "right liver",
+    "right side of the liver",
+    "right half of the liver"
+   ]
+  },
+  {
+   "t": "Several parts",
+   "any": [
+    "several",
+    "multiple",
+    "cluster",
+    "multilocul",
+    "parts"
+   ]
+  },
+  {
+   "t": "Abscess",
+   "any": [
+    "abscess"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Liver abscess",
+   "ok": true,
+   "why": "Fever with shaking, and dark areas that run together. The germs can come from an inflamed appendix through the portal vein.",
+   "for": [
+    "High fever",
+    "Dark areas close together",
+    "Pain in the right lower abdomen before"
+   ]
+  },
+  {
+   "t": "Metastases in the liver",
+   "why": "They are usually spread through the liver and come without shaking. A needle sample tells them apart when the story is not clear.",
+   "for": [
+    "Several dark areas"
+   ],
+   "against": [
+    "High fever",
+    "Grouped in one place"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Simple cysts",
+   "why": "Cysts are as dark as water, with sharp edges, and give no fever.",
+   "for": [
+    "Dark areas"
+   ],
+   "against": [
+    "Blurred edges",
+    "Fever"
+   ]
+  },
+  {
+   "t": "Injury to the liver",
+   "why": "A tear is a dark line or patch after an accident.",
+   "against": [
+    "No accident"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Tell the team now: blood cultures, antibiotics, and a needle or drain guided by ultrasound or CT. Then look for the source in the rest of the scan",
+   "ok": true,
+   "why": "Large abscesses need drainage as well as antibiotics. The appendix, the bowel and the bile ducts are the usual sources."
+  },
+  {
+   "t": "Repeat the CT in three months",
+   "why": "An abscess that is not treated can kill."
+  },
+  {
+   "t": "Remove the right lobe of the liver",
+   "why": "Antibiotics and drainage are enough for most people."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The largest part, at the back of the right lobe.",
+   "find": 0
+  },
+  {
+   "t": "A second part. Small ones next to it may join later.",
+   "find": 1
+  },
+  {
+   "t": "The picture comes from a person whose abscess was thought to be the result of appendicitis."
+  }
+ ],
+ "teach": [
+  "Small dark areas that sit close together in one place speak for an abscess. They join to a larger one.",
+  "After travel to a warm country, also test for amoebae.",
+  "Always look for the source: appendix, diverticula, bile ducts, and a clot in the portal vein."
+ ],
+ "links": [
+  {
+   "t": "Liver",
+   "href": "/library/liver"
+  },
+  {
+   "t": "Vermiform appendix",
+   "href": "/library/appendix"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Liver Abscess. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538230/"
+  },
+  {
+   "text": "Appendicitis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/"
+  }
+ ]
+}

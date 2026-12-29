@@ -50,6 +50,7 @@ const mock: typeof live = {
   },
   /** Offered only where there is a server to send to. */
   reports: { async send() { await trip('write', 'report') }, list: async () => [], async close() { await trip('write', 'report') } },
+  faults: async () => [],
   account: {
     async signUp(p) { await trip('write', 'signin'); write((d) => { d.signedIn = true; d.onboarded = false; newLearner(d, p.name, p.mail) }) },
     async signIn(p) { await trip('write', 'signin'); if (/^wrong/i.test(p.pass)) throw new ApiError('That email and password do not match.', 'invalid'); write((d) => { d.signedIn = d.onboarded = true }) },

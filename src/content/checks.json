@@ -69,6 +69,10 @@
    "sum": "fdab703749bb9df1",
    "at": "2026-12-29"
   },
+  "guide-diff-vertebra": {
+   "sum": "2d0484c86eb48170",
+   "at": "2026-12-29"
+  },
   "guide-diff-white-out": {
    "sum": "8d0cddf27d37f442",
    "at": "2026-12-29"
@@ -153,12 +157,20 @@
    "sum": "444a0fdb7dd6613a",
    "at": "2026-12-29"
   },
+  "guide-safety-reaction": {
+   "sum": "9200306b3fffbf41",
+   "at": "2026-12-29"
+  },
   "guide-score-aspects": {
    "sum": "5df995fc15a91bd7",
    "at": "2026-12-29"
   },
   "guide-score-birads": {
    "sum": "828fa002bf185015",
+   "at": "2026-12-29"
+  },
+  "guide-score-bosniak": {
+   "sum": "69a97561751c534b",
    "at": "2026-12-29"
   },
   "guide-score-fleischner": {
