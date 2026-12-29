@@ -160,7 +160,7 @@ jobs:
     # on request, or with [mac] in the message of a commit
     if: inputs.mac || contains(github.event.head_commit.message, '[mac]')
     needs: web
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
