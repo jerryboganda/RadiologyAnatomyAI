@@ -1,0 +1,27 @@
+{
+ "name": "Left ankle, side",
+ "meta": {
+  "w": 932,
+  "h": 1678,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "X-ray of normal ankle - lateral",
+  "author": "Mikael Häggström",
+  "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_lateral.jpg",
+  "licence": "CC0 1.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "id": "bone-014",
+ "title": "It slipped out and went back",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 31-year-old says that the right shoulder slipped out during a throw and went back by itself. It has happened before. The film was taken an hour later.",
+ "ask": "Is the head of the humerus in its place? Look for damage that a dislocation leaves. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Right shoulder, front view",
+   "media": "bone-014-ap"
+  },
+  {
+   "title": "Right shoulder, Y view",
+   "media": "bone-014-y"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The head of the humerus lies over the centre of the Y on the side view",
+   "ok": true
+  },
+  {
+   "t": "No clear impaction defect is visible in the humeral head",
+   "ok": true
+  },
+  {
+   "t": "The head lies below the coracoid",
+   "ok": false
+  },
+  {
+   "t": "A piece of bone lies below the socket",
+   "ok": false
+  }
+ ],
+ "describe": "The humeral head is centred on the glenoid on the front view and overlies the junction of the Y on the slightly rotated second view. The joint is well aligned. No fracture is visible. There is no dent visible in the humeral head. The space under the acromion is normal. Normal right shoulder X-ray.",
+ "words": [
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent",
+    "head is in place",
+    "in its place",
+    "over the centre of the y",
+    "in the socket",
+    "enlocated",
+    "located"
+   ]
+  },
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "No dent in the head",
+   "any": [
+    "no dent",
+    "no hill sachs",
+    "no hill",
+    "no impaction"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal shoulder",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right shoulder",
+    "normal left shoulder",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal X-ray, the joint is in place",
+   "ok": true,
+   "why": "Both views show the head in the socket.",
+   "for": [
+    "Head over the junction of the Y",
+    "Even joint space"
+   ]
+  },
+  {
+   "t": "Dislocation to the front",
+   "why": "The head would lie below the coracoid and in front of the Y.",
+   "for": [
+    "Says that it slipped out"
+   ],
+   "against": [
+    "Head in place on both views"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Dislocation to the back",
+   "why": "The head can look round like a light bulb, and it lies behind the Y.",
+   "against": [
+    "Head over the centre of the Y"
+   ]
+  },
+  {
+   "t": "Fracture of the greater tuberosity",
+   "why": "The outer edge of the head is smooth.",
+   "for": [
+    "Injury in a throw"
+   ],
+   "against": [
+    "Smooth outer edge"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Check circulation and nerve function, arrange shoulder review for recurrent instability and consider MRI for soft tissue injury",
+   "ok": true,
+   "why": "Soft tissue damage is common after repeated dislocations and cannot be seen on X-ray."
+  },
+  {
+   "t": "Pull the arm to put the joint back",
+   "why": "The joint is already in place."
+  },
+  {
+   "t": "Tell the person that nothing is damaged",
+   "why": "X-ray shows bone. The labrum, ligaments and tendons can still be torn."
+  }
+ ],
+ "teach": [
+  "Always ask for a second view. A dislocation to the back can look nearly normal from the front.",
+  "In the Y view the three arms are the spine of the scapula with the acromion, the coracoid, and the body.",
+  "After an anterior dislocation, look for a dent at the back and outer side of the humeral head and a chip at the lower front rim of the socket."
+ ],
+ "links": [
+  {
+   "t": "Humerus",
+   "href": "/library/humerus"
+  },
+  {
+   "t": "Scapula",
+   "href": "/library/scapula"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Shoulder Dislocations Overview. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK459125/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  }
+ ]
+}

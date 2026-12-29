@@ -11,7 +11,10 @@ import { join } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
 
 const URL0 = process.env.STRATA_URL ?? 'http://127.0.0.1:5191', PASS = 'a quiet anatomy room', run = Date.now().toString(36), only = process.argv.slice(2)
-const b = await chromium.launch({ channel: 'chrome', headless: true, args: process.env.SOFT_GL ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] })
+// Some networks cut Chrome's encrypted handshake (it is offered in the DNS record), so a test of the public address does without it; that is a limit of the network, not of the site.
+const args = [...(process.env.SOFT_GL ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist']), ...((process.env.STRATA_URL ?? '').startsWith('https:') ? ['--disable-features=UseDnsHttpsSvcb,EncryptedClientHello'] : [])]
+const start = () => chromium.launch({ channel: 'chrome', headless: true, args, timeout: 90_000 })
+const b = await start().catch(start) // a busy build machine now and then fails to start Chrome the first time
 const [w, h] = (process.env.SIZE ?? '1280x820').split('x').map(Number), SIZE = { width: w, height: h }
 let bad = 0; const CODE = process.env.STRATA_CODE ?? '', made = []
 const say = (part, ok, what) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${part}: ${what}`) }

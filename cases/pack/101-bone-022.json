@@ -1,0 +1,171 @@
+{
+ "id": "bone-022",
+ "title": "Hips that turn out too far",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Children",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Child",
+ "history": "A 22-month-old child has hips that bend and turn out more than usual. The doctor wants to know if the hips lie in their sockets.",
+ "ask": "Draw one line through the two growth gaps in the sockets and one down from the outer edge of each socket. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Pelvis, front view",
+   "media": "bone-022"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Both small centres of the femoral heads lie in the lower inner quarter",
+   "ok": true
+  },
+  {
+   "t": "The two centres are similar in size",
+   "ok": true
+  },
+  {
+   "t": "The left femur lies high and to the side",
+   "ok": false
+  },
+  {
+   "t": "One socket is much steeper than the other",
+   "ok": false
+  }
+ ],
+ "describe": "The two femoral head centres look alike and are similar in size. Each lies in the lower inner quarter below the line through the triradiate cartilages and medial to the vertical line from the outer socket edge. Both hips are in place. The sockets look alike. Normal hips for this age.",
+ "words": [
+  {
+   "t": "Both hips in place",
+   "any": [
+    "in place",
+    "lower inner",
+    "inferomedial",
+    "no dislocation",
+    "not dislocated",
+    "well aligned",
+    "located",
+    "hips are aligned",
+    "in the sockets"
+   ]
+  },
+  {
+   "t": "Both sides alike",
+   "any": [
+    "same size",
+    "similar in size",
+    "similar size",
+    "symmetrical",
+    "symmetric",
+    "look alike",
+    "equal in size",
+    "similar appearances"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal hips",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right hips",
+    "normal left hips",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal hips for this age",
+   "ok": true,
+   "why": "The centres are similar in size and lie in the lower inner quarter on both sides. The socket roofs look similar.",
+   "for": [
+    "Similar centres",
+    "Both in the lower inner quarter"
+   ]
+  },
+  {
+   "t": "Dislocated hip from dysplasia",
+   "why": "The femur would lie up and out, and the bony centre is often small on that side.",
+   "for": [
+    "Clinical concern about hip position"
+   ],
+   "against": [
+    "Both heads in place"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Perthes disease",
+   "why": "It usually starts later, at about 4 to 8 years. The bony centre looks small, white or flat.",
+   "against": [
+    "Equal round centres"
+   ]
+  },
+  {
+   "t": "Fracture through the growth gap",
+   "why": "The gaps look the same on both sides, and there was no injury.",
+   "for": [
+    "Wide gaps between the bones"
+   ],
+   "against": [
+    "Same on both sides",
+    "No injury"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report both hips in place. The team can look for another cause of the loose joints",
+   "ok": true,
+   "why": "Loose joints can come from the soft tissues or the muscles."
+  },
+  {
+   "t": "Repeat the film every month",
+   "why": "Without a finding, repeated films only add radiation."
+  },
+  {
+   "t": "Use ultrasound of the hips, because it is better at this age",
+   "why": "Ultrasound works in the first months of life. Once the heads turn to bone, X-ray is used."
+  }
+ ],
+ "teach": [
+  "One line runs through the growth cartilage of both sockets. The second runs straight down from the outer edge of the socket.",
+  "The head should lie in the lower inner quarter.",
+  "Cartilage does not show on X-ray. Wide gaps are normal in small children."
+ ],
+ "links": [
+  {
+   "t": "Hip bone",
+   "href": "/library/hip-bone"
+  },
+  {
+   "t": "Femur",
+   "href": "/library/femur"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Developmental Dysplasia of the Hip. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK563157/"
+  },
+  {
+   "text": "AP pelvis of a 22-month-old child. Mikael Häggström, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_a_22_months_old_male_-_anteroposterior.jpg"
+  }
+ ]
+}

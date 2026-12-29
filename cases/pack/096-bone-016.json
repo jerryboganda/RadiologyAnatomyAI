@@ -1,0 +1,206 @@
+{
+ "id": "bone-016",
+ "title": "A fall on the ice",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Emergency",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 31-year-old fell on the outstretched left hand while skating. It hurts most in the hollow at the base of the thumb.",
+ "ask": "Two views. Trace the scaphoid and the curves of the wrist bones. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Left wrist, front view",
+   "media": "bone-016-pa"
+  },
+  {
+   "title": "Left wrist, side view",
+   "media": "bone-016-lat"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The gaps between the wrist bones are even",
+   "ok": true
+  },
+  {
+   "t": "The surface of the radius is smooth",
+   "ok": true
+  },
+  {
+   "t": "A step in the outline of the radius",
+   "ok": false
+  },
+  {
+   "t": "A wide gap between scaphoid and lunate",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture of the radius, the ulna or the scaphoid is visible. The gaps between the wrist bones are even and the bones are aligned. The film is normal, but a fresh scaphoid fracture can be hidden on the first X-ray.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break",
+    "no scaphoid fracture"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent",
+    "gaps between the wrist bones are even",
+    "even gaps",
+    "carpal bones are aligned",
+    "carpal alignment"
+   ]
+  },
+  {
+   "t": "The limits of the film",
+   "any": [
+    "can be hidden",
+    "does not rule out",
+    "not exclude",
+    "cannot exclude",
+    "cannot be excluded",
+    "occult",
+    "may be hidden",
+    "can be missed",
+    "may be missed",
+    "does not exclude",
+    "not ruled out",
+    "cannot rule out",
+    "may not show",
+    "not excluded"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal wrist",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right wrist",
+    "normal left wrist",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal first X-ray. A hidden scaphoid fracture is still possible",
+   "ok": true,
+   "why": "The film shows no break, but the place of the pain keeps the suspicion alive.",
+   "for": [
+    "No break visible",
+    "Pain over the scaphoid"
+   ]
+  },
+  {
+   "t": "Fracture of the lower end of the radius",
+   "why": "The outline and the tilt of the joint surface are normal.",
+   "for": [
+    "Fall on the hand"
+   ],
+   "against": [
+    "Smooth outline"
+   ]
+  },
+  {
+   "t": "Scapholunate separation visible on these films",
+   "why": "The gap is not widened. A ligament tear can still be present without widening on resting views.",
+   "for": [
+    "Fall on the hand"
+   ],
+   "against": [
+    "Even gap"
+   ]
+  },
+  {
+   "t": "Dislocated lunate",
+   "why": "On the side view the lunate sits in the cup of the radius.",
+   "for": [
+    "Fall on the hand"
+   ],
+   "against": [
+    "Lunate in its place"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Immobilise the wrist and arrange early MRI for a suspected scaphoid fracture",
+   "ok": true,
+   "why": "A missed scaphoid fracture may not heal, because the blood supply enters at the far end."
+  },
+  {
+   "t": "Send the person home without a check, because the film is normal",
+   "why": "Pain over the scaphoid needs follow-up, also with a normal film."
+  },
+  {
+   "t": "Fix the scaphoid with a screw",
+   "why": "No fracture has been shown yet."
+  }
+ ],
+ "teach": [
+  "After a fall, tenderness in the hollow at the base of the thumb raises suspicion of a scaphoid fracture. Protect the wrist until it has been assessed.",
+  "Two routine views cannot exclude a scaphoid fracture. If MRI is not available promptly, follow the local pathway for dedicated views and early review.",
+  "The three curves of the wrist bones should be smooth and unbroken on the front view."
+ ],
+ "links": [
+  {
+   "t": "Scaphoid",
+   "href": "/library/scaphoid"
+  },
+  {
+   "t": "Radius",
+   "href": "/library/radius"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Scaphoid Wrist Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK536907/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  },
+  {
+   "text": "NICE NG38, recommendation 1.2.3 on suspected scaphoid fracture",
+   "url": "https://www.nice.org.uk/guidance/ng38/resources/fractures-noncomplex-assessment-and-management-pdf-1837399081669"
+  }
+ ]
+}

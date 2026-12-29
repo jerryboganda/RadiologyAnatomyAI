@@ -1,0 +1,198 @@
+{
+ "id": "bone-025",
+ "title": "Small fingers in a car door",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Children",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Child",
+ "history": "A child of about three years caught the right hand in a car door. The fingers are red, and the child moves them a little.",
+ "ask": "Check the wrist and finger bones on both views. Which parts would you expect to see at this age? What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Right hand, front view",
+   "media": "bone-025-ap"
+  },
+  {
+   "title": "Right hand, oblique view",
+   "media": "bone-025-obl"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Only two large wrist bones are visible, with one tiny centre beside them",
+   "ok": true
+  },
+  {
+   "t": "Small caps of bone lie at the ends of the finger bones",
+   "ok": true
+  },
+  {
+   "t": "A break in the tip of the middle finger",
+   "ok": false
+  },
+  {
+   "t": "A wrist bone is out of place",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture is visible. Only the first wrist bones have turned to bone, which is normal for a small child. The small caps next to the finger bones are growth centres. The bones are aligned. Normal right hand X-ray for this age.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "Wrist bones for this age",
+   "any": [
+    "first wrist bones",
+    "few carpal bones",
+    "few wrist bones",
+    "carpal ossification",
+    "carpal centres",
+    "capitate and hamate",
+    "hamate and capitate",
+    "wrist bones are normal for age",
+    "carpal bones are normal for age",
+    "wrist bones have yet",
+    "carpal bones have yet",
+    "carpus is normal for age",
+    "wrist bones are not yet",
+    "carpal bones are not yet"
+   ]
+  },
+  {
+   "t": "The growth centres",
+   "any": [
+    "growth centre",
+    "growth centres",
+    "growth plate",
+    "epiphys",
+    "physis",
+    "physes"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal hand",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right hand",
+    "normal left hand",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal hand of a small child",
+   "ok": true,
+   "why": "Most of the wrist is still cartilage, which does not show on X-ray.",
+   "for": [
+    "Capitate and hamate first",
+    "Caps at the usual ends"
+   ]
+  },
+  {
+   "t": "Fracture of a finger tip",
+   "why": "No clear break is visible at the fingertips. A subtle injury may require a true side view of the affected finger.",
+   "for": [
+    "Crushed fingers"
+   ],
+   "against": [
+    "Smooth tips"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Missing wrist bones from birth",
+   "why": "The capitate and the hamate appear first, in the first year. The others follow over about ten years.",
+   "for": [
+    "Few wrist bones"
+   ],
+   "against": [
+    "Normal order for this age"
+   ]
+  },
+  {
+   "t": "Many small chip fractures",
+   "why": "The caps have smooth edges and lie at the same place in every finger.",
+   "for": [
+    "Small pieces near the joints"
+   ],
+   "against": [
+    "Same place in every finger"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no visible fracture. Check skin, nails, circulation, sensation and movement. Obtain dedicated views if a finger is tender or the nail is displaced",
+   "ok": true,
+   "why": "A crushed finger can have an injured nail bed or tendon with a normal film."
+  },
+  {
+   "t": "Send the child to a bone clinic for missing wrist bones",
+   "why": "They are not missing. They have not turned to bone yet."
+  },
+  {
+   "t": "Take a CT to count the wrist bones",
+   "why": "CT would show the same few bones and add radiation."
+  }
+ ],
+ "teach": [
+  "Capitate and hamate appear first. The others follow year by year, so the wrist tells the age of the skeleton.",
+  "In the fingers and the thumb the growth centres lie at the base. In metacarpals two to five they lie at the head.",
+  "When you are not sure, compare finger with finger on the same film."
+ ],
+ "links": [
+  {
+   "t": "Radius",
+   "href": "/library/radius"
+  },
+  {
+   "t": "Scaphoid",
+   "href": "/library/scaphoid"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Fingertip Injuries. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK436006/"
+  },
+  {
+   "text": "Salter-Harris Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK430688/"
+  },
+  {
+   "text": "Time of appearance of ossification centers in carpal bones. Saudi Medical Journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7557557/"
+  }
+ ]
+}

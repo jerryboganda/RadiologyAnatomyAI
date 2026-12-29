@@ -1,0 +1,193 @@
+{
+ "id": "cxr-036",
+ "title": "Sharp pain after the gym",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 25-year-old felt a sharp pain on the left side of the chest while lifting weights. Breathing in makes it worse. Oxygen saturation is normal.",
+ "ask": "Follow the edge of each lung all the way round. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-036"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Lung markings are visible in the outer parts of both lungs",
+   "ok": true
+  },
+  {
+   "t": "Both angles between ribs and diaphragm are sharp",
+   "ok": true
+  },
+  {
+   "t": "A thin white line with no lung markings outside it",
+   "ok": false
+  },
+  {
+   "t": "The trachea is pushed to the right",
+   "ok": false
+  }
+ ],
+ "describe": "Both lungs are clear. Markings extend into the outer lungs. No pneumothorax is visible. Both angles are sharp. Heart size is normal and the trachea is central. No displaced rib or clavicle fracture is seen. Normal chest X-ray.",
+ "words": [
+  {
+   "t": "The pleura",
+   "any": [
+    "no pneumothorax",
+    "no effusion",
+    "no pleural effusion",
+    "angles are sharp",
+    "sharp angles",
+    "costophrenic angles are sharp",
+    "costophrenic angles are clear",
+    "angles are clear"
+   ]
+  },
+  {
+   "t": "The lungs",
+   "any": [
+    "lungs are clear",
+    "clear lungs",
+    "lungs clear",
+    "both lungs are clear",
+    "no consolidation",
+    "no opacity",
+    "no focal opacity",
+    "no focal consolidation",
+    "no airspace opacity",
+    "no infiltrate",
+    "lung fields are clear",
+    "clear lung fields"
+   ]
+  },
+  {
+   "t": "The heart",
+   "any": [
+    "heart is not enlarged",
+    "heart size is normal",
+    "normal heart",
+    "heart is normal",
+    "no cardiomegaly",
+    "heart normal",
+    "normal cardiac size",
+    "heart is of normal size",
+    "cardiac size is normal",
+    "normal cardiac silhouette",
+    "heart is normal in size"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal chest",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal cxr",
+    "no acute cardiopulmonary",
+    "no acute chest",
+    "chest is normal"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal chest X-ray",
+   "ok": true,
+   "why": "There is no visible pleural line with loss of lung markings beyond it. Both apices look clear.",
+   "for": [
+    "Peripheral lung markings on both sides",
+    "Sharp angles"
+   ]
+  },
+  {
+   "t": "Small pneumothorax on the left",
+   "why": "Look for a thin pleural line with no lung markings beyond it. A very small pneumothorax can be missed. The scapular edge may continue outside the chest.",
+   "for": [
+    "Sudden pain on breathing"
+   ],
+   "against": [
+    "No pleural line"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Rib fracture",
+   "why": "No step or break is visible. A chest film can miss a rib fracture that has not moved.",
+   "for": [
+    "Pain after effort"
+   ],
+   "against": [
+    "No step in a rib"
+   ]
+  },
+  {
+   "t": "Pneumonia",
+   "why": "There is no focal consolidation.",
+   "against": [
+    "Clear lungs"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no visible pneumothorax, and let the clinical team look for other causes of the pain",
+   "ok": true,
+   "why": "A strained muscle is common after lifting. The person’s story and examination still decide what else has to be ruled out."
+  },
+  {
+   "t": "Put in a chest drain on the left",
+   "why": "There is no visible pneumothorax or clinical indication for a drain here."
+  },
+  {
+   "t": "Tell the person that the film rules out a clot in the lung",
+   "why": "A chest X-ray can be normal with a pulmonary embolism. It cannot rule one out."
+  }
+ ],
+ "teach": [
+  "Look for a pneumothorax at the top and along the side of the lung first.",
+  "A line that runs on past the edge of the lung is a skin fold, clothing or the shoulder blade.",
+  "A routine inspiratory film can miss a small pneumothorax. If suspicion remains high, reassess and consider further imaging."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Pneumothorax: Overview. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538316/"
+  },
+  {
+   "text": "Chest X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003804.htm"
+  },
+  {
+   "text": "Pneumothorax on CT and the limits of chest X-ray. Radiology Masterclass",
+   "url": "https://www.radiologymasterclass.co.uk/gallery/chest/pneumothorax/pneumothorax_i"
+  }
+ ]
+}

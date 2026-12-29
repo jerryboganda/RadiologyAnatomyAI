@@ -1,0 +1,190 @@
+{
+ "id": "bone-021",
+ "title": "Groin pain after a long walk",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 51-year-old has had pain in the right groin since a long walk. Turning the hip is a little sore.",
+ "ask": "Look at the head of the femur, the joint space and the neck. Then look at the small white dots. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Right hip, front view",
+   "media": "bone-021"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The head of the femur is round and smooth",
+   "ok": true
+  },
+  {
+   "t": "Small smooth white dots lie in the pelvis",
+   "ok": true
+  },
+  {
+   "t": "A break through the neck of the femur",
+   "ok": false
+  },
+  {
+   "t": "The top of the head has sunk in",
+   "ok": false
+  }
+ ],
+ "describe": "The femoral head is round and the joint space is preserved. No fracture is visible on this single front view. The small round pelvic calcifications look like phleboliths, calcified clots in veins. Normal right hip on this view.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break",
+    "neck is intact",
+    "lines of the neck are unbroken",
+    "unbroken"
+   ]
+  },
+  {
+   "t": "The joint",
+   "any": [
+    "joint space is normal",
+    "joint space is even",
+    "normal joint space",
+    "joint space is preserved",
+    "head of the femur is round",
+    "round head",
+    "smooth head",
+    "femoral head is round",
+    "no collapse"
+   ]
+  },
+  {
+   "t": "The white dots",
+   "any": [
+    "phlebolith",
+    "calcified vein",
+    "venous calcification"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal hip",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right hip",
+    "normal left hip",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal right hip X-ray with phleboliths in the pelvis",
+   "ok": true,
+   "why": "Bone, joint space and outlines are normal. The dots are round, smooth and lie where the pelvic veins are.",
+   "for": [
+    "Round head",
+    "Even joint space"
+   ]
+  },
+  {
+   "t": "Avascular necrosis with collapse of the head",
+   "why": "The top of the head would be flat or broken, with white and dark patches. Early disease can have a normal film.",
+   "for": [
+    "Groin pain"
+   ],
+   "against": [
+    "Round smooth head"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Osteoarthritis",
+   "why": "There is no clear joint space loss or definite spur. Early osteoarthritis may have a normal X-ray.",
+   "for": [
+    "Age and groin pain"
+   ],
+   "against": [
+    "Normal joint space"
+   ]
+  },
+  {
+   "t": "Stone in the lower ureter",
+   "why": "A stone is possible in this area on a film, but several round dots low in the pelvis are typical of phleboliths, and the pain comes from moving the hip.",
+   "for": [
+    "White dots"
+   ],
+   "against": [
+    "Several round smooth dots",
+    "Pain on turning the hip"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no visible fracture on this view. If a femoral neck stress fracture is suspected, avoid weight bearing and arrange urgent assessment and MRI",
+   "ok": true,
+   "why": "Both can be missed on X-ray and matter for treatment."
+  },
+  {
+   "t": "Tell the person that a stress fracture is ruled out",
+   "why": "A stress fracture of the neck can be hidden on the first film."
+  },
+  {
+   "t": "Treat for a ureteric stone",
+   "why": "The story and the dots do not fit a stone."
+  }
+ ],
+ "teach": [
+  "Follow the curve from the inner neck of the femur to the upper edge of the obturator hole. It should be smooth.",
+  "Phleboliths are round, often with a dark centre, and lie low in the pelvis.",
+  "If fracture is suspected, one front view is insufficient. Arrange appropriate hip views and MRI if suspicion persists despite negative films."
+ ],
+ "links": [
+  {
+   "t": "Femur",
+   "href": "/library/femur"
+  },
+  {
+   "t": "Hip bone",
+   "href": "/library/hip-bone"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Femoral Neck Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK537347/"
+  },
+  {
+   "text": "Avascular Necrosis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK537007/"
+  },
+  {
+   "text": "Abdominal X-ray, calcification and artefact. Radiology Masterclass",
+   "url": "https://www.radiologymasterclass.co.uk/tutorials/abdo/abdomen_x-ray/anatomy_system_calcium"
+  }
+ ]
+}

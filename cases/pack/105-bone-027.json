@@ -1,0 +1,188 @@
+{
+ "id": "bone-027",
+ "title": "A twist on the ski slope",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "An adult twisted the left knee while skiing. It hurts on the inner side. The person can take four steps.",
+ "ask": "Two views. Check the joint space, the outer edge of the tibia and the space above the patella. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Left knee, front view",
+   "media": "bone-027-ap"
+  },
+  {
+   "title": "Left knee, side view",
+   "media": "bone-027-lat"
+  }
+ ],
+ "signs": [
+  {
+   "t": "A thin white line runs across the upper tibia below the joint",
+   "ok": true
+  },
+  {
+   "t": "The surfaces of the tibia are smooth and level",
+   "ok": true
+  },
+  {
+   "t": "A flake of bone at the outer edge of the tibia",
+   "ok": false
+  },
+  {
+   "t": "The patella is in two pieces with a gap",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture is visible. The joint spaces are normal and the tibial plateaux show no depression. The thin white line across the upper tibia is a physeal scar from the closed growth plate. The patella is intact and in place. Deep flexion limits assessment for an effusion. Normal left knee X-ray within these limits.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "The joint",
+   "any": [
+    "joint spaces are normal",
+    "joint space is normal",
+    "normal joint space",
+    "surfaces of the tibia are level",
+    "no dislocation",
+    "aligned",
+    "no joint space narrowing",
+    "joint spaces are preserved",
+    "preserved joint space",
+    "joint space is preserved"
+   ]
+  },
+  {
+   "t": "The white line",
+   "any": [
+    "growth plate",
+    "physeal scar",
+    "epiphyseal scar",
+    "growth line",
+    "scar"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal knee",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right knee",
+    "normal left knee",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal left knee X-ray",
+   "ok": true,
+   "why": "Bone, joint space and patella are normal.",
+   "for": [
+    "Level surfaces",
+    "Smooth outlines"
+   ]
+  },
+  {
+   "t": "Fracture of the upper tibia",
+   "why": "The white line is the old growth plate. A pressed-in fracture lies closer to the joint and lowers its surface.",
+   "for": [
+    "Twist injury",
+    "White line in the tibia"
+   ],
+   "against": [
+    "Level surface",
+    "Typical place of the old growth plate"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Flake torn off the outer edge of the tibia",
+   "why": "A Segond fracture is a small avulsion from the outer tibial plateau associated with anterior cruciate ligament injury. No fragment is visible here.",
+   "for": [
+    "Twist injury"
+   ],
+   "against": [
+    "Smooth outer edge"
+   ]
+  },
+  {
+   "t": "Fracture of the patella",
+   "why": "The patella is whole on both views.",
+   "against": [
+    "Whole patella"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no fracture. If the knee swells or gives way, MRI can show menisci and ligaments",
+   "ok": true,
+   "why": "A normal X-ray does not exclude internal injury. A locked knee or marked instability needs urgent clinical review."
+  },
+  {
+   "t": "Tell the person that the ligaments are intact",
+   "why": "X-ray does not show ligaments."
+  },
+  {
+   "t": "Operate on the line in the tibia",
+   "why": "It is a normal trace of growth."
+  }
+ ],
+ "teach": [
+  "Look for the flake at the outer edge of the tibia in every twisted knee.",
+  "Fluid in the joint pushes the tissue above the patella forward on the side view. With the knee bent as much as here, fluid is hard to judge.",
+  "The scar of the growth plate is thin, crosses the whole bone, and lies below the joint."
+ ],
+ "links": [
+  {
+   "t": "Tibia",
+   "href": "/library/tibia"
+  },
+  {
+   "t": "Anterior cruciate ligament",
+   "href": "/library/anterior-cruciate-ligament"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Tibial Plateau Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470593/"
+  },
+  {
+   "text": "Segond Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557810/"
+  }
+ ]
+}

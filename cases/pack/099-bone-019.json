@@ -1,0 +1,190 @@
+{
+ "id": "bone-019",
+ "title": "Still sore three weeks after a sprain",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 24-year-old sprained the left ankle three weeks ago. It still hurts when walking.",
+ "ask": "Three views. Follow the space round the talus and the back edge of the tibia. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Left ankle, front view",
+   "media": "bone-019-ap"
+  },
+  {
+   "title": "Left ankle, side view",
+   "media": "bone-019-lat"
+  },
+  {
+   "title": "Left ankle, side view, slightly turned",
+   "media": "bone-019-obl"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The space above the talus is even",
+   "ok": true
+  },
+  {
+   "t": "The back edge of the tibia is smooth",
+   "ok": true
+  },
+  {
+   "t": "A break in the tip of the fibula",
+   "ok": false
+  },
+  {
+   "t": "The space on the inner side of the talus is wide",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture is visible at the tibia, the fibula or the talus. The space round the talus is even, and the joint is aligned. The base of the fifth metatarsal, seen on one side view, is intact. Normal left ankle X-ray.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent",
+    "space round the talus is even",
+    "even joint space",
+    "mortise is even",
+    "mortise is normal",
+    "mortise is intact",
+    "mortise is congruent"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal ankle",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right ankle",
+    "normal left ankle",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal left ankle X-ray",
+   "ok": true,
+   "why": "Outlines and joint space are normal, also at the back edge of the tibia.",
+   "for": [
+    "Even space round the talus",
+    "Smooth outlines"
+   ]
+  },
+  {
+   "t": "Fracture of the back edge of the tibia",
+   "why": "The turned side view shows this edge best. It is smooth.",
+   "for": [
+    "Lasting pain"
+   ],
+   "against": [
+    "Smooth back edge"
+   ]
+  },
+  {
+   "t": "Widening of the joint between the lower tibia and fibula",
+   "why": "There is no obvious separation of the tibia and fibula. A normal inner ankle space does not exclude a syndesmotic injury.",
+   "for": [
+    "Lasting pain"
+   ],
+   "against": [
+    "Even space"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Osteochondral injury of the talus",
+   "why": "The dome of the talus is smooth. A small injury can still be hidden.",
+   "for": [
+    "Lasting pain"
+   ],
+   "against": [
+    "Smooth dome"
+   ],
+   "keep": true
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no visible fracture. Reassess the persistent pain and consider MRI for a suspected ligament or cartilage injury",
+   "ok": true,
+   "why": "Most sprains need weeks of exercises. MRI helps when recovery is slow."
+  },
+  {
+   "t": "Put on a plaster for six weeks",
+   "why": "There is no fracture, and long rest slows recovery."
+  },
+  {
+   "t": "Tell the person that the ligaments are healthy",
+   "why": "X-ray does not show ligaments."
+  }
+ ],
+ "teach": [
+  "Look at the ankle as a ring. If one side opens, look for the second injury.",
+  "Include the base of the fifth metatarsal. It is often broken by the same twist.",
+  "The dome of the talus hides small injuries. Remember it when pain lasts for weeks."
+ ],
+ "links": [
+  {
+   "t": "Talus",
+   "href": "/library/talus"
+  },
+  {
+   "t": "Fibula",
+   "href": "/library/fibula"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Acute Ankle Sprain. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK459212/"
+  },
+  {
+   "text": "Ankle Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK542324/"
+  }
+ ]
+}

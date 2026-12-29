@@ -1,0 +1,195 @@
+{
+ "id": "cxr-043",
+ "title": "A collision on the football pitch",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 21-year-old has left chest pain after a minor collision with another player. Breathing and observations are normal. There is local rib tenderness and no other injury is suspected.",
+ "ask": "Two views. Check the ribs, the edges of the lungs and the angles, then the side view. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-043-pa"
+  },
+  {
+   "title": "Chest X-ray, side view",
+   "media": "cxr-043-lat"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Both angles are sharp on the front view",
+   "ok": true
+  },
+  {
+   "t": "On the side view the spine gets darker towards the diaphragm",
+   "ok": true
+  },
+  {
+   "t": "A step in a rib on the left",
+   "ok": false
+  },
+  {
+   "t": "A pleural line at the top of the left lung",
+   "ok": false
+  }
+ ],
+ "describe": "No pneumothorax, no fluid and no rib fracture is visible. The lungs are clear on both views, and the heart is of normal size. On the side view the spine gets darker towards the diaphragm, as it should. Normal chest X-ray.",
+ "words": [
+  {
+   "t": "The pleura",
+   "any": [
+    "no pneumothorax",
+    "no effusion",
+    "no pleural effusion",
+    "angles are sharp",
+    "sharp angles",
+    "costophrenic angles are sharp",
+    "costophrenic angles are clear",
+    "angles are clear"
+   ]
+  },
+  {
+   "t": "No rib fracture",
+   "any": [
+    "no rib fracture",
+    "no fracture",
+    "ribs are intact",
+    "no broken rib",
+    "ribs intact",
+    "no bony injury"
+   ]
+  },
+  {
+   "t": "The lungs",
+   "any": [
+    "lungs are clear",
+    "clear lungs",
+    "lungs clear",
+    "both lungs are clear",
+    "no consolidation",
+    "no opacity",
+    "no focal opacity",
+    "no focal consolidation",
+    "no airspace opacity",
+    "no infiltrate",
+    "lung fields are clear",
+    "clear lung fields"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal chest",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal cxr",
+    "no acute cardiopulmonary",
+    "no acute chest",
+    "chest is normal"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal chest X-ray",
+   "ok": true,
+   "why": "Lungs, pleura, heart and visible bones look normal on both views.",
+   "for": [
+    "Sharp angles",
+    "Clear lungs"
+   ]
+  },
+  {
+   "t": "Pneumothorax on the left",
+   "why": "No pleural line is visible and markings extend into the outer lung.",
+   "for": [
+    "Pain after a blow"
+   ],
+   "against": [
+    "No pleural line"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Blood in the left pleural space",
+   "why": "Blood would fill the angle first at the back, on the side view.",
+   "for": [
+    "Pain after a blow"
+   ],
+   "against": [
+    "Sharp angles on both views"
+   ]
+  },
+  {
+   "t": "Bruised lung",
+   "why": "A lung contusion can cause patchy opacities. None is seen, although changes may take time to appear.",
+   "for": [
+    "Pain after a blow"
+   ],
+   "against": [
+    "Clear lungs"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no visible chest injury. Give pain relief, advice on deep breathing and clear instructions on when to seek urgent help",
+   "ok": true,
+   "why": "A small rib fracture may be missed. Seek urgent help for worsening breathlessness, increasing chest pain or coughing up blood."
+  },
+  {
+   "t": "Order extra rib views to be sure",
+   "why": "Extra rib views rarely change what is done for a well person."
+  },
+  {
+   "t": "Arrange CT of the chest for everyone with chest pain after sport",
+   "why": "A well person with a normal film and a minor blow does not need it."
+  }
+ ],
+ "teach": [
+  "Use the side view for the space behind the heart and behind the breastbone.",
+  "The spine should look darker from top to bottom on the side view. If it gets whiter, look for something in the lower lobe or for fluid.",
+  "“Dx” marks the right side and “Sin” the left on these films from Sweden."
+ ],
+ "links": [
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  },
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Rib Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK541020/"
+  },
+  {
+   "text": "Chest X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003804.htm"
+  },
+  {
+   "text": "Imaging the Chest. Normal and abnormal spine appearances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8139021/"
+  }
+ ]
+}

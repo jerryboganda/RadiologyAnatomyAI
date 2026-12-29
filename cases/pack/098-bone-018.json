@@ -1,0 +1,198 @@
+{
+ "id": "bone-018",
+ "title": "A cyclist comes down on the elbow",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Emergency",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 31-year-old fell off a bicycle onto the left elbow. Bending is stiff and sore.",
+ "ask": "Check the fat pads on the side view. On each view, follow the line through the radial neck. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Left elbow, front view",
+   "media": "bone-018-ap"
+  },
+  {
+   "title": "Left elbow, side view",
+   "media": "bone-018-lat"
+  }
+ ],
+ "signs": [
+  {
+   "t": "A line through the centre of the radial neck meets the capitulum on both views",
+   "ok": true
+  },
+  {
+   "t": "No raised dark triangle of fat lies in front of the humerus",
+   "ok": true
+  },
+  {
+   "t": "A break in the head of the radius",
+   "ok": false
+  },
+  {
+   "t": "Dark fat shows behind the humerus",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture is visible. The radius points at the capitulum on both views, so the joint is aligned. There is no raised fat pad, so there is no sign of fluid in the joint. Normal left elbow X-ray.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent",
+    "radius points at the capitulum",
+    "radiocapitellar",
+    "points to the capitulum",
+    "points at the capitellum"
+   ]
+  },
+  {
+   "t": "The fat pads",
+   "any": [
+    "no raised fat",
+    "no fat pad",
+    "fat pads are normal",
+    "normal fat pad",
+    "no effusion",
+    "no joint effusion",
+    "no sail",
+    "no sign of fluid",
+    "no posterior fat"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal elbow",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right elbow",
+    "normal left elbow",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal left elbow X-ray",
+   "ok": true,
+   "why": "Bones, lines and fat pads are normal.",
+   "for": [
+    "Lines meet the capitulum",
+    "No raised fat pad"
+   ]
+  },
+  {
+   "t": "Hidden fracture of the head of the radius",
+   "why": "Blood in the joint would usually push up the fat pads.",
+   "for": [
+    "Fall on the elbow"
+   ],
+   "against": [
+    "No raised fat pad"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Dislocation of the head of the radius",
+   "why": "The radius would miss the capitulum on at least one view.",
+   "against": [
+    "The line meets the capitulum"
+   ]
+  },
+  {
+   "t": "Fracture of the olecranon",
+   "why": "The back of the ulna is smooth on the side view.",
+   "for": [
+    "Fall on the elbow"
+   ],
+   "against": [
+    "Smooth outline"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no fracture and no sign of joint fluid. Allow early movement, and check again if it does not get better",
+   "ok": true,
+   "why": "Early movement keeps the elbow from getting stiff."
+  },
+  {
+   "t": "Put the elbow in a plaster for six weeks",
+   "why": "Without a fracture this would only make the elbow stiff."
+  },
+  {
+   "t": "Arrange immediate CT solely because the elbow is sore",
+   "why": "No effusion or fracture is visible. If focal tenderness or restricted movement still suggests a fracture, consider CT or repeat films after review."
+  }
+ ],
+ "teach": [
+  "On a true side view with the elbow bent at a right angle, a visible posterior fat pad suggests an effusion. A small flat anterior pad can be normal.",
+  "In an adult with a raised fat pad and no visible break, think of the head of the radius.",
+  "The line through the radius must meet the capitulum on every view."
+ ],
+ "links": [
+  {
+   "t": "Humerus",
+   "href": "/library/humerus"
+  },
+  {
+   "t": "Radius",
+   "href": "/library/radius"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Elbow Fractures Overview. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441976/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  },
+  {
+   "text": "Acute Elbow and Forearm Pain, variant 2. ACR Appropriateness Criteria",
+   "url": "https://acsearch.acr.org/docs/3195154/Narrative/"
+  }
+ ]
+}

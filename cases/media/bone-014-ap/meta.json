@@ -1,0 +1,27 @@
+{
+ "name": "Right shoulder, front",
+ "meta": {
+  "w": 1193,
+  "h": 1800,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "Anteroposterior glenoid (Grashey view) X-ray of a normal shoulder",
+  "author": "Mikael Häggström",
+  "url": "https://commons.wikimedia.org/wiki/File:Anteroposterior_glenoid_(Grashey_view)_X-ray_of_a_normal_shoulder.jpg",
+  "licence": "CC0 1.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

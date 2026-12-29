@@ -1,0 +1,192 @@
+{
+ "id": "bone-030",
+ "title": "A twisted foot on the stairs",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Expert",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "An adult twisted the right foot on the stairs. The outer edge of the foot is sore.",
+ "ask": "Two views. Look closely at the outer edge, next to the cuboid. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Right foot, front view",
+   "media": "bone-030-ap"
+  },
+  {
+   "title": "Right foot, oblique view",
+   "media": "bone-030-obl"
+  }
+ ],
+ "signs": [
+  {
+   "t": "A small smooth bone lies beside the cuboid",
+   "ok": true
+  },
+  {
+   "t": "The base of the fifth metatarsal is smooth",
+   "ok": true
+  },
+  {
+   "t": "A break across the base of the fifth metatarsal",
+   "ok": false
+  },
+  {
+   "t": "The metatarsals have shifted outwards",
+   "ok": false
+  }
+ ],
+ "describe": "A small oval bone with a smooth white edge lies beside the cuboid. This is an os peroneum, a normal extra bone in the tendon of fibularis longus. No fracture is visible, also not at the base of the fifth metatarsal. The metatarsals are aligned. Normal variant, no injury seen.",
+ "words": [
+  {
+   "t": "The small bone",
+   "any": [
+    "os peroneum",
+    "accessory bone",
+    "accessory ossicle",
+    "sesamoid",
+    "extra bone",
+    "ossicle"
+   ]
+  },
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal foot",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right foot",
+    "normal left foot",
+    "no acute osseous abnormality",
+    "normal variant"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Os peroneum, a normal extra bone",
+   "ok": true,
+   "why": "It is oval, has a smooth white edge all round, and lies in the tendon of fibularis longus.",
+   "for": [
+    "Smooth white edge",
+    "Typical place beside the cuboid"
+   ]
+  },
+  {
+   "t": "Chip fracture of the cuboid",
+   "why": "The smooth rim and typical position favour an os peroneum. No defect is visible in the cuboid.",
+   "for": [
+    "Sore outer edge",
+    "Small piece of bone"
+   ],
+   "against": [
+    "Smooth white edge",
+    "No gap in the cuboid"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fracture of the base of the fifth metatarsal",
+   "why": "The base is smooth on both views.",
+   "for": [
+    "Twisted foot"
+   ],
+   "against": [
+    "Smooth base"
+   ]
+  },
+  {
+   "t": "Lisfranc injury",
+   "why": "There is no obvious displacement. These two views cannot exclude a subtle Lisfranc injury.",
+   "for": [
+    "Twisted foot"
+   ],
+   "against": [
+    "Metatarsals in line"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report a normal extra bone and no fracture. If this exact spot stays sore, ultrasound or MRI can check the tendon",
+   "ok": true,
+   "why": "The small bone or the tendon can be the cause of pain, but the film shows no injury."
+  },
+  {
+   "t": "Put on a plaster for a fracture of the cuboid",
+   "why": "The cuboid is whole."
+  },
+  {
+   "t": "Remove the extra bone",
+   "why": "A normal extra bone needs no treatment without a proven problem."
+  }
+ ],
+ "teach": [
+  "Common sites for extra bones include beside the cuboid, behind the talus and along the inner side of the navicular.",
+  "A smooth white rim favours a normal extra bone or an old fragment. It does not rule out a tendon injury.",
+  "A small bone that has moved back from its usual place, or lies in pieces, can mean a torn tendon."
+ ],
+ "links": [
+  {
+   "t": "Fibularis longus",
+   "href": "/library/fibularis-longus"
+  },
+  {
+   "t": "Calcaneus",
+   "href": "/library/calcaneus"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Os Peroneum. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538329/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  }
+ ]
+}
