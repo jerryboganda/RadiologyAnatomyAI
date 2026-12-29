@@ -167,6 +167,9 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 26, cache: npm }
       - run: npm ci && rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      # kept apart and saved even after a failure: from nothing the build takes half an hour
+      - uses: actions/cache/restore@v6
+        with: { path: "desktop/target\n~/.cargo/registry", key: "mac-${{ hashFiles('desktop/Cargo.lock') }}-${{ github.run_id }}", restore-keys: "mac-${{ hashFiles('desktop/Cargo.lock') }}-" }
       - uses: actions/download-artifact@v8
         with: { name: dist, path: dist }
       - name: Test and build the Mac app
@@ -174,8 +177,15 @@ jobs:
         run: |
           set -o pipefail; (cargo test --locked -p strata-door && npx tauri build --target universal-apple-darwin) 2>&1 | tee ../mac.log || { echo "::error title=mac::$(grep -vE '^ *(Compiling|Downloaded|Downloading|Updating)' ../mac.log | tail -45 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
         working-directory: desktop
-      - name: The app starts and stays open
-        run: |
-          app=desktop/target/universal-apple-darwin/release/bundle/macos/Strata.app; "$app/Contents/MacOS/strata" & sleep 20; kill -0 $!
+      - uses: actions/cache/save@v6
+        with: { path: "desktop/target\n~/.cargo/registry", key: "mac-${{ hashFiles('desktop/Cargo.lock') }}-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v7
         with: { name: strata-mac, path: desktop/target/universal-apple-darwin/release/bundle/dmg/*.dmg, retention-days: 14 }
+      - name: The app from the installer opens its window
+        # the window is shown only after the first page has loaded, so seeing it says that the page works
+        run: |
+          hdiutil attach -nobrowse -mountpoint /tmp/disk desktop/target/universal-apple-darwin/release/bundle/dmg/*.dmg; cp -R /tmp/disk/Strata.app /tmp/; lipo -info /tmp/Strata.app/Contents/MacOS/strata; codesign --verify --deep /tmp/Strata.app
+          printf '%s\n' 'import CoreGraphics' 'let id = Int(CommandLine.arguments[1])!, all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]' 'for w in all where w["kCGWindowOwnerPID"] as? Int == id { print("window", w["kCGWindowBounds"]!) }' > /tmp/look.swift; swiftc -o /tmp/look /tmp/look.swift
+          /tmp/Strata.app/Contents/MacOS/strata > /tmp/app.log 2>&1 & app=$!
+          for i in $(seq 30); do sleep 2; seen=$(/tmp/look $app | tr '\n' ' ' || true); [ -n "$seen" ] && break; done; sleep 5
+          if [ -n "$seen" ] && kill -0 $app; then echo "::notice title=mac::The app is open: $seen"; else echo "::error title=mac::seen: ${seen:-no window}; $(kill -0 $app 2>&1 && echo running); $(tail -c 1500 /tmp/app.log | tr '\n' ' ')"; exit 1; fi
