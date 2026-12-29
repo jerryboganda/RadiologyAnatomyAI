@@ -1,26 +1,29 @@
 import { A } from '@solidjs/router'
-import { createEffect, createSignal, on, onCleanup, onMount, Show } from 'solid-js'
+import { createEffect, on, onCleanup, onMount, Show } from 'solid-js'
 import { atlas } from '../engine/atlas'
-import { bodyReady } from '../lib/body'
+import { bodyReady, PEEL_MAX } from '../lib/body'
 import { api } from '../lib/api'
 import { closed } from '../lib/live'
+import { run } from '../lib/motion'
 import { isDark, isReduced, setSettings } from '../lib/settings'
 import { go, setTitle } from '../lib/ui'
-import { av, change, engine, progress, setView, useStage } from '../lib/view'
+import { av, change, engine, progress, quiet, setView, useStage } from '../lib/view'
 import { Btn, IconBtn } from '../ui/kit'
 import { Logo } from '../ui/shell'
 import { Strata } from '../ui/strata'
 import { Moon, Sun } from 'lucide-solid'
 
+/** Seconds from the skin to the skeleton. */
+const INTRO = 12
+
 export default function Welcome() {
   setTitle(''); useStage('full')
-  const [touched, setTouched] = createSignal(false)
   onMount(() => {
     // the body opens itself once, slowly, until somebody takes hold of it
-    let t = 0; const stop = () => { setTouched(true); clearInterval(t) }
-    createEffect(on(bodyReady, (r) => { if (!r) return; setView({ peel: 0, systems: { genital: false } }); const a = atlas(), s = innerWidth < 900; a.onPick = a.onHover = a.onFrame = undefined; a.setInsets(s ? { l: 0, r: 40, t: 50, b: innerHeight * 0.46 } : { l: innerWidth * 0.42, r: 90, t: 20, b: 20 }); a.frame([], { pad: 1.12 }); if (isReduced()) { change((v) => { v.peel = 2 }, 'intro'); return } a.setSpin(0.16); let k = 0; t = window.setInterval(() => { if (touched()) return; k += 0.02; change((v) => { v.peel = 3.1 - 3.1 * Math.cos(Math.min(Math.PI, k)) > 5.4 ? 5.4 : 3.1 - 3.1 * Math.cos(Math.min(Math.PI, k)) }, 'intro'); if (k > Math.PI) clearInterval(t) }, 60) }))
-    addEventListener('pointerdown', stop, { once: true, capture: true })
-    onCleanup(() => { stop(); removeEventListener('pointerdown', stop, true) })
+    let halt: (() => void) | undefined, held = false; const stop = () => { held = true; halt?.() }
+    createEffect(on(bodyReady, (r) => { if (!r) return; setView({ peel: 0, systems: { genital: false } }); const a = atlas(), s = innerWidth < 900; a.onPick = a.onHover = a.onFrame = undefined; a.setInsets(s ? { l: 0, r: 40, t: 50, b: innerHeight * 0.46 } : { l: innerWidth * 0.42, r: 90, t: 20, b: 20 }); a.frame([], { pad: 1.12 }); if (held) return; if (isReduced()) { change((v) => { v.peel = 2 }, 'intro'); return } a.setSpin(0.16); let s0 = 0; halt = run((dt) => { s0 += dt; const k = Math.min(1, s0 / INTRO); quiet((v) => { v.peel = PEEL_MAX * k * k * (3 - 2 * k) }); return k < 1 }) }))
+    for (const e of ['pointerdown', 'keydown']) addEventListener(e, stop, { once: true, capture: true })
+    onCleanup(() => { stop(); for (const e of ['pointerdown', 'keydown']) removeEventListener(e, stop, true) })
   })
   const guest = () => { api.account.guest(); go('/atlas') }
   return <main class="page over wel">
