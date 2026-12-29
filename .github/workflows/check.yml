@@ -157,9 +157,10 @@ jobs:
         with: { name: strata-windows, path: desktop/target/release/bundle/nsis/*.exe, retention-days: 14 }
 
   mac:
-    if: github.event_name == 'workflow_dispatch' && inputs.mac
+    # on request, or with [mac] in the message of a commit
+    if: inputs.mac || contains(github.event.head_commit.message, '[mac]')
     needs: web
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -168,7 +169,10 @@ jobs:
       - run: npm ci && rustup target add x86_64-apple-darwin aarch64-apple-darwin
       - uses: actions/download-artifact@v8
         with: { name: dist, path: dist }
-      - run: cargo test --locked -p strata-door && npx tauri build --target universal-apple-darwin
+      - name: Test and build the Mac app
+        # a failure is also a note on the run, which can be read without signing in
+        run: |
+          set -o pipefail; (cargo test --locked -p strata-door && npx tauri build --target universal-apple-darwin) 2>&1 | tee ../mac.log || { echo "::error title=mac::$(grep -vE '^ *(Compiling|Downloaded|Downloading|Updating)' ../mac.log | tail -45 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
         working-directory: desktop
       - name: The app starts and stays open
         run: |

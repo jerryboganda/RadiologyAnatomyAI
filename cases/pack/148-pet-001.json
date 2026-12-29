@@ -1,0 +1,401 @@
+{
+ "id": "pet-001",
+ "title": "Weeks of fever without a cause",
+ "region": "thorax",
+ "modality": "PET-CT",
+ "specialty": "Vessels",
+ "level": "Advanced",
+ "minutes": 7,
+ "age": "Older adult",
+ "history": "An 83-year-old has been tired and feverish for weeks and has lost weight. The CRP is high. No infection has been found.",
+ "ask": "Mark the two sites of increased uptake on the axial PET-CT and the abnormal vessel on the contrast CT. Is the uptake in the wall, in the blood or beside the vessel? Use the other views to describe its extent.",
+ "studies": [
+  {
+   "title": "PET-CT with FDG, axial",
+   "media": "pet-001-ax"
+  },
+  {
+   "title": "CT with contrast, axial",
+   "media": "pet-001-ct"
+  },
+  {
+   "title": "PET alone, from the front",
+   "media": "pet-001-pet"
+  },
+  {
+   "title": "PET-CT with FDG, sagittal",
+   "media": "pet-001-sag"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Ring of uptake in the wall of the ascending aorta",
+   "study": 0,
+   "near": 16,
+   "p": [
+    [
+     464,
+     145
+    ],
+    [
+     457,
+     174
+    ],
+    [
+     439,
+     197
+    ],
+    [
+     413,
+     209
+    ],
+    [
+     383,
+     209
+    ],
+    [
+     357,
+     197
+    ],
+    [
+     339,
+     174
+    ],
+    [
+     332,
+     145
+    ],
+    [
+     339,
+     116
+    ],
+    [
+     357,
+     93
+    ],
+    [
+     383,
+     81
+    ],
+    [
+     413,
+     81
+    ],
+    [
+     439,
+     93
+    ],
+    [
+     457,
+     116
+    ]
+   ]
+  },
+  {
+   "n": "Ring of uptake in the wall of the descending aorta",
+   "study": 0,
+   "near": 16,
+   "p": [
+    [
+     555,
+     351
+    ],
+    [
+     549,
+     373
+    ],
+    [
+     533,
+     389
+    ],
+    [
+     511,
+     395
+    ],
+    [
+     489,
+     389
+    ],
+    [
+     473,
+     373
+    ],
+    [
+     467,
+     351
+    ],
+    [
+     473,
+     329
+    ],
+    [
+     489,
+     313
+    ],
+    [
+     511,
+     307
+    ],
+    [
+     533,
+     313
+    ],
+    [
+     549,
+     329
+    ]
+   ]
+  },
+  {
+   "n": "Thick wall of the aortic arch",
+   "study": 1,
+   "near": 16,
+   "p": [
+    [
+     468,
+     234
+    ],
+    [
+     522,
+     236
+    ],
+    [
+     556,
+     285
+    ],
+    [
+     568,
+     350
+    ],
+    [
+     564,
+     428
+    ],
+    [
+     535,
+     455
+    ],
+    [
+     492,
+     458
+    ],
+    [
+     468,
+     420
+    ],
+    [
+     464,
+     340
+    ],
+    [
+     458,
+     262
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The uptake forms a ring in the wall, with less in the blood inside",
+   "ok": true
+  },
+  {
+   "t": "The aortic wall is thick on CT",
+   "ok": true
+  },
+  {
+   "t": "On the frontal PET, curved bands of uptake extend towards both shoulders",
+   "ok": true
+  },
+  {
+   "t": "The uptake is one hot lump beside the aorta",
+   "ok": false
+  },
+  {
+   "t": "A flap divides the aorta into two channels",
+   "ok": false
+  }
+ ],
+ "describe": "On axial PET-CT there is ring-shaped FDG uptake in the wall of the ascending and descending thoracic aorta, greater than in the blood inside. On contrast CT the wall of the aortic arch is thick. No flap is visible on this slice. The sagittal view shows uptake along the arch and descending aorta. On frontal PET, uptake follows the thoracic and abdominal aorta. Curved bands towards both shoulders follow the expected course of the subclavian and axillary arteries. Fainter lines in both thighs may represent femoral arterial uptake. The pattern suggests active large-vessel vasculitis.",
+ "words": [
+  {
+   "t": "Uptake in the wall",
+   "any": [
+    "uptake in the wall",
+    "wall uptake",
+    "uptake in the aortic wall",
+    "mural uptake",
+    "ring of uptake",
+    "ring-shaped uptake",
+    "ring-shaped fdg uptake",
+    "circumferential uptake",
+    "wall is hot",
+    "avid wall",
+    "hot wall"
+   ]
+  },
+  {
+   "t": "Thick wall on CT",
+   "any": [
+    "thick wall",
+    "wall is thick",
+    "wall thickening",
+    "thickened wall",
+    "thick aortic wall",
+    "wall of the aortic arch is thick"
+   ]
+  },
+  {
+   "t": "Extent of aortic uptake",
+   "any": [
+    "thoracic and abdominal aorta",
+    "thoracic and abdominal segments",
+    "ascending and descending",
+    "ascending and the descending",
+    "arch and descending",
+    "along the aorta",
+    "length of the aorta",
+    "diffuse aortic uptake",
+    "diffuse uptake in the aorta",
+    "thoracoabdominal aorta",
+    "whole aorta",
+    "entire aorta"
+   ]
+  },
+  {
+   "t": "Branches",
+   "any": [
+    "subclavian",
+    "axillary",
+    "both shoulders",
+    "towards the shoulders",
+    "shoulder girdle",
+    "arch branches",
+    "aortic branches",
+    "great vessels",
+    "great arteries",
+    "femoral",
+    "thighs"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Large-vessel vasculitis, at this age most likely giant cell arteritis",
+   "ok": true,
+   "why": "Uptake along the aortic wall, thickening of the arch wall and a similar pattern towards both shoulders favour large-vessel vasculitis. At 83, giant cell arteritis is the most likely type. PET alone cannot determine the type.",
+   "for": [
+    "Ring of uptake in the wall",
+    "Aortic uptake and curved bands towards both shoulders",
+    "Thick wall on CT"
+   ]
+  },
+  {
+   "t": "Takayasu arteritis",
+   "why": "It can look the same on PET-CT. It usually starts before the age of 40 to 50.",
+   "for": [
+    "Aorta and large branches"
+   ],
+   "against": [
+    "The age of 83"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Atherosclerosis only",
+   "why": "Atherosclerosis often causes patchy uptake near plaques. It can coexist with vasculitis and may contribute to the uptake in the legs.",
+   "for": [
+    "The age"
+   ],
+   "against": [
+    "Long stretches of aortic wall uptake",
+    "Similar uptake towards both shoulders"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Intramural haematoma of the aorta",
+   "why": "An intramural haematoma often causes sudden severe chest or back pain. It typically forms a dense crescent in the aortic wall on unenhanced CT. The widespread arterial uptake and prolonged fever favour vasculitis.",
+   "for": [
+    "Thick wall"
+   ],
+   "against": [
+    "Weeks of fever and weight loss",
+    "Uptake in many arteries"
+   ]
+  },
+  {
+   "t": "Normal FDG in the blood",
+   "why": "FDG that is still in the blood fills the middle of the vessel, not the wall.",
+   "against": [
+    "The middle is less bright than the wall"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Call the referring team now for urgent assessment and ask about new headache, jaw pain on chewing and visual symptoms",
+   "ok": true,
+   "why": "If giant cell arteritis is strongly suspected, start glucocorticoids immediately without waiting for more tests. New visual loss or double vision requires emergency ophthalmic assessment."
+  },
+  {
+   "t": "Repeat the PET-CT in three months",
+   "why": "Waiting risks loss of sight, a stroke or damage to the aorta."
+  },
+  {
+   "t": "Take a biopsy of the aorta",
+   "why": "It is dangerous and not needed. Ultrasound or a biopsy of the temporal artery can support the diagnosis."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "On the axial PET-CT, a ring lights up in the wall of the ascending aorta. The blood inside is darker.",
+   "find": 0
+  },
+  {
+   "t": "The same ring surrounds the descending aorta.",
+   "find": 1
+  },
+  {
+   "t": "On CT, a grey layer lies between the white blood and the lung: the wall of the arch is thick.",
+   "find": 2
+  },
+  {
+   "t": "Trace the curved bands from the base of the neck towards both shoulders. They follow the expected course of the subclavian and axillary arteries. Use fused sections to confirm the exact vessels involved."
+  }
+ ],
+ "teach": [
+  "Ask three things about uptake at a vessel: wall or blood, even or patchy, one place or many.",
+  "On the full PET study, compare arterial uptake with the liver. Smooth uptake greater than liver uptake supports active vasculitis. Patchy uptake can reflect atherosclerosis.",
+  "Steroids lower the uptake within days. PET is best before treatment or in the first three days, but it must not delay treatment.",
+  "The aorta can widen or tear years later, so follow-up matters."
+ ],
+ "links": [
+  {
+   "t": "Aortic arch",
+   "href": "/library/aortic-arch"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Giant Cell Arteritis (Temporal Arteritis). StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK459376/"
+  },
+  {
+   "text": "Takayasu Arteritis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK459127/"
+  },
+  {
+   "text": "EULAR recommendations for the use of imaging in large vessel vasculitis in clinical practice: 2023 update",
+   "url": "https://doi.org/10.1136/ard-2023-224543"
+  },
+  {
+   "text": "FDG-PET/CT(A) imaging in large vessel vasculitis and polymyalgia rheumatica. Joint procedural recommendation",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5954002/"
+  },
+  {
+   "text": "The role of multidetector-row CT in the diagnosis, classification and management of acute aortic syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4170868/"
+  }
+ ]
+}
