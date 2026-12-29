@@ -1,0 +1,176 @@
+{
+ "id": "bone-032",
+ "title": "A twist on the handball court",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 26-year-old twisted the left wrist in a handball match. It is sore at the back of the wrist, but it moves.",
+ "ask": "Two views. On the side view, line up the radius, the lunate and the capitate. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Left wrist, front view",
+   "media": "bone-032-pa"
+  },
+  {
+   "title": "Left wrist, side view",
+   "media": "bone-032-lat"
+  }
+ ],
+ "signs": [
+  {
+   "t": "On the side view the lunate sits in the cup of the radius",
+   "ok": true
+  },
+  {
+   "t": "The surface of the radius is smooth",
+   "ok": true
+  },
+  {
+   "t": "The lunate has tipped out to the palm side",
+   "ok": false
+  },
+  {
+   "t": "A break through the middle of the scaphoid",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture is visible. The joint surface of the radius is smooth. On the side view the radius, the lunate and the capitate lie in one line. The gaps between the wrist bones are even. Normal left wrist X-ray.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent",
+    "lie in one line",
+    "in line",
+    "in one line",
+    "gaps between the wrist bones are even",
+    "even gaps"
+   ]
+  },
+  {
+   "t": "The radius",
+   "any": [
+    "radius"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal",
+    "nothing abnormal",
+    "no abnormality",
+    "unremarkable"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal wrist X-ray",
+   "ok": true,
+   "why": "Bones, gaps and the line on the side view are normal.",
+   "for": [
+    "One line on the side view",
+    "Even gaps"
+   ]
+  },
+  {
+   "t": "Dislocated lunate",
+   "why": "On the side view the lunate would lie in front, like a cup that has tipped over.",
+   "for": [
+    "Twisted wrist"
+   ],
+   "against": [
+    "Lunate sits in the radius"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fracture of the triquetrum",
+   "why": "Look for a small chip at the back of the wrist on the side view. None is visible.",
+   "for": [
+    "Pain at the back of the wrist"
+   ],
+   "against": [
+    "No chip"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fracture of the lower end of the radius",
+   "why": "Its outline is smooth and its tilt is normal.",
+   "for": [
+    "Injury"
+   ],
+   "against": [
+    "Smooth outline"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no fracture. Suggest a new examination in one to two weeks if it still hurts",
+   "ok": true,
+   "why": "Torn ligaments and some fractures are not visible at first."
+  },
+  {
+   "t": "Tell the person that the ligaments are fine",
+   "why": "X-ray does not show ligaments."
+  },
+  {
+   "t": "Pull the wrist to put the lunate back",
+   "why": "The lunate is in its place."
+  }
+ ],
+ "teach": [
+  "On a true side view, radius, lunate and capitate are stacked like cups.",
+  "A chip at the back of the wrist is best seen on the side view. It usually comes from the triquetrum.",
+  "Tenderness in the hollow at the base of the thumb raises concern for a scaphoid fracture. Protect the wrist and arrange prompt assessment and imaging even if initial films look normal."
+ ],
+ "links": [
+  {
+   "t": "Radius",
+   "href": "/library/radius"
+  },
+  {
+   "t": "Scaphoid",
+   "href": "/library/scaphoid"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Wrist Sprain. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK551514/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  }
+ ]
+}

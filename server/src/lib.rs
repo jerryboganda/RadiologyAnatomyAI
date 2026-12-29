@@ -9,6 +9,7 @@ pub mod content;
 pub mod convert;
 pub mod exams;
 pub mod fail;
+pub mod faults;
 pub mod mail;
 pub mod media;
 pub mod pack;
@@ -57,6 +58,7 @@ async fn guard(State((csp, secure)): State<(HeaderValue, bool)>, r: Request, nex
 pub fn router(app: App) -> Router {
     let api = Router::new()
         .route("/health", get(|State(a): State<App>| async move { sqlx::query("select 1").execute(&a.db).await.map(|_| "ok").map_err(fail::Fail::from) }))
+        .route("/health/calm", get(faults::calm)).route("/faults", post(faults::send)).route("/admin/faults", get(faults::list))
         .route("/session", get(state::session)).route("/state", get(state::read)).route("/changes", post(state::change))
         .route("/auth/sign-up", post(auth::sign_up)).route("/auth/sign-in", post(auth::sign_in)).route("/auth/sign-out", post(auth::sign_out))
         .route("/auth/password", post(auth::change_password)).route("/auth/email", post(auth::change_email)).route("/auth/forgot", post(auth::forgot)).route("/auth/reset", post(auth::reset)).route("/auth/delete", post(auth::delete))
@@ -68,7 +70,7 @@ pub fn router(app: App) -> Router {
         .route("/author/cases", get(author::list).post(author::create)).route("/author/cases/{id}", get(author::read).post(author::save)).route("/author/cases/{id}/step", post(author::step)).route("/author/cases/{id}/say", post(author::say)).route("/author/cases/{id}/versions", get(author::versions)).route("/author/scans/{id}/{what}", get(author::scan))
         .route("/author/media", get(media::list).post(media::create)).route("/author/media/{id}", get(media::read).post(media::change)).route("/author/media/{id}/file", post(media::upload).layer(DefaultBodyLimit::max(media::FILE))).route("/author/media/{id}/finish", post(media::finish)).route("/author/media/{id}/remove", post(media::remove))
         .route("/media/{id}/{file}", get(media::file))
-        .fallback(|| async { fail::Fail::missing() }).layer(DefaultBodyLimit::max(4 << 20)).layer(from_fn(same_site));
+        .fallback(|| async { fail::Fail::missing() }).layer(DefaultBodyLimit::max(4 << 20)).layer(from_fn_with_state(app.clone(), faults::watch)).layer(from_fn(same_site));
     let d = &app.cfg.dist;
     // scans and models are packed already; squeezing them again only costs time
     let squeeze = CompressionLayer::new().compress_when(DefaultPredicate::new().and(NotForContentType::const_new("application/octet-stream")));
@@ -82,7 +84,7 @@ pub async fn sweep(db: PgPool) {
     loop {
         every.tick().await;
         for q in ["delete from logins where expires_at < now()", "delete from resets where expires_at < now()", "delete from throttle where ends < now()", "delete from applied where at < now() - interval '3 days'", "delete from outbox where created_at < now() - interval '30 days'",
-            "delete from classes where gone_at < now() - interval '1 day'", "delete from tasks where gone_at < now() - interval '1 day'", "delete from members where gone_at < now() - interval '1 day'", "delete from notices where at < now() - interval '120 days'", "delete from attempts where user_id is null and started_at < now() - interval '14 days'", "delete from reports where done_at < now() - interval '1 year'", "delete from exams where ended_at is null and ends_at is null and started_at < now() - interval '60 days'"] {
+            "delete from classes where gone_at < now() - interval '1 day'", "delete from tasks where gone_at < now() - interval '1 day'", "delete from members where gone_at < now() - interval '1 day'", "delete from notices where at < now() - interval '120 days'", "delete from attempts where user_id is null and started_at < now() - interval '14 days'", "delete from reports where done_at < now() - interval '1 year'", "delete from faults where at < now() - interval '30 days'", "delete from exams where ended_at is null and ends_at is null and started_at < now() - interval '60 days'"] {
             if let Err(e) = sqlx::query(q).execute(&db).await { tracing::warn!(error = %e, "sweep") }
         }
     }

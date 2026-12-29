@@ -1,0 +1,305 @@
+{
+ "id": "ct-007",
+ "title": "Left-sided belly pain and fever",
+ "region": "abdomen",
+ "modality": "CT",
+ "specialty": "Abdomen",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 58-year-old has had pain in the left lower abdomen for three days, with a temperature of 38.4 °C. Pressing there hurts.",
+ "ask": "One coronal slice with contrast. Compare the fat on the left with the fat on the right, then look for gas that lies outside the bowel.",
+ "studies": [
+  {
+   "title": "CT of the abdomen with contrast, coronal",
+   "media": "ct-007"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Grey, inflamed fat beside the colon",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     865,
+     570
+    ],
+    [
+     930,
+     515
+    ],
+    [
+     1000,
+     500
+    ],
+    [
+     1070,
+     530
+    ],
+    [
+     1075,
+     610
+    ],
+    [
+     1060,
+     690
+    ],
+    [
+     1000,
+     710
+    ],
+    [
+     920,
+     695
+    ],
+    [
+     870,
+     650
+    ]
+   ]
+  },
+  {
+   "n": "Pouches of the colon that hold gas",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     1068,
+     600
+    ],
+    [
+     1085,
+     560
+    ],
+    [
+     1130,
+     540
+    ],
+    [
+     1185,
+     520
+    ],
+    [
+     1195,
+     565
+    ],
+    [
+     1150,
+     605
+    ],
+    [
+     1120,
+     632
+    ],
+    [
+     1080,
+     630
+    ]
+   ]
+  },
+  {
+   "n": "Small gas bubble outside the colon",
+   "study": 0,
+   "near": 18,
+   "p": [
+    [
+     1051,
+     660
+    ],
+    [
+     1048,
+     669
+    ],
+    [
+     1040,
+     675
+    ],
+    [
+     1030,
+     675
+    ],
+    [
+     1022,
+     669
+    ],
+    [
+     1019,
+     660
+    ],
+    [
+     1022,
+     651
+    ],
+    [
+     1030,
+     645
+    ],
+    [
+     1040,
+     645
+    ],
+    [
+     1048,
+     651
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Grey streaks in the fat of the left lower abdomen",
+   "ok": true
+  },
+  {
+   "t": "Small pouches with gas on the colon",
+   "ok": true
+  },
+  {
+   "t": "A small gas bubble in the inflamed fat",
+   "ok": true
+  },
+  {
+   "t": "A large round collection with a thick wall",
+   "ok": false
+  },
+  {
+   "t": "Wide loops of small bowel with long fluid levels",
+   "ok": false
+  }
+ ],
+ "describe": "The fat beside the lower part of the descending colon and the sigmoid colon is grey and streaky. The colon has small pouches that hold gas. A small gas bubble appears to lie outside the bowel in the inflamed fat. No large collection of pus is visible on this slice. This suggests diverticulitis with a small, covered perforation.",
+ "words": [
+  {
+   "t": "Inflamed fat",
+   "any": [
+    "strand",
+    "streak",
+    "inflamed fat",
+    "grey",
+    "hazy"
+   ]
+  },
+  {
+   "t": "Pouches",
+   "any": [
+    "divertic",
+    "pouch"
+   ]
+  },
+  {
+   "t": "Gas outside the bowel",
+   "any": [
+    "gas bubble",
+    "outside",
+    "extraluminal",
+    "free gas",
+    "perforat"
+   ]
+  },
+  {
+   "t": "No collection",
+   "any": [
+    "no large collection",
+    "no collection",
+    "no abscess"
+   ]
+  },
+  {
+   "t": "Diverticulitis",
+   "any": [
+    "diverticulitis"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Diverticulitis with a small, covered perforation",
+   "ok": true,
+   "why": "Pouches, inflamed fat and one gas bubble outside the bowel, close to the colon.",
+   "for": [
+    "Pouches of the colon",
+    "Inflamed fat",
+    "Gas bubble outside"
+   ]
+  },
+  {
+   "t": "Cancer of the sigmoid colon",
+   "why": "A short, thick, uneven piece of colon with large lymph nodes would point to it. Inflammation can hide a cancer, so the colon has to be looked at later.",
+   "for": [
+    "Same place"
+   ],
+   "against": [
+    "Pouches and much inflamed fat",
+    "Fever for days only"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Inflamed fatty tag of the colon (epiploic appendagitis)",
+   "why": "It is a small oval of fat with a white rim next to the colon. People are usually well and have no fever.",
+   "for": [
+    "Pain on the left"
+   ],
+   "against": [
+    "Fever",
+    "Gas outside the bowel"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Stone in the left ureter",
+   "why": "It gives a white dot and a wide ureter, with pain in waves. The fat around the colon stays dark.",
+   "for": [
+    "Pain on the left"
+   ],
+   "against": [
+    "The trouble is around the colon"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Tell the surgeons today: hospital care, antibiotics, and a check of the whole scan for pus and for more free gas",
+   "ok": true,
+   "why": "A small covered leak can often heal without an operation. Pus of more than a few centimetres may need a drain. Free gas far away or a hard abdomen needs a surgeon at once."
+  },
+  {
+   "t": "Colonoscopy tomorrow",
+   "why": "Air blown into an inflamed colon can open the hole. If a colonoscopy is needed, it is done about six weeks later."
+  },
+  {
+   "t": "Send the person home without a check",
+   "why": "A perforation, even a covered one, needs close watching."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Compare with the clean, dark fat on the other side.",
+   "find": 0
+  },
+  {
+   "t": "The pouches.",
+   "find": 1
+  },
+  {
+   "t": "This bubble appears separate from the bowel and suggests a small leak. Check adjacent slices to distinguish it from gas within a pouch.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Clean fat is dark. Grey, streaky fat shows where to look.",
+  "Use the lung window to find small gas bubbles in the abdomen.",
+  "Say what decides about treatment: pus, its size, gas near or far, a blocked bowel, a link to the bladder."
+ ],
+ "sources": [
+  {
+   "text": "Diverticular disease: diagnosis and management. NICE guideline NG147",
+   "url": "https://www.nice.org.uk/guidance/ng147"
+  },
+  {
+   "text": "2020 update of the WSES guidelines for the management of acute colonic diverticulitis in the emergency setting. Sartelli and colleagues, World Journal of Emergency Surgery 2020",
+   "url": "https://doi.org/10.1186/s13017-020-00313-4"
+  }
+ ]
+}

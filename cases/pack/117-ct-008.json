@@ -1,0 +1,327 @@
+{
+ "id": "ct-008",
+ "title": "The worst headache ever",
+ "region": "head",
+ "modality": "CT",
+ "specialty": "Brain and spine",
+ "level": "Core",
+ "minutes": 6,
+ "age": "Older adult",
+ "history": "A 63-year-old had a sudden, terrible headache while gardening two hours ago. They vomited and are now sleepy.",
+ "ask": "Look at the first picture without contrast and mark the blood. Then search the CT of the arteries for the cause.",
+ "studies": [
+  {
+   "title": "CT of the head without contrast, axial",
+   "media": "ct-008-a"
+  },
+  {
+   "title": "CT of the arteries with contrast, thick slice",
+   "media": "ct-008-b"
+  },
+  {
+   "title": "The arteries in 3D, seen from above (right is right)",
+   "media": "ct-008-c"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Blood in the right Sylvian fissure",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     150,
+     385
+    ],
+    [
+     200,
+     385
+    ],
+    [
+     240,
+     400
+    ],
+    [
+     285,
+     420
+    ],
+    [
+     290,
+     450
+    ],
+    [
+     270,
+     468
+    ],
+    [
+     220,
+     450
+    ],
+    [
+     165,
+     430
+    ]
+   ]
+  },
+  {
+   "n": "Blood in front of the brain stem",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     422,
+     523
+    ],
+    [
+     414,
+     547
+    ],
+    [
+     394,
+     561
+    ],
+    [
+     370,
+     561
+    ],
+    [
+     350,
+     547
+    ],
+    [
+     342,
+     523
+    ],
+    [
+     350,
+     499
+    ],
+    [
+     370,
+     485
+    ],
+    [
+     394,
+     485
+    ],
+    [
+     414,
+     499
+    ]
+   ]
+  },
+  {
+   "n": "Bulge of the right middle cerebral artery",
+   "study": 1,
+   "near": 20,
+   "p": [
+    [
+     300,
+     436
+    ],
+    [
+     295,
+     451
+    ],
+    [
+     282,
+     461
+    ],
+    [
+     266,
+     461
+    ],
+    [
+     253,
+     451
+    ],
+    [
+     248,
+     436
+    ],
+    [
+     253,
+     421
+    ],
+    [
+     266,
+     411
+    ],
+    [
+     282,
+     411
+    ],
+    [
+     295,
+     421
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "White blood in the spaces around the brain",
+   "ok": true
+  },
+  {
+   "t": "More blood on the right side than on the left",
+   "ok": true
+  },
+  {
+   "t": "A round bulge on the right middle cerebral artery",
+   "ok": true
+  },
+  {
+   "t": "The tips of the side ventricles are visible in the temporal lobes",
+   "ok": true
+  },
+  {
+   "t": "A lens-shaped layer of blood under the skull",
+   "ok": false
+  },
+  {
+   "t": "A large dark area in the left half of the brain",
+   "ok": false
+  }
+ ],
+ "describe": "Without contrast there is white blood in the basal cisterns and in both Sylvian fissures, more on the right. This is a subarachnoid haemorrhage. The temporal horns look prominent. Check the full scan for hydrocephalus. The CT of the arteries shows a round aneurysm on the right middle cerebral artery, which is the likely source.",
+ "words": [
+  {
+   "t": "Subarachnoid blood",
+   "any": [
+    "subarachnoid",
+    "cistern"
+   ]
+  },
+  {
+   "t": "More on the right",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "Aneurysm",
+   "any": [
+    "aneurysm"
+   ]
+  },
+  {
+   "t": "Middle cerebral artery",
+   "any": [
+    "middle cerebral",
+    "mca"
+   ]
+  },
+  {
+   "t": "The ventricles",
+   "any": [
+    "hydroceph",
+    "temporal horn",
+    "ventric"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Subarachnoid haemorrhage from an aneurysm of the right middle cerebral artery",
+   "ok": true,
+   "why": "Blood fills the spaces around the brain, most of it near the bulge.",
+   "for": [
+    "Blood in the cisterns",
+    "Bulge on the artery",
+    "Sudden headache"
+   ]
+  },
+  {
+   "t": "Subarachnoid haemorrhage after an injury",
+   "why": "Blood after a blow usually lies in the grooves at the surface, near a bruise. The story has no injury, and an aneurysm is visible.",
+   "for": [
+    "White blood around the brain"
+   ],
+   "against": [
+    "Aneurysm",
+    "No injury"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Bleeding only around the midbrain without an aneurysm",
+   "why": "This pattern centres on the midbrain and may reach the inner Sylvian fissures. Extensive lateral blood and a matching aneurysm argue against it.",
+   "for": [
+    "Blood in front of the brain stem"
+   ],
+   "against": [
+    "Blood in both Sylvian fissures",
+    "Aneurysm"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Meningitis",
+   "why": "It can hurt in the same way, but it does not give white blood on CT.",
+   "for": [
+    "Headache and sleepiness"
+   ],
+   "against": [
+    "White blood"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Phone the brain surgery centre now, and keep the blood pressure and the breathing under watch",
+   "ok": true,
+   "why": "The aneurysm can bleed again within hours. It is closed from inside the vessel or by an operation as early as possible. The ventricles may need a drain."
+  },
+  {
+   "t": "Do a lumbar puncture to be sure",
+   "why": "The CT already shows the blood."
+  },
+  {
+   "t": "Give tablets for migraine and check tomorrow",
+   "why": "A sudden, worst-ever headache with blood on CT is an emergency."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Blood is white. These spaces should be dark.",
+   "find": 0
+  },
+  {
+   "t": "Blood lies in front of the brain stem too.",
+   "find": 1
+  },
+  {
+   "t": "The round bulge sits where the right middle cerebral artery divides.",
+   "find": 2
+  },
+  {
+   "t": "In the 3D picture the view is from above, so the right side of the picture is the right side of the head. The bulge is there again."
+  }
+ ],
+ "teach": [
+  "The spaces around the brain are normally dark. If they are grey or white, think of blood.",
+  "The place of most blood often points to the aneurysm.",
+  "CT within six hours of the start is very sensitive. Later, a normal CT may need a lumbar puncture."
+ ],
+ "links": [
+  {
+   "t": "Middle cerebral artery",
+   "href": "/library/middle-cerebral-artery"
+  },
+  {
+   "t": "Bleeding in the head",
+   "href": "/guides/diff-brain-bleed"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Cerebral Aneurysm. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK507902/"
+  },
+  {
+   "text": "Subarachnoid haemorrhage caused by a ruptured aneurysm: diagnosis and management. NICE guideline NG228",
+   "url": "https://www.nice.org.uk/guidance/ng228"
+  }
+ ]
+}

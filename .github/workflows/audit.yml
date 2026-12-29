@@ -1,0 +1,21 @@
+# Compares every package the app is built from with the public lists of known weaknesses. A new entry on a list turns this red, not the checks, so an urgent repair can still go out.
+name: audit
+on:
+  push: { paths: ["**/Cargo.lock", package-lock.json, .github/workflows/audit.yml] }
+  schedule: [{ cron: "20 5 * * 1" }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      # only what reaches a browser counts here; the build tools read nothing but Strata's own files
+      - run: npm audit --omit=dev
+      - uses: actions/cache@v6
+        with: { path: ~/.cargo/bin/cargo-audit, key: cargo-audit-0.23.0 }
+      - run: test -x ~/.cargo/bin/cargo-audit || cargo install cargo-audit --version 0.23.0 --locked
+      - run: for d in server engine desktop; do echo "== $d"; cargo audit --file $d/Cargo.lock || bad=1; done; exit ${bad:-0}

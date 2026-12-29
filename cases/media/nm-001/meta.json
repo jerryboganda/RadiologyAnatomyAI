@@ -1,0 +1,27 @@
+{
+ "name": "Lung perfusion scan, eight views",
+ "meta": {
+  "w": 1558,
+  "h": 830,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "Nuclear medicine",
+  "lossy": true
+ },
+ "source": {
+  "title": "Lungenperfusions-Szintigraphie Normalbefund Standardprojektionen 36W - NM - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Lungenperfusions-Szintigraphie_Normalbefund_Standardprojektionen_36W_-_NM_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}

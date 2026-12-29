@@ -1,0 +1,1449 @@
+# search-chest-front | Chest X-ray, front view | Search order
+in: Decide first if the film is good enough, then walk from the middle to the edge in the same order every time.
+see: Chest
+## Is the film good enough?
+- Check the name, the date and the side marker.
+- Is it PA or AP? On an AP film the heart looks larger than it is.
+- Is the patient straight? The inner ends of the two clavicles lie equally far from the spinous processes.
+- Did the patient breathe in? Count at least six ribs at the front, or nine at the back, above the right diaphragm.
+## The walk
+- Tubes and lines: follow each one to its tip.
+- Trachea: in the middle, or slightly to the right beside the aortic arch.
+- Mediastinum and hila: the left hilum is usually a little higher than the right. Compare their size, shape and brightness.
+- Heart: not wider than half of the chest on a PA film in an adult, with a sharp border on both sides.
+- Lungs: compare left and right, zone by zone.
+- Pleura: follow the edge of each lung all the way round. Both lower angles are sharp.
+- Diaphragm: look for gas below it. The right side is usually higher.
+- Bones and soft tissue: ribs, clavicles, shoulders and spine, then the chest wall and the neck.
+## Look again here
+- The apices, the hila, behind the heart and below the top of the diaphragm hide the most.
+- Compare with an older film. A change says more than a shape.
+src: Interpretation of Plain Chest Roentgenogram, Raoof and others, Chest 2012 | 10.1378/chest.10-1302
+
+# search-chest-side | Chest X-ray, side view | Search order
+in: The side view shows three places that the front view hides: behind the sternum, behind the heart and the lowest part of the pleural space.
+see: Chest
+## The walk
+- Space behind the sternum: dark. If it is filled, think of a mass at the front or a large right ventricle.
+- Space behind the heart: dark. If it is filled, think of the lower lobe, the left atrium or a hiatus hernia.
+- Spine: the vertebrae usually look darker as you go down. If they turn brighter, check the lower lobes, pleura, mediastinum and spine.
+- Diaphragm: the right one is seen from back to front. The left one is lost at the front, where the heart sits on it.
+- Lowest angles at the back: both are sharp. A small effusion blunts them first.
+- Fissures: thin lines. A thick or bent one points to fluid or to a lobe that has lost volume.
+- Hila, trachea, sternum and the height of every vertebra.
+## Remember
+- The left and the right lung lie on top of each other. Use the front view to find the side.
+src: Interpretation of Plain Chest Roentgenogram, Raoof and others, Chest 2012 | 10.1378/chest.10-1302
+
+# search-bone | Bone X-ray | Search order
+in: Ask for two views at right angles, then check four things: line, bone, joint and soft tissue.
+see: Bones and joints
+## Before you start
+- One view is not enough. A fracture can be invisible on one and clear on the other.
+- Include the joints at both ends when a long bone is hurt.
+## The walk
+- Line: does every bone meet its neighbour as it should?
+- Bone: follow the whole edge of each bone with your eye. Look for a step, a gap, a bend or a white band. Then look inside for holes and dense areas.
+- Joint: compare the width along the joint. Look for loose pieces and for erosions.
+- Soft tissue: swelling, gas, foreign bodies and pushed fat. In the elbow a raised fat pad means fluid in the joint. In the knee a level of fat on blood means a fracture into the joint.
+## Before you stop
+- After the first fracture look for the second one, above all in rings such as the pelvis, the forearm and the ankle.
+- In a child, know which growth centres should be there at this age.
+- If the injury does not fit the history in a child, alert a senior clinician immediately and follow the local safeguarding procedure.
+- A normal film does not exclude a fracture of the scaphoid or of the hip. If the pain fits, more imaging follows.
+src: Elbow Fractures Overview, StatPearls | NBK441976
+src: Hip Fracture Overview, StatPearls | NBK557514
+src: Ankle Radiographic Evaluation, StatPearls | NBK557462
+src: The radiological investigation of suspected physical abuse in children, RCR and SCoR | https://www.sor.org/getmedia/c8195199-791c-41e5-b52f-48539d437d71/bfcr174a_suspected_physical_abuse_2018_revised_standards.pdf_2
+
+# search-cervical | Cervical spine X-ray | Search order
+in: First make sure that all seven vertebrae and the top of T1 are on the side view. Then follow four smooth lines.
+see: Brain and spine
+## The side view
+- Follow the front and back of the vertebral bodies, the junctions of the laminae with the spinous processes and the tips of the spinous processes. Look for a sudden step.
+- In a child, C2 can sit slightly forward on C3. Check the spinolaminar line from C1 to C3. Alignment alone cannot exclude injury.
+- Dens: the gap between it and the front arch of C1 is at most 3 mm in an adult and 5 mm in a child.
+- Soft tissue in front of the spine: at most 7 mm at C2. At C6 it is thicker, up to 22 mm in an adult and 14 mm in a child.
+- Discs and facets: look for focal widening, narrowing or loss of facet overlap.
+## The other views
+- Open mouth: check the dens and look for overhang of the C1 lateral masses beyond C2. Rotation can mimic asymmetry.
+- Front view: the spinous processes stand in one line. A sudden step to the side suggests a facet that has jumped.
+## When films are not enough
+- After a serious injury in an adult, CT is the usual first test. A normal film does not clear the spine.
+- Weakness or numbness needs MRI, even when CT is normal.
+src: Cervical Injury, StatPearls | NBK448146
+src: Atlantoaxial Instability, StatPearls | NBK519563
+src: Deep Neck Infections, StatPearls | NBK513262
+
+# search-abdomen-film | Abdomen X-ray | Search order
+in: Read the gas first, then the organs, the calcium and the bones.
+see: Abdomen
+## Gas inside the bowel
+- Small bowel lies in the middle and has folds that cross the whole width.
+- Colon lies around the edge and has folds that cross only a part of the width.
+- Upper limits: small bowel 3 cm, colon 6 cm, caecum 9 cm.
+## Gas where it should not be
+- Free gas can outline both sides of the bowel wall on a supine film. Look below the diaphragm on an erect chest film.
+- Gas in the wall of the bowel or in the portal vein can mean dying bowel.
+- Gas in the bile ducts is common after a procedure. Without one, think of a fistula.
+## The rest
+- Organs: outlines of the liver, the spleen, the kidneys and the psoas muscles.
+- Calcium: along the kidneys and the ureters, in the gallbladder, in the pancreas and in the wall of the aorta.
+- Groins: gas below the inguinal ligament suggests a hernia.
+- Bones, lung bases, tubes and foreign bodies.
+## Remember
+- A normal film does not exclude obstruction, perforation or ischaemia. Seek urgent assessment if suspected. Use CT angiography for suspected acute mesenteric ischaemia.
+src: Small Bowel Obstruction, StatPearls | NBK448079
+src: Large Bowel Obstruction, StatPearls | NBK441888
+src: ACR Appropriateness Criteria, Imaging of Mesenteric Ischemia | https://acsearch.acr.org/list/TopicNarrativePdf?topicId=178
+
+# search-ct-head | CT of the head | Search order
+in: Look for blood, then spaces, then brain, then bone. Change the window for each one.
+see: Brain and spine
+## Blood
+- Outside the brain: along the inner table of the skull, the falx and the tentorium. A wider window shows thin blood beside the bone.
+- In the sulci and the cisterns: look at the Sylvian fissures, around the brainstem and high over the brain.
+- In the brain and in the ventricles: small amounts settle in the back horns.
+## Spaces
+- Are the cisterns around the brainstem open? If they close, the pressure is dangerous.
+- Are the ventricles equal, and does their size fit the sulci?
+- Measure the midline shift at the septum pellucidum.
+## Brain
+- Compare left with right. Can you follow the border of grey and white matter everywhere?
+- For an early stroke look at the insula, the lentiform nucleus and the cortex in a narrow window. Look for a dense artery too.
+- Do not forget the cerebellum and the brainstem.
+## Bone and the rest
+- Skull and skull base in the bone window. The scalp shows you where the blow fell.
+- Sinuses, middle ears and mastoids: fluid after an injury can mean a fracture.
+- Orbits, sella and the upper cervical spine.
+src: Intracranial Hemorrhage, StatPearls | NBK441958
+src: Validity and reliability of a quantitative CT score in hyperacute stroke, Barber and others, Lancet 2000 | 10.1016/S0140-6736(00)02237-6
+src: Traumatic Brain Injury: Imaging Patterns and Complications, Schweitzer and others, RadioGraphics 2019 | 10.1148/rg.2019190076
+
+# search-ct-chest | CT of the chest | Search order
+in: Read every slice three times: once in the soft tissue window, once in the lung window and once in the bone window.
+see: Chest
+## Soft tissue window
+- Neck base, thyroid and armpits.
+- Aorta and its branches, pulmonary arteries, heart and pericardium.
+- Lymph nodes, station by station. A short axis above 10 mm counts as enlarged in most places.
+- Oesophagus and pleura.
+## Lung window
+- Follow the trachea and each main, lobar and segmental bronchus.
+- Read the lungs from top to bottom, one side at a time. Thick maximum intensity slices make small nodules easier to see.
+- For each abnormality say where it lies: by lobe and segment, central or at the edge, around the airways or along the fissures.
+## Bone window and below
+- Ribs, sternum, shoulders and spine. The sagittal view shows a collapsed vertebra best.
+- The upper abdomen is on the scan too: liver, adrenals, spleen, kidneys and pancreas.
+src: Glossary of Terms for Thoracic Imaging, Fleischner Society, Radiology 2024 | 10.1148/radiol.232558
+src: ITMIG Classification of Mediastinal Compartments, Carter and others, RadioGraphics 2017 | 10.1148/rg.2017160095
+
+# search-ctpa | CT for pulmonary embolism | Search order
+in: Check the quality first. A poor scan cannot exclude a clot in the small branches.
+see: Chest
+## Quality
+- Is the pulmonary trunk brighter than the aorta, or at least very bright? Is there breathing motion?
+- If the small branches cannot be judged, say so in the report.
+## Find the clot
+- Follow each artery from the trunk to its smallest visible branch. Go lobe by lobe.
+- A clot is a dark filling defect with a clear edge, seen on more than one slice.
+- A new clot often lies in the middle of the vessel or widens it. An old one lies flat on the wall or forms a web.
+## Find the effect
+- Compare the right and the left ventricle. A right ventricle as wide as the left, or wider, suggests strain.
+- Other signs are a septum that bends to the left and contrast that flows back into the liver veins.
+- Look for a wedge at the edge of the lung: this can be an infarct.
+## What looks like a clot
+- Motion, contrast that has not mixed, a vein, a lymph node beside the artery and mucus in a bronchus.
+## Before you stop
+- Look for another cause of the symptoms: the aorta, pneumonia, a pneumothorax and the heart.
+- Tell the team at once when you find a clot.
+src: Acute Pulmonary Embolism, StatPearls | NBK560551
+src: 2019 ESC Guidelines for acute pulmonary embolism, European Heart Journal | 10.1093/eurheartj/ehz405
+
+# search-ct-abdomen | CT of the abdomen and pelvis | Search order
+in: Know the phase of the scan, then go from the solid organs to the bowel, the vessels, the fat and the bones.
+see: Abdomen
+## Know the phase
+- Without contrast you see stones, calcium and fresh blood.
+- The arterial phase shows bleeding and tumours with many vessels. The portal venous phase is best for most other questions.
+## The walk
+- Liver, gallbladder and bile ducts, pancreas and its duct, spleen, adrenals, kidneys, ureters and bladder.
+- Bowel: start at the rectum and follow the colon to the caecum. Find the appendix and the last loop of ileum. Then look at the small bowel and the stomach.
+- Vessels: aorta, the arteries of the bowel, and the portal, mesenteric and renal veins.
+- Lymph nodes, peritoneum and omentum.
+- Uterus and ovaries, or prostate.
+- Bones, muscles, hernias and lung bases.
+## Let the fat lead you
+- Normal fat is dark and even. Check nearby organs when it looks grey and streaky.
+- Look for gas outside the bowel in the lung window.
+- Look for free fluid in the lowest places: beside the liver, along the colon and in the pelvis.
+src: Review of Small-Bowel Obstruction, Paulson and Thompson, Radiology 2015 | 10.1148/radiol.15131519
+src: Appendicitis, StatPearls | NBK493193
+
+# search-mri-brain | MRI of the brain | Search order
+in: Let each sequence answer its own question, and start with diffusion.
+see: Brain and spine
+## One question for each sequence
+| Sequence | Question |
+| Diffusion with its ADC map | Is there restricted diffusion? It is bright on diffusion and dark on ADC: new infarct, pus or a tumour with many cells |
+| FLAIR | Is there swelling or scar, and are the sulci dark as they should be? |
+| T2 | Are the black flow voids of the large arteries there? What do the brainstem and the cerebellum look like? |
+| Susceptibility | Is there old or new blood, or calcium? |
+| T1 | Is the anatomy normal? What is bright: fat, blood, protein or contrast? |
+| T1 after contrast | What takes up contrast: brain, meninges or nerves? |
+## The walk
+- Middle line on the sagittal view: corpus callosum, pituitary gland, brainstem, cerebellar tonsils and the marrow of the skull base.
+- Cortex, white matter, deep grey nuclei, ventricles, brainstem and cerebellum. Compare left with right.
+- Then the vessels, the venous sinuses, the orbits, the inner ears, the sinuses and the scalp.
+## Remember
+- Bright on diffusion and also bright on ADC is not restriction. It is T2 shine-through.
+src: Magnetic Resonance Imaging Physics, StatPearls | NBK564320
+src: Acute Stroke: Evaluation and Management, StatPearls | NBK535369
+
+# search-mri-lumbar | MRI of the lumbar spine | Search order
+in: Count the vertebrae first. Then read the marrow, the canal and each level.
+see: Brain and spine
+## Sagittal pictures
+- Count, and say in the report how you counted. A transitional vertebra can lead to surgery at the wrong level.
+- Line: is one vertebra shifted on the next?
+- Marrow: on T1 the marrow of an adult is brighter than the disc. If it is darker, think of a tumour or another cause that replaces the marrow.
+- Conus: it usually ends near L1 or L2.
+- Discs: height, water and annular fissures. Look at the foramina on the outer slices.
+## Axial pictures, level by level
+- Canal, lateral recess and foramen on both sides. Which nerve root is touched?
+- Facet joints and the ligamentum flavum.
+## Words for a disc
+- Bulge: the edge passes the bone around more than a quarter of the disc.
+- Protrusion: a focal herniation involving less than a quarter of the disc circumference. The displaced part is narrower than its base in every plane.
+- Extrusion: in at least one plane the displaced part is wider than its base, or it has lost contact with the parent disc.
+- Sequestration: a piece has lost contact with the disc.
+## Tell the team at once
+- A canal full of disc with pressed cauda equina roots, pus in the canal, or a tumour that presses on the cord.
+## Outside the spine
+- Aorta, kidneys, sacrum, sacroiliac joints and the muscles.
+src: Lumbar disc nomenclature: version 2.0, Fardon and others, The Spine Journal 2014 | 10.1016/j.spinee.2014.04.022
+src: Cauda Equina and Conus Medullaris Syndromes, StatPearls | NBK537200
+
+# search-mri-knee | MRI of the knee | Search order
+in: Check the same six groups each time: menisci, cruciates, side ligaments, tendons at the front, cartilage and bone, and fluid.
+see: Bones and joints
+## The walk
+- Menisci: in an unoperated knee, a bright line reaching an articular surface on two slices strongly suggests a tear. If part is missing, look for a fragment in the notch.
+- Anterior cruciate ligament: straight, and about parallel to the roof of the notch. Posterior cruciate ligament: thick, dark and bent.
+- Side ligaments: read them on the coronal slices, from bone to bone.
+- Front: quadriceps tendon, patella and patellar tendon on the sagittal slices.
+- Cartilage and bone: read them on fluid-sensitive pictures with dark fat. Bright marrow is a bruise, a fracture, stress or something else that needs a name.
+- Fluid: in the joint, and in a cyst between the semimembranosus and the inner head of the gastrocnemius.
+## Patterns that help
+- Bruises at the middle of the outer femoral condyle and at the back of the outer tibia fit a tear of the anterior cruciate ligament.
+- A bruise at the inner patella and the outer femoral condyle fits a patella that has slipped out and come back.
+src: Knee Meniscal Tears, StatPearls | NBK431067
+src: Anterior Cruciate Ligament Knee Injury, StatPearls | NBK499848
+src: Patellar Instability, StatPearls | NBK482427
+src: MR Imaging-based Diagnosis and Classification of Meniscal Tears, RadioGraphics 2014 | 10.1148/rg.344125202
+
+# search-mammogram | Mammogram | Search order
+in: Check the position, compare the two breasts as mirror pictures, and use older films.
+see: Breast
+## Is the film good enough?
+- Oblique view: the pectoral muscle reaches down to the level of the nipple, and the fold below the breast is on the film.
+- View from above: as much tissue as possible is on the film, with the nipple in profile if possible.
+- No motion and no skin folds over the tissue.
+## The walk
+- State how dense the breast is. Dense tissue can hide a cancer.
+- Compare left with right, one strip at a time.
+- Look for four things: a mass, calcifications, a distortion and an asymmetry.
+- Look at calcifications enlarged. Describe their shape and how they are spread.
+- Then the skin, the nipple, the armpit and the edges of the film.
+## Before you stop
+- Compare with the latest films and older ones when available. Slow change can be hard to see over a single year.
+- An unexplained abnormality on one view needs diagnostic assessment, often with extra views or ultrasound.
+- A lump that you can feel needs its own work-up, even when the mammogram is normal.
+src: BI-RADS Mammography Reporting and Assessment Categories, StatPearls | NBK539816
+src: Breast Cancer, StatPearls | NBK482286
+
+# search-us-abdomen | Ultrasound of the abdomen | Search order
+in: Show every organ in two directions, move the patient, and measure what you may need to compare later.
+see: Abdomen
+## The walk
+- Liver: size, edge and brightness. A normal liver is as bright as the kidney or slightly brighter. Look at the portal vein and the direction of its flow.
+- Gallbladder: check the wall, stones and pain under the probe. Turn the patient. Most stones move, but an impacted stone can stay still like a polyp.
+- Bile duct in front of the portal vein: measure from inner wall to inner wall.
+- Pancreas, with the splenic vein behind it as a landmark.
+- Spleen: longest length.
+- Kidneys: length, cortex, a wide collecting system and stones.
+- Aorta: outer wall to outer wall, across and along, down to its division.
+- Bladder and the pelvis, then free fluid beside the liver, beside the spleen and in the pelvis.
+## Remember
+- If gas hides an organ, write that you did not see it. Do not write that it is normal.
+src: Gallstones (Cholelithiasis), StatPearls | NBK459370
+src: Abdominal Aortic Aneurysm, StatPearls | NBK470237
+src: Ultrasound Physics and Instrumentation, StatPearls | NBK570593
+
+# diff-lung-nodule | One nodule in the lung | Differential
+in: Fat or certain patterns of calcium strongly suggest a benign nodule. Check growth, edge, size and risk.
+see: Chest
+## First
+- Is it in the lung? A nipple, a skin spot, a healed rib fracture and a button look the same on one film.
+- Find older pictures. A solid nodule that has not grown for two years is very likely harmless. A nodule with ground glass can grow slowly and needs a longer watch.
+## What you see and what fits
+| On CT | Think of |
+| Fat inside and a smooth edge | Hamartoma |
+| Calcium in the whole nodule, in the centre, in rings or like popcorn | Old granuloma or hamartoma |
+| Spikes at the edge, upper lobe, growth, smoker | Lung cancer |
+| Smooth, with a wide artery and vein going to it | Arteriovenous malformation. Never put a needle in |
+| Cancer known elsewhere | Metastasis, but also a new lung cancer |
+| Small, flat or triangular, on a fissure | Lymph node inside the lung |
+| Ring of ground glass around it | Bleeding, inflammation or tumour. In a patient with neutropenia, urgently consider invasive fungal infection |
+## What not to say
+- Calcium at the edge of a nodule does not prove that it is harmless.
+- A smooth edge does not exclude cancer. Metastases are often smooth.
+src: Solitary Pulmonary Nodule, StatPearls | NBK556143
+src: Guidelines for incidental pulmonary nodules, Fleischner Society, Radiology 2017 | 10.1148/radiol.2017161659
+
+# diff-many-nodules | Many small nodules in the lungs | Differential
+in: Ask one question on CT: where do the nodules lie, compared with the fissures and the small airways?
+see: Chest
+## Three patterns
+| Where they lie | Name | Think of |
+| Everywhere, also on the fissures, without order | Random | Miliary tuberculosis or fungus, metastases through the blood |
+| On the fissures, along the bronchi and in the septa | Perilymphatic | Sarcoidosis, cancer in the lymph vessels, silicosis |
+| In small groups that stop short of the fissures | Centrilobular | Infection in the small airways, aspiration, hypersensitivity pneumonitis, smoking |
+## Clues
+- Small branches with buds at the ends usually reflect disease in small airways, most often infection.
+- Soft centrilobular nodules of ground glass in both lungs fit hypersensitivity pneumonitis.
+- Larger round nodules of different size, more at the bases, fit metastases.
+- Nodules at the edge that turn into cavities within days fit infected clots.
+src: Glossary of Terms for Thoracic Imaging, Fleischner Society, Radiology 2024 | 10.1148/radiol.232558
+src: Miliary Tuberculosis, StatPearls | NBK562300
+src: Sarcoidosis, StatPearls | NBK430687
+src: Lymphangitic Carcinomatosis, StatPearls | NBK560921
+
+# diff-cavity | A cavity in the lung | Differential
+in: The time it took, the thickness of the wall and the number of cavities point to the cause.
+see: Chest
+## What fits
+| Clue | Think of |
+| Upper lobe, weeks, cough, weight loss | Tuberculosis. Tell the team at once, because it spreads |
+| Fluid level, fever, risk of aspiration | Lung abscess |
+| Thick uneven wall, older smoker | Cancer, most often of the squamous type |
+| Several, at the edge, fever, infected line or valve | Infected clots |
+| Several of different size, with kidney or sinus disease | Granulomatosis with polyangiitis |
+| Ball inside that moves when the patient turns | Fungus ball in an old cavity |
+## Wall thickness in a study of solitary cavities on chest X-rays
+- At most 4 mm at the thickest point: most were non-cancerous.
+- More than 15 mm: most were cancers.
+- Thickness alone cannot rule cancer in or out. Do not apply these limits to CT.
+## Not a cavity
+- A cyst and a bulla have a very thin wall or none.
+- A fluid level between lung and chest wall can also lie in the pleural space. CT shows which it is.
+src: Cavitary Lung Diseases, Gafoor and others, Chest 2018 | 10.1016/j.chest.2018.02.026
+src: Lung Abscess, StatPearls | NBK555920
+src: Cavitary lung diseases, ECR 2014, review of the Woodring series | https://epos.myesr.org/poster/esr/ecr2014/C-1885/findings%20and%20procedure%20details
+
+# diff-hilum | A large hilum | Differential
+in: Decide first if it is a vessel or a mass. Then ask if one side or both sides are large.
+see: Chest
+## Vessel or mass?
+- A large artery is smooth, and its branches come out of its edge.
+- A hilar mass can obscure or displace vessels. If normal hilar vessels show through an opacity, look in front of or behind the hilum.
+- CT with contrast settles it.
+## Both sides
+- Even on both sides, with nodes beside the trachea on the right: sarcoidosis is the classic cause.
+- Smooth, with thin vessels further out: pulmonary hypertension.
+- Lymphoma, tuberculosis and metastases can also do this, and are often uneven.
+## One side
+- Lung cancer in an adult until something else is shown.
+- Tuberculosis in a child or a young adult, with the infection in the same lung.
+- Lymphoma and metastases.
+- A turned patient makes one hilum look large. Check the clavicles.
+src: Sarcoidosis, StatPearls | NBK430687
+src: Pulmonary Hypertension, StatPearls | NBK482463
+src: Interpretation of Plain Chest Roentgenogram, Raoof and others, Chest 2012 | 10.1378/chest.10-1302
+
+# diff-mediastinum | A mass in the mediastinum | Differential
+in: The compartment gives the list. What is inside the mass shortens it.
+see: Chest
+## By place
+| Place | Think of |
+| In front of the heart and the great vessels | Thymoma, lymphoma, germ cell tumour, goitre |
+| Around the trachea, the oesophagus and the heart | Lymph nodes, cysts, tumour of the oesophagus, aneurysm of the aorta |
+| Beside the spine | Nerve tumour, infection of the spine, bone marrow outside the bone |
+## By content on CT
+- Fat: teratoma, thymolipoma, a normal fat pad or a hernia.
+- Water: a cyst. If the fluid holds protein, it can look solid on CT. MRI helps.
+- As bright as vessels after contrast: an aneurysm or another vessel. Never put a needle in before you know.
+- Bright before contrast and joined to the thyroid: goitre.
+## Signs on the film
+- If you can see the hilar vessels through the mass, it lies in front of or behind the hilum.
+- A sharp upper edge above the clavicles suggests that the mass extends behind the trachea.
+- Consider serum germ cell tumour markers for an anterior mass, especially in a young man.
+src: ITMIG Classification of Mediastinal Compartments, Carter and others, RadioGraphics 2017 | 10.1148/rg.2017160095
+src: Anterior Mediastinal Mass, StatPearls | NBK546608
+src: Thymoma, StatPearls | NBK559291
+
+# diff-ground-glass | Ground glass in the lung | Differential
+in: Ground glass is a grey haze through which you still see the vessels. Time and spread sort the long list.
+see: Chest
+## Is it real?
+- A scan made while breathing out and lung that lies lowest look grey too. Lung that lies lowest clears when the patient turns over.
+- If the vessels are hidden, the word is consolidation.
+## New, over hours or days
+- Oedema: with smooth septal lines, effusions and a large heart.
+- Infection: viruses, and pneumocystis when the defence is weak.
+- Bleeding into the lung: with falling haemoglobin, and not always with coughed blood.
+- Widespread damage of the alveoli in a very ill patient.
+## Lasting, over weeks or months
+- Hypersensitivity pneumonitis, non-specific interstitial pneumonia and organising pneumonia.
+- A reaction to a medicine or to radiation. Ask for the list of medicines.
+- With crossing lines like paving stones: alveolar proteinosis, but also many of the causes above.
+## One spot that stays
+- If it is still there after some months, think of an early adenocarcinoma. It can grow very slowly.
+src: Glossary of Terms for Thoracic Imaging, Fleischner Society, Radiology 2024 | 10.1148/radiol.232558
+src: Hypersensitivity Pneumonitis, StatPearls | NBK499918
+src: Pneumocystis jirovecii Pneumonia, StatPearls | NBK482370
+
+# diff-lung-lines | Lines and nets in the lung | Differential
+in: Find out if the lines are thick septa or scars, and if they lie at the top or at the base.
+see: Chest
+## Thick septa
+- Smooth: oedema. It can clear within days of treatment.
+- Lumpy: cancer in the lymph vessels, or sarcoidosis.
+## Scars
+| Pattern on CT | Think of |
+| Base and edge, honeycombing, bronchi pulled wide | Usual interstitial pneumonia: idiopathic pulmonary fibrosis, or the same pattern from joint disease or asbestos |
+| Base, with ground glass, and a thin spared strip below the pleura | Non-specific interstitial pneumonia, often with a disease of connective tissue |
+| Upper and middle parts | Sarcoidosis, old tuberculosis, silicosis |
+| Air trapping with fibrosis and areas of ground glass | Fibrotic hypersensitivity pneumonitis |
+| Basal fibrosis with pleural plaques and substantial asbestos exposure | Asbestosis |
+## In the report
+- Name the signs of scarring: lost volume, bronchi pulled wide and honeycombing. Then name the spread.
+- Compare with the oldest scan. Speed matters for treatment.
+src: Idiopathic Pulmonary Fibrosis and Progressive Pulmonary Fibrosis in Adults, ATS/ERS/JRS/ALAT 2022 | 10.1164/rccm.202202-0399ST
+src: Interstitial Lung Disease, StatPearls | NBK541084
+
+# diff-white-out | One white side of the chest | Differential
+in: Look at the trachea. It is pulled towards lost lung and pushed away by fluid.
+see: Chest
+| Trachea | Think of |
+| Pulled to the white side | Collapse of the whole lung from a blocked main bronchus, or a lung that was removed |
+| In the middle | Consolidation of the whole lung, fluid together with collapse, or a cancer that holds the mediastinum still |
+| Pushed to the other side | A large effusion, a very large mass, or bowel in the chest |
+## Clues
+- Air bronchograms favour consolidation but can also occur in collapse.
+- After a lung was removed, look for clips and a missing rib.
+- With a tube in the windpipe, look at its tip first. It may sit in the right main bronchus.
+- Ultrasound at the bedside tells fluid from solid lung in a minute.
+## Remember
+- A large effusion with a trachea in the middle suggests that the lung behind it has collapsed too. Think of a tumour in the main bronchus.
+src: Atelectasis, StatPearls | NBK545316
+src: Pleural Effusion, StatPearls | NBK448189
+
+# diff-bone-lucency | A dark hole in a bone | Differential
+in: Ask three questions before you give a name: how old is the patient, where in the bone does it lie, and what does its edge look like?
+see: Bones and joints
+## The edge tells the speed
+- A thin white rim: slow, most often harmless.
+- A sharp edge without a rim can still mean slow growth.
+- A wide border that you cannot draw, or many small holes: fast. Think of cancer, myeloma or infection.
+## Over 40 years
+- Metastasis and myeloma come first, whatever the edge looks like.
+## Under 30 years
+| Clue | Think of |
+| Eccentric metaphyseal lesion near the knee, white rim, child | Non-ossifying fibroma |
+| Centre of the upper humerus or femur, with a fallen piece inside | Simple bone cyst |
+| Expanded bone with fluid levels on MRI | Aneurysmal bone cyst. Thick enhancing nodules or bone destruction raise concern for telangiectatic osteosarcoma |
+| Epiphysis, before the growth plate closes | Chondroblastoma |
+| Up to the joint surface after the growth plate has closed, without a rim | Giant cell tumour |
+| Small bone of the hand, with small dots of calcium | Enchondroma |
+| Even grey matrix like ground glass, long lesion | Fibrous dysplasia |
+| Any place, any look | Infection |
+## Leave it alone
+- A typical non-ossifying fibroma needs no biopsy. Under the microscope it can mislead.
+src: Bone Tumors and Tumorlike Conditions, Miller, Radiology 2008 | 10.1148/radiol.2463061038
+src: Lytic Bone Lesions, StatPearls | NBK539837
+
+# diff-bone-dense | A white area in a bone | Differential
+in: A small dense spot with brush-like edges usually suggests a bone island. With many spots in an older adult, consider metastases.
+see: Bones and joints
+## One area
+| Clue | Think of |
+| Small, very dense, edges that fade into normal bone like a brush | Bone island |
+| Thick cortex around a dark dot under 2 cm, pain at night | Osteoid osteoma |
+| Like a line of smoke or a map in the marrow | Old bone infarct |
+| Rings and arcs | Cartilage tumour |
+| Cloud-like bone that breaks through the edge, teenager, near the knee | Osteosarcoma |
+| Large bone, thick cortex, coarse lines | Paget disease |
+## Many areas or the whole skeleton
+- Metastases, above all from the prostate and the breast.
+- Paget disease in several bones.
+- Myelofibrosis, kidney disease, sickle cell disease and osteopetrosis make the whole skeleton denser.
+## Remember
+- A lytic metastasis can turn white when treatment works. Compare with older scans and with the clinic before you call it worse.
+src: Bone Tumors and Tumorlike Conditions, Miller, Radiology 2008 | 10.1148/radiol.2463061038
+src: Bone Metastasis, StatPearls | NBK507911
+src: Paget Bone Disease, StatPearls | NBK430805
+src: Osteoid Osteoma, StatPearls | NBK537279
+
+# diff-periosteum | New bone along the edge of a bone | Differential
+in: The periosteum answers to speed. Slow disease makes a solid layer. Fast disease makes broken layers.
+see: Bones and joints
+## Patterns
+| Pattern | Speed | Think of |
+| One thick solid layer | Slow | Healing fracture, osteoid osteoma, old infection, stress |
+| One thin layer | Between | Infection, early healing, early tumour |
+| Several layers like an onion | Fast | Ewing sarcoma, infection |
+| Rays that stand up from the bone | Fast | Osteosarcoma, other cancers |
+| A triangle at the edge of a lesion | Fast | Aggressive tumour, but also infection or blood below the periosteum |
+## On both sides and even
+- In babies of one to a few months a thin even layer along the long bones can be normal.
+- In adults with clubbed fingers, look for lung cancer: hypertrophic osteoarthropathy.
+- Along both lower legs: poor flow in the veins.
+## Remember
+- The pattern shows how fast the disease is. It does not prove cancer.
+- Fractures at different stages of healing in a small child can indicate abuse. Alert a senior clinician immediately and follow the local safeguarding procedure.
+src: Periosteal Reaction, Rana and others, American Journal of Roentgenology 2009 | 10.2214/AJR.09.3300
+src: Hypertrophic Osteoarthropathy, StatPearls | NBK540968
+src: The radiological investigation of suspected physical abuse in children, RCR and SCoR | https://www.sor.org/getmedia/c8195199-791c-41e5-b52f-48539d437d71/bfcr174a_suspected_physical_abuse_2018_revised_standards.pdf_2
+
+# diff-dilated-bowel | Wide loops of bowel | Differential
+in: Is it blocked or only slow? Is it small bowel or colon? Is the wall in danger?
+see: Abdomen
+| | Small bowel blocked | Colon blocked | Slow bowel (ileus) |
+| Where it is wide | In the middle, above 3 cm | Around the edge, above 6 cm, caecum above 9 cm | Everywhere |
+| Where it changes | One or more transition points | One or more transition points | No clear transition point |
+| Common causes | Scars after surgery, hernia, tumour | Cancer, twisted bowel, narrowing after diverticulitis | Surgery, infection, medicines, low potassium |
+## On CT
+- Go back from the rectum to find the place where the size changes. Then name the cause.
+- Look at every hernia opening, also the femoral one.
+## The wall is in danger when
+- It takes up less contrast than the loops beside it.
+- The same loop is blocked at both ends. This is a closed loop.
+- The fat and the vessels of the mesentery are swollen, or there is fluid around the loop.
+- There is gas in the wall or in the portal vein.
+- Call the surgeon at once.
+## Two special pictures
+- A large loop that rises from the pelvis like a coffee bean: sigmoid volvulus.
+- Gas in the bile ducts, a stone in the bowel and wide small bowel: a gallstone has blocked it.
+src: Review of Small-Bowel Obstruction, Paulson and Thompson, Radiology 2015 | 10.1148/radiol.15131519
+src: Large Bowel Obstruction, StatPearls | NBK441888
+src: Sigmoid Volvulus, StatPearls | NBK441925
+
+# diff-liver | A lesion in the liver | Differential
+in: Two facts guide you: is the liver healthy, and how does the lesion take up contrast over time?
+see: Abdomen
+| How it behaves | Think of |
+| Like water, thin edge, takes up nothing | Cyst |
+| Bright lumps at the edge that fill the centre slowly, always as bright as the vessels | Haemangioma |
+| Evenly bright in the arterial phase, later like the liver, with a scar in the centre | Focal nodular hyperplasia |
+| Bright in the arterial phase, fat or blood inside, woman who takes the pill | Adenoma |
+| Bright in the arterial phase, darker than the liver later, in cirrhosis | Hepatocellular carcinoma |
+| Several, darker than the liver in the portal phase, rim | Metastases |
+| Group of small dark holes with a bright rim, fever | Abscess |
+| Straight edges beside the falciform ligament or the gallbladder, vessels run through it unbent | Fat, or an area without fat |
+## Remember
+- In cirrhosis, a bright lesion is suspicious even when it is small.
+- A haemangioma can fill at once when it is very small.
+- MRI with contrast answers most open questions without a needle.
+src: Hepatocellular Carcinoma, StatPearls | NBK559177
+src: Cavernous Hepatic Hemangioma, StatPearls | NBK470283
+src: Focal Nodular Hyperplasia, StatPearls | NBK532244
+src: Hepatocellular Adenoma, StatPearls | NBK513264
+src: Liver Metastasis, StatPearls | NBK553118
+
+# diff-adrenal | A nodule in the adrenal gland | Differential
+in: Most incidental adrenal nodules are benign. Check homogeneity and density on unenhanced CT.
+see: Abdomen
+## Measure
+| Finding | Think of |
+| Homogeneous, 10 HU or less on unenhanced CT | Benign appearance, usually a lipid-rich adenoma. No further imaging needed |
+| Clearly visible fat | Myelolipoma |
+| Loses signal on opposed-phase MRI | Adenoma |
+| Very bright after contrast, or bright on T2 | Phaeochromocytoma, among others |
+| At least 4 cm with either uneven density or over 20 HU without contrast | Increased risk of malignancy. Seek specialist review |
+| Calcium and a history of bleeding or infection | Old change |
+## Both glands large
+- Metastases, bleeding, hyperplasia, lymphoma and infection such as tuberculosis.
+- Bleeding on both sides can stop the glands from working. Tell the team at once.
+## Remember
+- Do not biopsy a typical adenoma. Before any adrenal biopsy, exclude phaeochromocytoma and confirm that the result would change treatment.
+- Washout after contrast can mislead. A phaeochromocytoma and some metastases can behave like an adenoma.
+- Every nodule needs a question about hormones, even when the picture is harmless.
+src: Management of Incidental Adrenal Masses, ACR white paper, Mayo-Smith and others 2017 | 10.1016/j.jacr.2017.05.001
+src: Adrenal Adenoma, StatPearls | NBK539906
+src: Pheochromocytoma, StatPearls | NBK589700
+src: European Society of Endocrinology guideline on adrenal incidentalomas, 2023 | 10.1093/ejendo/lvad066
+
+# diff-kidney | A mass in the kidney | Differential
+in: Ask in this order: is it water, does it hold fat, and does it take up contrast?
+see: Urinary tract
+| Finding | Think of |
+| Water, thin edge, no contrast inside | Simple cyst. No follow-up |
+| Even, at least 70 HU without contrast, no change after contrast | Cyst with old blood or protein |
+| Visible fat | Angiomyolipoma |
+| Rise of at least 20 HU in the same area after contrast | Enhancement. In a solid mass without visible fat, consider renal cancer |
+| Wedge that takes up less contrast, with fever | Infection |
+| Wedge without contrast and a thin bright rim | Infarct |
+| Grows from the collecting system | Urothelial cancer |
+| Several solid masses, or both kidneys large | Lymphoma, metastases, or an inherited syndrome |
+## Remember
+- Oncocytoma is harmless, but no scan tells it from cancer for certain.
+- A rise of more than 10 but less than 20 HU is uncertain. Use MRI or contrast-enhanced ultrasound.
+- Look at the renal vein and the vena cava for tumour inside.
+- For cysts with septa see the Bosniak page.
+src: Management of the Incidental Renal Mass on CT, ACR white paper, Herts and others 2018 | 10.1016/j.jacr.2017.04.028
+src: Renal Angiomyolipoma, StatPearls | NBK585104
+src: Renal Cancer, StatPearls | NBK558975
+
+# diff-ring-brain | A ring in the brain after contrast | Differential
+in: Diffusion separates pus from most tumours. Then look at the wall, the place and the number.
+see: Brain and spine
+| Clue | Think of |
+| Centre bright on diffusion and dark on ADC, thin smooth wall | Abscess |
+| Thick uneven wall, dead centre, may cross the corpus callosum | Glioblastoma |
+| Several, at the border of grey and white matter, much swelling | Metastases |
+| Ring that is open towards the grey matter, little swelling | Demyelination |
+| Several in the basal ganglia, weak defence as in HIV | Toxoplasmosis. Lymphoma looks alike |
+| In the area of one artery, one to several weeks old | Infarct |
+| Known injury or blood | Contusion or haematoma that is being cleared |
+| After radiation | Dead tissue, or the tumour again |
+## Remember
+- One metastasis is common. Look for a cancer elsewhere before you call it a brain tumour.
+- Blood in a lesion changes the diffusion pictures. Look at the susceptibility pictures too.
+- Call the team immediately for a suspected abscess. Check for spread into the ventricles.
+src: Brain Abscess, StatPearls | NBK441841
+src: Glioblastoma Multiforme, StatPearls | NBK558954
+src: Brain Metastasis, StatPearls | NBK470246
+src: Toxoplasmosis, StatPearls | NBK563286
+
+# diff-brain-bleed | Blood in the head | Differential
+in: The place of the blood is the best clue to its cause.
+see: Brain and spine
+| Place and shape | Think of |
+| Lens beside the skull, stops at the sutures | Epidural: often a torn artery under a fracture |
+| Crescent beside the skull, crosses the sutures | Subdural: torn veins |
+| In the sulci at one place after a blow | Subarachnoid blood from injury |
+| In the cisterns at the base, sudden very bad headache | Burst aneurysm. CT angiogram at once |
+| Basal ganglia, thalamus, pons or cerebellum | Small vessels damaged by high blood pressure |
+| Near the surface of a lobe in an older person | Amyloid in the vessels |
+| Any place in a young person | Malformation of the vessels, tumour, blocked vein, drugs |
+| Lower frontal and front temporal lobes after an injury | Contusion |
+## How old is it?
+- An acute subdural haematoma is usually bright on non-contrast CT. It often becomes similar to brain over one to three weeks, then darker. Density alone cannot date a bleed.
+- In a patient with severe anaemia, new blood can look grey.
+## Say it in the report
+- Place, size, midline shift, blood in the ventricles, the size of the ventricles and the cisterns.
+- Dark swirls inside bright blood can mean that it still bleeds.
+- Communicate new intracranial bleeding immediately.
+src: Intracranial Hemorrhage, StatPearls | NBK441958
+src: Epidural Hematoma, StatPearls | NBK518982
+src: Cerebral Amyloid Angiopathy, StatPearls | NBK556105
+
+# diff-vertebra | A collapsed vertebra | Differential
+in: Weak bone, cancer or infection? No single sign decides. Look for a pattern, and know the exceptions.
+see: Brain and spine
+## Weak bone is more likely
+- Some normal fatty marrow is left, and the changed marrow ends in a band below the broken endplate.
+- A corner of the back wall is pushed back.
+- A slit of gas or fluid lies inside the vertebra.
+- Older collapsed vertebrae have normal marrow.
+- But: in the first weeks swelling can replace the whole marrow signal and can reach the pedicles. A repeat MRI after some weeks shows if it fades.
+## Cancer is more likely
+- The marrow is replaced throughout, and the back wall bulges backwards in a curve.
+- Pedicles or other parts of the arch are destroyed or replaced.
+- A lump of soft tissue lies beside the spine or in the canal.
+- Other bones have lesions too.
+- But: a person with cancer can also have a fracture from weak bone.
+## Infection is more likely
+- Two neighbouring vertebrae and the disc between them are changed. The disc is bright on T2 and takes up contrast.
+- The endplates lose their sharp line. Fluid or pus lies beside the spine or in the canal.
+- But: the disc can look normal early. Tuberculosis can spare it for a long time and can spread below the ligament to several levels.
+## Call at once
+- New weakness, saddle numbness or new bladder or bowel trouble needs emergency assessment and MRI. For suspected cauda equina compression, scan the lumbar spine urgently. If metastatic cord compression is suspected, scan the whole spine urgently.
+- Back pain with new weakness can mean an epidural abscess even without fever. Call the spinal team now and arrange emergency MRI with contrast if possible.
+## Remember
+- If the pattern is mixed, say so. Consider contrast, CT or biopsy. Reserve interval imaging for stable cases without urgent warning signs.
+- Write "fracture from weak bone" in the report when that is the likely cause, so that somebody treats the bone.
+src: Review of the Imaging Features of Benign Osteoporotic and Malignant Vertebral Compression Fractures, Mauch and others, AJNR 2018 | 10.3174/ajnr.A5528
+src: Vertebral Compression Fractures, StatPearls | NBK448171
+src: Spinal Metastasis, StatPearls | NBK441950
+src: Vertebral Osteomyelitis, StatPearls | NBK532256
+
+# diff-ovary | A mass beside the uterus on ultrasound | Differential
+in: Check pregnancy status if pregnancy is possible. Look for solid parts and assess blood flow.
+see: Women
+| On ultrasound | Think of |
+| Black, thin wall, bright behind it | Simple cyst |
+| Fine net or a clot with straight or concave edges and no internal flow | Haemorrhagic cyst. Most resolve over several weeks |
+| Even low-level grey echoes | Endometrioma |
+| Bright part with a shadow, lines and dots | Dermoid |
+| Tube with folds that do not close it | Fluid in the tube |
+| Solid parts with flow, thick septa, free fluid | Cancer |
+## Emergencies
+- Positive test with no pregnancy seen on transvaginal ultrasound: the location is unknown. Check for an adnexal mass and free blood. Arrange follow-up until resolved or located. Pain or instability needs urgent assessment.
+- Severe pain and an enlarged ovary with peripheral follicles suggest torsion. Seek immediate gynaecological assessment even if Doppler shows flow.
+- Fever, pain and a thick wall with grey fluid: abscess.
+## Remember
+- Simple cysts up to 3 cm before the menopause are normal follicles. They need no comment as a disease.
+src: O-RADS US v2022, Strachowski and others, Radiology 2023 | 10.1148/radiol.230685
+src: Ovarian Cyst, StatPearls | NBK560541
+src: Ovarian Torsion, StatPearls | NBK560675
+src: Ectopic Pregnancy, StatPearls | NBK539860
+
+# normal-chest | Chest: normal sizes in adults | Normal values
+in: Use a number to support what you see, not to replace it. People differ, and so do the ways to measure.
+see: Chest
+| What | Usual limit | How to measure |
+| Heart on a PA film | Up to half of the chest width | Widest heart against widest inner chest |
+| Pulmonary trunk on CT | Up to 29 mm in men, 27 mm in women | Across, at the division, on an axial slice |
+| Ascending aorta | Below 40 mm | At a right angle to the vessel |
+| Right to left ventricle | Below 1 | Widest inner size of each on an axial slice |
+| Lymph node in the mediastinum | Up to 10 mm | Short axis |
+| Band to the right of the trachea on a film | Up to 4 mm | Above the azygos vein |
+## Remember
+- A small person can have a dilated aorta below 40 mm, and a large person a normal one above it.
+- A lymph node of normal size can hold cancer, and a large one can be harmless.
+src: Reference Values for Normal Pulmonary Artery Dimensions, Truong and others, Circulation: Cardiovascular Imaging 2012 | 10.1161/CIRCIMAGING.111.968610
+src: 2022 ACC/AHA Guideline for Aortic Disease, Circulation | 10.1161/CIR.0000000000001106
+src: 2019 ESC Guidelines for acute pulmonary embolism, European Heart Journal | 10.1093/eurheartj/ehz405
+src: Glossary of Terms for Thoracic Imaging, Fleischner Society, Radiology 2024 | 10.1148/radiol.232558
+src: Cardiomegaly, StatPearls | NBK542296
+
+# normal-abdomen | Abdomen: normal sizes | Normal values
+in: The limits that are asked for most often on ultrasound and CT.
+see: Abdomen
+| What | Usual limit in adults | Note |
+| Small bowel | Up to 3 cm | Outer wall to outer wall |
+| Colon | Up to 6 cm | Caecum up to 9 cm |
+| Appendix | Up to 6 mm on ultrasound | On CT a healthy one can be wider. Look at the wall and the fat |
+| Aorta below the renal arteries | Below 3 cm | An aneurysm from 3 cm |
+| Common bile duct | Upper limit about 6 to 8 mm on ultrasound, 8 to 10 mm on CT | Allow for age and previous gallbladder removal. Check symptoms and liver tests |
+| Wall of the gallbladder | Up to 3 mm | Measure it fasting |
+| Spleen | Up to about 12 cm | Tall people have a larger one |
+| Kidney | About 10 to 12 cm | The two differ by less than 2 cm |
+## In babies
+| What | Usual limit | Note |
+| Muscle of the pylorus | Below 3 mm | The thickness of one wall |
+| Length of the canal of the pylorus | Below 15 mm | Watch if it opens |
+## Remember
+- One number alone does not make an appendicitis or an obstruction. Look at the fat, the wall and the patient.
+src: Small Bowel Obstruction, StatPearls | NBK448079
+src: Large Bowel Obstruction, StatPearls | NBK441888
+src: Intestinal Pseudo-Obstruction, StatPearls | NBK560669
+src: Appendicitis, StatPearls | NBK493193
+src: Abdominal Aortic Aneurysm, StatPearls | NBK470237
+src: Choledocholithiasis, StatPearls | NBK441961
+src: Does incidentally detected common bile duct dilation need evaluation? Cleveland Clinic Journal of Medicine 2022 | 10.3949/ccjm.89a.21029
+src: Splenomegaly, StatPearls | NBK430907
+src: Kidney dimensions at sonography, Emamian and others, American Journal of Roentgenology 1993 | 10.2214/ajr.160.1.8416654
+src: Pyloric Stenosis, StatPearls | NBK555931
+
+# normal-brain-spine | Brain and spine: normal sizes | Normal values
+in: Numbers for the ventricles, the craniocervical junction and the spinal canal.
+see: Brain and spine
+| What | Usual limit | How to measure |
+| Midline shift | None | At the septum pellucidum, against a line from front to back of the skull |
+| Evans index | Below 0.3 | Widest front horns against widest inner skull on the same slice |
+| Cerebellar tonsils | Less than 5 mm below the foramen magnum | On the middle sagittal slice |
+| Dens to front arch of C1 | Up to 3 mm in adults, 5 mm in children | On the side view |
+| Soft tissue in front of the spine | Up to 7 mm at C2, 22 mm at C6 | On the side view, in adults. In children 7 mm and 14 mm |
+| Lumbar canal, front to back | Below 10 mm suggests absolute stenosis | At 10 to 12 mm there may be relative narrowing. Check the shape and nerve roots |
+| End of the cord | Usually L1 to L2 | Check vertebral numbering and assess for tethering if it ends at L3 or lower in an adult |
+## Remember
+- The Evans index says that ventricles are wide. It does not say why. Lost brain tissue does the same as blocked fluid.
+- A canal can be narrow on the picture without any symptoms.
+src: Idiopathic Normal Pressure Hydrocephalus, StatPearls | NBK542247
+src: Chiari Malformation Type 1, StatPearls | NBK554609
+src: Atlantoaxial Instability, StatPearls | NBK519563
+src: Deep Neck Infections, StatPearls | NBK513262
+src: Spinal Stenosis and Neurogenic Claudication, StatPearls | NBK430872
+src: Neuroanatomy, Conus Medullaris, StatPearls | NBK545227
+
+# normal-bones | Bones and joints: normal lines and angles | Normal values
+in: The lines that show an injury before you see the fracture.
+see: Bones and joints
+| What | Usual value | When it changes |
+| Radius: tilt to the palm, side view | About 11 degrees | Turned back in a Colles fracture |
+| Radius: slope to the ulna, front view | About 23 degrees | Flat when the radius has lost length |
+| Gap between scaphoid and lunate | Below 3 mm | Wider when the ligament is torn |
+| Böhler angle of the heel | 20 to 40 degrees | Small when the calcaneus is pressed in |
+| Ankle: clear space at the inner side | Up to 4 mm | Wider when the ligament is torn |
+| Clavicle to coracoid | The same on both sides | Wider when the ligaments there are torn |
+## Lines to draw
+- On a true lateral view the anterior humeral line usually crosses the middle third of the capitellum in older children. It may lie further forward in young children. A miss suggests a supracondylar fracture.
+- A line along the radial neck should usually cross the capitellum. If it misses, check positioning and look for dislocation, especially on the lateral view.
+- Hip, Shenton line: a smooth curve from the neck of the femur to the upper edge of the obturator foramen.
+- Foot: the inner edge of the second metatarsal lines up with the inner edge of the middle cuneiform. A step points to a Lisfranc injury.
+## Remember
+- When you are not sure, compare with the other side.
+src: Colles Fracture, StatPearls | NBK553071
+src: Calcaneus Fractures, StatPearls | NBK430861
+src: Acute Ankle Sprain, StatPearls | NBK459212
+src: Acromioclavicular Joint Injury, StatPearls | NBK493188
+src: Wrist Instability, StatPearls | NBK572073
+src: Lisfranc Dislocation, StatPearls | NBK448147
+src: Elbow Fractures Overview, StatPearls | NBK441976
+src: Radiocapitellar line in normal elbows, Journal of Pediatric Orthopaedics | 10.1097/BPO.0000000000000199
+
+# report-basics | How to write a report | Report template
+in: A report answers a question. Write the answer so that a tired doctor understands it at night.
+## The parts
+- Question: why was the picture made?
+- Technique: what was done, with or without contrast, and what limits it.
+- Compared with: the date of the older picture, or none.
+- Findings: what you see, in a fixed order.
+- Conclusion: what it means, most important first, with the next step if there is one.
+## Describe a finding in this order
+- What it is, where it is, how large it is, its edge and its inside, what it does to its neighbours, and what changed.
+## Words
+- Use the same word for the same level of doubt. Say "normal" when it is normal.
+- Avoid "clinical correlation" alone. Say which test or which sign would settle the question.
+- Do not hide the main finding in the middle of the text.
+## Urgent findings
+- Call the person who cares for the patient. Write in the report who was told, when and how.
+- Examples: a tension pneumothorax, free gas, new blood in the head, a clot in the lung, a torn aorta, a pressed cord, torsion.
+src: ESR paper on structured reporting in radiology, Insights into Imaging 2018 | 10.1007/s13244-017-0588-8
+src: RadReport, open reporting templates of the RSNA | https://radreport.org
+
+# report-chest-film | Report: chest X-ray | Report template
+in: A frame for a normal film. Change every line that does not fit, and never leave a line that you did not check.
+see: Chest
+## Frame
+- Technique: PA and side view, standing. Good breath, not turned.
+- Compared with: none.
+- Tubes and lines: none.
+- Lungs: clear. No mass, no consolidation.
+- Pleura: no effusion and no pneumothorax.
+- Heart and mediastinum: normal size and shape. The hila are normal.
+- Bones and soft tissue: no fracture and no destroyed bone.
+- Conclusion: normal chest X-ray.
+## If you find something
+- Consolidation: say the lobe, how much of it, and if there is an effusion. Say when a new film is useful.
+- Pneumothorax: state side, size and any shift. Alert the team promptly to a new pneumothorax and immediately if tension is suspected. Tension is a clinical diagnosis.
+- Nodule: say the place and the size, and compare with older films.
+src: Interpretation of Plain Chest Roentgenogram, Raoof and others, Chest 2012 | 10.1378/chest.10-1302
+src: ESR paper on structured reporting in radiology, Insights into Imaging 2018 | 10.1007/s13244-017-0588-8
+
+# report-bone-film | Report: bone X-ray after an injury | Report template
+in: Say if there is a fracture first. Then describe it so that the surgeon can see it without the film.
+see: Bones and joints
+## Frame without a fracture
+- Technique: front and side view of the named part and side of the body.
+- Bones: no fracture. No destroyed bone.
+- Joints: normal position and width. No fluid seen in the joint.
+- Soft tissue: normal.
+- Conclusion: no fracture seen. If the pain fits a hidden fracture, name the next step.
+## Describe a fracture in this order
+- Side, bone and part of the bone.
+- Shape: across, oblique, spiral, or several pieces.
+- Does it reach the joint? How large is the step or the gap?
+- Position of the far piece compared with the near piece: moved, bent, turned, shortened.
+- The joints above and below.
+- Gas or a wound: it can be an open fracture.
+- In a child: does it cross the growth plate?
+src: Elbow Fractures Overview, StatPearls | NBK441976
+src: Salter-Harris Fracture, StatPearls | NBK430688
+
+# report-ct-head | Report: CT of the head | Report template
+in: The team waits for four answers: blood, pressure, stroke and fracture.
+see: Brain and spine
+## Frame
+- Technique: without contrast.
+- Blood: none in or around the brain.
+- Brain: the border of grey and white matter is kept. No mass.
+- Ventricles and cisterns: normal size and open. No midline shift.
+- Bones: no fracture.
+- Sinuses, mastoids and orbits: normal.
+- Conclusion: no blood, no fracture and no sign of a large new infarct.
+## If you find something
+- Blood: place, size, shift in millimetres, ventricles and cisterns. Call at once.
+- Stroke: state the side, territory, any dense artery and whether there is bleeding. Give ASPECTS for acute middle cerebral artery ischaemia. Call the stroke team immediately.
+- Mass: describe its location, oedema and shift. Escalate dangerous mass effect immediately. Suggest contrast MRI when appropriate.
+## Remember
+- A normal CT in the first hours does not exclude a stroke. Say it when the story fits.
+src: Intracranial Hemorrhage, StatPearls | NBK441958
+src: Acute Stroke: Evaluation and Management, StatPearls | NBK535369
+
+# report-ct-abdomen | Report: CT of the abdomen and pelvis | Report template
+in: Answer the question in the first line of the conclusion. Then go through the organs.
+see: Abdomen
+## Frame
+- Technique: with contrast, portal venous phase.
+- Liver, gallbladder and bile ducts: normal.
+- Pancreas, spleen and adrenals: normal.
+- Kidneys, ureters and bladder: no visible calculus, collecting system dilatation or mass on this phase.
+- Bowel: normal width and wall. The appendix is normal.
+- Vessels: aorta of normal calibre. No visible filling defect in the well-opacified vessels.
+- Peritoneum: no free gas and no free fluid.
+- Lymph nodes: not large.
+- Pelvic organs: normal for the age.
+- Bones and lung bases: normal.
+- Conclusion: no cause for the pain is seen.
+## Chance findings
+- Say if a chance finding needs something, nothing, or a check after a named time. A finding without advice worries everybody.
+src: Managing Incidental Findings on Abdominal CT, ACR white paper, Berland and others 2010 | 10.1016/j.jacr.2010.06.013
+src: ESR paper on structured reporting in radiology, Insights into Imaging 2018 | 10.1007/s13244-017-0588-8
+
+# report-mri-lumbar | Report: MRI of the lumbar spine | Report template
+in: Link the picture to the leg. Name the level, the side and the root that is touched.
+see: Brain and spine
+## Frame
+- Technique: sagittal T1, T2 and STIR, axial T2.
+- Counting: state how you numbered the vertebrae. Flag transitional anatomy and any uncertainty before intervention.
+- Line and marrow: normal.
+- Conus: normal, ends at L1.
+- Each level: disc, canal, lateral recess, foramen on both sides, facet joints.
+- Outside the spine: normal.
+- Conclusion: the level that explains the symptoms, or that no level does.
+## Remember
+- Discs that have lost water and small bulges are common in people without pain. Do not make them sound like a disease.
+- Use the agreed words: bulge, protrusion, extrusion, sequestration.
+- Write clearly if the cauda equina is pressed, and call at once.
+src: Lumbar disc nomenclature: version 2.0, Fardon and others, The Spine Journal 2014 | 10.1016/j.spinee.2014.04.022
+
+# score-birads | BI-RADS: breast imaging | Scoring system
+in: One number at the end of a breast report tells everybody the risk and the next step.
+see: Breast
+| Category | Meaning | Chance of cancer | Next step |
+| 0 | Not finished | Not known | More pictures, or older ones |
+| 1 | Normal | Almost none | Usual screening |
+| 2 | Harmless finding | Almost none | Usual screening |
+| 3 | Probably harmless | Above 0% to 2% | Short-interval imaging |
+| 4A | Low suspicion | Above 2% to 10% | Biopsy |
+| 4B | Medium suspicion | Above 10% to 50% | Biopsy |
+| 4C | High suspicion | Above 50%, below 95% | Biopsy |
+| 5 | Looks like cancer | 95% or more | Biopsy |
+| 6 | Cancer already proven | Known | Treatment |
+## What raises the suspicion
+- A mass with spikes, with an uneven shape, or taller than wide on ultrasound.
+- Calcifications that are fine and branch, or that follow a duct.
+## Remember
+- Category 3 is only for findings that were fully worked up.
+- A new edition, v2025, came in December 2025. It changed several words. Use the edition of your department.
+- The system belongs to the American College of Radiology. These are our own words.
+src: BI-RADS Mammography Reporting and Assessment Categories, StatPearls | NBK539816
+src: ACR release of the BI-RADS v2025 Manual | https://www.acr.org/News-and-Publications/Media-Center/2025/bi-rads-v2025-manual-released
+
+# score-lirads | LI-RADS: liver nodules at risk | Scoring system
+in: In a liver at high risk, CT or MRI can prove a hepatocellular carcinoma without a biopsy. Outside this group the system must not be used.
+see: Abdomen
+## Who
+- Adults with cirrhosis, chronic hepatitis B, or a hepatocellular carcinoma now or before.
+- Exclude children, congenital hepatic fibrosis and cirrhosis from vascular disorders. Use the diagnostic table for untreated observations without a tissue diagnosis.
+## Categories
+| Category | Meaning |
+| LR-1 | Surely harmless |
+| LR-2 | Probably harmless |
+| LR-3 | Not clear |
+| LR-4 | Probably hepatocellular carcinoma |
+| LR-5 | Surely hepatocellular carcinoma |
+| LR-M | Probably or definitely malignant, without features specific for hepatocellular carcinoma |
+| LR-TIV | Tumour inside a vein |
+## Five main signs
+- Bright in the arterial phase, but not only at the rim.
+- Size.
+- Non-peripheral washout: enhancement falls relative to liver and the area becomes darker than liver. Assess on portal venous or delayed images, but only in the portal venous phase with gadoxetate.
+- An enhancing capsule is a smooth, uniform rim around most or all of the observation on portal venous or later images.
+- Growth by half or more in at most six months.
+## LR-5 in short
+- First check image quality. If key phases are inadequate and prevent classification, use LR-NC. Exclude tumour in vein, benign findings and LR-M features such as a target pattern before using these rules. Both size groups require non-rim arterial hyperenhancement.
+- 20 mm or more: bright in the arterial phase, and at least one of washout, capsule or growth.
+- 10 to 19 mm: bright in the arterial phase, and washout or growth.
+## Remember
+- The system belongs to the American College of Radiology. These are our own words, after version 2018.
+src: LI-RADS Version 2018, Chernyak and others, Radiology 2018 | 10.1148/radiol.2018181494
+
+# score-pirads | PI-RADS: MRI of the prostate | Scoring system
+in: A score from 1 to 5 says how likely a cancer that matters is. The zone decides which sequence leads.
+## Which sequence leads
+| Zone | Leads | Helps |
+| Peripheral zone | Diffusion | Raise a diffusion score of 3 to category 4 if matching focal enhancement starts before or with adjacent prostate tissue |
+| Transition zone | T2 | Raise T2 score 2 to category 3 for diffusion score 4 or 5. Raise T2 score 3 to category 4 only for diffusion score 5 |
+## The score
+| Score | A cancer that matters is |
+| 1 | Very unlikely |
+| 2 | Unlikely |
+| 3 | Not clear |
+| 4 | Likely |
+| 5 | Very likely |
+## Remember
+- For a lesion with the features of score 4 on the dominant sequence, a diameter of at least 15 mm or definite invasion beyond the prostate gives score 5.
+- Blood after a biopsy can hide or copy a cancer. Look at T1.
+- The score does not use the PSA. The decision about a biopsy does.
+- These are our own words, after version 2.1.
+src: PI-RADS Version 2.1, Turkbey and others, European Urology 2019 | 10.1016/j.eururo.2019.02.033
+
+# score-tirads | ACR TI-RADS: thyroid nodules | Scoring system
+in: Add the points for five features on ultrasound. The sum and the size decide about a needle.
+see: Head and neck
+## Points
+| Feature | Points |
+| Composition | Cystic or nearly cystic or spongiform 0, mixed 1, solid or nearly solid 2 |
+| Brightness | Black 0, bright or like the thyroid 1, dark 2, very dark 3 |
+| Shape | Wider than tall 0, taller than wide 3 |
+| Edge | Smooth or not clear 0, lobes or uneven 2, grows out of the thyroid 3 |
+| Bright dots | None or large comet tails 0, coarse calcium 1, rim 2, tiny dots 3 |
+- A cystic, nearly cystic or spongiform nodule scores zero overall. Otherwise choose one option per feature, but add all applicable types of bright foci.
+- In mixed nodules judge the brightness of the solid part. Very dark means darker than the neck muscles. Judge shape on the transverse view.
+## What follows
+- Use the largest diameter in adults. Biopsy takes priority once its threshold is reached.
+| Sum | Level | Needle from | Check again from |
+| 0 | TR1, harmless | No | No |
+| 2 | TR2, not suspicious | No | No |
+| 3 | TR3, mild | 2.5 cm | 1.5 cm |
+| 4 to 6 | TR4, moderate | 1.5 cm | 1 cm |
+| 7 or more | TR5, high | 1 cm | 0.5 cm |
+## Remember
+- Look at the lymph nodes of the neck too.
+- Europe and other places use other systems with a similar name. Say which one you use.
+- The system belongs to the American College of Radiology. These are our own words.
+src: ACR TI-RADS white paper, Tessler and others 2017 | 10.1016/j.jacr.2017.01.046
+src: Thyroid Nodule, StatPearls | NBK535422
+
+# score-lungrads | Lung-RADS: screening for lung cancer | Scoring system
+in: For lung cancer screening with low-dose CT in asymptomatic people at high risk. Check eligibility before using Fleischner guidance for incidental nodules.
+see: Chest
+## Solid nodules
+- Exclude clearly benign nodules first. A smooth, solid nodule next to the pleura under 10 mm that is oval, lentiform or triangular is category 2 at baseline or when new.
+| Category | First scan | New since the last scan | Next step |
+| 2 | Below 6 mm | Below 4 mm | Again in 12 months |
+| 3 | 6 mm to below 8 mm | 4 mm to below 6 mm | Again in 6 months |
+| 4A | 8 mm to below 15 mm | 6 mm to below 8 mm | Low-dose CT in 3 months. Consider PET-CT only from 8 mm of solid tissue |
+| 4B | 15 mm or more | 8 mm or more | Full work-up |
+## The other letters
+- 0: the scan cannot be judged yet, or an infection may hide something.
+- 1: no nodule, or only nodules with benign patterns of calcification or visible fat.
+- 4X: a nodule of category 3 or 4 with more signs of cancer.
+- S: something else that matters, such as an aneurysm.
+## Remember
+- Measure the long and the short axis on the same slice and take the mean.
+- Growth means a rise in mean diameter of more than 1.5 mm within 12 months. Growing solid nodules below 8 mm are 4A and those at least 8 mm are 4B. Slower growth over several scans can also justify 4B. Subsolid nodules have separate rules.
+- The system belongs to the American College of Radiology. These are our own words, after version 2022.
+src: ACR Lung-RADS v2022, Christensen and others 2024 | 10.1016/j.jacr.2023.09.009
+src: Lung Cancer Screening, StatPearls | NBK537283
+
+# score-fleischner | Fleischner: nodules found by chance | Scoring system
+in: What to do with a nodule on a CT that was made for another reason, in an adult of 35 years or more.
+see: Chest
+## Do not use it
+- For screening, for people with a known cancer, or for people with a weak defence against infection.
+## One solid nodule
+| Size | Low risk | High risk |
+| Below 6 mm | Nothing | CT at 12 months is possible |
+| 6 to 8 mm | CT at 6 to 12 months, then think about 18 to 24 months | CT at 6 to 12 months, then at 18 to 24 months |
+| Above 8 mm | CT at 3 months, PET-CT or tissue | The same |
+## Several solid nodules
+- Below 6 mm: nothing at low risk, CT at 12 months is possible at high risk.
+- If any solid nodule is at least 6 mm, repeat CT at 3 to 6 months in both risk groups. At 18 to 24 months repeat CT at high risk and consider it at low risk. Let the most suspicious nodule guide management.
+## Ground glass, one nodule
+- Below 6 mm: nothing in most people.
+- Pure, 6 mm or more: CT at 6 to 12 months, then every 2 years until 5 years.
+- Part-solid, total size at least 6 mm: CT at 3 to 6 months. If persistent and unchanged with a solid part below 6 mm, repeat annually for 5 years. A persistent solid part of at least 6 mm is highly suspicious and needs further evaluation.
+## Several subsolid nodules
+- CT at 3 to 6 months. If all are below 6 mm and stable, consider CT at 2 and 4 years. Otherwise follow the most suspicious nodule.
+## Remember
+- Size is the mean of the long and the short axis, in whole millimetres.
+- Assess risk from the whole picture, including smoking history, age, spiculation, upper lobe location, emphysema, fibrosis and family history.
+- These are our own words, after the text of 2017.
+src: Guidelines for incidental pulmonary nodules, Fleischner Society, Radiology 2017 | 10.1148/radiol.2017161659
+
+# score-bosniak | Bosniak: cysts of the kidney | Scoring system
+in: The wall, the septa and the solid parts of a cyst tell how likely a cancer is. These are our own words, after version 2019, for CT.
+see: Urinary tract
+## May I use it?
+- Only for a cystic mass: less than about a quarter of it is tissue that takes up contrast.
+- First exclude infection, inflammation, a vessel problem and a solid mass with a dead centre.
+- It was not made for people with an inherited kidney cancer syndrome.
+- Use the highest class that applies. Assess uptake on renal mass protocol scans before and after contrast. If thick calcium hides tissue, consider MRI with subtraction.
+## The classes
+| Class | What you see |
+| I | Uniform fluid, -9 to 20 HU. A smooth wall up to 2 mm may enhance. No septa or calcification |
+| II | Smooth wall up to 2 mm. Up to three smooth thin enhancing septa and any number of non-enhancing septa. Any type of calcification is allowed |
+| II | Also well-defined homogeneous masses with a smooth thin wall. On plain CT, -9 to 20 HU or at least 70 HU. On portal venous CT, 21 to 30 HU. On renal mass protocol CT, above 20 HU without enhancement. Also uniform low-density masses too small to characterise |
+| IIF | Four or more thin septa that take up contrast. Or a smooth wall or septum of 3 mm that takes up contrast |
+| III | A wall or septum that takes up contrast and is 4 mm or thicker, or uneven with blunt bumps of up to 3 mm |
+| IV | An enhancing bump on a wall or septum, at least 4 mm with obtuse angles or any size with acute angles |
+- On MRI, unevenly high signal on fat-suppressed T1 before contrast also qualifies for IIF unless a higher class applies.
+## What often follows
+| Class | Usual advice |
+| I and II | No follow-up for the cyst |
+| IIF | Repeat scans over several years |
+| III | A choice between treatment and close watching. Some of these are benign |
+| IV | Most are cancer. Discuss treatment and surveillance with urology |
+- For III and IV, Canadian guidance favours surveillance up to 2 cm, surveillance or surgery above 2 to 4 cm, and surgery above 4 cm. Health and personal preferences matter.
+## Remember
+- Ask if the part takes up contrast. Dense is not the same as enhancing.
+- Thin means up to 2 mm. Measure perpendicular to the wall or septum at the thickest point. Measure bumps from their base, excluding the underlying wall or septum.
+src: Bosniak Classification of Cystic Renal Masses, Version 2019, Silverman and others, Radiology 2019 | 10.1148/radiol.2019182646
+src: Canadian Urological Association guideline, Management of cystic renal lesions, 2023 | 10.5489/cuaj.8389
+src: Renal Mass and Localized Renal Cancer, AUA Guideline, Part I, 2021 | 10.1097/JU.0000000000001911
+
+# score-aspects | ASPECTS: early stroke on CT | Scoring system
+in: Start with 10 and take away one point for each area of the middle cerebral artery that looks damaged.
+see: Brain and spine
+## The ten areas
+- Caudate nucleus, lentiform nucleus, internal capsule and insular cortex.
+- Cortex on the slice through the basal ganglia: M1 at the front, M2 at the side, M3 at the back.
+- Cortex on the slices above: M4, M5 and M6 in the same order.
+## How to read it
+- Use a narrow window and look at both levels. Compare with the other side.
+- An area counts when it is darker, or when the border of grey and white matter is lost.
+- The original score included focal swelling. Many protocols now exclude isolated swelling without low attenuation. Follow the local stroke protocol.
+## What it means
+- 10 means no visible early ischaemic change in the scored territory. It does not exclude stroke.
+- In the first study, 7 or less went with a bad result and with more bleeding after the clot medicine.
+- Today some people with a low score can still be helped by taking the clot out. The local stroke team decides.
+## Remember
+- It is only for the middle cerebral artery. It says nothing about the brainstem.
+src: Validity and reliability of a quantitative CT score in hyperacute stroke, Barber and others, Lancet 2000 | 10.1016/S0140-6736(00)02237-6
+src: A Critical Review of Alberta Stroke Program Early CT Score, Frontiers in Neurology 2017 | 10.3389/fneur.2016.00245
+src: SELECT2 trial summary, American College of Cardiology | https://www.acc.org/latest-in-cardiology/clinical-trials/2023/02/13/17/44/select2
+
+# score-pancreatitis | Acute pancreatitis on CT | Scoring system
+in: Two things count: what lies around the gland, and how much of the gland is dead.
+see: Abdomen
+## CT severity index
+- Choose the highest applicable inflammation score, then add the necrosis score. Assess non-enhancing gland on contrast CT.
+| Finding | Points |
+| Normal gland | 0 |
+| Large gland | 1 |
+| Swollen fat around it | 2 |
+| One collection of fluid | 3 |
+| At least two collections or gas in or around the pancreas | 4 |
+| Dead part: none | add 0 |
+| Dead part: up to 30% | add 2 |
+| Dead part: above 30% to 50% | add 4 |
+| Dead part: above 50% | add 6 |
+- CT scores of 0 to 3, 4 to 6 and 7 to 10 indicate mild, moderate and severe imaging changes. Severe disease by Atlanta criteria requires organ failure lasting over 48 hours.
+## Name a collection by age and content
+| Content | Early, usually within 4 weeks | Encapsulated, usually after 4 weeks |
+| Fluid alone after interstitial oedematous pancreatitis | Acute peripancreatic fluid collection | Pseudocyst |
+| With dead tissue | Acute necrotic collection | Walled-off necrosis |
+## Remember
+- A scan on the first days can miss dead tissue. After three to five days it is better.
+- Look for gallstones, a clot in the splenic vein and a false aneurysm.
+- Gas in a collection suggests infection. Also check for a bowel fistula or recent intervention.
+src: Acute Pancreatitis: Assessment of Severity, Balthazar, Radiology 2002 | 10.1148/radiol.2233010680
+src: Revision of the Atlanta classification, Banks and others, Gut 2012 | 10.1136/gutjnl-2012-302779
+
+# score-spleen | Injury of the spleen: AAST grades | Scoring system
+in: Start with the highest grade. For multiple splenic injuries raise grade 1 to 2 or grade 2 to 3. Always report active bleeding immediately.
+see: Emergency
+| Grade | Blood below the capsule | Tear | Other |
+| 1 | Below 10% of the surface | Below 1 cm deep | |
+| 2 | 10 to 50% of the surface | 1 to 3 cm deep | Blood inside the organ below 5 cm |
+| 3 | Above 50%, or ruptured | Above 3 cm deep | Intraparenchymal haematoma at least 5 cm or ruptured |
+| 4 | | Segmental or hilar vessel injury cutting off blood to over 25% of the spleen | Pseudoaneurysm, arteriovenous fistula or active bleeding contained within the splenic capsule |
+| 5 | | Shattered | Bleeding from the spleen into the abdomen |
+## Remember
+- A false aneurysm fades with the vessels. Active bleeding spreads and grows on the later phase.
+- In the arterial phase a normal spleen has stripes. Judge it in the portal phase.
+- The state of the patient decides the treatment, not the grade alone.
+- These are our own words, after the revision of 2018.
+src: Organ injury scaling 2018 update, Kozar and others, Journal of Trauma and Acute Care Surgery 2018 | 10.1097/TA.0000000000002058
+src: Splenic Trauma, StatPearls | NBK430920
+
+# score-fractures | Three fracture systems that you need | Scoring system
+in: Growth plate, hip and ankle. Learn what each grade changes for the patient.
+see: Bones and joints
+## Growth plate: Salter-Harris
+| Type | The break runs through | Note |
+| I | The growth plate only | The film can be normal |
+| II | The plate and the metaphysis | The most common |
+| III | The plate and the epiphysis | Reaches the joint |
+| IV | Metaphysis, plate and epiphysis | Reaches the joint |
+| V | The plate is crushed | Seen late. Growth can stop |
+## Neck of the femur: Garden
+| Stage | What you see |
+| I | Incomplete or impacted in valgus |
+| II | Complete, not moved |
+| III | Complete, partly moved |
+| IV | Complete, fully moved |
+- What matters is moved or not moved. A moved fracture often cuts off the blood to the head.
+## Ankle: Weber, by the fracture of the fibula
+| Type | Level | Joint between tibia and fibula |
+| A | Below it | Whole |
+| B | At it | Perhaps torn |
+| C | Above it | Usually torn |
+- Look at the inner side too. A wide gap there means an unstable ankle.
+src: Salter-Harris Fracture, StatPearls | NBK430688
+src: Hip Fracture Overview, StatPearls | NBK557514
+src: Ankle Fracture, StatPearls | NBK542324
+
+# score-orads | O-RADS ultrasound: ovary | Scoring system
+in: Six categories tell the risk of cancer in a mass of the ovary.
+see: Women
+| Category | Meaning | Chance of cancer |
+| 0 | Not finished | Not known |
+| 1 | Normal ovary, including physiological follicles or corpus luteum | Not applicable |
+| 2 | Almost surely harmless | Below 1% |
+| 3 | Low risk | 1% to below 10% |
+| 4 | Medium risk | 10% to below 50% |
+| 5 | High risk | 50% or more |
+## What raises the category
+- In a single-chamber cyst, four or more papillary projections indicate category 5. Each rises at least 3 mm and has fluid on three sides.
+- Strong blood flow in a solid part.
+- An irregular contour of a solid lesion, unexplained ascites or peritoneal nodules are concerning. A little physiological pelvic fluid is not ascites.
+## Remember
+- Typical ovarian dermoids, endometriomas and haemorrhagic cysts under 10 cm generally fall in category 2. Do not assume a haemorrhagic cyst in late menopause. Exclude normal follicles before classifying simple cysts.
+- The system belongs to the American College of Radiology. These are our own words, after version 2022.
+src: O-RADS US v2022, Strachowski and others, Radiology 2023 | 10.1148/radiol.230685
+src: O-RADS US consensus guideline, Andreotti and others, Radiology 2020 | 10.1148/radiol.2019191150
+
+# physics-xray | How an X-ray picture is made | Physics and safety
+in: The picture is a shadow. You see an edge only where two different densities touch.
+## Five shades
+- Gas is black, fat is dark grey, water and soft tissue are light grey, bone is almost white, metal is white.
+- On a frontal film, consolidation in the right middle lobe can hide the right heart border and consolidation in the lingula can hide the left. Lower lobe consolidation often hides the diaphragm. This is the silhouette sign.
+## What the settings do
+| Setting | More of it gives |
+| kV | Rays that pass more easily, less contrast, more scatter |
+| mAs | More rays, less noise, more dose |
+| Grid | Less scatter, better contrast, more dose |
+## Distance
+- Double the distance from a point source and the intensity falls to a quarter.
+- What lies far from the detector looks larger and less sharp. This is why the heart looks large on an AP film.
+## Digital pictures
+- The computer corrects the brightness, so a film with too much dose still looks good. Check the exposure number.
+- Too few rays make the picture grainy.
+src: Radiographic Image Production and Quality, StatPearls | NBK553145
+src: X-ray Production Technical Evaluation, StatPearls | NBK564332
+src: Silhouette sign, Karnataka Radiology Education Program | https://www.iriakarnataka.in/pdf/KREP%20MARCH%202025/16-03-2025-Silhouette-sign/Silhouette-Sign.pdf
+
+# physics-ct | CT numbers and windows | Physics and safety
+in: Each point of a CT has a number. The window decides which numbers you can see.
+## CT numbers
+| Tissue | About, in HU |
+| Air | -1000 |
+| Lung | -900 to -500 |
+| Fat | -120 to -50 |
+| Water | 0 |
+| Soft tissue | 30 to 60 |
+| New clotted blood | 50 to 80 |
+| Bone | 300 to above 1000 |
+## Example window settings in HU
+| Window | Width | Centre |
+| Brain | 80 | 40 |
+| Early stroke | 40 | 35 |
+| Soft tissue | 400 | 40 |
+| Lung | 1500 | -600 |
+| Bone | 2000 | 500 |
+- The width is the range from black to white. A narrow window shows small differences.
+- The centre is the number that is middle grey.
+## Thin or thick slices
+- Thin slices show small things and give good pictures in other directions, but have more noise.
+- A small nodule can disappear in a thick slice, because the point shows the mean of all that is in it.
+src: Computed Tomography Instrumentation and Physics, StatPearls | NBK597347
+
+# physics-ct-artefacts | What can fool you on CT | Physics and safety
+in: Know the false pictures before you call them a disease.
+| What you see | Cause | What to do |
+| Dark bands between dense bones, such as across the brainstem | Beam hardening | Review thin slices. If stroke is suspected, seek urgent stroke assessment even if CT is unrevealing |
+| Star of streaks | Metal | Methods against metal streaks, higher kV |
+| Streaks across the shoulders or pelvis | Too few photons reach the detector | Optimise positioning and exposure for the patient. Raise the arms for torso CT if safe |
+| Double edges, blurred organs | Motion | Use a faster scan. Repeat only if needed to answer the question |
+| Rings around the centre | A faulty detector | Tell the technician |
+| Edge that looks like a lesion | Thick slice holds two tissues | Look at thin slices and at another direction |
+| Dark swirl in a vein | Contrast that has not mixed | A later phase |
+## Remember
+- A finding on one slice only, that follows a straight line across organs, is most often false.
+- The ascending aorta moves with the heart and can look torn. A scan timed with the heart settles it.
+src: Artifacts in CT: Recognition and Avoidance, Barrett and Keat, RadioGraphics 2004 | 10.1148/rg.246045065
+
+# physics-mri | What is bright on MRI | Physics and safety
+in: Learn water and fat first. Everything else follows from them.
+- These are typical appearances on spin-echo sequences without fat suppression.
+| Tissue | T1 | T2 | FLAIR |
+| Water, cerebrospinal fluid | Dark | Bright | Dark |
+| Fat | Bright | Bright on most scans | Bright |
+| White matter | Brighter than grey | Darker than grey | Darker than grey |
+| Swelling, most lesions | Dark | Bright | Bright |
+| Cortical bone, gas and most calcification | Usually dark | Usually dark | Usually dark |
+| Fast flow | Dark | Dark | Dark |
+## Bright on T1
+- Fat, blood of some days to weeks, much protein, melanin and gadolinium.
+- Use frequency-selective fat suppression or Dixon imaging to identify fat. STIR can also suppress some blood products.
+## Diffusion
+- Water that cannot move freely is bright on diffusion and dark on the ADC map.
+- Always read both. Bright on both is only T2 shine-through.
+## Blood changes with time
+- In the first hours blood can be bright on T2. Susceptibility images may show a dark rim before the centre turns dark.
+- After some days it is bright on T1, and after weeks a black ring of iron stays.
+src: Magnetic Resonance Imaging Physics, StatPearls | NBK564320
+
+# safety-mri | Safety in the MRI room | Physics and safety
+in: Treat the magnet as live at all times, including during a power cut.
+## Before anybody goes in
+- Ask every person, also staff and family, with the same written list.
+- Take off all metal. Check trolleys, oxygen bottles, scissors and pumps.
+- Metal in the eye: ask people who grind or weld. If in doubt, make an X-ray of the orbits first.
+## Implants
+| Word on the label | Meaning |
+| MR Safe | No known hazard in any MR environment. Non-metallic, non-magnetic and non-conducting |
+| MR Conditional | Safe only under the written conditions |
+| MR Unsafe | Must stay outside |
+- Find the exact model and read its conditions. "It was fine last time" is not enough.
+- Pacemakers need a specialist protocol. Check the generator and leads, programme the device, monitor the patient and recheck the device afterwards.
+## During the scan
+- No loops of cable, no skin on skin and no contact with the bore: these cause burns.
+- Give ear protection to everybody inside.
+## Emergencies
+- Call for help and move the patient immediately to the designated safe area. If transfer takes more than a few seconds, start basic life support in the room. Keep unsafe resuscitation equipment outside.
+- Quench only under the emergency protocol, for example for life-threatening magnetic entrapment. Beware of escaping gas. Never assume the field has gone.
+## Pregnancy
+- No harm from MRI without contrast is known. Use it when it answers a real question. Avoid gadolinium unless it is needed.
+src: Magnetic Resonance Imaging (MRI) Safety and Biological Effects, StatPearls | NBK604477
+src: Magnetic Resonance Imaging safety, RadiologyInfo | https://www.radiologyinfo.org/en/info/safety-mr
+src: ACR Manual on MR Safety, 2026 | https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/radiology-safety/mr-safety
+
+# physics-ultrasound | How ultrasound works and what fools you | Physics and safety
+in: High sound shows small things near the skin. Low sound goes deeper and shows less detail.
+## Choose the probe
+- 7 to 15 MHz for the skin, the thyroid, the breast and tendons.
+- 2 to 5 MHz for the abdomen.
+## False pictures that help
+| Name | What you see | What it means |
+| Shadow | Black behind something | Stone, bone or gas |
+| Enhancement | Brighter behind something | Fluid |
+| Comet tail | Short bright tail | Small crystals or metal |
+| Lines at equal distance | Repeated echoes | Gas or a strong flat surface |
+## False pictures that mislead
+| Name | What you see | How to check |
+| Mirror | Liver above the diaphragm | Change the angle |
+| Dark tendon | Looks like a tear | Tilt the probe until it is at a right angle |
+| Edge shadow | Dark line at the side of a cyst | Change the angle |
+## Doppler
+- For vascular velocity measurements keep the angle between beam and flow at 60 degrees or less. At 90 degrees there is no Doppler shift.
+- If the trace wraps around the edge of the display, raise the scale to check for aliasing. A colour change can also mean true flow reversal.
+- No colour does not prove no flow. Lower the scale and raise the gain first.
+## Safety
+- Use the lowest power and the shortest time that answer the question, above all early in pregnancy.
+src: Ultrasound Physics and Instrumentation, StatPearls | NBK570593
+
+# safety-dose | Radiation dose | Physics and safety
+in: The best way to save dose is not to do an examination that changes nothing.
+## Typical effective dose for an adult
+| Examination | About, in mSv |
+| Arm or leg X-ray | Below 0.001 |
+| Chest X-ray | 0.1 |
+| Digital screening mammogram | 0.28 |
+| CT of the head | 1.6 |
+| CT of the chest | 6 |
+| CT of the abdomen and pelvis | 8 |
+| PET-CT | 23 |
+| Nature, in one year | 3 |
+- Real numbers differ a lot between machines and people. The numbers here are from a source in the United States.
+## Three rules
+- Justify: does the answer change what happens next? Can ultrasound or MRI answer it?
+- Optimise: use as little as gives a good answer. One phase is often enough.
+- Dose limits apply to staff and the public, not to patients undergoing medical imaging. The ICRP recommends an occupational effective dose limit of 20 mSv a year averaged over five years, with no more than 50 mSv in any one year. Follow local regulations.
+## For staff
+- Less time, more distance, and a shield. Twice the distance gives a quarter of the dose.
+- The patient is the source of the scattered rays. Stand on the side of the detector during fluoroscopy.
+## Children
+- They are more sensitive and live longer after it. Use settings for children, and scan only the part that matters.
+src: Radiation Dose, RadiologyInfo | https://www.radiologyinfo.org/en/info/safety-xray
+src: Radiation Safety in Medical Imaging, StatPearls | NBK557499
+src: Recommendations of the ICRP, Publication 103 | https://www.icrp.org/publication.asp?id=ICRP%20Publication%20103
+src: Dose limits, ICRPaedia | https://www.icrpaedia.org/Dose_limits
+
+# safety-pregnancy | Imaging in pregnancy | Physics and safety
+in: Do not hold back an examination that the mother needs. Choose the one with the lowest dose that answers the question.
+## Order of choice
+- Ultrasound first, then MRI without contrast, if they can answer the question.
+- X-rays of the head, the chest, the arms and the legs give almost no dose to the baby.
+## Dose to the baby
+| Examination | In short |
+| Chest X-ray | Almost none |
+| CT of the head or the chest | Very low |
+| CT of the abdomen and pelvis | Typically 10 to 50 mGy for one scan. Additional phases increase the dose |
+- Below 50 mGy no higher number of malformations or lost pregnancies was found.
+- The risk of a cancer later in life is thought to rise a little. It stays very small.
+## Contrast
+- Use iodinated contrast when necessary. Inform the neonatal team and follow local thyroid screening guidance. ESUR advises checking thyroid function in the first week after birth.
+- Use gadolinium only if it adds essential information likely to improve the outcome and the benefit outweighs the possible risk.
+- After either one, breastfeeding can go on.
+## In practice
+- Ask about a pregnancy before every examination of the abdomen or the pelvis.
+- If the test comes later, a physicist can work out the dose. Do not give advice from memory.
+src: Radiation Exposure In Pregnancy, StatPearls | NBK551690
+src: Making decisions about radiological imaging in pregnancy, BMJ 2022 | 10.1136/bmj-2022-070486
+src: ESUR Guidelines, pregnancy and lactation | https://esur-cm.org/index.php/en/c-miscellaneous-3
+src: Manual on Contrast Media, American College of Radiology | https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual
+
+# safety-reaction | Reactions to contrast | Physics and safety
+in: Severe reactions are rare and most start within minutes. Know where the adrenaline is before you inject.
+## Who is at risk?
+- The strongest warning is an earlier allergic reaction to the same kind of contrast.
+- Other allergies and asthma raise the risk a little. An allergy to shellfish or to iodine on the skin is not a special risk.
+## Every reaction, first minute
+- Stop the contrast. Keep the line in the vein. Do not leave the person alone.
+- Check airway, breathing and circulation: voice, swelling, wheeze, oxygen, pulse, blood pressure, alertness.
+## Think of anaphylaxis
+- It is a sudden problem with airway, breathing or circulation. Skin signs are common but can be missing.
+- Wheeze alone after contrast can be the first sign, before the oxygen falls. If you suspect anaphylaxis, treat it. Do not wait.
+- Call the emergency team.
+- Give adrenaline immediately into the outer thigh muscle. For adults give 0.5 mg (0.5 ml of 1 mg/ml). Repeat every 5 minutes while airway, breathing or circulation problems persist.
+- If breathing or circulation problems persist after two doses, get expert critical care help immediately for a monitored intravenous adrenaline infusion. Continue intramuscular doses until the infusion starts.
+- Lie the person flat, raising the legs if blood pressure is low. If breathing is difficult, support them half sitting with legs extended. In pregnancy, use the left side. Avoid sudden changes in position. Do not let them stand or walk.
+- Give high-flow oxygen and monitor oxygen saturation, ECG and blood pressure. Give rapid intravenous crystalloid for shock or a poor response to adrenaline.
+- If unresponsive and not breathing normally, start CPR and use a defibrillator as soon as available unless a definite pulse is present. With a pulse but no effective breathing, ventilate and recheck the pulse.
+- Antihistamines help the itch later. They do not treat anaphylaxis.
+## Other reactions
+| What you see | What it may be | What to do |
+| A few hives or itch, all else normal | Mild allergic reaction | Watch closely. An antihistamine by mouth if needed. It can get worse |
+| Warm feeling, nausea, one vomit | Effect of the contrast itself | Watch until it has passed |
+| Pale, sweating, slow pulse, low pressure | Often a faint, but a slow pulse does not exclude anaphylaxis | Lie flat, legs up, check for hives and wheeze. If in doubt, treat as anaphylaxis |
+## Afterwards
+- After anaphylaxis the person stays under observation, for hours or overnight, depending on the risk. It can come back.
+- Write the name of the contrast, the signs and the treatment in the record, and refer to an allergy clinic. "Allergy to iodine" helps nobody.
+## Contrast beside the vein
+- Stop, raise the arm, and look at the skin, the feeling and the blood flow in the fingers. Pain that grows, blisters, numb or cold fingers need a surgeon now.
+## Remember
+- Doses here are for adults, from the guideline of Resuscitation Council UK. Other countries use slightly different doses. Children have their own doses.
+- Follow the written plan of your own hospital. This page is for learning.
+src: Emergency treatment of anaphylaxis, Resuscitation Council UK | https://www.resus.org.uk/media/337/download
+src: 2025 Resuscitation Guidelines, Special circumstances, Resuscitation Council UK | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines
+src: Manual on Contrast Media, American College of Radiology | https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual
+src: ESUR Guidelines on Contrast Agents | https://www.esur.org/esur-guidelines-on-contrast-agents/
+
+# safety-kidney | Contrast and the kidneys | Physics and safety
+in: The risk was overrated for years. It matters most when the kidneys are already very weak or are failing now.
+## Intravenous iodinated contrast
+- Use these eGFR bands in mL/min/1.73 m² only when kidney function is stable. Acute kidney injury takes priority over the number.
+| Kidney function | What to do |
+| eGFR of 45 or more | No special step |
+| 30 to 44 | Consider IV saline in selected high-risk patients |
+| Below 30 or acute kidney injury | Weigh the benefit. Give IV normal saline before and after if appropriate, unless on maintenance dialysis or at risk of fluid overload |
+- Do not delay life-saving imaging for suspected aortic rupture, stroke or haemorrhage.
+- On dialysis without urine: contrast may be given, and no extra dialysis is needed.
+## Metformin
+- It does not harm the kidneys. The danger is that it builds up if they fail.
+- Under ACR guidance for IV contrast, continue metformin if eGFR is at least 30 and there is no acute kidney injury. Otherwise withhold it at or before the scan and reassess renal function after 48 hours. Restart only after recovery with stable eGFR of at least 30 and prescriber approval. Follow local prescribing rules.
+## Gadolinium
+- Some older agents caused a hardening disease of the skin and the organs in people with very weak kidneys: nephrogenic systemic fibrosis.
+- With group II agents the risk is extremely low. ACR guidance makes kidney screening optional. Follow local policy.
+- Small amounts stay in the brain and the bones. No harm from this has been proven. Use it only when it helps.
+src: Use of Intravenous Iodinated Contrast Media in Patients with Kidney Disease, Davenport and others, Radiology 2020 | 10.1148/radiol.2019192094
+src: Nephrogenic Systemic Fibrosis, StatPearls | NBK567754
+src: Manual on Contrast Media, American College of Radiology | https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual
+src: Metformin prescribing information, FDA, sections 2.2 and 2.3 | https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021574s032lbl.pdf
+
+# physics-pet | FDG PET-CT: what is normal | Physics and safety
+in: FDG shows where sugar is used. Cancer uses much, but so do the brain, muscles and inflammation.
+## Normally bright
+- Brain, heart (changes from person to person), kidneys, ureters and bladder.
+- Mildly bright: liver, spleen, marrow, tonsils and bowel. Bowel is brighter with metformin.
+- Muscles after exercise or talking, and brown fat in the neck of a cold person.
+## Bright, but not cancer
+- Infection, sarcoidosis, healing fractures, new scars and the first months after radiation.
+- Marrow and spleen after medicines that raise the white cells.
+## Cancer, but not bright
+- Small lesions, below about 8 to 10 mm.
+- Slow or mucinous tumours, many prostate and kidney cancers, and some liver cancers.
+- High blood sugar or a recent dose of insulin.
+## Remember
+- Look at the CT part as well. Motion of the diaphragm can put a liver lesion into the lung.
+- Metal and dense contrast can make a false bright spot. Look at the pictures without correction.
+- The SUV depends on time, weight and sugar. Compare only scans that were made the same way.
+src: Fludeoxyglucose (18F), StatPearls | NBK557653

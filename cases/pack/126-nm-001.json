@@ -1,0 +1,162 @@
+{
+ "id": "nm-001",
+ "title": "Out of breath, but no contrast please",
+ "region": "thorax",
+ "modality": "Nuclear medicine",
+ "specialty": "Chest",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 36-year-old has been short of breath since a long flight. They once had a severe reaction to X-ray contrast. The chest X-ray is normal, so a lung scan was done.",
+ "ask": "Eight views. Dark means blood flow. Look for missing pieces with the shape of a wedge. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Lung perfusion scan, eight views",
+   "media": "nm-001"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Blood flow is spread evenly through both lungs",
+   "ok": true
+  },
+  {
+   "t": "A gap on the left side in the front view fits the heart",
+   "ok": true
+  },
+  {
+   "t": "A wedge without blood flow in an upper lobe",
+   "ok": false
+  },
+  {
+   "t": "One whole lung has no blood flow",
+   "ok": false
+  }
+ ],
+ "describe": "The tracer is spread evenly through both lungs on all eight views. There is no wedge-shaped gap. The gap beside the left lung on the front view is the heart. Normal lung perfusion scan. This makes a pulmonary embolism very unlikely.",
+ "words": [
+  {
+   "t": "Even blood flow",
+   "any": [
+    "even",
+    "homogen",
+    "uniform",
+    "normal distribution",
+    "symmetric"
+   ]
+  },
+  {
+   "t": "No wedge-shaped gap",
+   "any": [
+    "no wedge",
+    "no gap",
+    "no defect",
+    "no perfusion defect",
+    "no segmental",
+    "no filling defect"
+   ]
+  },
+  {
+   "t": "The heart",
+   "any": [
+    "heart",
+    "cardiac"
+   ]
+  },
+  {
+   "t": "What it means",
+   "any": [
+    "unlikely",
+    "rules out",
+    "excludes",
+    "no pulmonary embol",
+    "no embol",
+    "no evidence of pe",
+    "no evidence of pulmonary embol",
+    "no pe",
+    "low probability"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal lung perfusion",
+   "ok": true,
+   "why": "Every part of both lungs gets blood, on all views.",
+   "for": [
+    "Even on all views"
+   ]
+  },
+  {
+   "t": "Pulmonary embolism",
+   "why": "A clot cuts off a piece of lung. It leaves a wedge with its base at the edge of the lung, usually more than one.",
+   "for": [
+    "Long flight",
+    "Short of breath"
+   ],
+   "against": [
+    "No wedge-shaped gap"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Emphysema",
+   "why": "It gives many uneven patches, with less flow in the damaged parts.",
+   "against": [
+    "Even on all views"
+   ]
+  },
+  {
+   "t": "One lung artery blocked by a tumour",
+   "why": "One lung would be pale or missing.",
+   "against": [
+    "Both lungs alike"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report a normal scan, and look for another cause of the breathlessness",
+   "ok": true,
+   "why": "With a normal perfusion scan a clot that matters is very unlikely. The heart, asthma, anaemia and infection are next."
+  },
+  {
+   "t": "Start blood thinners in case the scan has missed a clot",
+   "why": "They can cause bleeding, and the scan gives no reason for them."
+  },
+  {
+   "t": "Do a CT with contrast to be sure",
+   "why": "The person has reacted badly to contrast, and the question is answered."
+  }
+ ],
+ "teach": [
+  "The tracer is made of tiny particles that get stuck in the small vessels of the lung for a few hours. Where no blood goes, nothing is seen.",
+  "A normal perfusion scan makes acute pulmonary embolism very unlikely. If perfusion is abnormal, ventilation imaging or other tests may be needed.",
+  "It works best when the chest X-ray is normal. It needs no iodine contrast."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Lung Perfusion Scan. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560828/"
+  },
+  {
+   "text": "Pulmonary ventilation/perfusion scan. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003828.htm"
+  },
+  {
+   "text": "Acute Pulmonary Embolism. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/"
+  }
+ ]
+}

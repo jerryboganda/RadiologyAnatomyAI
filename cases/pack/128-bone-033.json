@@ -1,0 +1,175 @@
+{
+ "id": "bone-033",
+ "title": "Sore after moving house",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 40-year-old carried boxes all day. Since then the left shoulder hurts when the arm is lifted. There was no fall.",
+ "ask": "One view. Look at the joint, the clavicle and the space under the acromion, then at the ribs and the lung. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Left shoulder, front view",
+   "media": "bone-033"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The clavicle and the acromion are in line",
+   "ok": true
+  },
+  {
+   "t": "The visible part of the lung reaches the ribs",
+   "ok": true
+  },
+  {
+   "t": "White lumps of calcium above the head of the humerus",
+   "ok": false
+  },
+  {
+   "t": "The head of the humerus lies below the coracoid",
+   "ok": false
+  }
+ ],
+ "describe": "The head of the humerus lies in its normal place. The joint between the clavicle and the acromion is in line. No fracture is visible, and there is no calcium in the tendons. The visible ribs and lung look normal. Normal left shoulder X-ray on one view.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent",
+    "normal place",
+    "in line",
+    "in its place",
+    "in place"
+   ]
+  },
+  {
+   "t": "No calcium in the tendons",
+   "any": [
+    "no calcium",
+    "no calcif",
+    "no calcific"
+   ]
+  },
+  {
+   "t": "Ribs and lung",
+   "any": [
+    "rib",
+    "lung"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal",
+    "nothing abnormal",
+    "no abnormality",
+    "unremarkable"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal shoulder X-ray",
+   "ok": true,
+   "why": "Bones and joints are in line, and nothing white lies in the tendons.",
+   "for": [
+    "Joint in place",
+    "No calcium"
+   ]
+  },
+  {
+   "t": "Calcium in the tendon",
+   "why": "It shows as a white cloud above the outer part of the head.",
+   "for": [
+    "Pain on lifting the arm"
+   ],
+   "against": [
+    "No white cloud"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Torn tendon of the rotator cuff",
+   "why": "A fresh tear can have a normal X-ray. A large longstanding tear can pull the head upwards.",
+   "for": [
+    "Pain on lifting the arm"
+   ],
+   "against": [],
+   "keep": true
+  },
+  {
+   "t": "Worn shoulder joint",
+   "why": "The gap would be narrow, with bony spurs.",
+   "against": [
+    "No spurs"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report a normal film. Suggest ultrasound of the tendons if the pain stays after some weeks of exercises",
+   "ok": true,
+   "why": "Most painful shoulders without an injury get better with time and exercise."
+  },
+  {
+   "t": "Operation on the tendon",
+   "why": "Nothing has been shown that needs one."
+  },
+  {
+   "t": "CT of the shoulder now",
+   "why": "CT shows bone. The question is about the tendons."
+  }
+ ],
+ "teach": [
+  "Check the visible ribs and lung on shoulder films. An apical lung tumour can cause shoulder pain.",
+  "On a plain front view the head overlaps the socket a little. That is normal.",
+  "After an injury one view is not enough."
+ ],
+ "links": [
+  {
+   "t": "Scapula",
+   "href": "/library/scapula"
+  },
+  {
+   "t": "Clavicle",
+   "href": "/library/clavicle"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Shoulder Dislocations Overview. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK459125/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "CT angiogram of the head, thick slice",
+ "meta": {
+  "w": 797,
+  "h": 1073,
+  "n": 1,
+  "ch": 3,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "CT",
+  "lossy": true
+ },
+ "source": {
+  "title": "Ausgedehnte Subarachnoidalblutung bei Aneurysma der Media 63M - CT nativ und CTA als MIP und VR - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Ausgedehnte_Subarachnoidalblutung_bei_Aneurysma_der_Media_63M_-_CT_nativ_und_CTA_als_MIP_und_VR_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "id": "mam-002",
+ "title": "A change at the nipple",
+ "region": "thorax",
+ "modality": "Mammography",
+ "specialty": "Breast",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Older adult",
+ "history": "A 71-year-old has noticed that the left nipple looks different and that the area behind it feels firm. A metal dot marks the nipple.",
+ "ask": "Two views of the left breast. Is the white area behind the nipple normal? Mark it on both views.",
+ "studies": [
+  {
+   "title": "Left breast, from above (CC)",
+   "media": "mam-002-cc"
+  },
+  {
+   "title": "Left breast, oblique view (MLO)",
+   "media": "mam-002-mlo"
+  }
+ ],
+ "finds": [
+  {
+   "n": "White mass behind the nipple, from above",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     729,
+     1102
+    ],
+    [
+     716,
+     1179
+    ],
+    [
+     678,
+     1240
+    ],
+    [
+     623,
+     1275
+    ],
+    [
+     563,
+     1275
+    ],
+    [
+     508,
+     1240
+    ],
+    [
+     470,
+     1179
+    ],
+    [
+     457,
+     1102
+    ],
+    [
+     470,
+     1024
+    ],
+    [
+     508,
+     963
+    ],
+    [
+     563,
+     928
+    ],
+    [
+     623,
+     928
+    ],
+    [
+     678,
+     963
+    ],
+    [
+     716,
+     1024
+    ]
+   ]
+  },
+  {
+   "n": "White mass behind the nipple, oblique view",
+   "study": 1,
+   "near": 30,
+   "p": [
+    [
+     778,
+     1606
+    ],
+    [
+     766,
+     1688
+    ],
+    [
+     731,
+     1754
+    ],
+    [
+     680,
+     1790
+    ],
+    [
+     625,
+     1790
+    ],
+    [
+     574,
+     1754
+    ],
+    [
+     539,
+     1688
+    ],
+    [
+     527,
+     1606
+    ],
+    [
+     539,
+     1523
+    ],
+    [
+     574,
+     1457
+    ],
+    [
+     625,
+     1421
+    ],
+    [
+     680,
+     1421
+    ],
+    [
+     731,
+     1457
+    ],
+    [
+     766,
+     1523
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A dense white area directly behind the nipple",
+   "ok": true
+  },
+  {
+   "t": "Lines run from it into the breast",
+   "ok": true
+  },
+  {
+   "t": "A smooth, oval mass near the chest wall",
+   "ok": false
+  },
+  {
+   "t": "A normal nipple that points straight out",
+   "ok": false
+  }
+ ],
+ "describe": "A dense, irregular mass lies directly behind the left nipple. Lines run from it into the breast, so its edge is spiculated. The skin and the nipple in front of it look pulled in. The mass is visible on both views. This is highly suspicious of breast cancer.",
+ "words": [
+  {
+   "t": "Mass",
+   "any": [
+    "mass",
+    "lump",
+    "lesion"
+   ]
+  },
+  {
+   "t": "Behind the nipple",
+   "any": [
+    "nipple",
+    "subareolar",
+    "retroareolar"
+   ]
+  },
+  {
+   "t": "Edge with spikes",
+   "any": [
+    "spicul",
+    "spik",
+    "lines run",
+    "irregular",
+    "radiating"
+   ]
+  },
+  {
+   "t": "Nipple or skin pulled in",
+   "any": [
+    "pulled in",
+    "retract",
+    "inver",
+    "indrawn"
+   ]
+  },
+  {
+   "t": "Cancer is likely",
+   "any": [
+    "cancer",
+    "malignan",
+    "suspicious",
+    "carcinoma"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Breast cancer behind the nipple",
+   "ok": true,
+   "why": "Dense, irregular and with spikes, together with a new change of the nipple.",
+   "for": [
+    "Edge with spikes",
+    "New change of the nipple"
+   ]
+  },
+  {
+   "t": "Normal tissue behind the nipple",
+   "why": "Ducts meet here, so some white tissue is normal. It should be soft at the edge and look like the other side.",
+   "for": [
+    "Typical place for dense tissue"
+   ],
+   "against": [
+    "Dense centre with spikes",
+    "New change"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Abscess behind the nipple",
+   "why": "It is red, hot and painful, and most often comes in younger people, in breastfeeding or in smokers.",
+   "for": [
+    "Mass behind the nipple"
+   ],
+   "against": [
+    "Spiculated margin and a new nipple change favour malignancy"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Growth of breast tissue in a man (gynaecomastia)",
+   "why": "Gynaecomastia can be tender and fan-shaped behind the nipple. A focal irregular mass with nipple retraction needs investigation for cancer.",
+   "for": [
+    "Dense tissue behind the nipple"
+   ],
+   "against": [
+    "Edge with spikes"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Ultrasound, then a needle biopsy, and compare with the other breast and with older films",
+   "ok": true,
+   "why": "A mass behind the nipple is easy to miss. The skin and the nipple may be involved, which changes the operation."
+  },
+  {
+   "t": "Call it normal, because tissue behind the nipple is always white",
+   "why": "A new change at the nipple with a dense, irregular mass is not normal."
+  },
+  {
+   "t": "Antibiotics, and a check after three months",
+   "why": "There is no sign of infection."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "From above: the densest part lies just behind the nipple.",
+   "find": 0
+  },
+  {
+   "t": "The oblique view shows the same place.",
+   "find": 1
+  },
+  {
+   "t": "In this person a biopsy proved cancer."
+  }
+ ],
+ "teach": [
+  "The area behind the nipple is one of the places where cancers are missed. Look there on purpose.",
+  "Longstanding stable nipple inversion is usually benign. New inversion needs assessment.",
+  "Compare left and right side by side. Normal tissue is roughly the same on both."
+ ],
+ "links": [
+  {
+   "t": "How to read a mammogram",
+   "href": "/guides/search-mammogram"
+  }
+ ],
+ "sources": [
+  {
+   "text": "BI-RADS Mammography Reporting and Assessment Categories. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK539816/"
+  },
+  {
+   "text": "Breast Cancer. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/"
+  },
+  {
+   "text": "Suspected cancer: recognition and referral. NICE guideline NG12",
+   "url": "https://www.nice.org.uk/guidance/ng12"
+  },
+  {
+   "text": "CBIS-DDSM mass training records. The Cancer Imaging Archive",
+   "url": "https://www.cancerimagingarchive.net/wp-content/uploads/mass_case_description_train_set.csv"
+  }
+ ]
+}

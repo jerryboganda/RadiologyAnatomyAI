@@ -1,0 +1,27 @@
+{
+ "name": "Right knee, side view",
+ "meta": {
+  "w": 1133,
+  "h": 1939,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "X-ray of a normal knee by lateral projection",
+  "author": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest: None Mikael Häggström, M.D.",
+  "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_lateral_projection.jpg",
+  "licence": "CC0 1.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

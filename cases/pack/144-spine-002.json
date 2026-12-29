@@ -1,0 +1,179 @@
+{
+ "id": "spine-002",
+ "title": "Three months of back pain",
+ "region": "back",
+ "modality": "MRI",
+ "specialty": "Brain and spine",
+ "level": "Core",
+ "minutes": 6,
+ "age": "Adult",
+ "history": "A 34-year-old has had pain in the lower back for three months, sometimes with tingling in one leg. Strength and feeling are normal.",
+ "ask": "Two sets of sagittal pictures. Go through all of them. Check the height of the vertebrae and discs, how bright the discs are, the canal, and the openings for the nerves. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "T2 with the fat made dark, sagittal",
+   "media": "spine-002-t2"
+  },
+  {
+   "title": "T1, sagittal",
+   "media": "spine-002-t1"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The centres of the lumbar discs are bright on T2",
+   "ok": true
+  },
+  {
+   "t": "The vertebrae stand in one smooth curve",
+   "ok": true
+  },
+  {
+   "t": "A dark, thin disc bulges into the canal",
+   "ok": false
+  },
+  {
+   "t": "A bright, flat vertebra",
+   "ok": false
+  },
+  {
+   "t": "The fluid around the nerves is squeezed at one level",
+   "ok": false
+  }
+ ],
+ "describe": "The lumbar vertebrae have normal height and alignment. There is no convincing marrow oedema. Disc height is preserved and the disc centres are bright on T2. No focal disc herniation is evident. The canal is wide and the visible nerve openings are patent. The tip of the cord is hard to distinguish on these images. No significant abnormality is visible on the sagittal lumbar views.",
+ "words": [
+  {
+   "t": "The vertebrae",
+   "any": [
+    "normal height",
+    "vertebrae",
+    "vertebral",
+    "no fracture"
+   ]
+  },
+  {
+   "t": "The discs",
+   "any": [
+    "disc",
+    "no herniation",
+    "no disc"
+   ]
+  },
+  {
+   "t": "The canal",
+   "any": [
+    "canal is wide",
+    "no stenosis",
+    "canal",
+    "not narrowed"
+   ]
+  },
+  {
+   "t": "The cord and nerves",
+   "any": [
+    "cord",
+    "conus",
+    "nerves",
+    "cauda",
+    "foramina",
+    "foramen"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal",
+    "nothing abnormal",
+    "no abnormality",
+    "unremarkable"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "No significant abnormality on the sagittal lumbar images",
+   "ok": true,
+   "why": "Disc height and signal are preserved. There is no obvious stenosis. Axial views would better assess individual nerve roots.",
+   "for": [
+    "Bright discs of normal height",
+    "Wide canal"
+   ]
+  },
+  {
+   "t": "Slipped disc (disc herniation)",
+   "why": "A herniation is a localised extension of disc material beyond the disc space. It need not touch a nerve. None is clear here.",
+   "for": [
+    "Tingling in one leg"
+   ],
+   "against": [
+    "No focal protrusion visible"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Infection of a disc",
+   "why": "Disc and the bone beside it would be bright on T2 with fat made dark, and the edges of the bone would be blurred.",
+   "for": [
+    "Pain for weeks"
+   ],
+   "against": [
+    "Even marrow",
+    "Clear edges"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Narrow spinal canal (stenosis)",
+   "why": "The bright fluid would be squeezed.",
+   "against": [
+    "Wide canal"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report the reassuring sagittal findings. Encourage activity and exercise, with review if symptoms persist or worsen",
+   "ok": true,
+   "why": "Correlate with examination and review axial images if nerve symptoms persist. New weakness, saddle numbness or bladder or bowel changes need urgent assessment."
+  },
+  {
+   "t": "Repeat the MRI with contrast",
+   "why": "Nothing on these pictures needs it."
+  },
+  {
+   "t": "Bed rest for two weeks",
+   "why": "Rest makes back pain last longer."
+  }
+ ],
+ "teach": [
+  "Start at the end of the cord, then go down vertebra by vertebra, disc by disc.",
+  "On T2 with the fat made dark, swollen bone is bright. That is how infection, a fresh fracture or a tumour stands out.",
+  "Many people without pain have worn or bulging discs. Match every finding with the side and the level of the pain."
+ ],
+ "links": [
+  {
+   "t": "Psoas major",
+   "href": "/library/psoas-major"
+  },
+  {
+   "t": "Disc L4-L5",
+   "href": "/library/disc-l4-l5"
+  },
+  {
+   "t": "How to read an MRI of the lumbar spine",
+   "href": "/guides/search-mri-lumbar"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Lumbar Spine Imaging. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK553181/"
+  },
+  {
+   "text": "Low Back Pain: Evaluation and Management. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538173/"
+  }
+ ]
+}

@@ -15,6 +15,7 @@ import { Load, Skel } from '../ui/kit'
 import { ProTag } from '../ui/pro'
 import { Spark } from '../ui/spark'
 
+const GUIDE_KINDS = [['Search order', 'Look at every study in the same order'], ['Differential', 'What it can be, and what decides'], ['Normal values', 'Sizes, lines and angles'], ['Report template', 'Frames for a clear report'], ['Scoring system', 'BI-RADS, Fleischner and others in plain words'], ['Physics and safety', 'Windows, artefacts, dose and contrast']] as const
 const All = (p: { href: string; n: string }) => <A class="link small" href={p.href}>{p.n}</A>
 export default function Learn() {
   setTitle('Learn'); setContext({ kind: 'page', title: 'Learn' })
@@ -33,6 +34,7 @@ export default function Learn() {
       <div><div class="shelf-h"><h2>Read a scan like a doctor</h2><All href="/cases" n="All cases" /></div>
         <ul class="col gap3">{<For each={shelf()}>{(c) => <li><A href={`/cases/${c.id}`} class="shot case-s"><img src={caseThumb(c)} alt="" width="84" height="64" loading="lazy" /><span class="col gap1 grow"><b>{c.title}</b><span class="small muted">{c.level}, {c.minutes} minutes</span></span><Show when={db.cases[c.id]}>{(r) => <span class="small num faint">{r().score}%</span>}</Show></A></li>}</For>}</ul></div></section>
     <A href="/voxel" class="vox-band"><img src="/img/voxel.webp" alt="" loading="lazy" /><span class="col gap1"><h2>Dig through a real torso</h2><span class="muted">A CT scan turned into blocks. Remove skin, fat and muscle by hand and see what each one was hiding.</span></span></A>
+    <Show when={!__PREVIEW__}><section><div class="shelf-h"><h2>Reading guides</h2><All href="/guides" n="All guides" /></div><div class="gd-k"><For each={GUIDE_KINDS}>{([k, t]) => <A class="way" href={`/guides?kind=${encodeURIComponent(k)}`}><span class="col" style={{ gap: 0 }}><b>{k}</b><span class="small muted">{t}</span></span></A>}</For></div></section></Show>
     <section class="learn-l"><div class="col gap1"><h2>Look something up</h2><p class="muted small">{ENTRIES.length} structures have a written entry. All of them have a place in the 3D body.</p></div><form class="col gap3" onSubmit={(e) => { e.preventDefault(); go(`/library${text().trim() ? `?q=${encodeURIComponent(text().trim())}` : ''}`) }}><label class="find"><Search /><input type="search" value={text()} onInput={(e) => setText(e.currentTarget.value)} placeholder="Brachial plexus, spleen, foramen ovale" aria-label="Search the library" /></label><div class="chips" style={{ 'margin-top': 0 }}><For each={REGIONS}>{(r) => <A class="chip" href={`/library?region=${r.id}`}>{r.label}</A>}</For></div></form></section>
   </div></main>
 }

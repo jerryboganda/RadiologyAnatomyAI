@@ -1,0 +1,27 @@
+{
+ "name": "CT of the abdomen, coronal",
+ "meta": {
+  "w": 880,
+  "h": 712,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "CT",
+  "lossy": true
+ },
+ "source": {
+  "title": "Multiple Pankreasverkalkungen bei chronischer Pankreatitis 79W - CT und CR - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Multiple_Pankreasverkalkungen_bei_chronischer_Pankreatitis_79W_-_CT_und_CR_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}

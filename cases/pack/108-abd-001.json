@@ -1,0 +1,315 @@
+{
+ "id": "abd-001",
+ "title": "Cramps that come in waves",
+ "region": "abdomen",
+ "modality": "X-ray",
+ "specialty": "Abdomen",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 43-year-old has had cramps in the middle of the abdomen since last night. They vomit green fluid and have passed no gas today. The abdomen is swollen.",
+ "ask": "Two films. Mark the wide loops on the first film and the fluid levels on the second. Which part of the bowel is it?",
+ "studies": [
+  {
+   "title": "Abdomen X-ray, lying on the back",
+   "media": "abd-001-ap"
+  },
+  {
+   "title": "Abdomen X-ray, lying on the left side",
+   "media": "abd-001-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Wide loop on the right side",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     240,
+     890
+    ],
+    [
+     185,
+     790
+    ],
+    [
+     168,
+     670
+    ],
+    [
+     190,
+     540
+    ],
+    [
+     250,
+     450
+    ],
+    [
+     340,
+     395
+    ],
+    [
+     425,
+     385
+    ],
+    [
+     430,
+     540
+    ],
+    [
+     390,
+     620
+    ],
+    [
+     380,
+     740
+    ],
+    [
+     415,
+     830
+    ],
+    [
+     400,
+     930
+    ],
+    [
+     300,
+     940
+    ]
+   ]
+  },
+  {
+   "n": "Wide loop in the upper abdomen",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     55,
+     560
+    ],
+    [
+     90,
+     370
+    ],
+    [
+     190,
+     240
+    ],
+    [
+     300,
+     170
+    ],
+    [
+     415,
+     140
+    ],
+    [
+     420,
+     270
+    ],
+    [
+     310,
+     370
+    ],
+    [
+     240,
+     480
+    ],
+    [
+     160,
+     570
+    ]
+   ]
+  },
+  {
+   "n": "Long fluid levels",
+   "study": 1,
+   "near": 30,
+   "p": [
+    [
+     280,
+     550
+    ],
+    [
+     850,
+     550
+    ],
+    [
+     850,
+     615
+    ],
+    [
+     280,
+     615
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Folds that cross the whole width of the bowel",
+   "ok": true
+  },
+  {
+   "t": "Wide loops in the middle of the abdomen",
+   "ok": true
+  },
+  {
+   "t": "Fluid levels on the film lying on the side",
+   "ok": true
+  },
+  {
+   "t": "A very wide colon that frames the abdomen",
+   "ok": false
+  },
+  {
+   "t": "Free gas above the liver on the film lying on the side",
+   "ok": false
+  }
+ ],
+ "describe": "Several loops of small bowel are wide and lie in the middle of the abdomen. Their folds cross the whole width of the bowel. On the film lying on the left side there are long fluid levels. Only a little gas and stool lies in the colon, and the colon is not wide. No free gas is visible. The picture fits an obstruction of the small bowel.",
+ "words": [
+  {
+   "t": "Wide loops",
+   "any": [
+    "wide",
+    "dilat",
+    "distended"
+   ]
+  },
+  {
+   "t": "Small bowel",
+   "any": [
+    "small bowel",
+    "small intestine",
+    "jejun",
+    "ileum"
+   ]
+  },
+  {
+   "t": "Fluid levels",
+   "any": [
+    "fluid level",
+    "air fluid",
+    "levels"
+   ]
+  },
+  {
+   "t": "No free gas",
+   "any": [
+    "no free gas",
+    "no free air",
+    "no pneumoperitoneum",
+    "without free air",
+    "without free gas",
+    "no visible free gas",
+    "no visible free air"
+   ]
+  },
+  {
+   "t": "Obstruction",
+   "any": [
+    "obstruct",
+    "blocked"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Obstruction of the small bowel",
+   "ok": true,
+   "why": "Wide loops in the middle, folds across the whole width, fluid levels and little gas in the colon.",
+   "for": [
+    "Folds across the whole width",
+    "Little gas in the colon",
+    "Cramps and vomiting"
+   ]
+  },
+  {
+   "t": "Obstruction of the colon",
+   "why": "The colon lies around the edge of the abdomen, and its folds reach only part of the way across.",
+   "for": [
+    "Swollen abdomen",
+    "No gas passed"
+   ],
+   "against": [
+    "The colon is not wide"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Slow bowel without a block (ileus)",
+   "why": "Ileus often affects both small bowel and colon. It can follow surgery or severe illness. The relative lack of colonic gas favours obstruction here.",
+   "for": [
+    "Wide loops",
+    "Fluid levels"
+   ],
+   "against": [
+    "Little gas in the colon",
+    "Cramps in waves"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Infection of the stomach and bowel",
+   "why": "It can give a few fluid levels, but the loops are seldom this wide, and most people have diarrhoea.",
+   "for": [
+    "Vomiting and cramps"
+   ],
+   "against": [
+    "No gas passed today",
+    "Very wide loops"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Call the surgeons now and arrange urgent CT with intravenous contrast",
+   "ok": true,
+   "why": "CT helps locate the block and look for a cause and threatened bowel. Start intravenous fluids and consider gastric decompression. Do not delay urgent surgery for imaging."
+  },
+  {
+   "t": "Give strong laxatives and send the person home",
+   "why": "Laxatives can make an obstruction worse."
+  },
+  {
+   "t": "Repeat the films in a week",
+   "why": "Trapped bowel can die within hours."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The folds run from wall to wall. Folds of the colon stop part of the way.",
+   "find": 0
+  },
+  {
+   "t": "Another wide loop lies higher up.",
+   "find": 1
+  },
+  {
+   "t": "The gas rises and the fluid sinks, so straight lines appear.",
+   "find": 2
+  },
+  {
+   "t": "At the operation a twist of the bowel had already come loose by itself. The mesentery still showed the marks, and there was blood in the bowel wall."
+  }
+ ],
+ "teach": [
+  "Small bowel lies in the middle, and its folds cross the whole width. More than 3 cm is wide.",
+  "X-ray can suggest an obstruction. It does not reliably show the cause or a lack of blood.",
+  "Pain that stays, fever, a fast pulse or a tender abdomen are warning signs of dying bowel."
+ ],
+ "links": [
+  {
+   "t": "Wide loops of bowel",
+   "href": "/guides/diff-dilated-bowel"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Small Bowel Obstruction. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/"
+  }
+ ]
+}

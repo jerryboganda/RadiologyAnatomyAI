@@ -1,0 +1,323 @@
+{
+ "id": "fl-001",
+ "title": "Food that will not go down",
+ "region": "thorax",
+ "modality": "Fluoroscopy",
+ "specialty": "Abdomen",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 44-year-old has had trouble swallowing for two years, with solid food and with drinks. At night, food comes back up.",
+ "ask": "One picture of a barium swallow. The contrast is dark. Judge the width of the oesophagus and the shape of its lower end. What do you report?",
+ "studies": [
+  {
+   "title": "Barium swallow",
+   "media": "fl-001"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Very wide oesophagus filled with contrast",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     195,
+     170
+    ],
+    [
+     300,
+     165
+    ],
+    [
+     440,
+     150
+    ],
+    [
+     455,
+     330
+    ],
+    [
+     480,
+     560
+    ],
+    [
+     520,
+     700
+    ],
+    [
+     530,
+     1200
+    ],
+    [
+     600,
+     1325
+    ],
+    [
+     690,
+     1350
+    ],
+    [
+     745,
+     1460
+    ],
+    [
+     720,
+     1560
+    ],
+    [
+     640,
+     1590
+    ],
+    [
+     560,
+     1560
+    ],
+    [
+     530,
+     1500
+    ],
+    [
+     390,
+     1460
+    ],
+    [
+     220,
+     1390
+    ],
+    [
+     140,
+     1310
+    ],
+    [
+     140,
+     1265
+    ],
+    [
+     240,
+     1200
+    ],
+    [
+     240,
+     340
+    ],
+    [
+     195,
+     330
+    ]
+   ]
+  },
+  {
+   "n": "Smooth, narrow lower end",
+   "study": 0,
+   "near": 35,
+   "p": [
+    [
+     600,
+     1580
+    ],
+    [
+     670,
+     1580
+    ],
+    [
+     660,
+     1650
+    ],
+    [
+     690,
+     1690
+    ],
+    [
+     770,
+     1700
+    ],
+    [
+     765,
+     1760
+    ],
+    [
+     680,
+     1750
+    ],
+    [
+     625,
+     1690
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The oesophagus is very wide",
+   "ok": true
+  },
+  {
+   "t": "The lower end is narrow and smooth, like a beak",
+   "ok": true
+  },
+  {
+   "t": "The contrast stands in the oesophagus",
+   "ok": true
+  },
+  {
+   "t": "A short, uneven narrowing with steep shoulders",
+   "ok": false
+  },
+  {
+   "t": "A pouch at the back of the throat",
+   "ok": false
+  }
+ ],
+ "describe": "The oesophagus is very wide and tortuous, with a retained column of contrast. Its lower end tapers smoothly to a narrow beak. Only a thin trickle of contrast is visible beyond it. The appearances suggest achalasia.",
+ "words": [
+  {
+   "t": "Wide oesophagus",
+   "any": [
+    "wide",
+    "dilat",
+    "enlarged"
+   ]
+  },
+  {
+   "t": "Smooth narrowing",
+   "any": [
+    "narrows smoothly",
+    "smooth",
+    "taper",
+    "beak"
+   ]
+  },
+  {
+   "t": "Where",
+   "any": [
+    "lower end",
+    "entrance to the stomach",
+    "distal",
+    "gastro-oesophageal",
+    "gastroesophageal",
+    "lower oesophageal"
+   ]
+  },
+  {
+   "t": "Contrast stays",
+   "any": [
+    "retained",
+    "retention",
+    "only a little contrast",
+    "full of contrast",
+    "column",
+    "stasis",
+    "hold-up",
+    "delayed",
+    "trickle",
+    "pooling"
+   ]
+  },
+  {
+   "t": "The name",
+   "any": [
+    "achalasia"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Achalasia",
+   "ok": true,
+   "why": "The muscle at the lower end does not relax, so the oesophagus gets wide above a smooth beak.",
+   "for": [
+    "Very wide oesophagus",
+    "Smooth beak",
+    "Trouble with solids and liquids"
+   ]
+  },
+  {
+   "t": "Cancer near the entrance to the stomach",
+   "why": "It can look like achalasia. An older person, a short history, fast weight loss and an uneven edge point to it.",
+   "for": [
+    "Narrow lower end"
+   ],
+   "against": [
+    "Smooth edge",
+    "Two years of symptoms"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Narrowing from acid reflux",
+   "why": "A reflux stricture often causes trouble with solids first. Such marked dilatation and difficulty with liquids favour achalasia.",
+   "for": [
+    "Narrow lower end"
+   ],
+   "against": [
+    "Very wide oesophagus"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Spasm of the oesophagus",
+   "why": "Spasm can cause a corkscrew appearance. Marked dilatation with a smooth distal taper is more typical of achalasia.",
+   "for": [
+    "Trouble swallowing"
+   ],
+   "against": [
+    "No corkscrew shape"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Endoscopy to look for a tumour, then pressure measurement (manometry)",
+   "ok": true,
+   "why": "Endoscopy looks for an obstructing lesion. High-resolution manometry confirms and classifies achalasia. Investigate further if cancer remains a concern."
+  },
+  {
+   "t": "Acid blocker for six months, no other test",
+   "why": "It does not open the muscle."
+  },
+  {
+   "t": "Start treatment with a balloon today, without endoscopy",
+   "why": "A cancer could be missed."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Normally the oesophagus is empty within seconds. Here it is a wide, full bag.",
+   "find": 0
+  },
+  {
+   "t": "The smooth beak suggests poor relaxation of the lower oesophageal sphincter.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "Trouble with solids and liquids from the start points to a movement problem. Solids first, then liquids, points to a narrowing.",
+  "On a chest X-ray, look for a fluid level behind the heart and for no gas bubble in the stomach.",
+  "On this film the contrast is dark. On other systems it is white. Check first which one you have."
+ ],
+ "links": [
+  {
+   "t": "Oesophagus",
+   "href": "/library/oesophagus"
+  },
+  {
+   "t": "Diaphragm",
+   "href": "/library/diaphragm"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Achalasia. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK519515/"
+  },
+  {
+   "text": "Barium Swallow. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK493176/"
+  },
+  {
+   "text": "Achalasia. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/000267.htm"
+  }
+ ]
+}

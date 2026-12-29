@@ -1,0 +1,198 @@
+{
+ "id": "ct-011",
+ "title": "Belly pain and a worried family",
+ "region": "abdomen",
+ "modality": "CT",
+ "specialty": "Abdomen",
+ "level": "Advanced",
+ "minutes": 7,
+ "age": "Adult",
+ "history": "A 57-year-old has had dull belly pain on and off for two months. Weight and blood tests are normal. Years ago they had an operation for a hernia. A relative has had bowel cancer.",
+ "ask": "Review the available contrast CT of the abdomen and pelvis. Check the organs, bowel, vessels, fat and bones. What is the upper limit of coverage, and what are the white marks in the lower abdominal wall?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "CT of the abdomen and pelvis with contrast",
+   "scan": "abdomen",
+   "plane": "axial",
+   "preset": "Soft tissue"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The visible liver, spleen and kidneys enhance without an obvious focal lesion",
+   "ok": true
+  },
+  {
+   "t": "The fat around the bowel is dark and clean",
+   "ok": true
+  },
+  {
+   "t": "Tiny, very white marks lie in the lower front wall",
+   "ok": true
+  },
+  {
+   "t": "Free gas lies under the front wall",
+   "ok": false
+  },
+  {
+   "t": "A dark, round lesion lies in the liver",
+   "ok": false
+  }
+ ],
+ "describe": "The liver dome is outside the scan. The visible liver, gallbladder, pancreas, spleen, adrenal glands and kidneys look normal. The bowel is not dilated and the surrounding fat is clear. No free fluid, free gas or enlarged nodes are evident. Small metallic fixings in the lower abdominal wall, mainly on the left, fit previous hernia repair. There is mild aortoiliac calcification, a small calcification in the prostate and mild degenerative change in the spine. No clear cause of pain is visible in the area scanned.",
+ "words": [
+  {
+   "t": "The solid organs",
+   "any": [
+    "liver",
+    "solid organs",
+    "spleen"
+   ]
+  },
+  {
+   "t": "The bowel",
+   "any": [
+    "bowel is not wide",
+    "bowel",
+    "colon",
+    "no obstruction"
+   ]
+  },
+  {
+   "t": "No free fluid or free gas",
+   "any": [
+    "no free fluid",
+    "no free gas",
+    "no ascites",
+    "no free air"
+   ]
+  },
+  {
+   "t": "The white marks",
+   "any": [
+    "clip",
+    "hernia",
+    "mesh",
+    "staple",
+    "tack",
+    "metallic fixing",
+    "metal fixing",
+    "fixation device",
+    "repair hardware"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "no clear cause",
+    "no cause",
+    "no explanation",
+    "no definite cause",
+    "no acute",
+    "no significant abnormality",
+    "no convincing cause",
+    "no obvious cause",
+    "no evidence of acute",
+    "no abnormality to explain"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "No clear cause of pain in the scanned area, with changes of previous hernia repair",
+   "ok": true,
+   "why": "The metal lies along the lower abdominal wall without a surrounding collection. There is no obvious mass, obstruction or inflammatory change in the area shown.",
+   "for": [
+    "Even organs",
+    "Clean fat",
+    "White marks in the wall"
+   ]
+  },
+  {
+   "t": "Bowel cancer",
+   "why": "A thick, uneven piece of bowel with grey fat or large nodes would point to it. A small tumour can be missed on this kind of CT.",
+   "for": [
+    "Relative with bowel cancer"
+   ],
+   "against": [
+    "No thick bowel wall"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Cancer of the pancreas",
+   "why": "Look for a dark lump and a wide duct. Neither is visible.",
+   "for": [
+    "Dull pain for weeks"
+   ],
+   "against": [
+    "Normal pancreas",
+    "Normal weight"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Infection around the old operation",
+   "why": "A collection or inflammation in the surrounding fat would support infection. Neither is evident.",
+   "for": [
+    "White marks in the wall"
+   ],
+   "against": [
+    "Clean fat around them"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report the limited coverage and findings. Arrange clinical review, a faecal immunochemical test (FIT) and assessment of the family history",
+   "ok": true,
+   "why": "Routine CT can miss small colorectal tumours and polyps. Review any missing images. Use symptoms, FIT and family history to guide referral, and do not delay referral if concern remains high."
+  },
+  {
+   "t": "Tell the person that bowel cancer is ruled out",
+   "why": "Small tumours and polyps are easy to miss on this CT."
+  },
+  {
+   "t": "Remove the clips",
+   "why": "There is no visible complication requiring removal of the repair hardware."
+  }
+ ],
+ "teach": [
+  "Follow the colon from the rectum to the caecum on every scan, also when the question is a different one.",
+  "Metal is far brighter than contrast and makes small streaks. Ask for the old operation.",
+  "End with the bone window, the lung bases and the wall of the belly."
+ ],
+ "links": [
+  {
+   "t": "Liver",
+   "href": "/library/liver"
+  },
+  {
+   "t": "Pancreas",
+   "href": "/library/pancreas"
+  },
+  {
+   "t": "The same scan with all its labels",
+   "href": "/scans/abdomen"
+  },
+  {
+   "t": "How to read a CT of the abdomen",
+   "href": "/guides/search-ct-abdomen"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Abdominal CT scan. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003789.htm"
+  },
+  {
+   "text": "NICE NG12 – Suspected cancer, colorectal cancer recommendations",
+   "url": "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer"
+  },
+  {
+   "text": "Multidetector CT of expected findings and complications after contemporary inguinal hernia repair surgery",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5019845/"
+  }
+ ]
+}

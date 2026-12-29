@@ -1,0 +1,321 @@
+{
+ "id": "mam-003",
+ "title": "A hard lump on the right",
+ "region": "thorax",
+ "modality": "Mammography",
+ "specialty": "Breast",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 49-year-old has found a hard lump in the right breast. A metal dot was stuck on the skin next to it.",
+ "ask": "Two views of the right breast. Which density stands out from the surrounding tissue?",
+ "studies": [
+  {
+   "title": "Right breast, from above (CC)",
+   "media": "mam-003-cc"
+  },
+  {
+   "title": "Right breast, oblique view (MLO)",
+   "media": "mam-003-mlo"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Dense mass, from above",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     738,
+     1618
+    ],
+    [
+     728,
+     1672
+    ],
+    [
+     699,
+     1716
+    ],
+    [
+     657,
+     1740
+    ],
+    [
+     610,
+     1740
+    ],
+    [
+     568,
+     1716
+    ],
+    [
+     539,
+     1672
+    ],
+    [
+     529,
+     1618
+    ],
+    [
+     539,
+     1564
+    ],
+    [
+     568,
+     1520
+    ],
+    [
+     610,
+     1496
+    ],
+    [
+     657,
+     1496
+    ],
+    [
+     699,
+     1520
+    ],
+    [
+     728,
+     1564
+    ]
+   ]
+  },
+  {
+   "n": "Dense mass, oblique view",
+   "study": 1,
+   "near": 30,
+   "p": [
+    [
+     960,
+     1812
+    ],
+    [
+     949,
+     1858
+    ],
+    [
+     920,
+     1895
+    ],
+    [
+     877,
+     1915
+    ],
+    [
+     829,
+     1915
+    ],
+    [
+     786,
+     1895
+    ],
+    [
+     757,
+     1858
+    ],
+    [
+     746,
+     1812
+    ],
+    [
+     757,
+     1765
+    ],
+    [
+     786,
+     1728
+    ],
+    [
+     829,
+     1708
+    ],
+    [
+     877,
+     1708
+    ],
+    [
+     920,
+     1728
+    ],
+    [
+     949,
+     1765
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A mass that is whiter than the tissue around it",
+   "ok": true
+  },
+  {
+   "t": "Its edge has spikes",
+   "ok": true
+  },
+  {
+   "t": "There are scattered areas of white gland tissue",
+   "ok": true
+  },
+  {
+   "t": "The mass lies in the upper outer part of the breast",
+   "ok": false
+  },
+  {
+   "t": "The breast is made of fat only",
+   "ok": false
+  }
+ ],
+ "describe": "The right breast has scattered areas of gland tissue, most evident towards the upper outer part. A very dense, irregular mass with spikes lies in the lower inner part of the right breast. It is visible on both views, next to the skin marker. This is highly suspicious of breast cancer.",
+ "words": [
+  {
+   "t": "Mass",
+   "any": [
+    "mass",
+    "lump",
+    "lesion"
+   ]
+  },
+  {
+   "t": "Edge with spikes",
+   "any": [
+    "spicul",
+    "spik",
+    "irregular",
+    "radiating"
+   ]
+  },
+  {
+   "t": "Lower inner part",
+   "any": [
+    "lower inner",
+    "inner lower",
+    "inferomedial",
+    "lower medial",
+    "liq"
+   ]
+  },
+  {
+   "t": "Scattered gland tissue",
+   "any": [
+    "scattered",
+    "patchy gland",
+    "patchy fibroglandular"
+   ]
+  },
+  {
+   "t": "Cancer is likely",
+   "any": [
+    "cancer",
+    "malignan",
+    "suspicious",
+    "carcinoma"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Breast cancer in the lower inner right breast",
+   "ok": true,
+   "why": "The mass is whiter than normal tissue, has spikes and lies under the lump that the person feels.",
+   "for": [
+    "Edge with spikes",
+    "Under the lump",
+    "Whiter than normal tissue"
+   ]
+  },
+  {
+   "t": "An island of normal gland tissue",
+   "why": "Normal tissue holds dark fat between its strands and has soft, curved edges.",
+   "for": [
+    "Overlapping gland tissue nearby"
+   ],
+   "against": [
+    "Whiter than the rest",
+    "Edge with spikes"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Cyst",
+   "why": "It is common at this age, but it has a smooth edge.",
+   "for": [
+    "Age"
+   ],
+   "against": [
+    "Edge with spikes"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fibroadenoma",
+   "why": "It has a smooth edge and pushes the tissue aside.",
+   "for": [
+    "Lump"
+   ],
+   "against": [
+    "Edge with spikes"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Ultrasound of the lump and the armpit, then a needle biopsy",
+   "ok": true,
+   "why": "Ultrasound can guide core biopsy if it shows the mass. If it does not, arrange mammographically guided sampling."
+  },
+  {
+   "t": "Screening again in two years",
+   "why": "A lump that can be felt needs answers now, whatever screening says."
+  },
+  {
+   "t": "Nothing, because dense tissue explains the lump",
+   "why": "Dense tissue can hide cancer. It does not explain a mass with spikes."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "From above: low on this picture means the inner side of the breast.",
+   "find": 0
+  },
+  {
+   "t": "On the oblique view the mass lies low. So it is in the lower inner part.",
+   "find": 1
+  },
+  {
+   "t": "In this person a biopsy proved cancer."
+  }
+ ],
+ "teach": [
+  "Look at the parts with little tissue: the inner side, the fat behind the gland, and the lower breast.",
+  "Dense tissue hides masses. A normal mammogram does not explain a lump. Go on with ultrasound.",
+  "On the view from above the outer side is usually shown at the top."
+ ],
+ "links": [
+  {
+   "t": "How to read a mammogram",
+   "href": "/guides/search-mammogram"
+  }
+ ],
+ "sources": [
+  {
+   "text": "BI-RADS Mammography Reporting and Assessment Categories. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK539816/"
+  },
+  {
+   "text": "Breast Cancer. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/"
+  },
+  {
+   "text": "Screening Mammography in Breast Cancer Detection. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559310/"
+  },
+  {
+   "text": "CBIS-DDSM mass training records. The Cancer Imaging Archive",
+   "url": "https://www.cancerimagingarchive.net/wp-content/uploads/mass_case_description_train_set.csv"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "Barium swallow, side view of the neck",
+ "meta": {
+  "w": 662,
+  "h": 606,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "Fluoroscopy",
+  "lossy": true
+ },
+ "source": {
+  "title": "Zenkerdivertkel - 59m - RF - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Zenkerdivertkel_-_59m_-_RF_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "name": "CT of the abdomen with contrast, axial",
+ "meta": {
+  "w": 1208,
+  "h": 1017,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "CT",
+  "lossy": true
+ },
+ "source": {
+  "title": "Akute exsudative Pankreatitis - CT axial",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Akute_exsudative_Pankreatitis_-_CT_axial.jpg",
+  "licence": "CC BY-SA 3.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

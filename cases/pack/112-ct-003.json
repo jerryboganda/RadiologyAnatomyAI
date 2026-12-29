@@ -1,0 +1,305 @@
+{
+ "id": "ct-003",
+ "title": "Breathless when lying flat",
+ "region": "thorax",
+ "modality": "CT",
+ "specialty": "Heart",
+ "level": "Core",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "A 78-year-old has been more and more breathless for two weeks, worst when lying flat. The heart looked very large on a chest X-ray.",
+ "ask": "Two pictures. The heart muscle is light grey and the fat is dark. What lies around the heart?",
+ "studies": [
+  {
+   "title": "CT of the chest with contrast, axial",
+   "media": "ct-003-ax"
+  },
+  {
+   "title": "CT of the chest with contrast, coronal",
+   "media": "ct-003-co"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fluid behind and beside the heart",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     265,
+     440
+    ],
+    [
+     330,
+     445
+    ],
+    [
+     430,
+     440
+    ],
+    [
+     520,
+     408
+    ],
+    [
+     595,
+     350
+    ],
+    [
+     635,
+     280
+    ],
+    [
+     655,
+     200
+    ],
+    [
+     690,
+     260
+    ],
+    [
+     692,
+     335
+    ],
+    [
+     660,
+     390
+    ],
+    [
+     600,
+     440
+    ],
+    [
+     520,
+     470
+    ],
+    [
+     430,
+     490
+    ],
+    [
+     330,
+     488
+    ],
+    [
+     265,
+     468
+    ]
+   ]
+  },
+  {
+   "n": "Fluid under the heart",
+   "study": 1,
+   "near": 20,
+   "p": [
+    [
+     265,
+     445
+    ],
+    [
+     340,
+     478
+    ],
+    [
+     430,
+     488
+    ],
+    [
+     540,
+     475
+    ],
+    [
+     610,
+     430
+    ],
+    [
+     645,
+     350
+    ],
+    [
+     625,
+     260
+    ],
+    [
+     665,
+     310
+    ],
+    [
+     675,
+     400
+    ],
+    [
+     645,
+     470
+    ],
+    [
+     565,
+     508
+    ],
+    [
+     430,
+     512
+    ],
+    [
+     330,
+     492
+    ],
+    [
+     268,
+     468
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "An even grey layer around the heart",
+   "ok": true
+  },
+  {
+   "t": "The layer is widest behind the left chamber",
+   "ok": true
+  },
+  {
+   "t": "A small amount of fluid in the left pleural space",
+   "ok": true
+  },
+  {
+   "t": "Gas between the layers around the heart",
+   "ok": false
+  },
+  {
+   "t": "A clot in the aorta",
+   "ok": false
+  }
+ ],
+ "describe": "A wide, even layer of fluid lies around the heart inside the pericardium. It is widest behind the left ventricle and below the heart. A small effusion lies in the left pleural space. The heart chambers are filled with contrast. This is a large pericardial effusion.",
+ "words": [
+  {
+   "t": "Fluid around the heart",
+   "any": [
+    "pericardial",
+    "around the heart"
+   ]
+  },
+  {
+   "t": "Fluid",
+   "any": [
+    "fluid",
+    "effusion"
+   ]
+  },
+  {
+   "t": "Large",
+   "any": [
+    "large",
+    "wide",
+    "moderate",
+    "big"
+   ]
+  },
+  {
+   "t": "Fluid in the left pleural space",
+   "any": [
+    "pleural"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Large pericardial effusion",
+   "ok": true,
+   "why": "An even grey layer follows the outline of the heart, inside the pericardium.",
+   "for": [
+    "Even layer around the heart",
+    "Large heart shadow on X-ray"
+   ]
+  },
+  {
+   "t": "A large, weak heart",
+   "why": "The chambers would be wide. Here the layer around the heart makes the shadow large.",
+   "for": [
+    "Breathless when lying flat",
+    "Large heart shadow"
+   ],
+   "against": [
+    "The shadow is large because of the fluid"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fat around the heart",
+   "why": "Fat is darker than fluid, as the thin dark layer next to the muscle shows.",
+   "for": [
+    "Layer around the heart"
+   ],
+   "against": [
+    "As grey as fluid, not dark"
+   ]
+  },
+  {
+   "t": "Fluid only in the left pleural space",
+   "why": "There is a little fluid there, but it lies behind the lung. The main layer goes all the way round the heart.",
+   "for": [
+    "Some fluid on the left"
+   ],
+   "against": [
+    "Layer goes round the heart"
+   ],
+   "keep": true
+  }
+ ],
+ "next": [
+  {
+   "t": "Tell the team at once. They need the blood pressure, an ECG and an ultrasound of the heart now",
+   "ok": true,
+   "why": "CT shows the fluid. Ultrasound and the bedside examination show if the heart can still fill. If not, the fluid has to come out at once."
+  },
+  {
+   "t": "Report it as a chance finding for the next routine visit",
+   "why": "Breathlessness with this much fluid can mean that the heart is being squeezed."
+  },
+  {
+   "t": "Give a strong diuretic for a weak heart",
+   "why": "Less filling can make a squeezed heart fail."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The layer curves round the left chamber. The thin dark line inside it is normal fat.",
+   "find": 0
+  },
+  {
+   "t": "The same fluid from the front. It also lies on the diaphragm.",
+   "find": 1
+  },
+  {
+   "t": "The cause is not visible here. Common ones are infection, cancer, kidney failure, a heart attack, an operation and diseases of the immune system."
+  }
+ ],
+ "teach": [
+  "The speed matters more than the amount. A small amount that comes fast can stop the heart from filling.",
+  "On the original CT, dense fluid can suggest blood. Consider injury or an aortic tear in the right setting. Density alone cannot prove bleeding.",
+  "Pericardial fluid runs in front of the descending aorta. Pleural fluid lies behind it."
+ ],
+ "links": [
+  {
+   "t": "Left ventricle",
+   "href": "/library/left-ventricle"
+  },
+  {
+   "t": "Diaphragm",
+   "href": "/library/diaphragm"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Pericardial Effusion. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK431089/"
+  },
+  {
+   "text": "Cardiac Tamponade. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK431090/"
+  }
+ ]
+}

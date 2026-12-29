@@ -1,4 +1,4 @@
-import { A, useSearchParams } from '@solidjs/router'
+import { A, useBeforeLeave, useSearchParams } from '@solidjs/router'
 import { BookOpen, Search, X } from 'lucide-solid'
 import { createMemo, createSignal, For, onCleanup, onMount, Show } from 'solid-js'
 import { ENTRIES, entryFor } from '../content/structures'
@@ -30,6 +30,8 @@ export default function Library() {
   })
   let timer = 0
   const type = (v: string) => { setText(v); clearTimeout(timer); timer = window.setTimeout(() => setQs({ q: v || undefined }, { replace: true }), 250) }
+  // a page opened right after typing wins over the address of the search
+  useBeforeLeave((e) => { if (new URL(String(e.to), location.href).pathname !== e.from.pathname) clearTimeout(timer) })
   onCleanup(() => clearTimeout(timer)); onMount(() => { const go = () => requestAnimationFrame(restoreScroll); q.data() ? go() : void loadBody().then(() => setTimeout(go, 60), () => {}) })
   const clear = () => { setText(''); setQs({ q: undefined, region: undefined, system: undefined }) }
   return <main class="page"><div class="wrap mid">

@@ -1,0 +1,341 @@
+{
+ "id": "abd-002",
+ "title": "A tight, swollen abdomen",
+ "region": "abdomen",
+ "modality": "X-ray",
+ "specialty": "Abdomen",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "An 84-year-old from a care home has a tight, swollen abdomen and has passed no stool and no gas for three days. Constipation has been a problem for years.",
+ "ask": "Two films. Mark the widest loops. Where do they come from?",
+ "studies": [
+  {
+   "title": "Abdomen X-ray, lying on the back",
+   "media": "abd-002-ap"
+  },
+  {
+   "title": "Abdomen X-ray, lying on the left side",
+   "media": "abd-002-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Very wide loop of colon that crosses the pelvis",
+   "study": 0,
+   "near": 40,
+   "p": [
+    [
+     20,
+     740
+    ],
+    [
+     170,
+     725
+    ],
+    [
+     230,
+     840
+    ],
+    [
+     400,
+     985
+    ],
+    [
+     540,
+     1000
+    ],
+    [
+     680,
+     930
+    ],
+    [
+     740,
+     840
+    ],
+    [
+     850,
+     830
+    ],
+    [
+     830,
+     960
+    ],
+    [
+     700,
+     1120
+    ],
+    [
+     560,
+     1180
+    ],
+    [
+     400,
+     1170
+    ],
+    [
+     240,
+     1140
+    ],
+    [
+     100,
+     1010
+    ],
+    [
+     30,
+     870
+    ]
+   ]
+  },
+  {
+   "n": "Very wide loop of colon in the middle",
+   "study": 0,
+   "near": 40,
+   "p": [
+    [
+     125,
+     700
+    ],
+    [
+     105,
+     500
+    ],
+    [
+     190,
+     350
+    ],
+    [
+     400,
+     390
+    ],
+    [
+     590,
+     440
+    ],
+    [
+     670,
+     560
+    ],
+    [
+     695,
+     720
+    ],
+    [
+     660,
+     900
+    ],
+    [
+     540,
+     985
+    ],
+    [
+     400,
+     970
+    ],
+    [
+     270,
+     870
+    ]
+   ]
+  },
+  {
+   "n": "Long fluid levels",
+   "study": 1,
+   "near": 40,
+   "p": [
+    [
+     230,
+     690
+    ],
+    [
+     930,
+     690
+    ],
+    [
+     930,
+     800
+    ],
+    [
+     560,
+     800
+    ],
+    [
+     230,
+     760
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Very wide loops of colon that rise from the pelvis",
+   "ok": true
+  },
+  {
+   "t": "Thick white lines where the walls of two loops touch",
+   "ok": true
+  },
+  {
+   "t": "Long fluid levels on the film lying on the side",
+   "ok": true
+  },
+  {
+   "t": "Folds that cross the whole width of all wide loops",
+   "ok": false
+  },
+  {
+   "t": "Free gas above the liver on the film lying on the side",
+   "ok": false
+  }
+ ],
+ "describe": "The colon is very wide. Huge gas-filled loops rise from the pelvis into the middle and the right side of the abdomen. Where their walls touch, they form thick white lines. More gas and stool lies in the rest of the colon. No gas is visible in the rectum. On the film lying on the left side there are long fluid levels. No free gas is visible. The picture fits a twist of the sigmoid colon.",
+ "words": [
+  {
+   "t": "Very wide",
+   "any": [
+    "wide",
+    "dilat",
+    "distended",
+    "huge"
+   ]
+  },
+  {
+   "t": "Colon",
+   "any": [
+    "colon",
+    "large bowel",
+    "sigmoid"
+   ]
+  },
+  {
+   "t": "Rises from the pelvis",
+   "any": [
+    "pelvis",
+    "coffee bean",
+    "bent inner tube"
+   ]
+  },
+  {
+   "t": "Fluid levels",
+   "any": [
+    "fluid level",
+    "air fluid",
+    "levels"
+   ]
+  },
+  {
+   "t": "No free gas",
+   "any": [
+    "no free gas",
+    "no free air",
+    "no pneumoperitoneum",
+    "without free air",
+    "without free gas",
+    "no visible free gas",
+    "no visible free air"
+   ]
+  },
+  {
+   "t": "Twist of the sigmoid",
+   "any": [
+    "twist",
+    "volvul"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Twist of the sigmoid colon (sigmoid volvulus)",
+   "ok": true,
+   "why": "Huge loops without many folds rise from the pelvis, their walls touch, and the rectum holds no gas. Age, a care home and long constipation fit.",
+   "for": [
+    "Loops rise from the pelvis",
+    "Walls touch in a thick line",
+    "Empty rectum"
+   ]
+  },
+  {
+   "t": "Colon blocked by a cancer",
+   "why": "It can look alike, and the colon above it is wide too. A single huge loop from the pelvis speaks more for a twist. CT tells them apart.",
+   "for": [
+    "Wide colon",
+    "No gas in the rectum"
+   ],
+   "against": [
+    "Huge loops from the pelvis"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Twist of the caecum",
+   "why": "One wide loop then lies in the middle or in the left upper abdomen, the small bowel is wide, and the rest of the colon is empty.",
+   "for": [
+    "One huge loop"
+   ],
+   "against": [
+    "Gas and stool in the rest of the colon"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Obstruction of the small bowel",
+   "why": "The wide loops here are far too wide, and the folds do not cross them from wall to wall.",
+   "for": [
+    "Fluid levels"
+   ],
+   "against": [
+    "The wide loops are colon"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Call the surgeons now for urgent assessment and endoscopic untwisting if there is no suspected ischaemia or perforation",
+   "ok": true,
+   "why": "The blood supply runs through the twist. Signs of dead bowel or a hole need an operation at once."
+  },
+  {
+   "t": "Give an enema on the ward and look again tomorrow",
+   "why": "The loop is closed at both ends. Waiting puts it at risk of dying and bursting."
+  },
+  {
+   "t": "Let the person drink barium to follow the bowel",
+   "why": "Oral barium delays treatment and can cause serious harm if it leaks through a perforation."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "One leg of the loop curves through the pelvis.",
+   "find": 0
+  },
+  {
+   "t": "The other huge loop lies over the spine. The white line between them is two bowel walls side by side.",
+   "find": 1
+  },
+  {
+   "t": "The long horizontal lines are where gas meets fluid in wide loops.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Huge loop from the pelvis, bent like a coffee bean, and an empty rectum: think of the sigmoid colon.",
+  "After a scope has released the twist, it often comes back. An operation is usually planned during the same stay when the person is fit enough.",
+  "Free gas on the film means a hole. Then there is no place for the scope."
+ ],
+ "links": [
+  {
+   "t": "Wide loops of bowel",
+   "href": "/guides/diff-dilated-bowel"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Sigmoid Volvulus. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441925/"
+  },
+  {
+   "text": "Large Bowel Obstruction. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441888/"
+  }
+ ]
+}

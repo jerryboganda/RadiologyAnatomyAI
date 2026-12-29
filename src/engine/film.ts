@@ -131,7 +131,7 @@ export class FilmEngine {
     const m = this.meta, f = this.frames.get(this.f); if (!m || !f || x < 0 || y < 0 || x >= m.w || y >= m.h) return
     if (this.grid?.f !== this.f) {
       const d = f.deep; if (d) this.grid = { f: this.f, at: (a, b) => [(d[a + b * m.w]! + m.base) * m.k] }
-      else { const c = new OffscreenCanvas(m.w, m.h), g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(f.bmp!, 0, 0); const b = g.getImageData(0, 0, m.w, m.h).data; this.grid = { f: this.f, at: (a, e) => { const i = 4 * (a + e * m.w); return m.ch === 1 ? [b[i]!] : [b[i]!, b[i + 1]!, b[i + 2]!] } } }
+      else { const c = Object.assign(document.createElement('canvas'), { width: m.w, height: m.h }), g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(f.bmp!, 0, 0); const b = g.getImageData(0, 0, m.w, m.h).data; this.grid = { f: this.f, at: (a, e) => { const i = 4 * (a + e * m.w); return m.ch === 1 ? [b[i]!] : [b[i]!, b[i + 1]!, b[i + 2]!] } } }
     }
     return this.grid!.at(Math.floor(x), Math.floor(y))
   }

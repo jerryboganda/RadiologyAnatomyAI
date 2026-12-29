@@ -1,0 +1,281 @@
+{
+ "id": "ct-001",
+ "title": "Out of breath since yesterday",
+ "region": "thorax",
+ "modality": "CT",
+ "specialty": "Emergency",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 57-year-old has been badly short of breath since yesterday and nearly fainted on the stairs. One calf has been swollen for a week. Oxygen saturation is 88% on air.",
+ "ask": "One slice, with contrast in the lung arteries. Contrast should fill them evenly. Mark every place where it does not.",
+ "studies": [
+  {
+   "title": "CT of the chest, contrast in the lung arteries",
+   "media": "ct-001"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Clot in the right main lung artery",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     350,
+     428
+    ],
+    [
+     380,
+     405
+    ],
+    [
+     450,
+     396
+    ],
+    [
+     520,
+     386
+    ],
+    [
+     597,
+     386
+    ],
+    [
+     592,
+     412
+    ],
+    [
+     520,
+     428
+    ],
+    [
+     450,
+     448
+    ],
+    [
+     390,
+     460
+    ],
+    [
+     355,
+     452
+    ]
+   ]
+  },
+  {
+   "n": "Clot in the left lung artery",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     704,
+     462
+    ],
+    [
+     701,
+     479
+    ],
+    [
+     692,
+     492
+    ],
+    [
+     679,
+     499
+    ],
+    [
+     665,
+     499
+    ],
+    [
+     652,
+     492
+    ],
+    [
+     643,
+     479
+    ],
+    [
+     640,
+     462
+    ],
+    [
+     643,
+     446
+    ],
+    [
+     652,
+     433
+    ],
+    [
+     665,
+     426
+    ],
+    [
+     679,
+     426
+    ],
+    [
+     692,
+     433
+    ],
+    [
+     701,
+     446
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A grey band inside the white right main lung artery",
+   "ok": true
+  },
+  {
+   "t": "A round grey gap in the white left lung artery",
+   "ok": true
+  },
+  {
+   "t": "A double channel in the aorta",
+   "ok": false
+  },
+  {
+   "t": "A thick layer of fluid around the heart",
+   "ok": false
+  }
+ ],
+ "describe": "There are large filling defects in the lung arteries. One long clot lies in the right main artery and reaches the division of the trunk. Another clot lies in the left artery. The ascending and the descending aorta are filled evenly. This is an acute pulmonary embolism in the central arteries on both sides.",
+ "words": [
+  {
+   "t": "Filling defect",
+   "any": [
+    "filling defect",
+    "clot",
+    "thromb",
+    "embol"
+   ]
+  },
+  {
+   "t": "Right artery",
+   "any": [
+    "right"
+   ]
+  },
+  {
+   "t": "Left artery",
+   "any": [
+    "left"
+   ]
+  },
+  {
+   "t": "Central",
+   "any": [
+    "central",
+    "main",
+    "trunk",
+    "proximal"
+   ]
+  },
+  {
+   "t": "Pulmonary embolism",
+   "any": [
+    "embol"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Acute pulmonary embolism on both sides",
+   "ok": true,
+   "why": "Grey clots lie inside the white lung arteries. The swollen calf points to where they came from.",
+   "for": [
+    "Gaps in the contrast on both sides",
+    "Swollen calf"
+   ]
+  },
+  {
+   "t": "Torn wall of the aorta",
+   "why": "A flap or a second channel would show inside the aorta. The aorta is filled evenly.",
+   "for": [
+    "Sudden illness"
+   ],
+   "against": [
+    "Aorta filled evenly"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Old clots that never dissolved",
+   "why": "Old clots stick to the wall, form webs, and narrow the vessel. A large fresh clot lies inside the vessel with contrast around it.",
+   "for": [
+    "Gaps in the contrast"
+   ],
+   "against": [
+    "Clot surrounded by contrast",
+    "Started yesterday"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Contrast that is not yet mixed with blood",
+   "why": "Mixing gives soft, cloudy edges. These gaps have sharp edges.",
+   "against": [
+    "Sharp edges"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Phone the team immediately for urgent assessment and treatment. Check right heart size on the full scan",
+   "ok": true,
+   "why": "Assess circulation, bleeding risk and right heart strain urgently. Anticoagulation is usual unless contraindicated. Shock or deterioration may require emergency treatment to restore flow."
+  },
+  {
+   "t": "Wait for an ultrasound of the leg before anybody starts treatment",
+   "why": "The clots in the lungs are proven. Waiting is dangerous."
+  },
+  {
+   "t": "Write the report and send it with the routine post",
+   "why": "This result has to reach the team by phone."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The long clot in the right main artery. Contrast flows around it.",
+   "find": 0
+  },
+  {
+   "t": "The second clot, in the left artery.",
+   "find": 1
+  },
+  {
+   "t": "On the full scan compare the ventricles. A larger right than left ventricle suggests right heart strain."
+  }
+ ],
+ "teach": [
+  "A fresh clot is a dark gap with sharp edges inside a white vessel.",
+  "After you find the first clot, go on: other arteries, the size of the right heart, the lungs and the fluid spaces.",
+  "A slice too early or too late gives grey arteries. Check first that the trunk is white."
+ ],
+ "links": [
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Acute Pulmonary Embolism. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/"
+  },
+  {
+   "text": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing. NICE guideline NG158",
+   "url": "https://www.nice.org.uk/guidance/ng158"
+  }
+ ]
+}

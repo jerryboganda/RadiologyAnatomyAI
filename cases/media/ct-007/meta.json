@@ -1,0 +1,27 @@
+{
+ "name": "CT of the abdomen with contrast, coronal",
+ "meta": {
+  "w": 1460,
+  "h": 1124,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "CT",
+  "lossy": true
+ },
+ "source": {
+  "title": "Divertikulitis mit gedeckter Perforation AWMF 2a 58M - CT coronar KM pv - 004",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Divertikulitis_mit_gedeckter_Perforation_AWMF_2a_58M_-_CT_coronar_KM_pv_-_004.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "id": "ct-005",
+ "title": "White specks beside the spine",
+ "region": "abdomen",
+ "modality": "X-ray",
+ "specialty": "Abdomen",
+ "level": "Advanced",
+ "minutes": 6,
+ "age": "Older adult",
+ "history": "A 79-year-old has had pain in the upper abdomen for years, has lost weight and passes fatty stools. An abdomen X-ray was taken, then CT with contrast.",
+ "ask": "Start with the X-ray. Mark the white specks. Then find the organ on CT that holds them.",
+ "studies": [
+  {
+   "title": "Abdomen X-ray",
+   "media": "ct-005-xr"
+  },
+  {
+   "title": "CT of the abdomen, axial",
+   "media": "ct-005-ax"
+  },
+  {
+   "title": "CT of the abdomen, coronal",
+   "media": "ct-005-co"
+  }
+ ],
+ "finds": [
+  {
+   "n": "White specks left of the spine",
+   "study": 0,
+   "near": 40,
+   "p": [
+    [
+     560,
+     330
+    ],
+    [
+     620,
+     230
+    ],
+    [
+     710,
+     225
+    ],
+    [
+     705,
+     420
+    ],
+    [
+     640,
+     560
+    ],
+    [
+     560,
+     640
+    ],
+    [
+     490,
+     620
+    ],
+    [
+     500,
+     480
+    ]
+   ]
+  },
+  {
+   "n": "The same specks in the pancreas",
+   "study": 1,
+   "near": 25,
+   "p": [
+    [
+     284,
+     151
+    ],
+    [
+     348,
+     132
+    ],
+    [
+     470,
+     145
+    ],
+    [
+     524,
+     179
+    ],
+    [
+     594,
+     201
+    ],
+    [
+     640,
+     263
+    ],
+    [
+     634,
+     313
+    ],
+    [
+     585,
+     289
+    ],
+    [
+     534,
+     244
+    ],
+    [
+     478,
+     235
+    ],
+    [
+     420,
+     244
+    ],
+    [
+     370,
+     268
+    ],
+    [
+     305,
+     270
+    ],
+    [
+     280,
+     220
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "Many small white specks that cross the spine in the upper abdomen",
+   "ok": true
+  },
+  {
+   "t": "On CT the specks lie inside the pancreas",
+   "ok": true
+  },
+  {
+   "t": "White specks only in the kidneys",
+   "ok": false
+  },
+  {
+   "t": "White specks only in the wall of the aorta",
+   "ok": false
+  }
+ ],
+ "describe": "The X-ray shows many small calcifications in the upper abdomen, on both sides of the spine and mainly on the left. On CT they lie inside the pancreas, from the head to the tail. This is typical of chronic pancreatitis. The CT also shows fluid in the abdomen and a large, full stomach, which need their own explanation. There is also a dense focus in the right kidney, possibly a stone, with fullness of the renal pelvis. Check the collecting system on the full scan.",
+ "words": [
+  {
+   "t": "Calcifications",
+   "any": [
+    "calcif",
+    "calcium",
+    "specks",
+    "stones"
+   ]
+  },
+  {
+   "t": "In the pancreas",
+   "any": [
+    "pancrea"
+   ]
+  },
+  {
+   "t": "Chronic pancreatitis",
+   "any": [
+    "chronic"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Chronic pancreatitis with calcifications",
+   "ok": true,
+   "why": "Specks of calcium spread through the whole pancreas are typical. Pain for years, weight loss and fatty stools fit.",
+   "for": [
+    "Specks through the whole pancreas",
+    "Fatty stools"
+   ]
+  },
+  {
+   "t": "Kidney stones",
+   "why": "They lie in the kidneys or along the ureters, not across the spine.",
+   "for": [
+    "White specks beside the spine"
+   ],
+   "against": [
+    "The specks lie in the pancreas"
+   ]
+  },
+  {
+   "t": "Calcium in the wall of the aorta",
+   "why": "It forms lines along the vessel. Some is visible here too, but it is not the cause of the many specks.",
+   "for": [
+    "Older person"
+   ],
+   "against": [
+    "Specks away from the aorta"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Cancer of the pancreas",
+   "why": "Specks through the whole gland are not a sign of cancer. But chronic pancreatitis raises the risk, so a new lump or new weight loss has to be looked into.",
+   "for": [
+    "Weight loss"
+   ],
+   "against": [
+    "Diffuse calcification favours chronic pancreatitis"
+   ],
+   "keep": true
+  }
+ ],
+ "next": [
+  {
+   "t": "Report it, and suggest a check for poor digestion, diabetes and cancer of the pancreas",
+   "ok": true,
+   "why": "The damaged gland makes too little juice and insulin. New weight loss needs an explanation, and the fluid in the abdomen does too."
+  },
+  {
+   "t": "Report kidney stones and send the person to urology",
+   "why": "The specks are not in the kidneys."
+  },
+  {
+   "t": "No further steps, because the specks are old",
+   "why": "The specks are old, but the weight loss, the fatty stools and the fluid still need care."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Many fine specks lie left of the spine, and some lie over it.",
+   "find": 0
+  },
+  {
+   "t": "CT puts them in the pancreas.",
+   "find": 1
+  },
+  {
+   "t": "The coronal picture shows the specks in the head of the pancreas as well."
+  },
+  {
+   "t": "A single white spot also lies in the right kidney. It may be a stone."
+  }
+ ],
+ "teach": [
+  "Specks of calcium that cross the spine at the level of the first two lumbar vertebrae: think of the pancreas.",
+  "Alcohol and smoking are the leading causes. Genes, blocked ducts and immune disease are others.",
+  "Do not stop at the old finding. Ask what is new on the pictures."
+ ],
+ "links": [
+  {
+   "t": "Pancreas",
+   "href": "/library/pancreas"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Chronic Pancreatitis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK482325/"
+  },
+  {
+   "text": "Pancreatitis. NICE guideline NG104",
+   "url": "https://www.nice.org.uk/guidance/ng104"
+  }
+ ]
+}

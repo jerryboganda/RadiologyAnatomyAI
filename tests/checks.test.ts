@@ -6,12 +6,13 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { LESSONS } from '../src/content/lessons'
+import { GUIDES, KINDS } from '../src/content/guides'
 import { ENTRIES } from '../src/content/structures'
 import { lessonWords } from '../src/content/words'
 import { AI, type Cite, sealOf, seals, sourcesOf } from '../src/lib/checked'
 
-type Row = { kind?: 'lesson'; id: string; verdict: 'pass' | 'fix'; sources: Cite[] }
-const what = new Map<string, unknown>([...ENTRIES.map((e): [string, unknown] => [`text-${e.id}`, e]), ...LESSONS.map((l): [string, unknown] => [`lesson-${l.id}`, lessonWords(l.id)!.base])])
+type Row = { kind?: 'lesson' | 'guide'; id: string; verdict: 'pass' | 'fix'; sources: Cite[] }
+const what = new Map<string, unknown>([...ENTRIES.map((e): [string, unknown] => [`text-${e.id}`, e]), ...LESSONS.map((l): [string, unknown] => [`lesson-${l.id}`, lessonWords(l.id)!.base]), ...GUIDES.map((g): [string, unknown] => [`guide-${g.id}`, g])])
 const sum = (id: string) => createHash('sha256').update(JSON.stringify(what.get(id))).digest('hex').slice(0, 16), FILE = 'src/content/checks.json'
 
 describe('what the second reader checked', () => {
@@ -24,6 +25,17 @@ describe('what the second reader checked', () => {
     const f = JSON.parse(readFileSync(FILE, 'utf8')) as { items: Record<string, { sum: string; at: string; sources?: Cite[] }> }
     expect(Object.entries(f.items).filter(([id, c]) => !what.has(id) || c.sum !== sum(id)).map(([id]) => id)).toEqual([])
     for (const [id, c] of Object.entries(f.items)) { expect(c.at, id).toMatch(/^\d{4}-\d\d-\d\d$/); for (const s of c.sources ?? []) expect(s.url, id).toMatch(/^https:\/\/\S+$/) }
+  })
+})
+
+/** Pages to look things up. */
+describe('the reading guides', () => {
+  it('are complete, name their sources and hold whole tables', () => {
+    expect(new Set(GUIDES.map((g) => g.id)).size).toBe(GUIDES.length)
+    for (const g of GUIDES) {
+      expect(KINDS, g.id).toContain(g.kind); expect(g.id).toMatch(/^[a-z][a-z-]+$/); expect(g.is.length, g.id).toBeGreaterThan(20); expect(g.parts.length, g.id).toBeGreaterThan(0); expect(g.src.length, g.id).toBeGreaterThan(0); for (const s of g.src) expect(s.url, g.id).toMatch(/^https:\/\/\S+$/)
+      for (const p of g.parts) { expect(p.body.length, `${g.id}: ${p.h}`).toBeGreaterThan(0); for (const b of p.body) if ('rows' in b) { expect(b.rows.length, g.id).toBeGreaterThan(1); expect(new Set(b.rows.map((r) => r.length)).size, `${g.id}: ${JSON.stringify(b.rows)}`).toBe(1) } }
+    }
   })
 })
 

@@ -93,6 +93,36 @@ jobs:
         if: always()
         with: { name: "shots-${{ matrix.part }}", path: shots, retention-days: 3, if-no-files-found: ignore }
 
+  # The other browsers people use. Chrome above does every part; these do the ones that draw, play, print and sign in.
+  # Firefox is not here: on these machines, without a graphics card, it stands still while it draws the body. On Windows it works; test it there with BROWSER=firefox.
+  browsers:
+    needs: [web, binary]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: { browser: [msedge, webkit] }
+    env: { WAIT: 45000, SOFT_GL: 1, PG_BIN: /usr/lib/postgresql/16/bin, STRATA_BIN: "${{ github.workspace }}/bin/strata-server", SHOTS: "${{ github.workspace }}/shots", BROWSER: "${{ matrix.browser }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      - if: matrix.browser != 'msedge'
+        run: npx playwright-core install --with-deps ${{ matrix.browser }}
+      - uses: actions/download-artifact@v8
+        with: { name: dist, path: dist }
+      - uses: actions/download-artifact@v8
+        with: { name: server, path: bin }
+      - name: Start the test server
+        run: |
+          chmod +x "$STRATA_BIN"; mkdir -p shots; node server/dev.mjs try > try.log 2>&1 &
+          for i in $(seq 60); do curl -sf http://127.0.0.1:5191/api/health && exit 0; sleep 1; done; cat try.log server/.data/pg.log; exit 1
+      - run: bad=0; for two in 'account refusals' 'cases viewer' 'film pagesA'; do node tests/live.mjs $two || bad=1; done; exit $bad
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "shots-${{ matrix.browser }}", path: shots, retention-days: 3, if-no-files-found: ignore }
+
   # The Windows program against the real server, and a few pages from a site built and served on Windows.
   windows:
     if: github.ref == 'refs/heads/main' || inputs.windows

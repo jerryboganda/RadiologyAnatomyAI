@@ -1,0 +1,26 @@
+{
+ "name": "CT of the chest, contrast in the lung arteries",
+ "meta": {
+  "w": 1010,
+  "h": 836,
+  "n": 1,
+  "ch": 1,
+  "ext": "webp",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "CT"
+ },
+ "source": {
+  "title": "Lungenembolie Computertomographie",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Lungenembolie_Computertomographie.png",
+  "licence": "CC BY-SA 3.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

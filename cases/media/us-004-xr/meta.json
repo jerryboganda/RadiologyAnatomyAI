@@ -1,0 +1,27 @@
+{
+ "name": "Ankle, side view",
+ "meta": {
+  "w": 478,
+  "h": 1096,
+  "n": 1,
+  "ch": 3,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "Achillessehnenruptur Sono",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Achillessehnenruptur_Sono.jpg",
+  "licence": "CC BY-SA 3.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}

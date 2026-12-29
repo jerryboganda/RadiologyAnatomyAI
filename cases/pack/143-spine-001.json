@@ -1,0 +1,327 @@
+{
+ "id": "spine-001",
+ "title": "Heavy legs for half a year",
+ "region": "back",
+ "modality": "MRI",
+ "specialty": "Brain and spine",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Adult",
+ "history": "A 58-year-old has had heavy, stiff legs for six months. Now walking is unsteady, and the skin feels numb up to the belly.",
+ "ask": "Two views of the thoracic spine. On the first the contrast is bright, on the second the fluid is bright. Is the mass in the cord, beside the cord or outside the dura? What do you report?",
+ "studies": [
+  {
+   "title": "T1 with contrast, sagittal",
+   "media": "spine-001-sag"
+  },
+  {
+   "title": "T2, coronal",
+   "media": "spine-001-cor"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Mass that takes up contrast",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     280,
+     296
+    ],
+    [
+     296,
+     283
+    ],
+    [
+     306,
+     273
+    ],
+    [
+     314,
+     287
+    ],
+    [
+     331,
+     328
+    ],
+    [
+     322,
+     337
+    ],
+    [
+     300,
+     339
+    ],
+    [
+     292,
+     322
+    ]
+   ]
+  },
+  {
+   "n": "The same mass beside the cord",
+   "study": 1,
+   "near": 20,
+   "p": [
+    [
+     253,
+     185
+    ],
+    [
+     270,
+     162
+    ],
+    [
+     300,
+     157
+    ],
+    [
+     318,
+     165
+    ],
+    [
+     322,
+     200
+    ],
+    [
+     322,
+     250
+    ],
+    [
+     328,
+     285
+    ],
+    [
+     305,
+     282
+    ],
+    [
+     280,
+     272
+    ],
+    [
+     262,
+     255
+    ],
+    [
+     250,
+     225
+    ]
+   ]
+  },
+  {
+   "n": "Spinal cord, pushed to the side and thin",
+   "study": 1,
+   "near": 15,
+   "p": [
+    [
+     238,
+     115
+    ],
+    [
+     256,
+     115
+    ],
+    [
+     256,
+     170
+    ],
+    [
+     247,
+     200
+    ],
+    [
+     247,
+     250
+    ],
+    [
+     262,
+     285
+    ],
+    [
+     270,
+     310
+    ],
+    [
+     240,
+     310
+    ],
+    [
+     224,
+     270
+    ],
+    [
+     215,
+     220
+    ],
+    [
+     218,
+     165
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The mass enhances strongly and fairly uniformly",
+   "ok": true
+  },
+  {
+   "t": "The cord is pushed to one side and is thin",
+   "ok": true
+  },
+  {
+   "t": "Bright fluid forms a cap above and below the mass",
+   "ok": true
+  },
+  {
+   "t": "The mass lies inside a swollen cord",
+   "ok": false
+  },
+  {
+   "t": "A destroyed vertebra presses on the cord",
+   "ok": false
+  }
+ ],
+ "describe": "A sharply defined mass in the thoracic canal enhances strongly. It appears intradural and extramedullary. On the coronal image it lies to the left of the cord and pushes the cord to the right, markedly compressing it. Bright fluid caps the mass above and below. No adjacent vertebral destruction is apparent. A spinal meningioma is likely. This cord compression needs immediate specialist assessment.",
+ "words": [
+  {
+   "t": "A mass",
+   "any": [
+    "mass",
+    "lesion",
+    "tumour",
+    "tumor"
+   ]
+  },
+  {
+   "t": "Contrast",
+   "any": [
+    "contrast",
+    "enhanc"
+   ]
+  },
+  {
+   "t": "Where it lies",
+   "any": [
+    "beside the cord",
+    "inside the dura",
+    "intradural",
+    "extramedullary",
+    "outside the cord"
+   ]
+  },
+  {
+   "t": "The cord",
+   "any": [
+    "pushes the cord",
+    "presses on the cord",
+    "compress",
+    "cord is thin",
+    "displaces the cord"
+   ]
+  },
+  {
+   "t": "The name",
+   "any": [
+    "meningioma"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Meningioma in the spinal canal",
+   "ok": true,
+   "why": "Inside the dura, beside the cord, even contrast. The thoracic spine is its usual place.",
+   "for": [
+    "Beside the cord, inside the dura",
+    "Strong, even contrast",
+    "Slow story"
+   ]
+  },
+  {
+   "t": "Nerve sheath tumour (schwannoma)",
+   "why": "Often brighter on T2, sometimes with cysts, and it can grow out through the opening of a nerve like a dumbbell.",
+   "for": [
+    "Beside the cord, inside the dura"
+   ],
+   "against": [
+    "Relatively low T2 signal",
+    "No clear extension through a nerve opening on these views"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Metastasis from a vertebra",
+   "why": "It lies outside the dura and starts in the bone.",
+   "for": [
+    "Pressure on the cord"
+   ],
+   "against": [
+    "Vertebrae not destroyed"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Tumour of the cord itself (ependymoma)",
+   "why": "The cord would be swollen around it, not pushed to the side.",
+   "for": [
+    "Takes up contrast"
+   ],
+   "against": [
+    "The cord lies beside the mass"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Contact the spinal or neurosurgical team immediately about progressive cord compression",
+   "ok": true,
+   "why": "Walking is getting worse, so the cord is in danger. Most of these tumours can be removed, and many people walk better afterwards."
+  },
+  {
+   "t": "New MRI in one year",
+   "why": "The cord is already pressed, and the person is getting worse."
+  },
+  {
+   "t": "Needle biopsy through the back",
+   "why": "The place and the look are enough for the plan, and the cord lies right beside it."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Bright and even after contrast.",
+   "find": 0
+  },
+  {
+   "t": "The mass is darker than the surrounding fluid on T2. Fluid above and below favours an intradural location.",
+   "find": 1
+  },
+  {
+   "t": "The cord is squeezed against the other side.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Ask first: in the cord, beside it but inside the dura, or outside the dura? The list of tumours follows from the place.",
+  "Look for fluid capping the mass and for displacement of the cord. An extradural mass can push the dural sac inwards and displace epidural fat.",
+  "Stiff legs and a sensory level suggest spinal cord disease. Arrange urgent MRI of the suspected region. Extend coverage if the level is uncertain or multifocal disease is suspected."
+ ],
+ "links": [
+  {
+   "t": "Lumbar spine MRI with labels",
+   "href": "/scans/spine"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Meningioma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560538/"
+  },
+  {
+   "text": "Spinal Cord Compression. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557604/"
+  }
+ ]
+}
