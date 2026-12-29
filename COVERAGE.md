@@ -29,6 +29,7 @@ The formats of FRCR, EDiR and ABR were read on their official pages on 29 Decemb
 
 No radiologist has checked anything yet. The owner decided on 29 December that a second AI model reads everything before it is published. Each item says "Reviewed by AI, not by a radiologist", with the day. A radiologist can sign an item later, and then their name stands there instead.
 
+- Read by the second AI: 111 cases, 126 anatomy pictures of the exams, 66 guides, 123 texts and 21 lessons. Not read by it: the landmarks on 13 dissection plates, which AI placed, and the outlines on the scans, which come from the source studies. Both say "not checked yet" on the screen.
 - A check holds only for the exact words that were read: one changed letter removes it (`tests/checks.test.ts`, and the server for cases).
 - Unchecked cases stay out of exams, scores and learning paths. This is tested on the server.
 - Every picture has its author, address and licence, shown after the answer and on Credits. Without them the server does not show it.
