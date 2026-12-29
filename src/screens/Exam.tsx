@@ -126,7 +126,7 @@ function Answer(p: { x: Item }) {
     <Show when={x.k === 'oral'}><For each={x.past} fallback={<p class="muted">You did not answer this one.</p>}>{(s) => <section class="col gap3 ex-p"><h2>{s.q}</h2><div class="case-m small"><b>You said</b><p>{s.text || 'Nothing'}</p></div><Show when={s.model}><p class="small ex-l">{s.model}</p></Show><Points l={s.points.map((q) => ({ t: q.t, hit: q.ok }))} yes=", said" no=", not said" /></section>}</For></Show>
     <Show when={x.mine.sure === 3 && x.k !== 'oral' && (x.k === 'read' ? x.mine.normal !== k?.normal : x.mine.pick !== k?.pick)}><p class="small muted">You were certain here. This one is worth a second look.</p></Show>
     <Show when={x.case}>{(c) => <div class="row wrap"><Btn sm href={`/cases/${c().id}`}>Open the whole case</Btn></div>}</Show>
-    <PictureCredits studies={x.studies ?? []} /><Stamp seal={seal()} /><Show when={x.case || k?.slug !== undefined}><ReportLink id={x.case ? `case-${x.case.id}` : `spot-${k?.slug || 'picture'}`} title={x.case?.title ?? x.studies?.[0]?.title} /></Show>
+    <PictureCredits studies={x.studies ?? []} /><Stamp seal={seal()} /><Show when={x.case || k?.id}><ReportLink id={x.case ? `case-${x.case.id}` : `spot-${k?.id}`} title={x.case?.title ?? x.studies?.[0]?.title} /></Show>
   </Show>
 }
 

@@ -41,6 +41,20 @@ describe('the cases that ship with Strata', () => {
   })
 })
 
+/** Anatomy questions: a ring on a picture and five names. The sum covers the picture, the place and all the words. */
+describe('the anatomy questions that ship with Strata', () => {
+  type Spot = { id: string; media: string; title: string; at: [number, number]; q: string; opts: string[]; note: string; slug: string; region: string; modality: string; seen: string; sum: string }
+  const f = JSON.parse(readFileSync('cases/spots.json', 'utf8')) as { name: string; items: Spot[] }, meta = (m: string) => JSON.parse(readFileSync(`cases/media/${m}/meta.json`, 'utf8')) as { meta: { w: number; h: number }; source: { author: string; url: string; licence: string } }
+  it('still say what they said when they were checked', () => {
+    expect(f.name).toBeTruthy(); expect(new Set(f.items.map((x) => x.id)).size).toBe(f.items.length)
+    expect(f.items.filter((x) => !/^\d{4}-\d\d-\d\d$/.test(x.seen) || x.sum !== createHash('sha256').update(JSON.stringify([x.media, x.at, x.q, x.opts, x.note])).digest('hex').slice(0, 16)).map((x) => x.id)).toEqual([])
+  })
+  it('have five different names, a place on a picture with a source, and links that lead somewhere', () => {
+    const known = new Set(ENTRIES.map((e) => e.id))
+    for (const x of f.items) { const m = meta(x.media); expect(new Set(x.opts).size, x.id).toBe(5); expect(x.at[0] > 0 && x.at[1] > 0 && x.at[0] < m.meta.w && x.at[1] < m.meta.h, x.id).toBe(true); expect(m.source.author && m.source.url && m.source.licence, x.id).toBeTruthy(); expect(!x.slug || known.has(x.slug), `${x.id} ${x.slug}`).toBe(true); expect(x.note.length, x.id).toBeGreaterThan(20) }
+  })
+})
+
 describe('what a learner reads under an item', () => {
   const id = 'text-example', at = Date.UTC(2026, 11, 29)
   it('names the AI as an AI, and only for the words it read', () => {

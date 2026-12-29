@@ -1,0 +1,30 @@
+{
+ "name": "Lumbar spine MRI, T2, sagittal",
+ "meta": {
+  "w": 537,
+  "h": 999,
+  "n": 1,
+  "ch": 1,
+  "ext": "webp",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "MRI",
+  "mm": [
+   0.3,
+   0.3
+  ]
+ },
+ "source": {
+  "title": "SPIDER, lumbar spine MRI, case 5",
+  "author": "van der Graaf JW and colleagues, Radboud University Medical Center",
+  "url": "https://doi.org/10.5281/zenodo.10159290",
+  "licence": "CC BY 4.0",
+  "note": "One slice of the scan, made larger.",
+  "checked": "2026-12-29"
+ }
+}

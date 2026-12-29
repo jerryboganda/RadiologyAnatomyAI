@@ -24,7 +24,7 @@ export type Said = { text: string; ticks: boolean[] }
 export type Mine = { normal?: boolean; mark?: Mark; pick?: number; next?: number; sure?: number; said?: Said[]; ms?: number }
 export type Past = { q: string; text: string; model: string; points: { t: string; ok: boolean }[] }
 /** `key` holds what is right, in the order the choices were shown. */
-export type Key = { normal?: boolean; placed?: boolean; describe?: string; reveal?: string[]; pick?: number | null; next?: number | null; why?: string[]; whyNext?: string[]; words?: { t: string; hit: boolean }[]; note?: string; slug?: string; seal?: Seal }
+export type Key = { normal?: boolean; placed?: boolean; describe?: string; reveal?: string[]; pick?: number | null; next?: number | null; why?: string[]; whyNext?: string[]; words?: { t: string; hit: boolean }[]; id?: string; note?: string; slug?: string; seal?: Seal }
 export type Item = { k: Kind; mine: Mine; gone?: boolean; q?: string; modality?: string; age?: string; history?: string; studies?: Study[]; at?: { f: number; x: number; y: number }; opts?: string[]; nexts?: string[]; of?: number; past?: Past[]; case?: { id: string; title: string }; name?: string; finds?: Find[]; key?: Key }
 export type Done = { k: Kind; n: string; ok: boolean; got: number; own: boolean; answered: boolean; sure?: number | null; ms: number; specialty: string; modality: string; topic: string; normal?: boolean | null; called?: boolean | null; placed?: boolean | null }
 export type Result = { total: number; right: number; of: number; items: Done[] }

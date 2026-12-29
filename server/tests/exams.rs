@@ -11,8 +11,8 @@ use uuid::Uuid;
 /// The app with the cases it ships with, and anatomy questions on one of its normal films.
 async fn shipped(db: &PgPool) -> Router {
     pack::load(db, Path::new("../cases")).await.unwrap(); let dir = std::env::temp_dir().join(format!("strata-test-pack-{}", Uuid::now_v7())); std::fs::create_dir_all(&dir).unwrap();
-    let spot = |i: usize, seen: bool| json!({ "id": format!("test-{i}"), "media": "cxr-034", "title": "Chest X-ray", "at": [100 + i, 100], "q": "Which structure is marked?", "opts": [format!("Right one {i}"), "B", "C", "D", "E"], "note": "A secret note.", "slug": "heart", "region": "thorax", "modality": "X-ray", "seen": seen });
-    std::fs::write(dir.join("spots.json"), json!({ "items": [spot(0, true), spot(1, true), spot(2, true), spot(3, false)] }).to_string()).unwrap();
+    let spot = |i: usize, seen: bool| json!({ "id": format!("test-{i}"), "media": "cxr-034", "title": "Chest X-ray", "at": [100 + i, 100], "q": "Which structure is marked?", "opts": [format!("Right one {i}"), "B", "C", "D", "E"], "note": "A secret note.", "slug": "heart", "region": "thorax", "modality": "X-ray", "seen": if seen { "2026-12-29" } else { "" } });
+    std::fs::write(dir.join("spots.json"), json!({ "name": "A second reader", "items": [spot(0, true), spot(1, true), spot(2, true), spot(3, false)] }).to_string()).unwrap();
     router(App { db: db.clone(), cfg: Arc::new(Config { dist: "../public".into(), pack: dir, ..cfg() }) })
 }
 fn file(id: &str) -> Value { let p = std::fs::read_dir("../cases/pack").unwrap().map(|e| e.unwrap().path()).find(|p| p.to_str().unwrap().ends_with(&format!("-{id}.json"))).unwrap(); serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap() }
@@ -86,7 +86,7 @@ async fn a_spoken_exam_goes_one_question_at_a_time(db: PgPool) {
 #[sqlx::test]
 async fn unchecked_and_withdrawn_items_never_come_up(db: PgPool) {
     let a = shipped(&db).await; let who = join(&a, "sara@example.edu").await; let c = who.as_str(); let e = begin(&a, c, json!({ "mode": "spot", "n": 40 })).await; silent(&e); assert_eq!(e["items"].as_array().unwrap().len(), 3, "only what the second reader passed"); assert!(e["items"][0]["at"]["x"].is_number());
-    let l = about(&db, &e).await; for (i, (_, id)) in l.iter().enumerate() { let t = id.replace("test-", "Right one "); say(&a, c, &e, json!({ "i": i, "pick": at(&e["items"][i]["opts"], &t) })).await; } assert_eq!(finish(&a, c, &e).await["result"]["total"], 100);
+    let l = about(&db, &e).await; for (i, (_, id)) in l.iter().enumerate() { let t = id.replace("test-", "Right one "); say(&a, c, &e, json!({ "i": i, "pick": at(&e["items"][i]["opts"], &t) })).await; } let end = finish(&a, c, &e).await; assert_eq!(end["result"]["total"], 100); assert_eq!(end["items"][0]["key"]["seal"], json!({ "by": "ai", "name": "A second reader", "at": "2026-12-29" }), "the learner is told who checked it");
     sqlx::query("update cases set ai = null, signed_by = null where id <> 'cxr-001'").execute(&db).await.unwrap(); let e = begin(&a, c, json!({ "mode": "best", "n": 40 })).await; assert_eq!(about(&db, &e).await, [("dx".to_owned(), "cxr-001".to_owned())]);
     sqlx::query("update cases set status = 'archived', live = null where id = 'cxr-001'").execute(&db).await.unwrap(); for m in ["best", "read", "rapid", "short", "long", "oral"] { assert_eq!(post(&a, "/api/exams", Some(c), json!({ "mode": m, "n": 5 })).await.status, 422, "{m}") }
     assert_eq!(post(&a, "/api/exams", Some(c), json!({ "mode": "official", "n": 5 })).await.status, 422); assert_eq!(post(&a, "/api/exams", Some(c), json!({ "mode": "best", "n": 5, "specialty": "Magic" })).await.status, 422);

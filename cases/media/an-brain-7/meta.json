@@ -1,0 +1,30 @@
+{
+ "name": "Brain MRI, T1, sagittal",
+ "meta": {
+  "w": 1065,
+  "h": 910,
+  "n": 1,
+  "ch": 1,
+  "ext": "webp",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "MRI",
+  "mm": [
+   0.2,
+   0.2
+  ]
+ },
+ "source": {
+  "title": "MNI152 2009c brain template, T1",
+  "author": "McConnell Brain Imaging Centre, McGill University",
+  "url": "https://www.templateflow.org",
+  "licence": "Free use with notice",
+  "note": "Copyright (C) 1993-2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Free to use, copy, change and share for any purpose with this notice. An average of many healthy adults. One slice, made larger.",
+  "checked": "2026-12-29"
+ }
+}
