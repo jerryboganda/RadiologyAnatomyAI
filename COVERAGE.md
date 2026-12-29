@@ -53,6 +53,8 @@ No radiologist has checked anything yet. The owner decided on 29 December that a
 |---|---|
 | Load, staging, 1,000 people at the same time | 95 of 100 answers under 172 ms, 218 requests a second, none failed |
 | Smoothness on this PC (AMD FirePro W2100, 1440 x 900, `tests/pace.mjs`), 95 of 100 frames | 3D body 7.8 ms, scan slices 4.9 ms, three planes 6.0 ms, X-ray 0.9 ms, long lists 2.5 ms or less. 120 frames a second need 8.3 ms. The longest single frame was 75 ms, when a view had just opened |
+| The same with a fine screen (2880 x 1800 points drawn, 75 Hz) | 3D body 56 frames a second, everything else the full 75 |
+| The same with a processor four times slower | 3D body, X-ray and lists 9.1 ms or less, scan slices 34 ms |
 | Measuring tools | A known length, angle and area come out right, with values in Hounsfield units |
 
 ## Tests
