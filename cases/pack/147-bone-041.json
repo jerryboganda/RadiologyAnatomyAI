@@ -1,0 +1,199 @@
+{
+ "id": "bone-041",
+ "title": "A fall on the knee",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Emergency",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 31-year-old fell from a bicycle onto the right knee. Bending hurts, but walking is possible.",
+ "ask": "Two views. Look at the patella, the top of the tibia, the head of the fibula and the space above the patella. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Right knee, front view",
+   "media": "bone-041-ap"
+  },
+  {
+   "title": "Right knee, side view",
+   "media": "bone-041-lat"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The joint gap is even",
+   "ok": true
+  },
+  {
+   "t": "The patella has a smooth outline, with a tiny spur at its upper edge",
+   "ok": true
+  },
+  {
+   "t": "A dark line crosses the patella",
+   "ok": false
+  },
+  {
+   "t": "A grey band of fluid lies above the patella",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture is visible. The patella, the top of the tibia and the head of the fibula are intact. The joint gap is even on both sides. There is no large amount of fluid in the joint. A tiny spur at the upper edge of the patella is a harmless finding. Normal right knee X-ray for this injury.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent",
+    "joint gap is even",
+    "gap is even",
+    "joint space is even"
+   ]
+  },
+  {
+   "t": "No large joint effusion",
+   "any": [
+    "no large amount of fluid",
+    "no effusion",
+    "no joint effusion",
+    "no fluid",
+    "no large effusion"
+   ]
+  },
+  {
+   "t": "The patella",
+   "any": [
+    "patella",
+    "kneecap"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal",
+    "nothing abnormal",
+    "no abnormality",
+    "unremarkable"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "No acute bone injury visible, likely a bruise",
+   "ok": true,
+   "why": "Smooth outlines on two views and no sign of much fluid.",
+   "for": [
+    "Smooth outlines",
+    "Even joint gap"
+   ]
+  },
+  {
+   "t": "Fracture of the patella",
+   "why": "A direct blow can fracture the patella. No fracture line or displaced fragment is visible, but some fractures are hard to see on these views.",
+   "for": [
+    "Fall on the knee"
+   ],
+   "against": [
+    "No line"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fracture of the top of the tibia",
+   "why": "Look for a step in the surface and for fat floating on blood above the patella.",
+   "for": [
+    "Fall"
+   ],
+   "against": [
+    "Smooth surface",
+    "Can walk"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Bipartite patella",
+   "why": "The upper outer corner would be a separate piece with a smooth white edge.",
+   "against": [
+    "One piece"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no fracture. Early movement, and a check if walking is still hard after a week",
+   "ok": true,
+   "why": "Some breaks and torn ligaments are not visible on a first film."
+  },
+  {
+   "t": "Plaster of the whole leg",
+   "why": "There is no visible fracture or other indication here for prolonged immobilisation, which can stiffen the knee."
+  },
+  {
+   "t": "Operation on the spur",
+   "why": "It is tiny and harmless."
+  }
+ ],
+ "teach": [
+  "The side view shows fluid best: a grey, curved band above the patella.",
+  "The thin white line near the end of a grown-up bone is the scar of the growth plate, not a break.",
+  "Under the Ottawa knee rule, request films for acute knee trauma if the adult is 55 or older, has isolated patellar tenderness or fibular head tenderness, cannot bend the knee to 90 degrees, or cannot take four steps both immediately after injury and at assessment."
+ ],
+ "links": [
+  {
+   "t": "Patella",
+   "href": "/library/patella"
+  },
+  {
+   "t": "Tibia",
+   "href": "/library/tibia"
+  },
+  {
+   "t": "Fibula",
+   "href": "/library/fibula"
+  },
+  {
+   "t": "How to read a bone X-ray",
+   "href": "/guides/search-bone"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Anatomy, Bony Pelvis and Lower Limb, Knee. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK500017/"
+  },
+  {
+   "text": "Tibial Plateau Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470593/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  },
+  {
+   "text": "Non-operative Management of Acute Knee Injuries. Ottawa knee rule",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10767052/"
+  }
+ ]
+}

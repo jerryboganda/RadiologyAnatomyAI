@@ -1,0 +1,27 @@
+{
+ "name": "Right thigh and knee, front view",
+ "meta": {
+  "w": 1145,
+  "h": 2320,
+  "n": 1,
+  "ch": 3,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "Morbus Paget Femur 84jm - Roe 2 Ebenen und Skelett-Szintigraphie - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Morbus_Paget_Femur_84jm_-_Roe_2_Ebenen_und_Skelett-Szintigraphie_-_001.jpg",
+  "licence": "CC BY-SA 3.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}

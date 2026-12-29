@@ -1,0 +1,26 @@
+{
+ "name": "Barium swallow",
+ "meta": {
+  "w": 1020,
+  "h": 1818,
+  "n": 1,
+  "ch": 1,
+  "ext": "webp",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "Fluoroscopy"
+ },
+ "source": {
+  "title": "Achalasie im Breischluck 002",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Achalasie_im_Breischluck_002.png",
+  "licence": "CC BY-SA 3.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

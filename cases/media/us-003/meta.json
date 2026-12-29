@@ -1,0 +1,27 @@
+{
+ "name": "Ultrasound of the liver and the right kidney",
+ "meta": {
+  "w": 1053,
+  "h": 892,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "Ultrasound",
+  "lossy": true
+ },
+ "source": {
+  "title": "Steatosis hepatis - Sonographie 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Steatosis_hepatis_-_Sonographie_001.jpg",
+  "licence": "CC BY-SA 3.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

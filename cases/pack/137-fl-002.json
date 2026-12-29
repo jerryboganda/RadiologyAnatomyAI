@@ -1,0 +1,264 @@
+{
+ "id": "fl-002",
+ "title": "Bad breath and a gurgling neck",
+ "region": "neck",
+ "modality": "Fluoroscopy",
+ "specialty": "Head and neck",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 59-year-old brings up food from the day before. Drinks gurgle in the neck, and there have been two chest infections this year.",
+ "ask": "One side view of the neck, taken after a swallow of barium. The contrast is white. What has stayed behind, and where does it lie?",
+ "studies": [
+  {
+   "title": "Barium swallow, side view of the neck",
+   "media": "fl-002"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Pouch that keeps contrast after the swallow",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     218,
+     354
+    ],
+    [
+     253,
+     343
+    ],
+    [
+     309,
+     364
+    ],
+    [
+     344,
+     389
+    ],
+    [
+     374,
+     429
+    ],
+    [
+     369,
+     470
+    ],
+    [
+     334,
+     492
+    ],
+    [
+     298,
+     480
+    ],
+    [
+     273,
+     439
+    ],
+    [
+     248,
+     394
+    ],
+    [
+     222,
+     374
+    ]
+   ]
+  },
+  {
+   "n": "Upper oesophagus, pressed by the pouch",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     339,
+     497
+    ],
+    [
+     369,
+     472
+    ],
+    [
+     405,
+     497
+    ],
+    [
+     445,
+     545
+    ],
+    [
+     460,
+     601
+    ],
+    [
+     437,
+     603
+    ],
+    [
+     415,
+     556
+    ],
+    [
+     379,
+     520
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A smooth pouch holds contrast after the swallow",
+   "ok": true
+  },
+  {
+   "t": "The pouch lies behind the upper oesophagus",
+   "ok": true
+  },
+  {
+   "t": "A long, uneven narrowing of the oesophagus",
+   "ok": false
+  },
+  {
+   "t": "Contrast runs into the windpipe",
+   "ok": false
+  }
+ ],
+ "describe": "After the swallow, contrast stays in a smooth pouch behind the upper end of the oesophagus. The pouch has a fluid level and presses on the oesophagus in front of it. No contrast is visible in the windpipe on this picture. This is a Zenker diverticulum.",
+ "words": [
+  {
+   "t": "A pouch",
+   "any": [
+    "pouch",
+    "diverticulum",
+    "outpouching"
+   ]
+  },
+  {
+   "t": "Where",
+   "any": [
+    "behind",
+    "posterior",
+    "upper end",
+    "pharyn"
+   ]
+  },
+  {
+   "t": "Contrast stays",
+   "any": [
+    "stays",
+    "remains",
+    "retained",
+    "residual",
+    "fluid level"
+   ]
+  },
+  {
+   "t": "It presses on the oesophagus",
+   "any": [
+    "presses",
+    "compress",
+    "pushes"
+   ]
+  },
+  {
+   "t": "The name",
+   "any": [
+    "zenker",
+    "pharyngeal pouch"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Zenker diverticulum (pharyngeal pouch)",
+   "ok": true,
+   "why": "A smooth pouch at the back, just above the upper muscle ring of the oesophagus, that does not empty.",
+   "for": [
+    "Smooth pouch behind the oesophagus",
+    "Contrast stays",
+    "Old food comes back"
+   ]
+  },
+  {
+   "t": "Pouch at the side of the neck (Killian-Jamieson)",
+   "why": "It lies lower, to the front and the side, and is usually small.",
+   "for": [
+    "Pouch in the neck"
+   ],
+   "against": [
+    "Lies behind the oesophagus"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Cancer of the upper oesophagus",
+   "why": "It narrows the tube with an uneven edge. A pouch has a smooth wall.",
+   "for": [
+    "Trouble swallowing"
+   ],
+   "against": [
+    "Smooth wall"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Leak after an injury",
+   "why": "A leak often spreads irregularly outside the oesophagus. There is no history of injury and the smooth posterior pouch is typical of Zenker diverticulum.",
+   "against": [
+    "Smooth, round shape"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Refer to the ear, nose and throat team, and tell everyone who may pass a tube or an endoscope",
+   "ok": true,
+   "why": "Treatment opens the wall between the pouch and the oesophagus. A tube or an endoscope can slip into the pouch and make a hole."
+  },
+  {
+   "t": "Pass a feeding tube on the ward without a warning",
+   "why": "It could go into the pouch and through its thin wall."
+  },
+  {
+   "t": "Report normal, because a little contrast always stays",
+   "why": "The pouch retains contrast. Regurgitation may lead to aspiration and could explain the chest infections."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "A smooth bag that stays full after the swallow.",
+   "find": 0
+  },
+  {
+   "t": "It hangs down and presses on the oesophagus.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "The weak spot lies at the back of the throat, just above the ring muscle. The side view shows it best.",
+  "Say how large the pouch is, whether contrast enters the windpipe, and whether the pouch has an uneven spot.",
+  "Food that comes back undigested after hours is the typical story."
+ ],
+ "links": [
+  {
+   "t": "Oesophagus",
+   "href": "/library/oesophagus"
+  },
+  {
+   "t": "Trachea",
+   "href": "/library/trachea"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Zenker Diverticulum. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK499996/"
+  },
+  {
+   "text": "Barium Swallow. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK493176/"
+  }
+ ]
+}

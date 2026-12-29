@@ -1,0 +1,27 @@
+{
+ "name": "Right hand, oblique",
+ "meta": {
+  "w": 1060,
+  "h": 1640,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "FracAtlas, picture IMG0000123",
+  "author": "Abedeen I, Rahman MA, Prottyasha FZ, Ahmed T, Chowdhury TM, Shatabda S",
+  "url": "https://doi.org/10.6084/m9.figshare.22363012",
+  "licence": "CC BY 4.0",
+  "note": "One part of the original. The set lists it as a film without a fracture, but a fracture is visible.",
+  "checked": "2026-12-29"
+ }
+}

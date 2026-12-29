@@ -1,0 +1,27 @@
+{
+ "name": "Foot, oblique view",
+ "meta": {
+  "w": 518,
+  "h": 1116,
+  "n": 1,
+  "ch": 3,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "Lisfranc-Luxationsfraktur 22M - CR und Volumen Rendering aus CT-Datensatz - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Lisfranc-Luxationsfraktur_22M_-_CR_und_Volumen_Rendering_aus_CT-Datensatz_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}

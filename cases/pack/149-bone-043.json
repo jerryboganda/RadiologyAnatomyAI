@@ -1,0 +1,195 @@
+{
+ "id": "bone-043",
+ "title": "A heavy box on the foot",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Emergency",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 33-year-old dropped a heavy box on the left foot. The top of the foot is bruised.",
+ "ask": "Two views. Check the line along the second metatarsal and the middle cuneiform, then each toe. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Left foot, front view",
+   "media": "bone-043-ap"
+  },
+  {
+   "title": "Left foot, oblique view",
+   "media": "bone-043-obl"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The metatarsals line up with the cuneiforms and the cuboid",
+   "ok": true
+  },
+  {
+   "t": "Two small round bones lie under the head of the first metatarsal",
+   "ok": true
+  },
+  {
+   "t": "The second metatarsal has moved outwards",
+   "ok": false
+  },
+  {
+   "t": "A break runs through the first toe",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture is visible on these two views. The metatarsal bases line up with the cuneiforms and cuboid. There is no obvious Lisfranc displacement. The great toe angles slightly towards the second toe. The two sesamoids at the first metatarsal head have smooth outlines. Midfoot alignment looks normal on these views, but a subtle ligament injury can be missed.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent",
+    "line up",
+    "lines up",
+    "in line"
+   ]
+  },
+  {
+   "t": "The Lisfranc joint",
+   "any": [
+    "lisfranc",
+    "cuneiform",
+    "tarsometatarsal",
+    "cuboid"
+   ]
+  },
+  {
+   "t": "The sesamoids",
+   "any": [
+    "sesamoid"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal",
+    "nothing abnormal",
+    "no abnormality",
+    "unremarkable"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "No acute bone injury visible, likely a bruise",
+   "ok": true,
+   "why": "Smooth bones and normal lines on both views.",
+   "for": [
+    "Normal lines",
+    "Smooth outlines"
+   ]
+  },
+  {
+   "t": "Lisfranc injury",
+   "why": "A gap or step at the metatarsal bases suggests a Lisfranc injury. Subtle injuries may show only on weight-bearing films or cross-sectional imaging.",
+   "for": [
+    "Bruised foot"
+   ],
+   "against": [
+    "Normal lines"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fracture of a sesamoid bone",
+   "why": "The parts of a broken sesamoid have a sharp, uneven edge. Here the edge is smooth and round.",
+   "for": [
+    "Small separate bones"
+   ],
+   "against": [
+    "Smooth, round edge"
+   ]
+  },
+  {
+   "t": "Fracture of a metatarsal shaft",
+   "why": "A box that falls on the foot can break it. No line crosses a shaft.",
+   "for": [
+    "Heavy box"
+   ],
+   "against": [
+    "No line"
+   ],
+   "keep": true
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no visible fracture. If the sole is bruised or weight bearing remains impossible, protect the foot, keep weight off it and arrange urgent reassessment",
+   "ok": true,
+   "why": "Complete the foot series with a lateral view. If a Lisfranc injury is suspected, obtain weight-bearing views only if tolerated. CT or MRI can help when films are inconclusive."
+  },
+  {
+   "t": "Remove the two small bones",
+   "why": "They are normal and help the tendon of the big toe."
+  },
+  {
+   "t": "Tell the person that nothing can be wrong",
+   "why": "A film without weight can miss a torn ligament."
+  }
+ ],
+ "teach": [
+  "On the front view the second metatarsal lines up with the middle cuneiform. On the oblique view the fourth lines up with the cuboid.",
+  "A sesamoid can develop in two parts. The opposing edges are usually smooth and corticated.",
+  "Compare with the case of the foot trapped under a motorbike, where these lines are broken."
+ ],
+ "links": [
+  {
+   "t": "Tibialis posterior",
+   "href": "/library/tibialis-posterior"
+  },
+  {
+   "t": "Fibularis longus",
+   "href": "/library/fibularis-longus"
+  },
+  {
+   "t": "How to read a bone X-ray",
+   "href": "/guides/search-bone"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Lisfranc Dislocation. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448147/"
+  },
+  {
+   "text": "Metatarsal Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK574512/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  },
+  {
+   "text": "ACR Appropriateness Criteria – Acute Trauma to the Foot",
+   "url": "https://acsearch.acr.org/list/TopicNarrativePdf?topicId=172"
+  }
+ ]
+}

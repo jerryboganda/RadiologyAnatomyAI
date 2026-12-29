@@ -1,0 +1,285 @@
+{
+ "id": "us-003",
+ "title": "Slightly raised liver tests",
+ "region": "abdomen",
+ "modality": "Ultrasound",
+ "specialty": "Abdomen",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 49-year-old with type 2 diabetes has slightly raised liver tests for the second time. They feel well and drink no alcohol.",
+ "ask": "One view with the liver and the right kidney side by side. Compare how bright they are. What do you report?",
+ "studies": [
+  {
+   "title": "Ultrasound of the liver and the right kidney",
+   "media": "us-003"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Liver, much brighter than the kidney",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     245,
+     275
+    ],
+    [
+     420,
+     262
+    ],
+    [
+     593,
+     262
+    ],
+    [
+     745,
+     258
+    ],
+    [
+     727,
+     350
+    ],
+    [
+     602,
+     430
+    ],
+    [
+     504,
+     500
+    ],
+    [
+     425,
+     560
+    ],
+    [
+     300,
+     520
+    ],
+    [
+     200,
+     440
+    ]
+   ]
+  },
+  {
+   "n": "Outer layer of the right kidney, dark in comparison",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     486,
+     607
+    ],
+    [
+     549,
+     508
+    ],
+    [
+     638,
+     450
+    ],
+    [
+     754,
+     433
+    ],
+    [
+     861,
+     473
+    ],
+    [
+     925,
+     565
+    ],
+    [
+     870,
+     560
+    ],
+    [
+     790,
+     515
+    ],
+    [
+     690,
+     525
+    ],
+    [
+     610,
+     575
+    ],
+    [
+     560,
+     640
+    ],
+    [
+     500,
+     680
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The liver is clearly brighter than the outer layer of the kidney",
+   "ok": true
+  },
+  {
+   "t": "The deep part of the liver gets darker, because the sound is weakened",
+   "ok": true
+  },
+  {
+   "t": "The liver has a bumpy edge",
+   "ok": false
+  },
+  {
+   "t": "Dark fluid lies between the liver and the kidney",
+   "ok": false
+  },
+  {
+   "t": "The kidney is brighter than the liver",
+   "ok": false
+  }
+ ],
+ "describe": "The liver is clearly brighter than the outer layer of the right kidney and has an even texture. The sound gets weaker in the deep part. The edge of the liver is smooth here. No lesion and no fluid around the liver are visible on this view. This suggests fatty liver.",
+ "words": [
+  {
+   "t": "Bright liver",
+   "any": [
+    "brighter",
+    "bright",
+    "hyperechoic",
+    "increased echogenicity",
+    "echogenic"
+   ]
+  },
+  {
+   "t": "Compared with the kidney",
+   "any": [
+    "kidney",
+    "renal"
+   ]
+  },
+  {
+   "t": "Weak sound in the depth",
+   "any": [
+    "weaker",
+    "attenuat",
+    "darker in the depth",
+    "poor penetration"
+   ]
+  },
+  {
+   "t": "No lesion or fluid",
+   "any": [
+    "no lesion",
+    "no focal",
+    "no fluid",
+    "no mass",
+    "no ascites"
+   ]
+  },
+  {
+   "t": "The name",
+   "any": [
+    "fatty",
+    "steato",
+    "steatosis"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Fatty liver (steatosis)",
+   "ok": true,
+   "why": "Fat drops in the liver cells throw back more sound, so the liver looks bright and the depth gets dark.",
+   "for": [
+    "Liver brighter than the kidney",
+    "Weak sound in the depth",
+    "Diabetes"
+   ]
+  },
+  {
+   "t": "Cirrhosis",
+   "why": "An irregular surface, altered liver shape, enlarged spleen or ascites may suggest cirrhosis. A smooth surface on this view does not exclude fibrosis or cirrhosis.",
+   "for": [
+    "Abnormal liver tests",
+    "Diabetes"
+   ],
+   "against": [
+    "Smooth edge",
+    "No fluid"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Acute hepatitis",
+   "why": "Acute hepatitis may have a normal or darker liver on ultrasound. Enzyme rises vary. The bright liver and metabolic history favour steatosis.",
+   "for": [
+    "Raised liver tests"
+   ],
+   "against": [
+    "Bright liver",
+    "Only slightly raised tests"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Kidney disease with a dark kidney",
+   "why": "The outer kidney looks unremarkable here. Increased liver brightness and loss of echoes at depth favour steatosis. Kidney disease cannot be ruled out by brightness alone.",
+   "against": [
+    "The liver has changed, not the kidney"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report fatty liver. Suggest a check for scarring, for example with a blood score (FIB-4) or an elasticity scan",
+   "ok": true,
+   "why": "Scarring decides about the risk. Weight, diabetes, blood fats and alcohol are the points to treat."
+  },
+  {
+   "t": "Biopsy of the liver for everyone with a bright liver",
+   "why": "Most people need only simple tests. Biopsy is for unclear or serious cases."
+  },
+  {
+   "t": "Tell the person it is harmless and needs no check",
+   "why": "Most people stay well, but some get scars, cirrhosis or liver cancer, and the risk for the heart is raised."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Bright and even, with loss of sound in the depth.",
+   "find": 0
+  },
+  {
+   "t": "Compare with the renal cortex. A healthy liver is usually similar in brightness or slightly brighter.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "Compare liver and kidney at the same depth and in the same picture. The machine settings change both together.",
+  "A dark patch next to the gallbladder in a bright liver is often normal tissue without fat.",
+  "Ultrasound misses a little fat, and it cannot measure scars without an extra method."
+ ],
+ "links": [
+  {
+   "t": "Liver",
+   "href": "/library/liver"
+  },
+  {
+   "t": "Kidney",
+   "href": "/library/kidney"
+  },
+  {
+   "t": "How to scan the abdomen",
+   "href": "/guides/search-us-abdomen"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD). StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK541033/"
+  }
+ ]
+}

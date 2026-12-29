@@ -1,0 +1,264 @@
+{
+ "id": "mam-006",
+ "title": "A lump that doubled in three months",
+ "region": "thorax",
+ "modality": "Mammography",
+ "specialty": "Breast",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 47-year-old has a firm, movable lump behind the nipple. It has doubled in size in three months.",
+ "ask": "One slanting view. Judge the size, the shape and the edge of the mass, then look at the rest of the breast and the armpit. What do you report?",
+ "studies": [
+  {
+   "title": "Mammogram, slanting view (MLO)",
+   "media": "mam-006"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Large, dense mass with a mostly smooth edge",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     300,
+     680
+    ],
+    [
+     320,
+     640
+    ],
+    [
+     370,
+     612
+    ],
+    [
+     440,
+     600
+    ],
+    [
+     520,
+     600
+    ],
+    [
+     590,
+     632
+    ],
+    [
+     640,
+     690
+    ],
+    [
+     672,
+     780
+    ],
+    [
+     664,
+     880
+    ],
+    [
+     615,
+     970
+    ],
+    [
+     550,
+     1003
+    ],
+    [
+     470,
+     990
+    ],
+    [
+     400,
+     950
+    ],
+    [
+     340,
+     890
+    ],
+    [
+     300,
+     800
+    ],
+    [
+     290,
+     740
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The mass is large, dense and round to oval",
+   "ok": true
+  },
+  {
+   "t": "Most of its edge is smooth",
+   "ok": true
+  },
+  {
+   "t": "Lines run out from the mass like a star",
+   "ok": false
+  },
+  {
+   "t": "The mass holds fat",
+   "ok": false
+  },
+  {
+   "t": "A group of fine specks lies in the mass",
+   "ok": false
+  }
+ ],
+ "describe": "There is a large, dense, oval mass behind the nipple. Most of its edge is smooth, and it has gentle curves. No fine calcifications and no lines running out from it are visible. The skin in front of it is stretched. With such fast growth, a phyllodes tumour is the first thought. A large fibroadenoma can look the same. No enlarged node is obvious in the visible part of the axilla. Tissue diagnosis is needed.",
+ "words": [
+  {
+   "t": "A mass",
+   "any": [
+    "mass",
+    "lump",
+    "tumour",
+    "tumor"
+   ]
+  },
+  {
+   "t": "Its size",
+   "any": [
+    "large",
+    "very large",
+    "big",
+    "bulky",
+    "sizeable",
+    "sizable",
+    "giant"
+   ]
+  },
+  {
+   "t": "Smooth edge",
+   "any": [
+    "smooth",
+    "well defined",
+    "well-defined",
+    "circumscribed",
+    "sharp edge"
+   ]
+  },
+  {
+   "t": "No calcifications or spikes",
+   "any": [
+    "no fine calcif",
+    "no calcif",
+    "no microcalcif",
+    "no spik",
+    "no lines",
+    "no spicul"
+   ]
+  },
+  {
+   "t": "The name",
+   "any": [
+    "phyllodes",
+    "fibroepithelial"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Phyllodes tumour",
+   "ok": true,
+   "why": "A large, smooth, dense mass that grows fast, most often between 40 and 50 years.",
+   "for": [
+    "Large and smooth",
+    "Doubled in three months",
+    "Age"
+   ]
+  },
+  {
+   "t": "Large fibroadenoma",
+   "why": "Fibroadenomas are more common in younger people. They can also grow rapidly and may look identical on mammography. Tissue diagnosis is needed.",
+   "for": [
+    "Smooth, oval mass"
+   ],
+   "against": [
+    "Fast growth",
+    "Age"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Cancer with a smooth edge",
+   "why": "Some fast-growing cancers are round with a smooth edge. Tissue is needed.",
+   "for": [
+    "Fast growth",
+    "Dense mass"
+   ],
+   "against": [
+    "Movable",
+    "Smooth edge"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Cyst",
+   "why": "Common at this age and smooth. Ultrasound shows at once if the mass is fluid.",
+   "for": [
+    "Smooth mass",
+    "Age"
+   ],
+   "against": [
+    "Firm lump that has doubled"
+   ],
+   "keep": true
+  }
+ ],
+ "next": [
+  {
+   "t": "Arrange urgent breast assessment with diagnostic mammography, targeted ultrasound and core biopsy. Flag the rapid growth to the breast team",
+   "ok": true,
+   "why": "A core sample may not distinguish a phyllodes tumour from a fibroadenoma. If phyllodes remains possible, discuss complete excision with the breast team."
+  },
+  {
+   "t": "Check again in six months, because the edge is smooth",
+   "why": "A smooth edge does not make a fast-growing mass safe."
+  },
+  {
+   "t": "Shell the mass out like a fibroadenoma",
+   "why": "Plan excision with the breast team. A benign phyllodes tumour may need only complete removal with its capsule intact. Borderline and malignant tumours generally need wider margins."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Large, dense, smooth, with gentle curves.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "A lump that grows fast needs tissue, even if it looks harmless.",
+  "The film cannot tell a benign from a malignant phyllodes tumour.",
+  "It spreads through the blood, if at all, most often to the lungs. Lymph nodes are rarely involved."
+ ],
+ "links": [
+  {
+   "t": "How to read a mammogram",
+   "href": "/guides/search-mammogram"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Phyllodes Tumor of the Breast. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK541138/"
+  },
+  {
+   "text": "Breast Fibroadenoma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK535345/"
+  },
+  {
+   "text": "Mammography BI RADS Grading. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK539816/"
+  },
+  {
+   "text": "Contemporary management of phyllodes tumours of the breast. UK Association of Breast Surgery recommendations",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12374188/"
+  }
+ ]
+}

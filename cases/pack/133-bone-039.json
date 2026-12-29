@@ -1,0 +1,226 @@
+{
+ "id": "bone-039",
+ "title": "Rolled the foot at basketball",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adolescent",
+ "history": "A 19-year-old landed on another player’s foot and rolled inwards. The outer edge of the foot hurts.",
+ "ask": "One oblique view of the middle of the foot. Follow the outer edge down to the end of the fifth metatarsal. What do you report?",
+ "studies": [
+  {
+   "title": "Foot, oblique view",
+   "media": "bone-039"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Fracture at the base of the fifth metatarsal",
+   "study": 0,
+   "near": 40,
+   "p": [
+    [
+     960,
+     985
+    ],
+    [
+     1010,
+     1000
+    ],
+    [
+     1060,
+     1060
+    ],
+    [
+     1180,
+     1150
+    ],
+    [
+     1215,
+     1170
+    ],
+    [
+     1210,
+     1215
+    ],
+    [
+     1150,
+     1292
+    ],
+    [
+     1095,
+     1282
+    ],
+    [
+     1055,
+     1190
+    ],
+    [
+     995,
+     1125
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A dark line crosses the bump at the base of the fifth metatarsal",
+   "ok": true
+  },
+  {
+   "t": "The line reaches the joint with the cuboid",
+   "ok": true
+  },
+  {
+   "t": "The line runs across the shaft, below the joint between the fourth and fifth metatarsals",
+   "ok": false
+  },
+  {
+   "t": "The piece is round, with a smooth white edge all round",
+   "ok": false
+  }
+ ],
+ "describe": "There is a fracture through the bump at the base of the fifth metatarsal. The line reaches the joint with the cuboid. The fragment has moved very little. The other bones on this view look intact. This is an avulsion fracture, also called a pseudo-Jones fracture, not a true Jones fracture.",
+ "words": [
+  {
+   "t": "Fracture of the base",
+   "any": [
+    "fracture"
+   ]
+  },
+  {
+   "t": "The fifth metatarsal",
+   "any": [
+    "fifth metatarsal",
+    "5th metatarsal",
+    "metatarsal 5"
+   ]
+  },
+  {
+   "t": "Where the line goes",
+   "any": [
+    "cuboid",
+    "joint",
+    "tarsometatarsal",
+    "articular"
+   ]
+  },
+  {
+   "t": "How far it has moved",
+   "any": [
+    "moved very little",
+    "minimal",
+    "not displaced",
+    "undisplaced",
+    "little displac",
+    "slightly displaced",
+    "nondisplaced"
+   ]
+  },
+  {
+   "t": "The kind",
+   "any": [
+    "avulsion",
+    "pseudo-jones",
+    "tuberosity",
+    "styloid",
+    "zone 1"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Avulsion fracture of the base of the fifth metatarsal",
+   "ok": true,
+   "why": "The line goes through the bump at the very end, where a tendon and a strong band pull.",
+   "for": [
+    "Line through the bump",
+    "Foot rolled inwards"
+   ]
+  },
+  {
+   "t": "Jones fracture",
+   "why": "A Jones fracture lies further towards the toes and reaches the joint between the fourth and fifth metatarsals. It has a higher risk of delayed healing.",
+   "for": [
+    "Same bone"
+   ],
+   "against": [
+    "The line runs to the cuboid"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Extra bone (os vesalianum or os peroneum)",
+   "why": "Extra bones are round, with a smooth white edge.",
+   "for": [
+    "Separate piece"
+   ],
+   "against": [
+    "Sharp edges that fit together"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Growth plate at the base",
+   "why": "In children it runs along the side of the bone, not across it. At 19 it is usually closed.",
+   "for": [
+    "Young person"
+   ],
+   "against": [
+    "The line runs across"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report the fracture. A stiff shoe or a boot and walking as pain allows, with a check later",
+   "ok": true,
+   "why": "Most small, minimally displaced avulsions heal without surgery. Seek specialist advice for substantial displacement, a step in the joint surface or a large joint fragment."
+  },
+  {
+   "t": "Screw into the bone tonight",
+   "why": "Urgent fixation is not indicated for this small, minimally displaced avulsion. Selected Jones fractures may benefit from fixation."
+  },
+  {
+   "t": "Report a sprain of the ankle",
+   "why": "The same movement breaks this bone. It can be missed if nobody looks at it."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The fragment is pulled off at the end of the bone. The line ends at the joint with the cuboid.",
+   "find": 0
+  }
+ ],
+ "teach": [
+  "A fracture here usually runs across the bone. In a child the normal growth centre at the base runs along the shaft.",
+  "Name the place: the bump, the joint between fourth and fifth metatarsal, or the shaft. Healing depends on it.",
+  "Check the fifth metatarsal base on the side view of the ankle. If it is tender, obtain dedicated foot views."
+ ],
+ "links": [
+  {
+   "t": "Fibularis longus",
+   "href": "/library/fibularis-longus"
+  },
+  {
+   "t": "How to read a bone X-ray",
+   "href": "/guides/search-bone"
+  }
+ ],
+ "sources": [
+  {
+   "text": "5th Metatarsal Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK544369/"
+  },
+  {
+   "text": "Metatarsal Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK574512/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  }
+ ]
+}

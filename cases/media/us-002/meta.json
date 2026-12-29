@@ -1,0 +1,27 @@
+{
+ "name": "Ultrasound of the liver",
+ "meta": {
+  "w": 1427,
+  "h": 1116,
+  "n": 1,
+  "ch": 3,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "Ultrasound",
+  "lossy": true
+ },
+ "source": {
+  "title": "Leberhaemangiom mit Spiegelartefakt 56M - US - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Leberhaemangiom_mit_Spiegelartefakt_56M_-_US_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

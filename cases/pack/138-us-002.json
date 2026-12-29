@@ -1,0 +1,276 @@
+{
+ "id": "us-002",
+ "title": "A bright spot in the liver",
+ "region": "abdomen",
+ "modality": "Ultrasound",
+ "specialty": "Abdomen",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 56-year-old has an ultrasound because of a feeling of pressure under the ribs. They have never had cancer or a liver disease. Blood tests are normal.",
+ "ask": "One view of the right lobe of the liver. The bright curved line is the diaphragm. Look on both sides of it. What do you report?",
+ "studies": [
+  {
+   "title": "Ultrasound of the liver",
+   "media": "us-002"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Bright, sharply edged lesion in the liver",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     505,
+     848
+    ],
+    [
+     560,
+     832
+    ],
+    [
+     612,
+     846
+    ],
+    [
+     642,
+     888
+    ],
+    [
+     652,
+     935
+    ],
+    [
+     625,
+     968
+    ],
+    [
+     592,
+     988
+    ],
+    [
+     552,
+     962
+    ],
+    [
+     512,
+     925
+    ]
+   ]
+  },
+  {
+   "n": "Mirror image on the other side of the diaphragm",
+   "study": 0,
+   "near": 35,
+   "p": [
+    [
+     382,
+     965
+    ],
+    [
+     440,
+     918
+    ],
+    [
+     490,
+     950
+    ],
+    [
+     545,
+     992
+    ],
+    [
+     572,
+     1035
+    ],
+    [
+     550,
+     1088
+    ],
+    [
+     470,
+     1088
+    ],
+    [
+     402,
+     1068
+    ],
+    [
+     376,
+     1015
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A bright, even lesion with a sharp edge lies next to the diaphragm",
+   "ok": true
+  },
+  {
+   "t": "A second bright area lies beyond the diaphragm, at the same distance",
+   "ok": true
+  },
+  {
+   "t": "The lesion has a dark rim",
+   "ok": false
+  },
+  {
+   "t": "A dark stripe (shadow) runs down from the lesion",
+   "ok": false
+  },
+  {
+   "t": "The bile ducts are wide",
+   "ok": false
+  }
+ ],
+ "describe": "There is one bright, even lesion with a sharp edge in the right lobe of the liver, next to the diaphragm. It measures a little more than 2 cm. It has no dark rim. A second bright area beyond the diaphragm is a mirror artefact, not a second lesion. The rest of the liver looks normal here. This is typical of a haemangioma.",
+ "words": [
+  {
+   "t": "Bright lesion",
+   "any": [
+    "bright",
+    "hyperechoic",
+    "echogenic",
+    "echo-rich"
+   ]
+  },
+  {
+   "t": "Sharp edge",
+   "any": [
+    "sharp edge",
+    "well defined",
+    "well-defined",
+    "sharply",
+    "smooth edge",
+    "clear edge"
+   ]
+  },
+  {
+   "t": "No dark rim",
+   "any": [
+    "no dark rim",
+    "no halo",
+    "no hypoechoic rim",
+    "without a halo",
+    "no rim"
+   ]
+  },
+  {
+   "t": "The mirror image",
+   "any": [
+    "mirror",
+    "artefact",
+    "artifact",
+    "reflection"
+   ]
+  },
+  {
+   "t": "The name",
+   "any": [
+    "haemangioma",
+    "hemangioma"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Haemangioma of the liver",
+   "ok": true,
+   "why": "A small, uniformly bright, well-defined lesion without a dark rim in a healthy liver strongly favours a haemangioma.",
+   "for": [
+    "Bright and even",
+    "Sharp edge",
+    "No liver disease"
+   ]
+  },
+  {
+   "t": "Metastasis",
+   "why": "Some are bright, for example from bowel cancer. A dark rim and several lesions are warnings. Always ask about earlier cancer.",
+   "for": [
+    "Bright lesion"
+   ],
+   "against": [
+    "No dark rim",
+    "No known cancer"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Liver cell cancer",
+   "why": "It grows mostly in a liver with cirrhosis or hepatitis B. A small one can be bright too.",
+   "for": [
+    "Bright lesion"
+   ],
+   "against": [
+    "Healthy liver"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Two lesions, one of them in the lung",
+   "why": "The second one is a mirror image. The diaphragm reflects the sound like a mirror.",
+   "for": [
+    "Two bright areas"
+   ],
+   "against": [
+    "Same distance on both sides of the diaphragm"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Confirm the typical appearance on the full ultrasound examination. If typical, no routine follow-up is needed. If uncertain, arrange contrast-enhanced ultrasound, MRI or CT",
+   "ok": true,
+   "why": "In a healthy liver, a typical haemangioma under 3 cm usually needs no follow-up. Atypical features, known cancer or underlying liver disease warrant contrast imaging."
+  },
+  {
+   "t": "Needle biopsy tomorrow",
+   "why": "It can bleed, and a typical picture does not need it."
+  },
+  {
+   "t": "CT of the chest for the second lesion",
+   "why": "There is no second lesion. It is a mirror image."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Bright, even, sharp edge, no dark rim.",
+   "find": 0
+  },
+  {
+   "t": "The same lesion again, thrown back by the diaphragm.",
+   "find": 1
+  }
+ ],
+ "teach": [
+  "The mirror image comes from a smooth, strong reflector. In the liver it is the diaphragm with air behind it.",
+  "Before you call a bright lesion harmless, ask two questions: any earlier cancer, any liver disease?",
+  "In a fatty liver a haemangioma can look dark, because the liver around it is bright."
+ ],
+ "links": [
+  {
+   "t": "Liver",
+   "href": "/library/liver"
+  },
+  {
+   "t": "Diaphragm",
+   "href": "/library/diaphragm"
+  },
+  {
+   "t": "How to scan the abdomen",
+   "href": "/guides/search-us-abdomen"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Cavernous Hepatic Hemangioma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470283/"
+  },
+  {
+   "text": "EASL Clinical Practice Guidelines on the Management of Benign Liver Tumors",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7206317/"
+  }
+ ]
+}

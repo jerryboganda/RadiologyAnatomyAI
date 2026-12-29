@@ -1,0 +1,313 @@
+{
+ "id": "bone-040",
+ "title": "A foot trapped under a motorbike",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Emergency",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Young adult",
+ "history": "A 22-year-old’s foot was trapped and bent when a motorbike fell over. The middle of the foot is very swollen, and standing is not possible.",
+ "ask": "Three views. Draw a line along the inner edge of the second metatarsal and the middle cuneiform. Then look at the top of the foot on the side view. What do you report?",
+ "studies": [
+  {
+   "title": "Foot, front view",
+   "media": "bone-040-ap"
+  },
+  {
+   "title": "Foot, oblique view",
+   "media": "bone-040-obl"
+  },
+  {
+   "title": "Foot, side view",
+   "media": "bone-040-lat"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Bases of the second to fifth metatarsals, moved outwards",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     200,
+     590
+    ],
+    [
+     262,
+     590
+    ],
+    [
+     268,
+     645
+    ],
+    [
+     215,
+     680
+    ],
+    [
+     160,
+     690
+    ],
+    [
+     155,
+     785
+    ],
+    [
+     100,
+     785
+    ],
+    [
+     92,
+     700
+    ],
+    [
+     120,
+     620
+    ],
+    [
+     160,
+     605
+    ]
+   ]
+  },
+  {
+   "n": "Fracture of the medial cuneiform",
+   "study": 0,
+   "near": 25,
+   "p": [
+    [
+     338,
+     618
+    ],
+    [
+     425,
+     642
+    ],
+    [
+     436,
+     700
+    ],
+    [
+     428,
+     778
+    ],
+    [
+     385,
+     760
+    ],
+    [
+     345,
+     735
+    ]
+   ]
+  },
+  {
+   "n": "Metatarsal bases above the level of the foot bones",
+   "study": 2,
+   "near": 25,
+   "p": [
+    [
+     400,
+     135
+    ],
+    [
+     440,
+     118
+    ],
+    [
+     476,
+     104
+    ],
+    [
+     484,
+     155
+    ],
+    [
+     455,
+     172
+    ],
+    [
+     400,
+     172
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The second to fifth metatarsals have moved outwards together",
+   "ok": true
+  },
+  {
+   "t": "On the side view their bases stand above the cuneiforms",
+   "ok": true
+  },
+  {
+   "t": "The medial cuneiform is broken",
+   "ok": true
+  },
+  {
+   "t": "The first metatarsal has moved inwards, away from the others",
+   "ok": false
+  },
+  {
+   "t": "The line at the edge of the second metatarsal is straight",
+   "ok": false
+  }
+ ],
+ "describe": "The second to fifth metatarsals have moved outwards at the joint with the cuneiforms and the cuboid. On the side view their bases stand too high. The first metatarsal still stands in its line, but the medial cuneiform is broken. The soft tissue is swollen. This is a Lisfranc fracture-dislocation.",
+ "words": [
+  {
+   "t": "Metatarsals moved outwards",
+   "any": [
+    "moved outwards",
+    "lateral",
+    "outward",
+    "displaced",
+    "dislocat"
+   ]
+  },
+  {
+   "t": "Which ones",
+   "any": [
+    "second to fifth",
+    "2nd to 5th",
+    "2 to 5",
+    "2-5",
+    "lesser metatarsals",
+    "second metatarsal"
+   ]
+  },
+  {
+   "t": "Up on the side view",
+   "any": [
+    "too high",
+    "dorsal",
+    "upwards",
+    "step on the side"
+   ]
+  },
+  {
+   "t": "Medial cuneiform",
+   "any": [
+    "medial cuneiform",
+    "first cuneiform",
+    "1st cuneiform",
+    "inner cuneiform"
+   ]
+  },
+  {
+   "t": "The name",
+   "any": [
+    "lisfranc",
+    "tarsometatarsal"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Lisfranc fracture-dislocation",
+   "ok": true,
+   "why": "Four metatarsals have slipped outwards and up, all in the same direction.",
+   "for": [
+    "Broken line at the second metatarsal",
+    "Step on the side view"
+   ]
+  },
+  {
+   "t": "Fractures of the metatarsal shafts",
+   "why": "The shafts are whole. The trouble is at their bases.",
+   "for": [
+    "Injury of the front of the foot"
+   ],
+   "against": [
+    "Shafts intact"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Dislocation between heel, talus, navicular and cuboid (Chopart)",
+   "why": "That joint lies further back, and the talus and the navicular meet normally here.",
+   "for": [
+    "Severe injury of the foot"
+   ],
+   "against": [
+    "Normal joint at the navicular"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Sprain of the middle of the foot",
+   "why": "A small sprain can have a normal film. This film is far from normal.",
+   "for": [
+    "Swelling"
+   ],
+   "against": [
+    "Bones out of line"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Call the orthopaedic surgeons now, check blood flow and feeling, and plan CT",
+   "ok": true,
+   "why": "Splint the foot and keep weight off it. Check the skin, circulation, sensation and signs of compartment syndrome. Do not delay urgent reduction for CT if the skin or circulation is threatened. CT helps plan fixation."
+  },
+  {
+   "t": "Boot, and walking as pain allows",
+   "why": "The joints would stay out of place and wear out."
+  },
+  {
+   "t": "Only a film of the ankle",
+   "why": "The ankle is not the problem."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Normally the inner edge of the second metatarsal lines up with the middle cuneiform. Here the bases have moved outwards.",
+   "find": 0
+  },
+  {
+   "t": "The medial cuneiform is broken too.",
+   "find": 1
+  },
+  {
+   "t": "A step at the top of the foot. The bases stand too high.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Two lines to check in every foot: second metatarsal with the middle cuneiform on the front view, fourth metatarsal with the cuboid on the oblique view.",
+  "Small injuries may only show with weight on the foot. A bruise in the sole is a warning.",
+  "The Lisfranc ligament links the medial cuneiform to the second metatarsal. There is no direct intermetatarsal ligament between the first two bases."
+ ],
+ "links": [
+  {
+   "t": "Tibialis anterior",
+   "href": "/library/tibialis-anterior"
+  },
+  {
+   "t": "Fibularis longus",
+   "href": "/library/fibularis-longus"
+  },
+  {
+   "t": "How to read a bone X-ray",
+   "href": "/guides/search-bone"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Lisfranc Dislocation. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448147/"
+  },
+  {
+   "text": "Metatarsal Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK574512/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  }
+ ]
+}

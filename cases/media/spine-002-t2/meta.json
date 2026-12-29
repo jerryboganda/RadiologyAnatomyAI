@@ -1,0 +1,31 @@
+{
+ "name": "Lumbar spine, T2 with the fat made dark, sagittal",
+ "meta": {
+  "w": 397,
+  "h": 498,
+  "n": 12,
+  "ch": 1,
+  "ext": "gz",
+  "base": 0,
+  "k": 12,
+  "win": {
+   "c": 2048,
+   "w": 4096
+  },
+  "inv": false,
+  "mod": "MRI",
+  "mm": [
+   0.62,
+   0.62
+  ],
+  "dz": 4.4
+ },
+ "source": {
+  "title": "SPIDER lumbar spine set, patient 237, T2 with the fat made dark",
+  "author": "van der Graaf JW, van Hooff ML, Buckens CFM, and colleagues, Scientific Data 2024",
+  "url": "https://doi.org/10.5281/zenodo.10159290",
+  "licence": "CC BY 4.0",
+  "note": "The middle 12 of 18 slices, the edges cut off, stored with fewer steps of grey.",
+  "checked": "2026-12-29"
+ }
+}

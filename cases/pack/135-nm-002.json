@@ -1,0 +1,366 @@
+{
+ "id": "nm-002",
+ "title": "An aching thigh at eighty-four",
+ "region": "lower-limb",
+ "modality": "Nuclear medicine",
+ "specialty": "Bones and joints",
+ "level": "Advanced",
+ "minutes": 5,
+ "age": "Older adult",
+ "history": "An 84-year-old has had a dull ache in the right thigh for years. A blood test shows a raised alkaline phosphatase.",
+ "ask": "Two X-rays and a bone scan. Compare the thickness of the bone, find where the change begins, then look at the whole skeleton. What do you report?",
+ "studies": [
+  {
+   "title": "Right thigh and knee, front view",
+   "media": "nm-002-ap"
+  },
+  {
+   "title": "Right thigh and knee, side view",
+   "media": "nm-002-lat"
+  },
+  {
+   "title": "Bone scan, front and back",
+   "media": "nm-002-scan"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Pointed transition in the outer part of the shaft",
+   "study": 0,
+   "near": 35,
+   "p": [
+    [
+     305,
+     185
+    ],
+    [
+     345,
+     185
+    ],
+    [
+     385,
+     255
+    ],
+    [
+     412,
+     345
+    ],
+    [
+     395,
+     355
+    ],
+    [
+     355,
+     275
+    ],
+    [
+     325,
+     225
+    ]
+   ]
+  },
+  {
+   "n": "Thick outer bone and coarse strands",
+   "study": 0,
+   "near": 20,
+   "p": [
+    [
+     300,
+     200
+    ],
+    [
+     470,
+     90
+    ],
+    [
+     540,
+     110
+    ],
+    [
+     600,
+     380
+    ],
+    [
+     680,
+     850
+    ],
+    [
+     760,
+     1350
+    ],
+    [
+     640,
+     1380
+    ],
+    [
+     470,
+     1380
+    ],
+    [
+     430,
+     1150
+    ],
+    [
+     350,
+     750
+    ],
+    [
+     310,
+     430
+    ]
+   ]
+  },
+  {
+   "n": "Strong uptake in the lower part of the right femur",
+   "study": 2,
+   "near": 25,
+   "p": [
+    [
+     243,
+     1208
+    ],
+    [
+     298,
+     1208
+    ],
+    [
+     303,
+     1290
+    ],
+    [
+     308,
+     1400
+    ],
+    [
+     328,
+     1482
+    ],
+    [
+     356,
+     1488
+    ],
+    [
+     360,
+     1525
+    ],
+    [
+     340,
+     1548
+    ],
+    [
+     302,
+     1535
+    ],
+    [
+     258,
+     1545
+    ],
+    [
+     242,
+     1515
+    ],
+    [
+     258,
+     1470
+    ],
+    [
+     255,
+     1400
+    ],
+    [
+     243,
+     1290
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The outer layer of the femur is thick",
+   "ok": true
+  },
+  {
+   "t": "Coarse strands run along the bone",
+   "ok": true
+  },
+  {
+   "t": "There is a pointed transition in the outer part of the shaft",
+   "ok": true
+  },
+  {
+   "t": "One long part of one bone takes up much tracer",
+   "ok": true
+  },
+  {
+   "t": "Many dark spots all over the skeleton",
+   "ok": false
+  },
+  {
+   "t": "A hole in the bone with a lump beside it",
+   "ok": false
+  }
+ ],
+ "describe": "The lower right femur shows cortical thickening and coarse trabeculae. A pointed edge is visible higher up the shaft. Intense tracer uptake extends down the shaft to the knee. No fracture is visible. There is marked arterial calcification in the thigh. The intense focus near the right elbow likely marks the injection site. Smaller foci in the ribs, spine and right pelvis are non-specific and need correlation. The femoral pattern strongly suggests Paget disease of bone.",
+ "words": [
+  {
+   "t": "Thick outer bone",
+   "any": [
+    "thick",
+    "cortical thickening",
+    "thickened"
+   ]
+  },
+  {
+   "t": "Coarse strands",
+   "any": [
+    "coarse",
+    "trabecul",
+    "strands"
+   ]
+  },
+  {
+   "t": "The edge",
+   "any": [
+    "pointed edge",
+    "sharp edge",
+    "blade of grass",
+    "flame",
+    "v-shaped",
+    "sharp, pointed"
+   ]
+  },
+  {
+   "t": "The bone scan",
+   "any": [
+    "uptake",
+    "bone scan",
+    "tracer",
+    "scintigra"
+   ]
+  },
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no visible fracture",
+    "no acute fracture"
+   ]
+  },
+  {
+   "t": "The name",
+   "any": [
+    "paget"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Paget disease of bone",
+   "ok": true,
+   "why": "Thick outer bone, coarse strands, a pointed front edge, and strong uptake in one long part up to the joint.",
+   "for": [
+    "Thick bone",
+    "Pointed edge",
+    "Uptake up to the joint",
+    "Raised alkaline phosphatase"
+   ]
+  },
+  {
+   "t": "Metastasis of prostate cancer",
+   "why": "Prostate metastases may be single or multiple. A long continuous area extending to the joint with coarse trabeculae and cortical thickening favours Paget disease.",
+   "for": [
+    "Age",
+    "Raised alkaline phosphatase"
+   ],
+   "against": [
+    "One long part of one bone",
+    "Coarse strands"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Long-standing infection of bone",
+   "why": "It makes the bone thick, but uneven, with holes or dead pieces, and seldom starts with a pointed edge.",
+   "for": [
+    "Thick bone"
+   ],
+   "against": [
+    "Pointed edge",
+    "No holes"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Stress fracture of the femur",
+   "why": "A stress fracture usually gives more localised uptake. The fracture line may be invisible on early films.",
+   "for": [
+    "Pain in the thigh"
+   ],
+   "against": [
+    "Long area of uptake"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report likely Paget disease. Review the other foci against previous or targeted imaging and discuss treatment for bone pain",
+   "ok": true,
+   "why": "Typical imaging usually suffices. Bisphosphonates can relieve pain from active Paget disease. Their effect on fracture prevention is uncertain."
+  },
+  {
+   "t": "Biopsy of the femur first",
+   "why": "It is only needed if the look is not typical, for example with a hole or a lump."
+  },
+  {
+   "t": "Ignore it, because it is old",
+   "why": "The bone is weaker than it looks. It can bend or break, and very rarely a tumour grows in it."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The change ends in a point, like a blade of grass.",
+   "find": 0
+  },
+  {
+   "t": "The outer layer is thick and the strands are coarse.",
+   "find": 1
+  },
+  {
+   "t": "The scan shows how far the disease reaches. The white hole is the bladder, which has been covered.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Paget disease nearly always starts near one end of a long bone and moves along it.",
+  "A bone scan maps active bone turnover. Compare other hotspots with targeted imaging because uptake is not specific to Paget disease.",
+  "Look for a new hole, a lump or new strong pain. They can mean a tumour in the diseased bone."
+ ],
+ "links": [
+  {
+   "t": "Femur",
+   "href": "/library/femur"
+  },
+  {
+   "t": "Femoral artery",
+   "href": "/library/femoral-artery"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Paget Bone Disease. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK430805/"
+  },
+  {
+   "text": "Bone Scan. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK531486/"
+  },
+  {
+   "text": "Paget disease of the bone. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/000414.htm"
+  },
+  {
+   "text": "Diagnosis and Management of Paget’s Disease of Bone in Adults. A Clinical Guideline",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6522384/"
+  }
+ ]
+}

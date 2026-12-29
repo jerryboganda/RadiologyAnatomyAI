@@ -1,0 +1,27 @@
+{
+ "name": "Mammogram, slanting view (MLO)",
+ "meta": {
+  "w": 792,
+  "h": 1329,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "Mammography",
+  "lossy": true
+ },
+ "source": {
+  "title": "Phylloidestumor der Mamma - Mammographie",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Phylloidestumor_der_Mamma_-_Mammographie.jpg",
+  "licence": "CC BY-SA 3.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

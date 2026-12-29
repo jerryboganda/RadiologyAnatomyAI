@@ -1,0 +1,309 @@
+{
+ "id": "bone-037",
+ "title": "A punch at the boxing club",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Emergency",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 23-year-old hit a heavy bag with a badly wrapped right hand. The base of the thumb is swollen, and pinching hurts.",
+ "ask": "Two views. Follow the base of the first metacarpal and its joint with the trapezium. What do you report?",
+ "studies": [
+  {
+   "title": "Right hand, front view",
+   "media": "bone-037-pa"
+  },
+  {
+   "title": "Right hand, oblique view",
+   "media": "bone-037-obl"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Small fragment that stayed beside the trapezium",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     803,
+     520
+    ],
+    [
+     835,
+     500
+    ],
+    [
+     870,
+     500
+    ],
+    [
+     880,
+     520
+    ],
+    [
+     862,
+     555
+    ],
+    [
+     855,
+     590
+    ],
+    [
+     830,
+     585
+    ],
+    [
+     805,
+     560
+    ]
+   ]
+  },
+  {
+   "n": "Base of the metacarpal, moved up and outwards",
+   "study": 0,
+   "near": 30,
+   "p": [
+    [
+     858,
+     482
+    ],
+    [
+     900,
+     474
+    ],
+    [
+     925,
+     520
+    ],
+    [
+     935,
+     570
+    ],
+    [
+     895,
+     570
+    ],
+    [
+     875,
+     530
+    ],
+    [
+     885,
+     500
+    ]
+   ]
+  },
+  {
+   "n": "The same fragment on the oblique view",
+   "study": 1,
+   "near": 30,
+   "p": [
+    [
+     690,
+     492
+    ],
+    [
+     735,
+     490
+    ],
+    [
+     745,
+     515
+    ],
+    [
+     720,
+     545
+    ],
+    [
+     718,
+     567
+    ],
+    [
+     690,
+     555
+    ],
+    [
+     676,
+     538
+    ],
+    [
+     682,
+     512
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "A break runs into the joint at the base of the first metacarpal",
+   "ok": true
+  },
+  {
+   "t": "A small fragment stays near its place, and the shaft has moved",
+   "ok": true
+  },
+  {
+   "t": "The base of the thumb is broken into many pieces",
+   "ok": false
+  },
+  {
+   "t": "The neck of the fifth metacarpal is bent",
+   "ok": false
+  }
+ ],
+ "describe": "There is an intra-articular fracture at the base of the first metacarpal. A small fragment remains beside the trapezium while the shaft is displaced proximally and outwards. The thumb carpometacarpal joint is subluxed. No other fracture is evident. This is a Bennett fracture.",
+ "words": [
+  {
+   "t": "Fracture of the base",
+   "any": [
+    "fracture of the base",
+    "base of the first metacarpal",
+    "base of the thumb",
+    "first metacarpal base",
+    "thumb metacarpal",
+    "1st metacarpal"
+   ]
+  },
+  {
+   "t": "Into the joint",
+   "any": [
+    "into the joint",
+    "intra-articular",
+    "intraarticular",
+    "joint surface",
+    "enters the joint",
+    "reaches the joint"
+   ]
+  },
+  {
+   "t": "The small fragment",
+   "any": [
+    "fragment",
+    "piece"
+   ]
+  },
+  {
+   "t": "The shaft has moved",
+   "any": [
+    "moved",
+    "displaced",
+    "subluxat",
+    "dislocat",
+    "shifted"
+   ]
+  },
+  {
+   "t": "The name",
+   "any": [
+    "bennett"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Bennett fracture",
+   "ok": true,
+   "why": "Two parts: a small fragment near the second metacarpal, and the shaft, which has slipped out of the joint.",
+   "for": [
+    "Break into the joint",
+    "One small fragment",
+    "Shaft moved"
+   ]
+  },
+  {
+   "t": "Rolando fracture",
+   "why": "It also runs into the joint, but the base is in three or more pieces, often in the shape of a T or Y.",
+   "for": [
+    "Break into the joint"
+   ],
+   "against": [
+    "One fragment only"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fracture of the base outside the joint",
+   "why": "The line would cross the bone below the joint and leave the joint surface whole.",
+   "for": [
+    "Base of the first metacarpal"
+   ],
+   "against": [
+    "The line enters the joint"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Torn ligament of the thumb (gamekeeper’s thumb)",
+   "why": "Gamekeeper’s thumb affects the ulnar collateral ligament at the thumb knuckle, between the first metacarpal and the proximal phalanx.",
+   "for": [
+    "Painful thumb"
+   ],
+   "against": [
+    "The break is at the base of the metacarpal"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Splint the thumb and speak to the hand surgeons today",
+   "ok": true,
+   "why": "Muscles pull the shaft away from the fragment, so a splint alone often does not hold it. Many need pins or screws."
+  },
+  {
+   "t": "A crepe bandage and a check in six weeks",
+   "why": "The joint may heal with a step and wear out early if the fracture stays displaced."
+  },
+  {
+   "t": "Report a normal hand and look only at the knuckles",
+   "why": "A punch can also break the base of the thumb. Look at all metacarpals."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "This piece stays in place, held by a strong ligament.",
+   "find": 0
+  },
+  {
+   "t": "The rest of the bone is pulled away from it.",
+   "find": 1
+  },
+  {
+   "t": "The second view confirms the break.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Two questions decide at the base of the thumb: does the line enter the joint, and how many pieces are there?",
+  "The tendon of the long muscle that pulls the thumb out also pulls the shaft up.",
+  "Follow the outline of every metacarpal base, also when the history points to the knuckles."
+ ],
+ "links": [
+  {
+   "t": "Median nerve",
+   "href": "/library/median-nerve"
+  },
+  {
+   "t": "Scaphoid",
+   "href": "/library/scaphoid"
+  },
+  {
+   "t": "How to read a bone X-ray",
+   "href": "/guides/search-bone"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Bennett Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK500035/"
+  },
+  {
+   "text": "Rolando Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK542207/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  }
+ ]
+}

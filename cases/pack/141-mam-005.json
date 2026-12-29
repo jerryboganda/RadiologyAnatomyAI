@@ -1,0 +1,305 @@
+{
+ "id": "mam-005",
+ "title": "White rings on a screening film",
+ "region": "thorax",
+ "modality": "Mammography",
+ "specialty": "Breast",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Older adult",
+ "history": "A 68-year-old comes for a routine mammogram. There is no lump and no pain.",
+ "ask": "One film and an enlarged part of it. Look at the shape of the white spots, their edge and their centre. What do you report?",
+ "studies": [
+  {
+   "title": "Mammogram from above (CC)",
+   "media": "mam-005"
+  },
+  {
+   "title": "Part of the same film, enlarged",
+   "media": "mam-005-mag"
+  }
+ ],
+ "finds": [
+  {
+   "n": "Round calcification with a sharp edge",
+   "study": 1,
+   "near": 25,
+   "p": [
+    [
+     434,
+     169
+    ],
+    [
+     429,
+     183
+    ],
+    [
+     417,
+     192
+    ],
+    [
+     403,
+     192
+    ],
+    [
+     391,
+     183
+    ],
+    [
+     386,
+     169
+    ],
+    [
+     391,
+     155
+    ],
+    [
+     403,
+     146
+    ],
+    [
+     417,
+     146
+    ],
+    [
+     429,
+     155
+    ]
+   ]
+  },
+  {
+   "n": "Two small round calcifications side by side",
+   "study": 1,
+   "near": 20,
+   "p": [
+    [
+     305,
+     197
+    ],
+    [
+     350,
+     197
+    ],
+    [
+     357,
+     210
+    ],
+    [
+     350,
+     226
+    ],
+    [
+     308,
+     226
+    ],
+    [
+     301,
+     211
+    ]
+   ]
+  },
+  {
+   "n": "Two more with a paler centre",
+   "study": 1,
+   "near": 20,
+   "p": [
+    [
+     345,
+     730
+    ],
+    [
+     440,
+     715
+    ],
+    [
+     456,
+     735
+    ],
+    [
+     445,
+     760
+    ],
+    [
+     375,
+     766
+    ],
+    [
+     345,
+     760
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "t": "The spots are round with a smooth edge",
+   "ok": true
+  },
+  {
+   "t": "Some have a white rim and a paler centre",
+   "ok": true
+  },
+  {
+   "t": "The calcifications are scattered, with some close together",
+   "ok": true
+  },
+  {
+   "t": "Many fine specks of different shapes lie in one tight group",
+   "ok": false
+  },
+  {
+   "t": "A mass with spikes lies beside the spots",
+   "ok": false
+  }
+ ],
+ "describe": "A few round calcifications with smooth edges are scattered through the breast. Some have a white rim and a paler centre. There is no suspicious group of fine calcifications or associated mass on this view. These are benign calcifications typical of oil cysts.",
+ "words": [
+  {
+   "t": "Round",
+   "any": [
+    "round"
+   ]
+  },
+  {
+   "t": "Smooth edge",
+   "any": [
+    "smooth",
+    "sharp edge",
+    "well defined",
+    "well-defined"
+   ]
+  },
+  {
+   "t": "White rim",
+   "any": [
+    "rim",
+    "eggshell",
+    "ring",
+    "paler centre",
+    "lucent centre",
+    "lucent center",
+    "hollow"
+   ]
+  },
+  {
+   "t": "No warning signs",
+   "any": [
+    "no group",
+    "no mass",
+    "no suspicious",
+    "no fine specks",
+    "no cluster",
+    "no microcalcif"
+   ]
+  },
+  {
+   "t": "Harmless",
+   "any": [
+    "benign",
+    "oil cyst",
+    "harmless",
+    "fat necrosis",
+    "bi-rads 2"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Oil cysts with calcium in the wall",
+   "ok": true,
+   "why": "Small drops of dead fat get a thin wall, and calcium settles in it.",
+   "for": [
+    "Round",
+    "White rim",
+    "Spread out"
+   ]
+  },
+  {
+   "t": "Early cancer in the milk ducts (DCIS)",
+   "why": "Its specks are fine, uneven, often in lines or in one tight group.",
+   "for": [
+    "White spots on a screening film"
+   ],
+   "against": [
+    "Large, round, smooth spots",
+    "No tight group"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Calcified fibroadenoma",
+   "why": "An involuting fibroadenoma often develops coarse, popcorn-like calcification. The small rim calcifications here favour oil cysts.",
+   "for": [
+    "Benign look"
+   ],
+   "against": [
+    "Several small rings"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Calcium in the arteries",
+   "why": "It draws two lines side by side, like a railway track.",
+   "for": [
+    "Age"
+   ],
+   "against": [
+    "Rings, not lines"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report as benign (BI-RADS 2 if the other films agree) and go on with routine screening",
+   "ok": true,
+   "why": "The look is typical. No extra films and no biopsy are needed."
+  },
+  {
+   "t": "Biopsy of the largest ring",
+   "why": "A typical benign calcification does not need a needle."
+  },
+  {
+   "t": "New films every three months",
+   "why": "Typical benign findings do not need closer checks."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "The smooth rim and paler centre favour a benign oil cyst.",
+   "find": 0
+  },
+  {
+   "t": "Small, round, and with a sharp edge.",
+   "find": 1
+  },
+  {
+   "t": "A white rim with a paler middle.",
+   "find": 2
+  }
+ ],
+ "teach": [
+  "Judge calcifications by two things: the shape of each one and the way they are spread.",
+  "Oil cysts often follow an injury or an operation, but many people remember neither.",
+  "An enlarged film or a magnified view shows the shape. A normal film can hide it."
+ ],
+ "links": [
+  {
+   "t": "How to read a mammogram",
+   "href": "/guides/search-mammogram"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Benign Breast Calcifications. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557567/"
+  },
+  {
+   "text": "Breast Fat Necrosis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK542191/"
+  },
+  {
+   "text": "Mammogram. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003380.htm"
+  }
+ ]
+}
