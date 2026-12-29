@@ -35,7 +35,7 @@ async function run(a: Act): Promise<string | void> {
       const s = d.study
       if (a.do === 'skip-today') { const t = s.days.find((x) => x.date === iso(new Date())), n = s.days.find((x) => x.date > iso(new Date()) && x.tasks.length); if (t && n) { n.tasks.unshift(...t.tasks.filter((x) => !x.done)); t.tasks = t.tasks.filter((x) => x.done) } return }
       if (a.do === 'minutes') s.minutes = a.n; else if (a.do === 'rest') { if (!s.rest.includes(a.day) && s.rest.length < 6) s.rest.push(a.day) } else if (a.do === 'exam') s.exam = a.date; else if (!s.focus.includes(a.r)) s.focus.push(a.r)
-      const done = new Set(s.days[0]?.tasks.filter((t) => t.done).map((t) => t.id)); s.days = planFor(s, d.cards); for (const t of s.days[0]?.tasks ?? []) if (done.has(t.id)) t.done = true
+      const done = new Set(s.days[0]?.tasks.filter((t) => t.done).map((t) => t.id)); s.days = planFor(d); for (const t of s.days[0]?.tasks ?? []) if (done.has(t.id)) t.done = true
     }); return
   }
   if (a.t === 'quiz') return

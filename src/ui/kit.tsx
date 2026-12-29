@@ -111,9 +111,10 @@ export function Menu(p: { items: () => MenuItem[]; trigger: (a: { onClick: (e: M
   let m!: HTMLDivElement, b!: HTMLElement
   const [open, setOpen] = createSignal(false)
   const show = () => {
-    m.showPopover()
+    // the entries have to be there before the menu is measured, or it opens past the edge of the window
+    setOpen(true); m.showPopover()
     const r = b.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight, below = r.bottom + 6 + h < innerHeight || r.top < h, left = Math.max(10, Math.min(innerWidth - w - 10, r.left + w > innerWidth - 10 ? r.right - w : r.left))
-    m.style.left = `${left}px`; m.style.top = `${below ? r.bottom + 6 : r.top - h - 6}px`
+    m.style.left = `${left}px`; m.style.top = `${Math.max(10, Math.min(innerHeight - h - 10, below ? r.bottom + 6 : r.top - h - 6))}px`
     m.style.setProperty('--ox', `${r.left + r.width / 2 - left}px`); m.style.setProperty('--oy', below ? '0%' : '100%')
     m.querySelector<HTMLElement>('.mi')?.focus()
   }

@@ -29,6 +29,15 @@ export function inOval(a: P2, b: P2, w: number, h: number, at: (x: number, y: nu
   for (let y = Math.max(0, Math.floor(cy - ry)); y < Math.min(h, cy + ry); y++) for (let x = Math.max(0, Math.floor(cx - rx)); x < Math.min(w, cx + rx); x++) { if (((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 > 1) continue; const v = at(x, y); n++; s += v; q += v * v; lo = Math.min(lo, v); hi = Math.max(hi, v) }
   return n ? { n, mean: s / n, sd: Math.sqrt(Math.max(0, q / n - (s / n) ** 2)), lo, hi } : undefined
 }
+/** The words a measurement carries. Without a scale lengths are in points. */
+export const big = (v: number, u: string) => `${v >= 100 ? Math.round(v) : v.toFixed(1)} ${u}`
+export const wide = (v: number, mm: boolean) => (mm ? (v >= 100 ? `${(v / 100).toFixed(2)} cm²` : `${v.toFixed(1)} mm²`) : `${Math.round(v)} points²`)
+export const spread = (s: { mean: number; sd: number } | undefined, ct: boolean) => (s ? `, mean ${Math.round(s.mean)}${ct ? ' HU' : ''}, spread ${Math.round(s.sd)}` : '')
+export const NEED = { length: 2, angle: 3, area: 2 } as const
+export type Ruler = keyof typeof NEED
+export const measures = (t: string): t is Ruler => t in NEED
+/** The last measurement in words, for those who do not see it on the picture. */
+export const told = <T extends { kind: Ruler }>(e: { marks: T[]; say: (t: T) => string }) => { const t = e.marks.at(-1); return t ? `${{ length: 'Length', angle: 'Angle', area: 'Area' }[t.kind]} ${e.say(t)}` : '' }
 export const inside = (p: P2[], [x, y]: P2) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i]!, b = p[j]!; if (a[1] > y !== b[1] > y && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c } return c }
 export const middle = (p: P2[]): P2 => { const x = p.map((q) => q[0]), y = p.map((q) => q[1]); return [(Math.min(...x) + Math.max(...x)) / 2, (Math.min(...y) + Math.max(...y)) / 2] }
 

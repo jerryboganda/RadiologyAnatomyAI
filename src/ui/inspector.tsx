@@ -10,6 +10,7 @@ import { scanIndex, scanInfo, thumb } from '../lib/scans'
 import { settings } from '../lib/settings'
 import { askTutor, open } from '../lib/ui'
 import { av, change, idsOf, noteFor, show } from '../lib/view'
+import { Checked } from './checked'
 import { attempt, Btn, Failed, Glide, IconBtn, SkelRows, toast } from './kit'
 
 export const sizeOf = (t: Topic) => { const i = t.ids.find((x) => B[x]!.side !== 'l') ?? t.ids[0]!, b = boundsOf([i]), d = [b[3] - b[0], b[4] - b[1], b[5] - b[2]].sort((a, z) => z - a)[0]! * 100; return d < 3 ? `${(d * 10).toFixed(0)} mm` : `${d.toFixed(d < 20 ? 1 : 0)} cm` }
@@ -67,7 +68,7 @@ export function Inspector(p: { onClose: () => void; extra?: JSX.Element }) {
       <Show when={side()}><div class="insp-s"><Glide soft block label="Side" value={side() as 'r' | 'l' | 'both'} onChange={pick} items={[{ value: 'r', label: 'Right' }, { value: 'l', label: 'Left' }, { value: 'both', label: 'Both' }]} /></div></Show>
       <div class="insp-a"><Btn sm aria-pressed={iso()} onClick={() => { change((v) => { v.isolate = iso() ? [] : partsOf(x().slug).flatMap((q) => idsOf(q)).filter((i) => side() === 'both' || !B[i]!.side || B[i]!.side === side()) }); if (iso()) atlas().frame([...av.isolate], { pad: 1.5 }) }}><Focus />{iso() ? 'Show the rest' : 'Isolate'}</Btn><Btn sm onClick={() => change((v) => { v.hidden = [...new Set([...v.hidden, ...v.selected])]; v.selected = [] })}><EyeOff />Hide</Btn><Btn sm onClick={() => atlas().frame([...av.selected], { pad: 1.6 })}><Crosshair />Centre</Btn><CardBtn sm slug={x().slug} name={title()} /><Btn sm onClick={() => askTutor(`What should I know about the ${title().toLowerCase()}?`)}><MessageCircle />Ask</Btn></div>
       <div class="insp-t"><Glide block soft label="Details" value={tab()} onChange={setTab} items={[{ value: 'about', label: 'About' }, { value: 'near', label: 'Relations' }, { value: 'scan', label: 'On scans', icon: () => <ScanLine /> }]} /></div>
-      <div class="insp-b" data-tab={tab()}><Show when={tab() === 'about'}><About t={x()} /><div style={{ 'margin-top': '20px' }}><Note id={x().slug} title={x().name} /></div></Show><Show when={tab() === 'near'}><Relations t={x()} onPick={(s) => show([s])} /></Show><Show when={tab() === 'scan'}><OnScans t={x()} /></Show><Btn wide href={`/library/${x().slug}`} class="insp-o"><BookOpen />Open the full page</Btn></div>
+      <div class="insp-b" data-tab={tab()}><Show when={tab() === 'about'}><About t={x()} /><Show when={entryFor(x().slug)}>{(e) => <div style={{ 'margin-top': '16px' }}><Checked id={`text-${e().id}`} title={title()} /></div>}</Show><div style={{ 'margin-top': '20px' }}><Note id={x().slug} title={x().name} /></div></Show><Show when={tab() === 'near'}><Relations t={x()} onPick={(s) => show([s])} /></Show><Show when={tab() === 'scan'}><OnScans t={x()} /></Show><Btn wide href={`/library/${x().slug}`} class="insp-o"><BookOpen />Open the full page</Btn></div>
     </Show>{p.extra}
   </aside>}</Show>
 }

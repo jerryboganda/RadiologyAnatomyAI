@@ -3,6 +3,7 @@ import { createEffect, createSignal, on, onCleanup, onMount, Show } from 'solid-
 import { atlas } from '../engine/atlas'
 import { bodyReady } from '../lib/body'
 import { api } from '../lib/api'
+import { closed } from '../lib/live'
 import { isDark, isReduced, setSettings } from '../lib/settings'
 import { go, setTitle } from '../lib/ui'
 import { av, change, engine, progress, setView, useStage } from '../lib/view'
@@ -24,11 +25,11 @@ export default function Welcome() {
   const guest = () => { api.account.guest(); go('/atlas') }
   return <main class="page over wel">
     <header class="wel-h pass"><A href="/welcome" class="wel-l" aria-label="Strata"><Logo /><b>Strata</b></A><nav class="row"><Btn kind="plain" href="/pricing">Pricing</Btn><IconBtn label={isDark() ? 'Use light look' : 'Use dark look'} onClick={() => setSettings('theme', isDark() ? 'light' : 'dark')}>{isDark() ? <Sun /> : <Moon />}</IconBtn><Btn href="/signin">Sign in</Btn></nav></header>
-    <section class="wel-c"><h1>Peel the body, then find it on a scan</h1><p>Every structure in 3D, the same structure on real CT and MRI, and a tutor that can point at both.</p><div class="row wrap"><Btn kind="primary" href="/signin?new=1">Create a free account</Btn><Btn onClick={guest}>Look around first</Btn></div></section>
+    <section class="wel-c"><h1>Peel the body, then find it on a scan</h1><p>Every structure in 3D, the same structure on real CT and MRI, and a tutor that can point at both.</p><Show when={!closed()} fallback={<><p>Strata is open to invited people only for now.</p><div class="row wrap"><Btn kind="primary" href="/signin?new=1">I have an invitation</Btn></div></>}><div class="row wrap"><Btn kind="primary" href="/signin?new=1">Create a free account</Btn><Btn onClick={guest}>Look around first</Btn></div></Show></section>
     <Show when={engine() === 'loading' || engine() === 'idle'}><div class="load-body glass" role="status"><span>Loading the body</span><span class="meter" style={{ '--p': progress().done / progress().total }}><i /></span></div></Show>
     <Show when={engine() === 'failed'}><div class="load-body panel" role="status"><span>The 3D body cannot be drawn on this device. Scans, plates and lessons still work.</span></div></Show>
     <div class="depth"><Strata /></div>
-    <footer class="wel-f small muted pass"><A class="link" href="/credits">Sources and licences</A><span>For learning, not for diagnosis.</span></footer>
+    <footer class="wel-f small muted pass"><A class="link" href="/credits">Sources and licences</A><Show when={!__PREVIEW__}><A class="link" href="/terms">Terms</A><A class="link" href="/privacy">Privacy</A></Show><span>For learning, not for diagnosis.</span></footer>
     <p class="vh" aria-live="polite">{av.peel > 6 ? 'Skeleton shown' : ''}</p>
   </main>
 }

@@ -8,7 +8,7 @@
  "minutes": 5,
  "age": "Adult",
  "history": "A 58-year-old stopped in the middle of a sentence during a meeting. They understand questions but answer with single words. The right side of the mouth hangs a little.",
- "ask": "Mark the fresh damage and explain the speech problem.",
+ "ask": "Mark the main abnormality on DWI slices 10, 14 and 16. Explain the speech problem.",
  "studies": [
   {
    "title": "Diffusion (DWI)",
@@ -95,7 +95,7 @@
     ]
    ],
    "f": [
-    8,
+    9,
     10
    ]
   },
@@ -230,7 +230,7 @@
     ]
    ],
    "f": [
-    11,
+    12,
     14
    ]
   },
@@ -350,7 +350,7 @@
    ],
    "f": [
     15,
-    17
+    16
    ]
   }
  ],
@@ -380,15 +380,18 @@
    "ok": false
   }
  ],
- "describe": "There is a wedge-shaped area of high signal on the diffusion pictures in the left frontal lobe. It reaches the surface of the brain. The ADC map is dark there. FLAIR is brighter than on the other side. The deep grey nuclei are spared. This is an acute infarct of a front branch of the left middle cerebral artery.",
+ "describe": "A wedge-shaped area of restricted diffusion in the left frontal lobe involves the cortex and underlying white matter. It is bright on DWI and FLAIR with low ADC. Smaller bright DWI foci further back in the left frontoparietal region suggest additional small infarcts. The deep grey nuclei are spared. There is no substantial mass effect. The main lesion is an acute infarct in the frontal territory of the left middle cerebral artery.",
  "words": [
   {
    "t": "Left frontal lobe",
    "any": [
     "left frontal",
-    "frontal lobe",
     "left inferior frontal",
-    "broca"
+    "left middle frontal",
+    "left lateral frontal",
+    "left fronto",
+    "left posterior frontal",
+    "left lower frontal"
    ]
   },
   {
@@ -403,18 +406,33 @@
   {
    "t": "Restricted diffusion",
    "any": [
-    "diffusion",
-    "dwi",
-    "adc",
-    "restricted"
+    "restricted diffusion",
+    "diffusion restriction",
+    "restricting diffusion",
+    "restricts diffusion",
+    "low adc",
+    "reduced adc",
+    "decreased adc",
+    "dark adc",
+    "adc is low",
+    "adc is reduced",
+    "adc is dark",
+    "adc map is dark",
+    "adc drop",
+    "adc reduction",
+    "hypointense on adc",
+    "dark on adc",
+    "low signal on adc",
+    "dark on the adc",
+    "low signal on the adc",
+    "low apparent diffusion"
    ]
   },
   {
    "t": "Branch of the middle cerebral artery",
    "any": [
     "middle cerebral",
-    "mca",
-    "branch"
+    "mca"
    ]
   },
   {
@@ -431,7 +449,7 @@
   {
    "t": "Acute infarct of a frontal branch of the left middle cerebral artery",
    "ok": true,
-   "why": "The wedge reaches the surface, as in the area of one branch. In most people the left lower frontal lobe forms speech.",
+   "why": "The main wedge involves the left frontal cortex in the middle cerebral artery territory. Damage to the dominant frontal language network can impair speech production while leaving comprehension relatively intact.",
    "for": [
     "Wedge at the surface",
     "Restricted diffusion",
@@ -440,7 +458,7 @@
   },
   {
    "t": "Brain tumour in the left frontal lobe",
-   "why": "A tumour can disturb speech too, but slowly. It lies mainly in the white matter and is seldom a clean wedge.",
+   "why": "A tumour can cause speech difficulty, but abrupt onset and a cortical wedge of restricted diffusion favour infarction.",
    "for": [
     "Same place"
    ],
@@ -452,16 +470,16 @@
   },
   {
    "t": "Migraine with aura",
-   "why": "Speech can be disturbed for up to an hour or so, and the diffusion pictures stay normal.",
+   "why": "A typical migraine aura evolves gradually and usually lacks persistent restricted diffusion in an arterial distribution.",
    "against": [
     "Restricted diffusion"
    ]
   },
   {
    "t": "Infarct between two arteries, a border zone infarct",
-   "why": "It lies between the areas of two large arteries, often as a chain of spots, after a fall in blood pressure.",
+   "why": "Cortical border zone infarcts can also be wedge-shaped. The main lesion here extends from the frontal operculum into lateral frontal cortex, more typical of a middle cerebral artery branch territory.",
    "against": [
-    "Lies inside the area of one branch"
+    "Main lesion centred in the lateral frontal branch territory"
    ]
   }
  ],
@@ -469,11 +487,11 @@
   {
    "t": "Stroke team now, pictures of the arteries, and a search for the source in the heart and the neck",
    "ok": true,
-   "why": "A blocked branch at the surface usually means a clot that travelled from the heart or the carotid artery."
+   "why": "New aphasia can be disabling. Exclude bleeding and assess immediately for reperfusion. Obtain urgent vascular imaging. Check for cardiac and carotid sources of emboli without delaying acute treatment."
   },
   {
    "t": "Speech therapy first, brain vessels later",
-   "why": "Speech therapy matters, but the cause has to be found before the next clot."
+   "why": "Delaying stroke assessment could cost the chance of reperfusion. Speech therapy is part of subsequent care."
   },
   {
    "t": "Tablets against migraine",
@@ -490,14 +508,14 @@
    "find": 1
   },
   {
-   "t": "The top lies in the middle frontal gyrus.",
+   "t": "The main lesion extends up the lateral left frontal lobe. Look further back for tiny separate bright foci.",
    "find": 2
   }
  ],
  "teach": [
-  "Wedge at the surface: a branch is blocked, often by a clot from elsewhere.",
-  "Speech that is slow with good understanding: left lower frontal lobe. Fluent words without sense: left upper temporal lobe.",
-  "Compare left and right on FLAIR. A small difference in brightness is the first change."
+  "A cortical wedge suggests a branch territory infarct. Look for other foci and possible embolic sources.",
+  "Non-fluent speech with relatively preserved understanding suggests involvement of the dominant frontal language network.",
+  "Compare the affected cortex with the opposite side on FLAIR. DWI can show an infarct before FLAIR changes appear."
  ],
  "sources": [
   {
@@ -509,8 +527,12 @@
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK546635/"
   },
   {
-   "text": "Acute Stroke: Evaluation and Management. StatPearls, NCBI Bookshelf",
-   "url": "https://www.ncbi.nlm.nih.gov/books/NBK535369/"
+   "text": "Stroke and transient ischaemic attack in over 16s: diagnosis and initial management. NICE guideline NG128",
+   "url": "https://www.nice.org.uk/guidance/ng128"
+  },
+  {
+   "text": "National Clinical Guideline for Stroke, Acute care",
+   "url": "https://www.strokeguideline.org/app/uploads/2023/04/NCGS-2023_Acute-care.pdf"
   }
  ]
 }

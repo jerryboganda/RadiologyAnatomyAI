@@ -15,9 +15,9 @@ impl Source {
 }
 /// Which of these pictures are prepared and may be shown, licence included.
 pub async fn ready(db: &mut PgConnection, ids: &[String]) -> Res<HashSet<String>> { let l: Vec<(String, Value)> = sqlx::query_as("select id, source from media where id = any($1) and state = 'ready'").bind(ids).fetch_all(db).await?; Ok(l.into_iter().filter(|(_, s)| Source::deserialize(s).is_ok_and(|s| s.whole())).map(|x| x.0).collect()) }
-/// Who may fetch a picture follows from the published cases it is in.
+/// Who may fetch a picture follows from the published cases it is in. Anatomy questions use theirs without a case.
 pub async fn reopen(db: &mut PgConnection) -> Res<()> {
-    sqlx::query("with shown as (select s->>'media' id, bool_or(not coalesce((d.doc->>'pro')::boolean, false)) free from cases c join case_docs d on d.case_id = c.id and d.n = c.live cross join jsonb_array_elements(d.doc->'studies') s where c.status = 'published' and s ? 'media' group by 1), now_open as (select m.id, case when s.id is null then 'no' when s.free then 'all' else 'pro' end o from media m left join shown s on s.id = m.id) update media m set open = n.o from now_open n where n.id = m.id and m.open <> n.o").execute(db).await?; Ok(())
+    sqlx::query("with shown as (select s->>'media' id, bool_or(not coalesce((d.doc->>'pro')::boolean, false)) free from cases c join case_docs d on d.case_id = c.id and d.n = c.live cross join jsonb_array_elements(d.doc->'studies') s where c.status = 'published' and s ? 'media' group by 1), now_open as (select m.id, case when m.spot then 'all' when s.id is null then 'no' when s.free then 'all' else 'pro' end o from media m left join shown s on s.id = m.id) update media m set open = n.o from now_open n where n.id = m.id and m.open <> n.o").execute(db).await?; Ok(())
 }
 async fn staff(app: &App, me: &Me) -> Res<()> { if reviews(&admin::role(&mut *app.db.acquire().await?, me.id).await?) { Ok(()) } else { Err(Fail::denied("Only reviewers can open this.")) } }
 fn gone() -> Fail { Fail { message: "This picture is not here any more.".into(), ..Fail::missing() } }

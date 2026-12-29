@@ -1,5 +1,5 @@
 //! Accounts and sign-in: hashed passwords, random tokens in a cookie scripts cannot read, limits on guessing.
-use crate::{App, fail::{Fail, Res}, shape, state};
+use crate::{App, content, fail::{Fail, Res}, shape, state};
 use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier};
 use axum::{Json, extract::{ConnectInfo, FromRequestParts, State}, http::{HeaderMap, HeaderValue, StatusCode, header, request::Parts}, response::{IntoResponse, Response}};
 use serde::Deserialize;
@@ -65,7 +65,7 @@ async fn welcome(app: &App, id: Uuid, status: StatusCode) -> Res<Response> {
     let t = token();
     sqlx::query("insert into logins (token_hash, user_id, expires_at) values ($1, $2, now() + make_interval(days => $3))").bind(digest(&t)).bind(id).bind(DAYS).execute(&app.db).await?;
     sqlx::query("update users set seen_at = now() where id = $1").bind(id).execute(&app.db).await?;
-    let body = state::load(&app.db, id, None).await?;
+    let body = state::load(app, id, None).await?;
     Ok((status, [(header::SET_COOKIE, set_cookie(app, &t, i64::from(DAYS) * 86_400)?)], Json(body)).into_response())
 }
 fn password(p: &str) -> Res<()> {
@@ -143,22 +143,22 @@ pub async fn change_email(State(app): State<App>, me: Me, Json(b): Json<Move>) -
 pub async fn forgot(State(app): State<App>, From(ip): From, Json(b): Json<Forgot>) -> Res<StatusCode> {
     let mail = address(&b.mail)?;
     // never promise a message that cannot leave
-    if app.cfg.mail_dir.is_none() { return Err(Fail::invalid("Strata cannot send email yet, so a password cannot be reset this way.")) }
+    if app.cfg.mail_dir.is_none() { return Err(Fail::invalid("Strata cannot send email yet, so a password cannot be reset this way. Write to us and we send you a link.")) }
     limit(&app.db, format!("forgot:{ip}"), 20, 60).await?;
     if limit(&app.db, format!("forgot:*:{}", mail.to_lowercase()), 5, 60).await.is_err() { return Ok(StatusCode::NO_CONTENT) }
     if let Some((id, to, name)) = sqlx::query_as::<_, (Uuid, String, String)>("select id, email, name from users where lower(email) = lower($1) and status = 'active'").bind(&mail).fetch_optional(&app.db).await? {
         let t = token();
         sqlx::query("insert into resets (token_hash, user_id, expires_at) values ($1, $2, now() + interval '1 hour')").bind(digest(&t)).bind(id).execute(&app.db).await?;
-        crate::mail::queue(&app, &to, "Set a new Strata password", &format!("Hello {name},\n\nOpen this link within one hour to set a new password:\n{}/signin?reset={t}\n\nIf you did not ask for this, you can ignore it. Your password stays as it is.\n", app.cfg.origin)).await?;
+        crate::mail::queue(&app, &to, "Set a new Strata password", &format!("Hello {name},\n\nOpen this link within one hour to set a new password:\n{}/signin#reset={t}\n\nIf you did not ask for this, you can ignore it. Your password stays as it is.\n", app.cfg.origin)).await?;
     }
     Ok(StatusCode::NO_CONTENT)
 }
 
-/// A link for somebody an administrator invited. Making a new one ends the old one.
-pub async fn way_in(db: &mut PgConnection, app: &App, id: Uuid) -> Res<String> {
+/// A link an administrator hands over: for an invited person a week long, for a lost password one day. Making a new one ends the old one.
+pub async fn way_in(db: &mut PgConnection, app: &App, id: Uuid, new: bool) -> Res<String> {
     let t = token(); sqlx::query("delete from resets where user_id = $1").bind(id).execute(&mut *db).await?;
-    sqlx::query("insert into resets (token_hash, user_id, expires_at) values ($1, $2, now() + interval '7 days')").bind(digest(&t)).bind(id).execute(db).await?;
-    Ok(format!("{}/signin?welcome=1&reset={t}", app.cfg.origin))
+    sqlx::query("insert into resets (token_hash, user_id, expires_at) values ($1, $2, now() + make_interval(days => $3))").bind(digest(&t)).bind(id).bind(if new { 7 } else { 1 }).execute(db).await?;
+    Ok(format!("{}/signin{}#reset={t}", app.cfg.origin, if new { "?welcome=1" } else { "" }))
 }
 
 #[derive(Deserialize)] pub struct Fresh { token: String, pass: String }
@@ -177,6 +177,7 @@ pub async fn reset(State(app): State<App>, From(ip): From, Json(b): Json<Fresh>)
 /// Removes the account and, through the table rules, everything that belongs to it.
 pub async fn delete(State(app): State<App>, me: Me, Json(b): Json<Sure>) -> Res<Response> {
     if b.confirm != "delete" { return Err(Fail::invalid("Type delete to confirm.")) }
-    sqlx::query("with gone as (delete from users where id = $1 returning email) delete from outbox where lower(to_addr) in (select lower(email) from gone)").bind(me.id).execute(&app.db).await?;
+    let mut tx = app.db.begin().await?; content::signer(&mut tx, me.id).await?;
+    sqlx::query("with gone as (delete from users where id = $1 returning email) delete from outbox where lower(to_addr) in (select lower(email) from gone)").bind(me.id).execute(&mut *tx).await?; tx.commit().await?;
     Ok((StatusCode::NO_CONTENT, [(header::SET_COOKIE, set_cookie(&app, "", 0)?)]).into_response())
 }

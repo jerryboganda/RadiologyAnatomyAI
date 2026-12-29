@@ -1,6 +1,7 @@
 /** Sums and links the teaching screens share. */
 import type { Region } from './body'
 import { type Assignment, type Klass, REGION_IDS, type Student } from './db'
+import { modeOf } from './exams'
 import { addDays, daysUntil, iso } from './plan'
 
 const DAY = 86_400_000
@@ -16,10 +17,12 @@ export const weakest = (k: Klass) => [...REGION_IDS].sort((a, b) => regionMean(k
 /** Quiet for more than ten days, or well below the class. */
 export const behind = (s: Student, k: Klass, now = Date.now()) => !invited(s) && (quietFor(s, now) > 10 || avg(s) < mean(k.students.filter((x) => !invited(x)).map(avg)) - 0.18)
 export const dueText = (a: Assignment, now = new Date()) => { const n = daysUntil(a.due, now); return a.status === 'closed' ? 'Closed' : n < 0 ? `${-n} ${n === -1 ? 'day' : 'days'} late` : n === 0 ? 'Due today' : n === 1 ? 'Due tomorrow' : `Due in ${n} days` }
-export const hrefOf = (a: Pick<Assignment, 'mode' | 'regions' | 'count' | 'ref'>) => `/practice/run?${a.mode === 'scan' ? `mode=scan&scan=${a.ref ?? 'thorax'}&n=${a.count}` : a.mode === 'plate' ? `mode=plate&plate=${a.ref ?? '119-1'}` : a.mode === 'mixed' ? `mode=mixed&region=${a.regions.join()}&n=${a.count}` : `region=${a.regions.join()}&n=${a.count}`}`
+export const hrefOf = (a: Pick<Assignment, 'mode' | 'regions' | 'count' | 'ref'>) => a.mode === 'exam' ? `/practice/exams?mode=${a.ref}` : a.mode === 'case' ? `/cases/${a.ref}` : `/practice/run?${a.mode === 'scan' ? `mode=scan&scan=${a.ref ?? 'thorax'}&n=${a.count}` : a.mode === 'plate' ? `mode=plate&plate=${a.ref ?? '119-1'}` : a.mode === 'mixed' ? `mode=mixed&region=${a.regions.join()}&n=${a.count}` : `region=${a.regions.join()}&n=${a.count}`}`
 /** The same session, but the score goes back to the class. */
-export const taskHref = (k: string, a: Assignment) => `${hrefOf(a)}&task=${k}.${a.id}`
-export const MODE = { '3d': '3D body', scan: 'Scan', plate: 'Dissection plate', mixed: 'Mixed' } as Record<string, string>
+export const taskHref = (k: string, a: Assignment) => (a.mode === 'exam' ? `/practice/exams?task=${k}.${a.id}` : a.mode === 'case' ? hrefOf(a) : `${hrefOf(a)}&task=${k}.${a.id}`)
+export const MODE = { '3d': '3D body', scan: 'Scan', plate: 'Dissection plate', mixed: 'Mixed', exam: 'Practice exam', case: 'Case' } as Record<string, string>
+/** What the work is, in a few words. */
+export const whatOf = (a: Pick<Assignment, 'mode' | 'count' | 'ref'>, where = '') => { const m = modeOf(a.ref ?? ''); return a.mode === 'case' ? 'One case' : a.mode === 'exam' ? `${m.t}, ${a.count} ${m.unit[a.count === 1 ? 0 : 1]}` : `${MODE[a.mode]}${where}, ${a.count} questions` }
 
 /** A code people can read out loud: no letters or digits that look alike. */
 export const joinCode = (r: () => number) => { const L = 'BCDFGHJKMNPQRTVWX', D = '23456789', p = (s: string) => s[Math.floor(r() * s.length)]!; return `${p(L)}${p(L)}${p(L)}-${p(D)}${p(D)}${p(D)}` }

@@ -1,5 +1,5 @@
 import { A, useParams, useSearchParams } from '@solidjs/router'
-import { Info, Box, Camera, ChevronLeft, Contrast, Crosshair, Ellipsis, Eye, EyeOff, Grid2x2, Hand, Layers2, Link2, List, ListChecks, MessageCircle, Palette, PersonStanding, RotateCcw, Ruler, Search, Square, Tag, Target, Trash2, X, ZoomIn, ZoomOut } from 'lucide-solid'
+import { Info, Box, Camera, ChevronLeft, Contrast, Crosshair, Ellipsis, Eye, EyeOff, Flag, Grid2x2, Hand, Layers2, Link2, List, ListChecks, MessageCircle, Palette, PersonStanding, RotateCcw, Ruler, Search, Square, Tag, Target, Trash2, Undo2, X, ZoomIn, ZoomOut } from 'lucide-solid'
 import { createEffect, createMemo, createSignal, For, on, onCleanup, onMount, Show } from 'solid-js'
 import { createStore } from 'solid-js/store'
 import { entryFor } from '../content/structures'
@@ -7,12 +7,14 @@ import { AX, type Pane, type Plane, type ScanEngine, type ScanLabel, type Tool }
 import { api } from '../lib/api'
 import { loadBody, normal } from '../lib/body'
 import { db, newId } from '../lib/db'
-import { isBackdrop, labelColour, labelTitle, inAtlas, nameLabel, PRESETS, scanInfo, thumb } from '../lib/scans'
+import { isBackdrop, labelColour, labelTitle, inAtlas, nameLabel, PRESETS, scanInfo, SLABS, thumb } from '../lib/scans'
+import { measures, told } from '../lib/film'
 import { askTutor, open, setContext, setTitle } from '../lib/ui'
 import { visited } from '../lib/view'
 import { Checked } from '../ui/checked'
 import { attempt, Btn, Empty, Glide, IconBtn, Menu, Slider, Switch, toast } from '../ui/kit'
 import { ProGate, reviews } from '../ui/pro'
+import { report } from '../ui/report'
 import { ScanHost } from '../ui/scanhost'
 
 const css = (c: readonly number[]) => `rgb(${c.map((v) => Math.round(v * 255)).join(' ')})`
@@ -25,7 +27,7 @@ export default function ScanView() {
   setTitle(title())
   const small = innerWidth < 900
   let e: ScanEngine | undefined, read!: HTMLSpanElement, hov!: HTMLDivElement, frameEl!: HTMLElement
-  const [st, set] = createStore({ ready: false, tool: 'browse' as Tool, layout: (small ? info()?.best === 's' ? 'sagittal' : 'axial' : 'quad') as Pane | 'quad', names: 'selected' as ScanEngine['names'], colours: false, vol: 'organs' as ScanEngine['volMode'], cut: false, preset: '', sel: 0, hid: [] as number[], q: '', list: !small, plane: 'axial' as Plane, at: 0, max: 1, swipe: 1, marks: 0, two: false })
+  const [st, set] = createStore({ ready: false, tool: 'browse' as Tool, layout: (small ? info()?.best === 's' ? 'sagittal' : 'axial' : 'quad') as Pane | 'quad', names: 'selected' as ScanEngine['names'], colours: false, vol: 'organs' as ScanEngine['volMode'], cut: false, preset: '', sel: 0, hid: [] as number[], q: '', list: !small, plane: 'axial' as Plane, at: 0, max: 1, swipe: 1, marks: 0, two: false, slab: SLABS[0]!.label, said: '' })
   const [labels, setLabels] = createSignal<(ScanLabel & { title: string })[]>([])
   const cur = createMemo(() => labels().find((l) => l.l === st.sel)), named = createMemo(() => (cur() ? { ...nameLabel(cur()!.n), slug: inAtlas(cur()!.n, sid()) } : undefined))
   void loadBody().catch(() => {})
@@ -45,12 +47,12 @@ export default function ScanView() {
     setLabels(m.labels.map((l) => ({ ...l, title: labelTitle(l.n) })).sort((a, b) => a.title.localeCompare(b.title)))
     const pr = PRESETS[m.mod].find((p) => p.label === info()?.preset) ?? PRESETS[m.mod][0]!
     x.win = { c: pr.c, w: pr.w }; x.layout = st.layout; x.names = st.names; x.volMode = st.vol; x.tool = st.tool
-    set({ ready: true, preset: pr.label, two: !!x.data!.vol2, hid: [...x.hidden], plane: st.layout === 'quad' || st.layout === 'volume' ? 'axial' : (st.layout as Plane) })
+    set({ ready: true, preset: pr.label, two: !!x.data!.vol2, slab: SLABS[0]!.label, hid: [...x.hidden], plane: st.layout === 'quad' || st.layout === 'volume' ? 'axial' : (st.layout as Plane) })
     x.onCursor = readout
     x.onTap = (t) => { set('plane', t.plane); pick(t.label); if (small && t.label) set('list', false) }
     x.onHover = (l, px, py) => { hov.classList.toggle('on', l > 0 && l !== st.sel); if (l) { hov.textContent = x.title(l); hov.style.transform = `translate(${px + 14}px, ${py + 16}px)` } }
     x.onWindow = () => set('preset', '')
-    x.onMarks = () => set('marks', x.marks.length)
+    x.onMarks = () => set({ marks: x.marks.length, said: told(x) })
     const want = +(qs.l ?? 0)
     if (want) pick(want, true); else { const big = m.labels.filter((l) => !isBackdrop(l.n))[0]; if (big && par.id.startsWith('case')) x.go(big.c, true) }
     x.touch(); readout()
@@ -58,10 +60,11 @@ export default function ScanView() {
   }
   // the tutor and the back button change the address while the viewer is open
   const upd = (f: (x: ScanEngine) => void) => { if (e) { f(e); e.touch() } }
-  createEffect(on(() => st.tool, (t) => upd((x) => { x.tool = t }), { defer: true })); createEffect(on(() => st.layout, (t) => { upd((x) => { x.layout = t; x.reset() }); if (t !== 'quad' && t !== 'volume') { set('plane', t); readout() } }, { defer: true }))
+  createEffect(on(() => st.tool, (t) => upd((x) => { x.tool = t; x.drop() }), { defer: true })); createEffect(on(() => st.layout, (t) => { upd((x) => { x.layout = t; x.reset() }); if (t !== 'quad' && t !== 'volume') { set('plane', t); readout() } }, { defer: true }))
   createEffect(on(() => st.names, (t) => upd((x) => { x.names = t }), { defer: true })); createEffect(on(() => st.colours, (t) => e?.setColours(t ? 1 : 0), { defer: true })); createEffect(on(() => [st.vol, st.cut] as const, ([v, c]) => upd((x) => { x.volMode = v; x.cut = c }), { defer: true })); createEffect(on(() => st.swipe, (v) => upd((x) => { x.swipe = v }), { defer: true }))
   createEffect(on(() => qs.l, (l) => { if (st.ready && l && +l !== st.sel) pick(+l, true) }, { defer: true }))
   createEffect(() => setContext({ kind: 'scan', title: cur() ? `${cur()!.title} on ${title()}` : title(), ref: named()?.slug, detail: sid() }))
+  const wipe = (keep: 0 | 1) => { upd((x) => { x.marks = keep ? x.marks.slice(0, -1) : [] }); set('marks', e?.marks.length ?? 0) }
   const preset = (l: string) => upd((x) => { const p = PRESETS[x.data!.meta.mod].find((k) => k.label === l)!; x.win = { c: p.c, w: p.w }; set('preset', l) })
   const eye = (l: number) => { if (!e) return; e.hidden.has(l) ? e.hidden.delete(l) : e.hidden.add(l); if (e.sel === l && e.hidden.has(l)) pick(0); e.palette(); e.touch(); set('hid', [...e.hidden]) }
   const shown = createMemo(() => { const q = normal(st.q); return labels().filter((l) => !q || normal(l.title).includes(q)) })
@@ -76,7 +79,7 @@ export default function ScanView() {
       const n = k.shiftKey ? 5 : 1
       if (k.key === 'ArrowUp' || k.key === 'PageUp') { k.preventDefault(); e?.slice(st.plane, k.key === 'PageUp' ? 10 : n) } else if (k.key === 'ArrowDown' || k.key === 'PageDown') { k.preventDefault(); e?.slice(st.plane, k.key === 'PageDown' ? -10 : -n) }
       else if (k.key === 'c') set('colours', !st.colours); else if (k.key === 'n') set('names', st.names === 'all' ? 'off' : st.names === 'off' ? 'selected' : 'all'); else if (k.key === 'l') set('list', !st.list); else if (k.key === 'Escape' && st.sel) pick(0)
-      else if ('12345'.includes(k.key)) set('layout', PLANES[+k.key - 1]!.value); else if (k.key === 'w') set('tool', st.tool === 'window' ? 'browse' : 'window'); else if (k.key === 'm') set('tool', st.tool === 'measure' ? 'browse' : 'measure')
+      else if ('12345'.includes(k.key)) set('layout', PLANES[+k.key - 1]!.value); else if (k.key === 'w') set('tool', st.tool === 'window' ? 'browse' : 'window'); else if (k.key === 'm') set('tool', st.tool === 'length' ? 'browse' : 'length'); else if (k.key === 'a') set('tool', st.tool === 'angle' ? 'browse' : 'angle'); else if (k.key === 'o') set('tool', st.tool === 'area' ? 'browse' : 'area')
     }
     addEventListener('keydown', key); onCleanup(() => removeEventListener('keydown', key))
   })
@@ -89,25 +92,26 @@ export default function ScanView() {
           <div class="scanv-c" style={{ 'view-transition-name': 'hero' }}><ScanHost id={sid()} onReady={ready}><div class="labels" aria-hidden="true"><div ref={hov} class="hov" /></div></ScanHost></div>
           <footer class="scanv-f">
             <div class="row tools-in" role="toolbar" aria-label="Scan tools">
-              <IconBtn label="Browse" on={st.tool === 'browse'} onClick={() => set('tool', 'browse')}><Crosshair /></IconBtn><IconBtn label="Brightness and contrast" keys="W" on={st.tool === 'window'} onClick={() => set('tool', 'window')}><Contrast /></IconBtn><IconBtn label="Move" on={st.tool === 'pan'} onClick={() => set('tool', 'pan')}><Hand /></IconBtn><IconBtn label="Measure" keys="M" on={st.tool === 'measure'} onClick={() => set('tool', 'measure')}><Ruler /></IconBtn><span class="sep" />
+              <IconBtn label="Browse" on={st.tool === 'browse'} onClick={() => set('tool', 'browse')}><Crosshair /></IconBtn><IconBtn label="Brightness and contrast" keys="W" on={st.tool === 'window'} onClick={() => set('tool', 'window')}><Contrast /></IconBtn><IconBtn label="Move" on={st.tool === 'pan'} onClick={() => set('tool', 'pan')}><Hand /></IconBtn><Menu label="Measure" trigger={(t) => <IconBtn {...t} label="Measure" on={measures(st.tool)}><Ruler /></IconBtn>} items={() => [...([['length', 'Length', 'M'], ['angle', 'Angle', 'A'], ['area', 'Area', 'O']] as const).map(([t, label, hint]) => ({ label, hint, checked: st.tool === t, on: () => set('tool', t) })), 'line', { label: 'Remove the last one', icon: () => <Undo2 />, disabled: !st.marks, on: () => wipe(1) }, { label: 'Remove all', icon: () => <Trash2 />, disabled: !st.marks, on: () => wipe(0) }]} /><span class="sep" />
               <IconBtn class="desk" label="Zoom in" onClick={() => e?.zoomBy(1.3)}><ZoomIn /></IconBtn><IconBtn class="desk" label="Zoom out" onClick={() => e?.zoomBy(1 / 1.3)}><ZoomOut /></IconBtn><IconBtn label="Fit to screen" onClick={() => e?.reset()}><RotateCcw /></IconBtn><span class="sep" />
               <IconBtn label="Colour every structure" keys="C" on={st.colours} onClick={() => set('colours', !st.colours)}><Palette /></IconBtn>
               <Menu label="Names" trigger={(t) => <IconBtn {...t} label="Names on the image" keys="N"><Tag /></IconBtn>} items={() => (['off', 'selected', 'all'] as const).map((n) => ({ label: { off: 'No names', selected: 'Only the selected one', all: 'All names' }[n], checked: st.names === n, on: () => set('names', n) }))} />
               <Menu label="Window" trigger={(t) => <Btn sm {...(t as object)}>{st.preset || 'Custom window'}</Btn>} items={() => PRESETS[info()?.mod ?? 'CT'].map((p) => ({ label: p.label, checked: st.preset === p.label, on: () => preset(p.label) }))} />
+              <Show when={st.layout !== 'volume'}><Menu label="Thickness" trigger={(t) => <Btn sm {...(t as object)}>{st.slab}</Btn>} items={() => SLABS.map((s) => ({ label: s.label, checked: st.slab === s.label, on: () => { set('slab', s.label); upd((x) => { x.slab = s.slab }) } }))} /></Show>
               <Menu label="More" trigger={(t) => <IconBtn {...t} label="More"><Ellipsis /></IconBtn>} items={() => [
                 ...(small ? [...PLANES.map((p) => ({ label: p.label, icon: p.icon, checked: st.layout === p.value, on: () => set('layout', p.value) })), 'line' as const] : []),
                 { label: '3D from the outlines', checked: st.vol === 'organs', on: () => set('vol', 'organs') }, { label: '3D from the raw scan', checked: st.vol === 'tissue', on: () => set('vol', 'tissue') }, { label: 'Cut the 3D at this slice', checked: st.cut, on: () => set('cut', !st.cut) }, 'line',
-                { label: 'Remove measurements', icon: () => <Trash2 />, disabled: !st.marks, on: () => { upd((x) => { x.marks = [] }); set('marks', 0) } }, { label: 'Download as picture', icon: () => <Camera />, on: shoot }, { label: 'Copy a link', icon: () => <Link2 />, on: () => void navigator.clipboard.writeText(location.href).then(() => toast('Link copied'), () => toast('This browser blocked the clipboard.', { bad: true })) },
+                ...(__PREVIEW__ ? [] : [{ label: 'Report a mistake', icon: () => <Flag />, on: () => report(`scan-${sid()}`, title()) }]), { label: 'Download as picture', icon: () => <Camera />, on: shoot }, { label: 'Copy a link', icon: () => <Link2 />, on: () => void navigator.clipboard.writeText(location.href).then(() => toast('Link copied'), () => toast('This browser blocked the clipboard.', { bad: true })) },
               ]} />
             </div>
             <Show when={st.layout !== 'volume'}><div class="row grow slice-r"><span class="tiny muted">{{ axial: 'Axial', coronal: 'Coronal', sagittal: 'Sagittal' }[st.plane]}</span><span class="grow"><Slider label={`${st.plane} slice`} min={0} max={st.max} step={1} value={st.at} onInput={(v) => e?.setSlice(st.plane, v)} /></span><span class="num tiny slice-n">{st.at + 1} of {st.max + 1}</span></div></Show>
             <Show when={st.two}><div class="row swipe-r"><span class="tiny muted">T2</span><Slider label="Slide between T1 and T2" min={0} max={1} value={st.swipe} onInput={(v) => set('swipe', v)} /><span class="tiny muted">T1</span></div></Show>
-            <span ref={read} class="num small readout trunc" aria-live="off" />
+            <span ref={read} class="num small readout trunc" aria-live="off" /><span class="vh" role="status">{st.said}</span>
           </footer>
         </section>
         <aside class="scanv-l" aria-label="Structures" inert={!st.list && !cur()}>
           <Show when={cur()}>{(c) => <section class="scan-sel"><div class="row top"><span class="swatch lg" style={{ '--sw': css(labelColour(c().n)) }} /><div class="grow col gap1"><h2>{c().title}</h2><span class="small muted num">{c().ml >= 10 ? Math.round(c().ml).toLocaleString('en-GB') : c().ml.toFixed(1)} mL in this person</span></div><IconBtn sm label="Clear selection" onClick={() => pick(0)}><X /></IconBtn></div>
-            <Show when={entryFor(named()?.slug ?? '')}>{(x) => <p class="small">{x().scan ?? x().is}</p>}</Show><Show when={info()}><Checked id={`labels-${sid()}-${c().l}`} none="Outline from the source study, not checked yet" /></Show>
+            <Show when={entryFor(named()?.slug ?? '')}>{(x) => <p class="small">{x().scan ?? x().is}</p>}</Show><Show when={info()}><Checked id={`labels-${sid()}-${c().l}`} none="Outline from the source study, not checked yet" title={`${c().title}, ${title()}`} /></Show>
             <div class="row wrap"><Show when={named()?.slug}>{(s) => <Btn sm kind="primary" onClick={(ev) => void open(`/atlas?s=${s()}`, (ev.currentTarget.closest('main') as HTMLElement).querySelector<HTMLElement>('.scanv-c'))}><PersonStanding />See in 3D</Btn>}</Show><Btn sm onClick={only}>{others() ? <Eye /> : <EyeOff />}{others() ? 'Show the rest' : 'Only this'}</Btn><Btn sm aria-pressed={inCards()} onClick={card}><Layers2 />{inCards() ? 'In your cards' : 'Add to cards'}</Btn><Btn sm onClick={() => askTutor(`How do I recognise the ${c().title.toLowerCase()} on this scan?`)}><MessageCircle />Ask</Btn><Show when={reviews() && info()}><Btn sm href={`/review/labels-${sid()}-${c().l}`}><ListChecks />Check this outline</Btn></Show></div></section>}</Show>
           <div class="scan-list"><div class="row"><label class="find grow"><Search /><input value={st.q} onInput={(ev) => set('q', ev.currentTarget.value)} placeholder={`Search ${labels().length || ''} structures`} aria-label="Search structures" /></label><Show when={small}><IconBtn label="Close" onClick={() => { set('list', false); pick(0) }}><X /></IconBtn></Show></div>
             <ul class="scan-ul"><For each={shown()} fallback={<li class="muted small pad0">{st.ready ? `Nothing on this scan matches "${st.q}".` : 'Names appear when the scan is loaded.'}</li>}>{(l) => <li class="sl" classList={{ off: st.hid.includes(l.l) }}><button type="button" class="lrow" aria-current={st.sel === l.l} onClick={() => { pick(l.l, true); if (small) set('list', false) }} onPointerEnter={() => upd((x) => { x.hov = l.l })} onPointerLeave={() => upd((x) => { x.hov = 0 })}><span class="swatch" style={{ '--sw': css(labelColour(l.n)) }} /><span class="grow trunc">{l.title}</span></button><IconBtn sm label={st.hid.includes(l.l) ? `Show ${l.title}` : `Hide ${l.title}`} onClick={() => eye(l.l)}>{st.hid.includes(l.l) ? <EyeOff /> : <Eye />}</IconBtn></li>}</For></ul></div>

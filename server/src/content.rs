@@ -1,10 +1,10 @@
 //! Review and publishing. Reviewers work on a copy; learners get only what was published, and never the comments.
-use crate::{App, admin::{self, note}, auth::Me, cases, fail::{Fail, Res}, shape::Region};
+use crate::{App, Config, admin::{self, note}, auth::Me, cases, fail::{Fail, Res}, shape::Region};
 use axum::{Json, extract::{Query, State}};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use sqlx::PgConnection;
-use std::collections::{BTreeMap, HashSet};
+use std::{collections::{BTreeMap, HashSet}, sync::{Arc, Mutex, PoisonError}};
 use uuid::Uuid;
 
 pub fn reviews(role: &str) -> bool { matches!(role, "reviewer" | "admin") }
@@ -27,6 +27,10 @@ fn words(s: &str, max: usize) -> bool { !s.trim().is_empty() && s.chars().count(
 /// Which parts of an item have words of their own.
 fn part(kind: &str, k: &str) -> bool { match kind { "text" => FIELDS.contains(&k), "lesson" => key(k) && k.len() <= 24, _ => false } }
 fn cite(c: &Cite) -> bool { words(&c.text, 300) && (c.url.is_empty() || (c.url.starts_with("https://") && c.url.len() <= 500 && !c.url.chars().any(|x| x.is_whitespace() || x.is_control()))) }
+/// What has been published, with its version. Everybody gets the same, so it is read from the database once and not for each person.
+pub type Shown = Mutex<Option<(i64, Arc<Value>)>>;
+/// The names of radiologists stand under what they signed. Say so before one of them changes a name or leaves.
+pub async fn signer(db: &mut PgConnection, id: Uuid) -> Res<()> { sqlx::query("update site set content = content + 1 where exists (select 1 from users where id = $1 and radiologist)").bind(id).execute(db).await?; Ok(()) }
 pub async fn bump(db: &mut PgConnection) -> Res<()> { sqlx::query("update site set content = content + 1").execute(db).await?; Ok(()) }
 
 struct Item { kind: String, title: String, status: String, prev: String, work: Value, live: Option<Value>, ver: i64, by: Option<Uuid>, old: bool }
@@ -134,8 +138,12 @@ pub async fn hide(db: &mut PgConnection, me: Uuid, id: &str, v: &Value) -> Res<(
 }
 
 /// What everybody gets on top of the files that ship with the app. None when the caller already has this version.
-pub async fn content(db: &mut PgConnection, have: Option<i64>) -> Res<Option<Value>> {
+pub async fn content(cfg: &Config, db: &mut PgConnection, have: Option<i64>) -> Res<Option<Arc<Value>>> {
     let rev: i64 = sqlx::query_scalar("select content from site").fetch_one(&mut *db).await?; if have == Some(rev) { return Ok(None) }
+    if let Some((n, v)) = &*cfg.shown.lock().unwrap_or_else(PoisonError::into_inner) && *n == rev { return Ok(Some(v.clone())) }
+    let v = Arc::new(read_all(db, rev).await?); *cfg.shown.lock().unwrap_or_else(PoisonError::into_inner) = Some((rev, v.clone())); Ok(Some(v))
+}
+async fn read_all(db: &mut PgConnection, rev: i64) -> Res<Value> {
     let l: Vec<(String, String, String, Value)> = sqlx::query_as("select id, kind, ref, live from reviews where status = 'published' and live is not null").fetch_all(&mut *db).await?;
     let (mut pins, mut text, mut lessons, mut cites, mut changed) = (Map::new(), Map::new(), Map::new(), Map::new(), vec![]);
     let signed: Vec<(String, String, i64)> = sqlx::query_as("select s.item, u.name, (extract(epoch from s.at) * 1000)::bigint from signed s join users u on u.id = s.user_id and u.radiologist join reviews r on r.id = s.item and r.status = 'published'").fetch_all(&mut *db).await?;
@@ -147,7 +155,7 @@ pub async fn content(db: &mut PgConnection, have: Option<i64>) -> Res<Option<Val
     }
     // `changed` tells the app that a check made on the words it shipped with no longer covers these items
     let checked: Map<String, Value> = signed.into_iter().map(|(id, name, at)| (id, json!({ "name": name, "at": at }))).collect();
-    Ok(Some(json!({ "rev": rev, "pins": pins, "text": text, "lessons": lessons, "cites": cites, "changed": changed, "checked": checked, "hidden": hidden, "cases": cases })))
+    Ok(json!({ "rev": rev, "pins": pins, "text": text, "lessons": lessons, "cites": cites, "changed": changed, "checked": checked, "hidden": hidden, "cases": cases }))
 }
 /// Everything reviewers have worked on, with comments and history.
 pub async fn list(State(app): State<App>, me: Me) -> Res<Json<Value>> {

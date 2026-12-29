@@ -1,5 +1,5 @@
 //! A learner's way through a radiology case. The server keeps the answers, marks every step and only then shows them.
-use crate::{App, Config, auth::{From, Me, limit}, casedoc::{self, Doc}, content::reviews, fail::{Fail, Res}};
+use crate::{App, Config, auth::{From, Me, limit}, casedoc::{self, Doc}, classes, content::reviews, fail::{Fail, Res}};
 use axum::{Json, extract::{Path, State}, http::header, response::{IntoResponse, Response}};
 use flate2::read::GzDecoder;
 use serde::Deserialize;
@@ -50,7 +50,7 @@ pub fn outside(p: &[[f64; 2]], [x, y]: [f64; 2]) -> f64 {
     if inside { 0.0 } else { best }
 }
 /// A learner's mark: a voxel of a volume, or a point on one frame of a picture.
-#[derive(Deserialize, Clone)] #[serde(deny_unknown_fields)] pub struct Mark { study: usize, #[serde(default)] v: Option<V3>, #[serde(default)] f: u32, #[serde(default)] x: f64, #[serde(default)] y: f64 }
+#[derive(Deserialize, serde::Serialize, Clone)] #[serde(deny_unknown_fields)] pub struct Mark { study: usize, #[serde(default, skip_serializing_if = "Option::is_none")] v: Option<V3>, #[serde(default)] f: u32, #[serde(default)] x: f64, #[serde(default)] y: f64 }
 /// Is the mark on a finding, and how far is it from the closest one in millimetres when that is known.
 fn hits(cfg: &Config, d: &Doc, m: &Mark, mm: Option<f64>) -> Res<(bool, Option<f64>)> {
     let bad = || Fail::invalid("That mark is outside the picture. Place it again."); let s = d.studies.get(m.study).ok_or_else(bad)?; let finds = || d.finds.iter().filter(|f| f.study == m.study);
@@ -63,6 +63,10 @@ fn hits(cfg: &Config, d: &Doc, m: &Mark, mm: Option<f64>) -> Res<(bool, Option<f
     let all: Vec<(f64, f64)> = finds().filter(|f| f.f.is_none_or(|[a, b]| (a..=b).contains(&m.f))).map(|f| (outside(&f.p, [m.x, m.y]), f.near)).collect();
     Ok((all.iter().any(|(d, near)| d <= near), all.iter().map(|a| a.0).reduce(f64::min).zip(mm).map(|(d, k)| d * k)))
 }
+/// A mark that can be on this picture at all.
+pub fn fits(d: &Doc, m: &Mark) -> bool { m.study < d.studies.len() && m.v.is_none() && [m.x, m.y].iter().all(|x| (-10.0..=20_000.0).contains(x)) }
+/// The same question as `hits`, for pictures only.
+pub fn on_film(d: &Doc, m: &Mark) -> bool { m.v.is_none() && d.finds.iter().any(|f| f.study == m.study && f.f.is_none_or(|[a, b]| (a..=b).contains(&m.f)) && outside(&f.p, [m.x, m.y]) <= f.near) }
 /// Lower case, one space between words, nothing else.
 fn plain(s: &str) -> String { s.to_lowercase().split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).collect::<Vec<_>>().join(" ") }
 /// The statements a sentence makes. "The heart is not enlarged, both lungs are clear" is two, "no effusion, consolidation or pneumothorax is seen" is one.
@@ -90,15 +94,26 @@ pub fn score(d: &Doc, tries: i32, found: bool, a: &Answer) -> Value {
     json!({ "look": [look, 40], "signs": [signs.0, signs.1], "dx": [got_dx, dx], "next": [got_step, step], "total": (100.0 * f64::from(look + signs.0 + got_dx + got_step) / f64::from(max)).round() as i32 })
 }
 fn cut(s: &str, max: usize) -> String { if s.chars().count() <= max { s.into() } else { s.chars().take(max - 1).collect::<String>().trim_end().to_owned() + "…" } }
+/// The two sides of a card about one step of a case: `look`, `dx` or `next`.
+pub fn card(d: &Doc, k: &str) -> Option<(String, String)> {
+    let ok = |c: &[casedoc::Choice]| c.iter().find(|c| c.ok).cloned(); let picture = &d.modality;
+    let (f, b) = match k {
+        "look" => (format!("You read the {picture} of “{}”. What was there to see?", d.title), if d.normal { "Nothing abnormal. It is a normal examination.".into() } else { d.reveal.first().map(|r| r.t.clone()).unwrap_or_else(|| d.finds.iter().map(|f| f.n.as_str()).collect::<Vec<_>>().join(", ")) }),
+        "dx" => { let c = ok(&d.dx)?; (format!("{}\n\nWhat is the most likely diagnosis on the {picture}?", cut(&d.history, 420)), format!("{}. {}", c.t, c.why)) }
+        "next" => { let c = ok(&d.next)?; (format!("{}. What is the next step?", ok(&d.dx).map(|c| c.t).unwrap_or_default()), format!("{}. {}", c.t, c.why)) }
+        _ => return None,
+    };
+    Some((cut(&f, 590), cut(&b, 590)))
+}
 /// What was missed, as cards to see again. At most three, the finding first.
 fn misses(id: &str, d: &Doc, found: bool, a: &Answer) -> Vec<(String, String, String)> {
-    let mut l = vec![]; let ok = |c: &[casedoc::Choice]| c.iter().find(|c| c.ok).cloned(); let right = |c: &[casedoc::Choice], i: Option<usize>| i.and_then(|i| c.get(i)).is_some_and(|c| c.ok); let picture = &d.modality;
-    if !found { l.push(("look", format!("You read the {picture} of “{}”. What was there to see?", d.title), if d.normal { "Nothing abnormal. It is a normal examination.".into() } else { d.reveal.first().map(|r| r.t.clone()).unwrap_or_else(|| d.finds.iter().map(|f| f.n.as_str()).collect::<Vec<_>>().join(", ")) })) }
-    if !right(&d.dx, a.dx) && let Some(c) = ok(&d.dx) { l.push(("dx", format!("{}\n\nWhat is the most likely diagnosis on the {picture}?", cut(&d.history, 420)), format!("{}. {}", c.t, c.why))) }
-    if !d.next.is_empty() && !right(&d.next, a.next) && let Some(c) = ok(&d.next) { l.push(("next", format!("{}. What is the next step?", ok(&d.dx).map(|c| c.t).unwrap_or_default()), format!("{}. {}", c.t, c.why))) }
-    if let Some((_, s)) = d.signs.iter().enumerate().find(|(i, s)| s.ok && !a.signs.contains(i)) { l.push(("sign", format!("Name a sign you left out in “{}”.", d.title), s.t.clone())) }
-    l.truncate(3); l.into_iter().map(|(k, f, b)| (format!("case-{id}-{k}"), cut(&f, 590), cut(&b, 590))).collect()
+    let right = |c: &[casedoc::Choice], i: Option<usize>| i.and_then(|i| c.get(i)).is_some_and(|c| c.ok);
+    let mut l: Vec<(String, String, String)> = [("look", !found), ("dx", !right(&d.dx, a.dx)), ("next", !d.next.is_empty() && !right(&d.next, a.next))].into_iter().filter(|x| x.1).filter_map(|(k, _)| card(d, k).map(|(f, b)| (format!("case-{id}-{k}"), f, b))).collect();
+    if let Some((_, s)) = d.signs.iter().enumerate().find(|(i, s)| s.ok && !a.signs.contains(i)) { l.push((format!("case-{id}-sign"), cut(&format!("Name a sign you left out in “{}”.", d.title), 590), cut(&s.t, 590))) }
+    l.truncate(3); l
 }
+/// A card with the memory it gets when it was not known at all, due straight away.
+pub fn due(id: &str, kind: &str, to: &str, front: &str, back: &str, region: &str, at: i64) -> Value { json!({ "id": id, "kind": kind, "ref": to, "front": cut(front, 590), "back": cut(back, 590), "region": region, "added": at, "mem": { "s": 0.4872, "d": 7.6214, "last": at, "due": at, "reps": 1, "lapses": 1 } }) }
 
 // ---- one go at a case ----
 struct Go { id: Uuid, case: String, n: i32, user: Option<Uuid>, stage: String, tries: i32, found: bool, marks: Value, answer: Answer, score: Option<Value>, counts: bool, ended: Option<i64>, doc: Doc }
@@ -113,24 +128,31 @@ async fn open(db: &mut PgConnection, me: Option<&Me>, id: Uuid) -> Res<Go> {
     Ok(g)
 }
 /// The same answers in an order of its own for each attempt, so that the right one is not always first.
-fn mixed(id: Uuid, salt: u8, n: usize) -> Vec<usize> { let mut l: Vec<(Vec<u8>, usize)> = (0..n).map(|i| (Sha256::new().chain_update(id).chain_update([salt, i as u8]).finalize().to_vec(), i)).collect(); l.sort(); l.into_iter().map(|x| x.1).collect() }
+pub fn mixed(id: Uuid, salt: u8, n: usize) -> Vec<usize> { let mut l: Vec<(Vec<u8>, usize)> = (0..n).map(|i| (Sha256::new().chain_update(id).chain_update([salt, i as u8]).finalize().to_vec(), i)).collect(); l.sort(); l.into_iter().map(|x| x.1).collect() }
+
+/// Id, measures and source of a picture.
+pub type Film = (String, Value, Value);
+/// The studies of a case. The name and address of a picture often say what is in it, so they wait for the end, like the key pictures.
+pub fn studies(d: &Doc, media: &[Film], done: bool) -> Vec<Value> {
+    d.studies.iter().map(|s| { let m = media.iter().find(|m| Some(&m.0) == s.media.as_ref()); let mut v = json!({ "title": s.title, "when": s.when, "prior": s.prior, "plane": s.plane, "preset": s.preset, "second": s.second, "win": s.win }); if let Some(x) = &s.scan { v["scan"] = json!(x) }
+        if let Some(m) = m { v["media"] = json!({ "id": m.0, "meta": m.1 }); if done { v["media"]["source"] = m.2.clone() } }
+        if done { v["keys"] = json!(s.keys) } v }).collect()
+}
+/// Where the findings are. A finding's name often is the diagnosis, so it waits for the answer.
+pub fn finds(d: &Doc, named: bool) -> Vec<Value> { d.finds.iter().map(|f| json!({ "n": if named { f.n.as_str() } else { "" }, "study": f.study, "p": f.p, "f": f.f, "labels": f.labels, "at": f.at })).collect() }
 
 /// Everything the learner may see at this point, and nothing that comes later.
 async fn room(db: &mut PgConnection, cfg: &Arc<Config>, g: &Go) -> Res<Value> {
     let d = &g.doc; let ids: Vec<&str> = d.studies.iter().filter_map(|s| s.media.as_deref()).collect();
-    let media: Vec<(String, Value, Value)> = if ids.is_empty() { vec![] } else { sqlx::query_as("select id, meta, source from media where id = any($1)").bind(&ids).fetch_all(&mut *db).await? }; let past = g.stage != "look";
-    let studies: Vec<Value> = d.studies.iter().map(|s| { let m = media.iter().find(|m| Some(&m.0) == s.media.as_ref()); let mut v = json!({ "title": s.title, "when": s.when, "prior": s.prior, "plane": s.plane, "preset": s.preset, "second": s.second, "win": s.win }); if let Some(x) = &s.scan { v["scan"] = json!(x) }
-    if let Some(m) = m { v["media"] = json!({ "id": m.0, "meta": m.1 }); /* the name and address of a picture often say what is in it */ if g.stage == "done" { v["media"]["source"] = m.2.clone() } }
-    if g.stage == "done" { v["keys"] = json!(s.keys) } v }).collect();
-    let mut r = json!({ "attempt": g.id, "id": g.case, "n": g.n, "stage": g.stage, "tries": g.tries, "found": g.found, "counts": g.counts, "marks": g.marks, "title": d.title, "region": d.region, "modality": d.modality, "specialty": d.specialty, "level": d.level, "minutes": d.minutes, "age": d.age, "history": d.history, "ask": d.ask, "studies": studies });
+    let media: Vec<Film> = if ids.is_empty() { vec![] } else { sqlx::query_as("select id, meta, source from media where id = any($1)").bind(&ids).fetch_all(&mut *db).await? }; let past = g.stage != "look";
+    let mut r = json!({ "attempt": g.id, "id": g.case, "n": g.n, "stage": g.stage, "tries": g.tries, "found": g.found, "counts": g.counts, "marks": g.marks, "title": d.title, "region": d.region, "modality": d.modality, "specialty": d.specialty, "level": d.level, "minutes": d.minutes, "age": d.age, "history": d.history, "ask": d.ask, "studies": studies(d, &media, g.stage == "done") });
     if !past { return Ok(r) }
     // only in the order shown, because the place in the case itself would give the right one away
     let list = |salt: u8, l: Vec<&str>| mixed(g.id, salt, l.len()).into_iter().map(|i| l[i].to_owned()).collect::<Vec<_>>(); let done = g.stage == "done";
-    // a finding's name often is the diagnosis, so it waits for the answer
-    let finds: Vec<Value> = d.finds.iter().map(|f| json!({ "n": if done { f.n.as_str() } else { "" }, "study": f.study, "p": f.p, "f": f.f, "labels": f.labels, "at": f.at })).collect(); let mut labels = Map::new();
+    let mut labels = Map::new();
     for (i, s) in d.studies.iter().enumerate() { if let Some(scan) = &s.scan { let (dir, own) = labels_of(cfg, scan); if own && let Ok(b) = tokio::fs::read(dir.join("labels.json")).await && let Ok(l) = serde_json::from_slice::<Vec<Label>>(&b) {
         labels.insert(i.to_string(), l.into_iter().map(|mut x| { x.rest.insert("l".into(), json!(x.l)); if !done { x.rest.insert("n".into(), json!("Finding")); } Value::Object(x.rest) }).collect()); } } }
-    r["think"] = json!({ "signs": list(1, d.signs.iter().map(|s| s.t.as_str()).collect()), "dx": list(2, d.dx.iter().map(|s| s.t.as_str()).collect()), "next": list(3, d.next.iter().map(|s| s.t.as_str()).collect()), "finds": finds, "labels": labels, "write": !d.words.is_empty(), "normal": done && d.normal });
+    r["think"] = json!({ "signs": list(1, d.signs.iter().map(|s| s.t.as_str()).collect()), "dx": list(2, d.dx.iter().map(|s| s.t.as_str()).collect()), "next": list(3, d.next.iter().map(|s| s.t.as_str()).collect()), "finds": finds(d, done), "labels": labels, "write": !d.words.is_empty(), "normal": done && d.normal });
     if !done { return Ok(r) }
     let a = &g.answer; let cards: Vec<Value> = if g.counts { cards(g) } else { vec![] };
     r["done"] = json!({ "score": g.score, "answer": a, "normal": d.normal, "signs": d.signs, "dx": d.dx, "next": d.next, "describe": d.describe, "words": d.words.iter().map(|w| json!({ "t": w.t, "hit": says(&a.text, &w.any) })).collect::<Vec<_>>(), "reveal": d.reveal, "teach": d.teach, "links": d.links, "sources": d.sources, "cards": cards });
@@ -138,24 +160,26 @@ async fn room(db: &mut PgConnection, cfg: &Arc<Config>, g: &Go) -> Res<Value> {
 }
 fn cards(g: &Go) -> Vec<Value> {
     let at = g.ended.unwrap_or_default();
-    // the same memory a card gets when it was not known at all, due straight away
-    misses(&g.case, &g.doc, g.found, &g.answer).into_iter().map(|(id, front, back)| json!({ "id": id, "kind": "case", "ref": g.case, "front": front, "back": back, "region": g.doc.region, "added": at, "mem": { "s": 0.4872, "d": 7.6214, "last": at, "due": at, "reps": 1, "lapses": 1 } })).collect()
+    misses(&g.case, &g.doc, g.found, &g.answer).into_iter().map(|(id, front, back)| due(&id, "case", &g.case, &front, &back, &g.doc.region, at)).collect()
 }
 /// The result and the cards for what was missed, in the person's own records. A card missed again starts over; one taken along from a visit stays as it is.
 async fn record(db: &mut PgConnection, g: &Go, again: bool) -> Res<()> {
     let Some(me) = g.user.filter(|_| g.counts && g.stage == "done") else { return Ok(()) };
     let r = json!({ "at": g.ended, "score": g.score.as_ref().map_or(json!(0), |s| s["total"].clone()), "attempt": g.id });
     sqlx::query("insert into records (user_id, kind, id, body) values ($1, 'cases', $2, $3) on conflict (user_id, kind, id) do update set body = excluded.body, updated_at = now() where (records.body->>'at')::float8 < (excluded.body->>'at')::float8").bind(me).bind(&g.case).bind(r).execute(&mut *db).await?;
+    let hit = |k: &str| g.score.as_ref().is_some_and(|s| s[k][0] == s[k][1]); let steps: Vec<Value> = [("look", "Finding it"), ("dx", "The diagnosis"), ("next", "The next step")].iter().filter(|(k, _)| g.score.as_ref().is_some_and(|s| s[*k][1] != 0)).map(|(k, t)| json!({ "n": t, "ok": hit(k) })).collect();
+    classes::case_read(&mut *db, me, &g.case, g.score.as_ref().and_then(|s| s["total"].as_i64()).unwrap_or(0) as i32, steps).await?;
     for c in cards(g) { sqlx::query("insert into records (user_id, kind, id, body) values ($1, 'cards', $2, $3) on conflict (user_id, kind, id) do update set body = excluded.body, updated_at = now() where $4").bind(me).bind(c["id"].as_str()).bind(&c).bind(again).execute(&mut *db).await?; }
     sqlx::query("update users set rev = rev + 1 where id = $1").bind(me).execute(db).await?; Ok(())
 }
 /// Somebody who is not signed in is a visitor here, not a mistake.
-fn maybe(me: Res<Me>) -> Res<Option<Me>> { match me { Ok(m) => Ok(Some(m)), Err(f) if f.code == "auth" => Ok(None), Err(f) => Err(f) } }
+pub fn maybe(me: Res<Me>) -> Res<Option<Me>> { match me { Ok(m) => Ok(Some(m)), Err(f) if f.code == "auth" => Ok(None), Err(f) => Err(f) } }
 
 #[derive(Deserialize, Default)] #[serde(deny_unknown_fields, default)] pub struct Start { resume: Option<Uuid>, again: bool, preview: bool }
 /// Opens a case, or goes on where this person left it.
 pub async fn start(State(app): State<App>, from: From, me: Res<Me>, Path(id): Path<String>, Json(b): Json<Start>) -> Res<Json<Value>> {
     let me = maybe(me)?; if !casedoc::key(&id) { return Err(gone()) }
+    if me.is_none() && app.cfg.code.is_some() { return Err(Fail::denied("Strata is open to invited people only for now.")) }
     limit(&app.db, me.as_ref().map_or_else(|| format!("case:{}", from.0), |m| format!("case:{}", m.id)), 120, 10).await?;
     let mut tx = app.db.begin().await?; let who: Option<(String, String)> = if let Some(m) = &me { Some(sqlx::query_as("select role, plan from users where id = $1").bind(m.id).fetch_one(&mut *tx).await?) } else { None };
     if b.preview {

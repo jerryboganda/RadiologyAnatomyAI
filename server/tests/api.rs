@@ -107,7 +107,7 @@ async fn settings_merge_field_by_field_and_stay_in_range(db: PgPool) {
     let a = app(&db); let v = call(&a, "GET", "/api/session", None, None).await.body; assert_eq!(v["user"], Value::Null); assert!(v["now"].as_u64().unwrap() > 1_790_000_000_000, "the app is told the time"); let c = join(&a, "sara@example.edu").await;
     let put = |v: Value| json!([{ "t": "study", "id": "", "v": v }]);
     assert_eq!(change(&a, &c, put(json!({ "minutes": 45 }))).await.status, 200); assert_eq!(change(&a, &c, put(json!({ "exam": "2027-03-01" }))).await.status, 200); assert_eq!(change(&a, &c, json!([{ "t": "prefs", "id": "", "v": { "reminders": false } }, { "t": "me", "id": "", "v": { "goal": "Prepare for surgery" } }])).await.status, 200);
-    for v in [json!({ "minutes": 9000 }), json!({ "exam": "soon" }), json!({ "focus": [] }), json!({ "mastery": { "head": 0.5 } }), json!({ "extra": 1 }), json!(7)] { assert_eq!(change(&a, &c, put(v)).await.status, 422) }
+    for v in [json!({ "minutes": 9000 }), json!({ "exam": "soon" }), json!({ "focus": [] }), json!({ "mastery": { "head": 0.5 } }), json!({ "extra": 1 }), json!({ "subs": ["Magic"] }), json!({ "target": "driving test" }), json!({ "days": [{ "date": "2026-12-29", "tasks": [{ "id": "a", "kind": "case", "title": "t", "minutes": 5, "region": "head", "href": "https://elsewhere.example", "done": false }] }] }), json!(7)] { assert_eq!(change(&a, &c, put(v)).await.status, 422) }
     let s = call(&a, "GET", "/api/session", Some(&c), None).await.body["user"].clone(); assert_eq!((&s["study"]["minutes"], &s["study"]["exam"]), (&json!(45), &json!("2027-03-01"))); assert_eq!(s["prefs"]["reminders"], false); assert_eq!(s["prefs"]["reminderAt"], "18:30"); assert_eq!((&s["me"]["name"], &s["me"]["goal"]), (&json!("Sara Lind"), &json!("Prepare for surgery")));
 }
 
@@ -160,7 +160,7 @@ async fn the_web_app_and_its_limits_are_served_together(db: PgPool) {
     let a = app(&db);
     for p in ["/", "/scans/thorax"] {
         let r = a.clone().oneshot(Request::get(p).body(Body::empty()).unwrap()).await.unwrap(); assert_eq!(r.status(), 200); let h = r.headers();
-        assert!(h["content-security-policy"].to_str().unwrap().contains("'sha256-")); assert_eq!(h["cache-control"], "no-cache"); assert_eq!(h["x-content-type-options"], "nosniff");
+        assert!(h["content-security-policy"].to_str().unwrap().contains("'sha256-")); assert_eq!(h["cache-control"], "no-cache, no-transform"); assert_eq!(h["x-content-type-options"], "nosniff");
     }
     assert_eq!(call(&a, "GET", "/api/nothing", None, None).await.status, 404); assert_eq!(call(&a, "GET", "/api/health", None, None).await.status, 200);
 }
@@ -320,7 +320,11 @@ async fn an_invitation_opens_one_account_once(db: PgPool) {
     // suspended and back before they ever came in: still invited, and the link is gone
     let user = |s: &str| json!([{ "t": "user", "id": id, "v": { "status": s } }]); change(&a, &m, user("suspended")).await; assert_eq!(post(&a, "/api/auth/reset", None, open(&second)).await.status, 422); change(&a, &m, user("active")).await;
     let third = of(&post(&a, "/api/admin/invite-again", Some(&m), json!({ "id": id })).await); let g = post(&a, "/api/auth/reset", None, open(&third)).await; assert_eq!(g.status, 200); assert_eq!((&g.body["role"], &g.body["onboarded"]), (&json!("reviewer"), &json!(true))); assert_eq!(post(&a, "/api/auth/reset", None, open(&third)).await.status, 422);
-    assert_eq!(enter(&a, "rana@example.edu", PASS).await.status, 200); assert_eq!(post(&a, "/api/admin/invite-again", Some(&m), json!({ "id": id })).await.status, 409);
+    assert_eq!(enter(&a, "rana@example.edu", PASS).await.status, 200);
+    // somebody who joined and lost the password gets a link too; it is on record and ends the old password
+    let g = post(&a, "/api/admin/invite-again", Some(&m), json!({ "id": id })).await; assert!(!g.body["link"].as_str().unwrap().contains("welcome")); let l = call(&a, "GET", "/api/admin/log", Some(&m), None).await.body; assert_eq!(l[0]["action"], "Made a password link");
+    assert_eq!(post(&a, "/api/auth/reset", None, json!({ "token": of(&g), "pass": "another long password" })).await.status, 200); assert_eq!(enter(&a, "rana@example.edu", PASS).await.status, 422); assert_eq!(enter(&a, "rana@example.edu", "another long password").await.status, 200);
+    change(&a, &m, json!([{ "t": "user", "id": id, "v": { "status": "suspended" } }])).await; assert_eq!(post(&a, "/api/admin/invite-again", Some(&m), json!({ "id": id })).await.status, 409);
 }
 
 #[sqlx::test]
@@ -351,7 +355,8 @@ async fn only_a_radiologist_makes_an_item_look_checked(db: PgPool) {
     let again = || async { change(&a, &d, json!([decide(id, talus(), "published", "waiting")])).await; let [x, y] = out(); assert_eq!(change(&a, &d, json!([x, y])).await.status, 200) };
     again().await; assert!(content(&a).await["checked"][id].is_object()); change(&a, &m, mark(&did, false)).await; assert_eq!(content(&a).await["checked"], json!({}));
     change(&a, &m, mark(&did, true)).await; again().await; change(&a, &m, json!([{ "t": "user", "id": did, "v": { "role": "learner" } }])).await; assert_eq!(content(&a).await["checked"], json!({})); change(&a, &m, json!([{ "t": "user", "id": did, "v": { "role": "reviewer" } }])).await; assert_eq!(content(&a).await["checked"], json!({}), "the mark does not come back by itself");
-    change(&a, &m, mark(&did, true)).await; again().await; post(&a, "/api/auth/delete", Some(&d), json!({ "confirm": "delete" })).await; assert_eq!(content(&a).await["checked"], json!({}));
+    change(&a, &m, mark(&did, true)).await; again().await; assert_eq!(change(&a, &d, json!([{ "t": "me", "id": "", "v": { "name": "Sara Berg" } }])).await.status, 200); assert_eq!(content(&a).await["checked"][id]["name"], "Sara Berg", "a new name shows at once");
+    post(&a, "/api/auth/delete", Some(&d), json!({ "confirm": "delete" })).await; assert_eq!(content(&a).await["checked"], json!({}));
 }
 
 #[sqlx::test]
@@ -382,10 +387,30 @@ async fn sources_and_lessons_go_through_the_same_door(db: PgPool) {
     for bad in [json!({ "text": { "Step 1": "x" } }), json!({ "cites": { "step-1": [{ "text": " " }] } }), json!({ "pins": pins(5) }), json!({ "cites": { "step-1": [{ "text": "x", "by": "me" }] } })] { assert_eq!(change(&a, &r, json!([step("draft", id, about(), bad)])).await.status, 422) }
 }
 
+#[sqlx::test]
+async fn a_mistake_reaches_the_reviewers_and_the_answer_comes_back(db: PgPool) {
+    let a = app(&db); let (m, r, s) = (as_role(&db, &a, "m@example.edu", "admin").await, as_role(&db, &a, "r@example.edu", "reviewer").await, join(&a, "s@example.edu").await);
+    let say = |about: &str, text: &str| json!({ "about": about, "title": "Talus", "href": "/library/talus", "text": text }); let list = |who: String| { let a = a.clone(); async move { call(&a, "GET", "/api/reports", Some(&who), None).await } };
+    assert_eq!(post(&a, "/api/reports", Some(&s), say("text-talus", "The label points at the calcaneus.")).await.status, 201); assert_eq!(post(&a, "/api/reports", Some(&s), say("help", "How do I join a class?")).await.status, 201);
+    // a visitor may write too, but for a question there must be a way to answer
+    assert_eq!(post(&a, "/api/reports", None, say("case-glioma", "The text says left, the scan shows right.")).await.status, 201); assert_eq!(post(&a, "/api/reports", None, say("help", "I cannot sign in.")).await.body["field"], "mail");
+    let mut h = say("help", "I cannot sign in."); h["mail"] = json!("lost@example.edu"); assert_eq!(post(&a, "/api/reports", None, h).await.status, 201);
+    for bad in [say("text-talus", "no"), say("Text Talus", "Long enough to be read."), json!({ "about": "x", "title": "T", "href": "//evil.example", "text": "Long enough." }), json!({ "about": "x", "title": "T", "href": "/", "text": "Long enough.", "by": "me" })] { assert_eq!(post(&a, "/api/reports", Some(&s), bad).await.status, 422) }
+    // reviewers see mistakes, administrators also see questions and addresses, learners see nothing
+    assert_eq!(list(s.clone()).await.status, 403); let l = list(r.clone()).await.body; assert_eq!(l.as_array().unwrap().len(), 2); assert!(l.as_array().unwrap().iter().all(|x| x["mail"] == "" && x["about"] != "help" && x["member"] == (x["by"] != "A visitor"))); let all = list(m.clone()).await.body; assert_eq!(all.as_array().unwrap().len(), 4); assert!(all.as_array().unwrap().iter().any(|x| x["mail"] == "lost@example.edu"));
+    let id = |l: &Value, about: &str| l.as_array().unwrap().iter().find(|x| x["about"] == about).unwrap()["id"].as_str().unwrap().to_owned(); let shut = |id: String, who: String, t: &'static str| { let a = a.clone(); async move { post(&a, &format!("/api/reports/{id}/close"), Some(&who), json!({ "answer": t })).await.status } };
+    assert_eq!(shut(id(&all, "text-talus"), s.clone(), "x").await, 403); assert_eq!(shut(id(&all, "help"), r.clone(), "x").await, 409, "a question is not theirs"); assert_eq!(shut(id(&all, "text-talus"), r.clone(), "Thank you. The label is corrected.").await, 204); assert_eq!(shut(id(&all, "text-talus"), m.clone(), "").await, 409);
+    let n = call(&a, "GET", "/api/state", Some(&s), None).await.body["notices"].clone(); assert_eq!((&n[0]["title"], &n[0]["body"], &n[0]["href"]), (&json!("Answer: Talus"), &json!("Thank you. The label is corrected."), &json!("/account/notifications")));
+    // what was said stays when its writer leaves, without the name
+    post(&a, "/api/auth/delete", Some(&s), json!({ "confirm": "delete" })).await; assert!(list(m).await.body.as_array().unwrap().iter().all(|x| x["by"] == "A visitor"));
+}
+
 /// Before Strata opens to all, only people with the code get an account. Those who have one sign in as before.
 #[sqlx::test]
 async fn while_it_is_closed_an_account_needs_the_invitation_code(db: PgPool) {
     let a = router(App { db: db.clone(), cfg: Arc::new(Config { code: Some("Pilot-27".into()), ..cfg() }) }); let up = |code: Value| { let a = a.clone(); async move { let mut b = json!({ "name": "Sara Lind", "mail": "sara@example.edu", "pass": PASS }); if !code.is_null() { b["code"] = code } post(&a, "/api/auth/sign-up", None, b).await } };
     for c in [Value::Null, json!(""), json!("pilot-2"), json!("pilot-277")] { let g = up(c).await; assert_eq!((g.status, g.body["field"].as_str()), (StatusCode::UNPROCESSABLE_ENTITY, Some("code"))); }
+    // nor does anybody look around without one
+    assert_eq!(call(&a, "GET", "/api/session", None, None).await.body["closed"], true); assert_eq!(post(&a, "/api/cases/glioma/start", None, json!({})).await.status, 403); assert_eq!(call(&app(&db), "GET", "/api/session", None, None).await.body["closed"], false);
     assert_eq!(sqlx::query_scalar::<_, i64>("select count(*) from users").fetch_one(&db).await.unwrap(), 0); assert_eq!(up(json!(" pilot-27 ")).await.status, 201); assert_eq!(enter(&a, "sara@example.edu", PASS).await.status, 200);
 }

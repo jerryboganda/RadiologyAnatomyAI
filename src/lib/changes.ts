@@ -24,7 +24,7 @@ const plain = <T>(v: T): T => (v === undefined ? v : (JSON.parse(JSON.stringify(
 /** What a teacher changed in their classes, and what a learner hands in. A class that comes back brings its students and work with it. */
 function taught(a: Klass[], b: Klass[], sessions: DB['sessions']): Change[] {
   const out: Change[] = [], hand: Change[] = [], was = new Map(a.map((k) => [k.id, k])), same = (x: unknown, y: unknown) => JSON.stringify(x) === JSON.stringify(y)
-  const head = (k: Klass) => ({ name: k.name, term: k.term, code: k.code }), work = (w: Assignment) => ({ title: w.title, mode: w.mode, regions: w.regions, count: w.count, due: w.due, status: w.status, ...((w.mode === 'scan' || w.mode === 'plate') && w.ref ? { ref: w.ref } : {}) })
+  const head = (k: Klass) => ({ name: k.name, term: k.term, code: k.code }), work = (w: Assignment) => ({ title: w.title, mode: w.mode, regions: w.regions, count: w.count, due: w.due, status: w.status, ...(['scan', 'plate', 'exam', 'case'].includes(w.mode) && w.ref ? { ref: w.ref } : {}) })
   for (const k of b) {
     const o = was.get(k.id); if (o === k) continue
     if (!o || !same(head(o), head(k))) out.push({ t: 'class', id: k.id, v: head(k) }); if (!o) continue

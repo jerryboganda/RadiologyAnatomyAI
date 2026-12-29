@@ -5,12 +5,13 @@ import { loadPlates, plates } from '../content/plates'
 import { bodyReady, loadBody, normal, regionLabel, score, searchTopics, SYS_LABEL, SYSTEMS } from '../lib/body'
 import { cases } from '../lib/cases'
 import { db } from '../lib/db'
+import { pathOf } from '../lib/level'
 import { SCANS } from '../lib/scans'
 import { isDark, setSettings } from '../lib/settings'
 import { askTutor, go, setPalette, setTutorOpen, setVoiceOpen } from '../lib/ui'
 
 type Hit = { key: string; title: string; sub: string; icon: () => JSX.Element; run: () => void; tag?: string }
-const PAGES: [string, string, string][] = [['Study plan', '/plan', 'schedule exam calendar'], ['Flashcards', '/practice/cards', 'review cards due'], ['Build a quiz', '/practice/build', 'test practice'], ['Mistakes to revisit', '/practice/mistakes', 'wrong errors'], ['Voxel lab', '/voxel', 'dig cut blocks minecraft'], ['Dissection plates', '/plates', 'bassett cadaver stereo'], ['Structure library', '/library', 'a to z list'], ['Physiology lessons', '/physiology', 'simulation'], ['Cases', '/cases', 'pathology'], ['Settings', '/account/settings', 'theme motion glass dark light'], ['Plan and billing', '/account/plan', 'subscription upgrade'], ['Sources and licences', '/credits', 'credits data']]
+const PAGES: [string, string, string][] = [['Study plan', '/plan', 'schedule exam calendar'], ['Flashcards', '/practice/cards', 'review cards due'], ['Build a quiz', '/practice/build', 'test practice'], ['Mistakes to revisit', '/practice/mistakes', 'wrong errors'], ...(__PREVIEW__ ? [] : [['Practice exams', '/practice/exams', 'test rapid reporting frcr viva oral spotting single best answer'] as [string, string, string], ['Study record', '/practice/record', 'export list cases read cpd cme log'] as [string, string, string]]), ['Voxel lab', '/voxel', 'dig cut blocks minecraft'], ['Dissection plates', '/plates', 'bassett cadaver stereo'], ['Structure library', '/library', 'a to z list'], ['Physiology lessons', '/physiology', 'simulation'], ['Cases', '/cases', 'pathology'], ['Settings', '/account/settings', 'theme motion glass dark light'], ['Plan and billing', '/account/plan', 'subscription upgrade'], ['Sources and licences', '/credits', 'credits data']]
 export default function Palette() {
   let d!: HTMLDialogElement, list!: HTMLDivElement
   const [q, setQ] = createSignal(''), [at, setAt] = createSignal(0)
@@ -25,13 +26,15 @@ export default function Palette() {
     ]
     const pick = <T,>(l: T[], text: (t: T) => string, k: number) => l.map((t) => [score(normal(text(t)), n), t] as const).filter((x) => x[0] < 20).sort((a, b) => a[0] - b[0]).slice(0, k).map((x) => x[1])
     const learnt = new Set(db.cards.map((c) => c.ref))
+    const reads = pathOf(db.me.stage) !== 'student', found = (k: number) => pick(cases(), (x) => (reads ? `${x.title}|${x.history} ${x.modality} ${x.specialty}` : `${x.title}|${x.region}`), k).map((x) => ({ key: `k-${x.id}`, title: x.title, sub: reads ? `Case, ${x.specialty.toLowerCase()}, ${x.modality}` : 'Case', icon: () => <Stethoscope />, run: to(`/cases/${x.id}`) }))
     return [
+      ...(reads ? [{ name: 'Cases', hits: found(6) }] : []),
       { name: 'Structures', hits: bodyReady() ? searchTopics(s, 7, (t) => learnt.has(t.slug)).map((t) => ({ key: `s-${t.slug}`, title: t.name, sub: `${SYS_LABEL[t.sys]}, ${regionLabel(t.reg).toLowerCase()}`, icon: () => <span class="swatch" style={{ '--sw': `var(${SYSTEMS.find((y) => y.sys.includes(t.sys))?.token ?? '--ink-3'})` }} />, run: to(`/atlas?s=${t.slug}`), tag: '3D' })) : [] },
       { name: 'Scans', hits: pick(SCANS.filter((x) => db.role !== 'learner' || !db.hidden.includes(x.id)), (x) => `${x.title}|${x.region} ${x.mod}`, 3).map((x) => ({ key: `c-${x.id}`, title: x.title, sub: `${x.count} labelled structures`, icon: () => <ScanLine />, run: to(`/scans/${x.id}`) })) },
       { name: 'Learn', hits: [
         ...pick(plates(), (x) => `${x.title}|${x.pins.map((p) => p.n).join(' ')}`, 3).map((x) => ({ key: `p-${x.id}`, title: x.title, sub: 'Dissection plate', icon: () => <FileImage />, run: to(`/plates/${x.id}`) })),
         ...pick(LESSONS, (x) => `${x.title}|${x.about}`, 3).map((x) => ({ key: `l-${x.id}`, title: x.title, sub: 'Physiology lesson', icon: () => <Activity />, run: to(`/physiology/${x.id}`) })),
-        ...pick(cases(), (x) => `${x.title}|${x.region}`, 2).map((x) => ({ key: `k-${x.id}`, title: x.title, sub: 'Case', icon: () => <Stethoscope />, run: to(`/cases/${x.id}`) })),
+        ...(reads ? [] : found(2)),
       ] },
       { name: 'Pages', hits: pick(PAGES, (x) => `${x[0]}|${x[2]}`, 4).map((x) => ({ key: x[1], title: x[0], sub: 'Page', icon: () => (x[1] === '/voxel' ? <Box /> : <Layers />), run: to(x[1]) })) },
       { name: 'Ask', hits: [{ key: 'ask', title: s, sub: 'Ask the tutor', icon: () => <span class="orb" />, run: () => { close(); askTutor(s) } }] },

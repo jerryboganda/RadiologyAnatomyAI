@@ -7,10 +7,12 @@ pub mod cases;
 pub mod classes;
 pub mod content;
 pub mod convert;
+pub mod exams;
 pub mod fail;
 pub mod mail;
 pub mod media;
 pub mod pack;
+pub mod reports;
 pub mod shape;
 pub mod state;
 
@@ -22,8 +24,8 @@ use tokio::sync::Notify;
 use std::{path::{Path, PathBuf}, sync::Arc, time::Duration};
 use tower_http::{compression::{CompressionLayer, DefaultPredicate, Predicate, predicate::NotForContentType}, services::{ServeDir, ServeFile}};
 
-/// `pack` holds the cases that ship with the app, `files` what reviewers upload. `bell` wakes the job that prepares pictures.
-pub struct Config { pub dist: PathBuf, pub origin: String, pub secure: bool, pub behind_proxy: bool, pub mail_dir: Option<PathBuf>, /** Asked for at sign-up while Strata is open to invited people only. */ pub code: Option<String>, pub pack: PathBuf, pub files: PathBuf, pub bell: Notify }
+/// `pack` holds the cases that ship with the app, `files` what reviewers upload. `bell` wakes the job that prepares pictures. `shown` is what everybody sees, kept since it was last read.
+pub struct Config { pub dist: PathBuf, pub origin: String, pub secure: bool, pub behind_proxy: bool, pub mail_dir: Option<PathBuf>, /** Asked for at sign-up while Strata is open to invited people only. */ pub code: Option<String>, pub pack: PathBuf, pub files: PathBuf, pub bell: Notify, pub shown: content::Shown }
 #[derive(Clone)] pub struct App { pub db: PgPool, pub cfg: Arc<Config> }
 
 /// Browsers will not add this header for another site without asking first, and this server never says yes.
@@ -43,7 +45,8 @@ async fn guard(State((csp, secure)): State<(HeaderValue, bool)>, r: Request, nex
     let hashed = r.uri().path().starts_with("/assets/");
     let mut a = next.run(r).await; let ok = a.status().is_success(); let h = a.headers_mut();
     let html = h.get(header::CONTENT_TYPE).is_some_and(|t| t.as_bytes().starts_with(b"text/html"));
-    if ok && !h.contains_key(header::CACHE_CONTROL) { h.insert(header::CACHE_CONTROL, HeaderValue::from_static(if html { "no-cache" } else if hashed { "public, max-age=31536000, immutable" } else { "public, max-age=3600" })); }
+    // no-transform keeps a proxy on the way from adding scripts of its own to the page
+    if ok && !h.contains_key(header::CACHE_CONTROL) { h.insert(header::CACHE_CONTROL, HeaderValue::from_static(if html { "no-cache, no-transform" } else if hashed { "public, max-age=31536000, immutable" } else { "public, max-age=3600" })); }
     h.insert(header::CONTENT_SECURITY_POLICY, csp);
     h.insert(header::X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff"));
     h.insert(header::REFERRER_POLICY, HeaderValue::from_static("same-origin"));
@@ -59,6 +62,8 @@ pub fn router(app: App) -> Router {
         .route("/auth/password", post(auth::change_password)).route("/auth/email", post(auth::change_email)).route("/auth/forgot", post(auth::forgot)).route("/auth/reset", post(auth::reset)).route("/auth/delete", post(auth::delete))
         .route("/classes/join", post(classes::join)).route("/classes/accept", post(classes::accept)).route("/classes/leave", post(classes::leave)).route("/classes/nudge", post(classes::nudge))
         .route("/reviews", get(content::list)).route("/reviews/versions", get(content::versions)).route("/admin/people", get(admin::people)).route("/admin/log", get(admin::log)).route("/admin/invite", post(admin::invite)).route("/admin/invite-again", post(admin::invite_again))
+        .route("/exams", get(exams::list).post(exams::start)).route("/exams/stats", get(exams::stats)).route("/exams/{id}", get(exams::read)).route("/exams/{id}/answer", post(exams::answer)).route("/exams/{id}/finish", post(exams::finish)).route("/exams/{id}/drop", post(exams::discard))
+        .route("/reports", get(reports::list).post(reports::send)).route("/reports/{id}/close", post(reports::close))
         .route("/cases/{id}/start", post(cases::start)).route("/attempts/claim", post(cases::claim)).route("/attempts/{id}", get(cases::read)).route("/attempts/{id}/look", post(cases::look)).route("/attempts/{id}/decide", post(cases::decide)).route("/attempts/{id}/labels/{study}", get(cases::labels))
         .route("/author/cases", get(author::list).post(author::create)).route("/author/cases/{id}", get(author::read).post(author::save)).route("/author/cases/{id}/step", post(author::step)).route("/author/cases/{id}/say", post(author::say)).route("/author/cases/{id}/versions", get(author::versions)).route("/author/scans/{id}/{what}", get(author::scan))
         .route("/author/media", get(media::list).post(media::create)).route("/author/media/{id}", get(media::read).post(media::change)).route("/author/media/{id}/file", post(media::upload).layer(DefaultBodyLimit::max(media::FILE))).route("/author/media/{id}/finish", post(media::finish)).route("/author/media/{id}/remove", post(media::remove))
@@ -77,7 +82,7 @@ pub async fn sweep(db: PgPool) {
     loop {
         every.tick().await;
         for q in ["delete from logins where expires_at < now()", "delete from resets where expires_at < now()", "delete from throttle where ends < now()", "delete from applied where at < now() - interval '3 days'", "delete from outbox where created_at < now() - interval '30 days'",
-            "delete from classes where gone_at < now() - interval '1 day'", "delete from tasks where gone_at < now() - interval '1 day'", "delete from members where gone_at < now() - interval '1 day'", "delete from notices where at < now() - interval '120 days'", "delete from attempts where user_id is null and started_at < now() - interval '14 days'"] {
+            "delete from classes where gone_at < now() - interval '1 day'", "delete from tasks where gone_at < now() - interval '1 day'", "delete from members where gone_at < now() - interval '1 day'", "delete from notices where at < now() - interval '120 days'", "delete from attempts where user_id is null and started_at < now() - interval '14 days'", "delete from reports where done_at < now() - interval '1 year'", "delete from exams where ended_at is null and ends_at is null and started_at < now() - interval '60 days'"] {
             if let Err(e) = sqlx::query(q).execute(&db).await { tracing::warn!(error = %e, "sweep") }
         }
     }

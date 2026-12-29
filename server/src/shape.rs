@@ -1,5 +1,5 @@
 //! The only shapes a learner's own records may have. Unknown fields, long text and odd numbers are refused.
-use crate::fail::{Fail, Res};
+use crate::{casedoc::SPECIALTIES, fail::{Fail, Res}};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -69,17 +69,20 @@ impl Shape for Chat { fn ok(&self) -> bool { text(&self.id, 80) && text(&self.te
 struct Physio { done: Vec<u32> }
 impl Shape for Physio { fn ok(&self) -> bool { self.done.len() <= 50 && self.done.iter().all(|x| *x < 50) } }
 
+/// What a radiologist in training can work towards. The names live in `src/lib/level.ts`.
+const TARGETS: [&str; 7] = ["frcr1", "frcr2a", "frcr2b", "edir", "abr", "other", "none"];
 #[derive(Deserialize)] #[serde(rename_all = "lowercase")]
-enum TaskKind { Review, Learn, Scan, Plate, Physio, Test }
+enum TaskKind { Review, Learn, Scan, Plate, Physio, Test, Case, Exam }
 #[derive(Deserialize)] #[serde(deny_unknown_fields)]
-struct Task { id: String, #[serde(rename = "kind")] _kind: TaskKind, title: String, minutes: f64, #[serde(rename = "region")] _region: Region, href: String, #[serde(rename = "done")] _done: bool, #[serde(default, rename = "count")] _count: Option<u32> }
+struct Task { id: String, #[serde(rename = "kind")] _kind: TaskKind, title: String, minutes: f64, #[serde(rename = "region")] _region: Region, href: String, #[serde(rename = "done")] _done: bool, #[serde(default, rename = "count")] _count: Option<u32>, #[serde(default)] note: Option<String> }
 #[derive(Deserialize)] #[serde(deny_unknown_fields)]
 struct Day { date: String, tasks: Vec<Task> }
 #[derive(Deserialize)] #[serde(deny_unknown_fields)]
-struct Study { exam: String, minutes: f64, rest: Vec<u8>, focus: Vec<Region>, mastery: BTreeMap<Region, f64>, days: Vec<Day>, #[serde(rename = "streak")] _streak: u32, active: Vec<String> }
+struct Study { exam: String, minutes: f64, rest: Vec<u8>, focus: Vec<Region>, mastery: BTreeMap<Region, f64>, days: Vec<Day>, #[serde(rename = "streak")] _streak: u32, active: Vec<String>, #[serde(default)] subs: Vec<String>, #[serde(default)] target: Option<String> }
 impl Shape for Study { fn ok(&self) -> bool {
     date(&self.exam) && (5.0..=600.0).contains(&self.minutes) && self.rest.len() <= 6 && self.rest.iter().all(|d| *d < 7) && (1..=8).contains(&self.focus.len()) && self.mastery.len() == 8 && self.mastery.values().all(|v| (0.0..=1.0).contains(v))
-        && self.days.len() <= 60 && self.days.iter().all(|d| date(&d.date) && d.tasks.len() <= 40 && d.tasks.iter().all(|t| text(&t.id, 80) && text(&t.title, 300) && (0.0..=600.0).contains(&t.minutes) && path(&t.href)))
+        && self.days.len() <= 60 && self.days.iter().all(|d| date(&d.date) && d.tasks.len() <= 40 && d.tasks.iter().all(|t| text(&t.id, 80) && text(&t.title, 300) && (0.0..=600.0).contains(&t.minutes) && path(&t.href) && t.note.as_ref().is_none_or(|n| text(n, 120))))
+        && self.subs.len() <= 12 && self.subs.iter().all(|s| SPECIALTIES.contains(&s.as_str())) && self.target.as_ref().is_none_or(|t| TARGETS.contains(&t.as_str()))
         && self.active.len() <= 5000 && self.active.iter().all(|d| date(d))
 } }
 #[derive(Deserialize)] #[serde(deny_unknown_fields, rename_all = "camelCase")]

@@ -16,6 +16,9 @@ export const SCANS: ScanInfo[] = [
 export const scanInfo = (id: string) => SCANS.find((s) => s.id === id)
 export const thumb = (id: string, v = scanInfo(id)?.best ?? 'a') => `/data/scans/${id}/${v}.webp`
 
+/** Looking through a thick slab: at its brightest points, its darkest, or the mean. No thickness means one slice. */
+export type Slab = { mm: number; by: 'max' | 'min' | 'mean' }
+export const SLABS: { label: string; slab: Slab }[] = [{ label: 'One slice', slab: { mm: 0, by: 'max' } }, ...([['MIP', 'max', [10, 20, 40]], ['MinIP', 'min', [10, 20]], ['Mean', 'mean', [5, 10]]] as const).flatMap(([n, by, l]) => l.map((mm) => ({ label: `${n}, ${mm} mm`, slab: { mm, by } })))]
 export const PRESETS: Record<'CT' | 'MR', { label: string; c: number; w: number }[]> = {
   CT: [{ label: 'Soft tissue', c: 40, w: 400 }, { label: 'Lung', c: -550, w: 1500 }, { label: 'Bone', c: 480, w: 2000 }, { label: 'Brain', c: 38, w: 90 }, { label: 'Liver', c: 85, w: 170 }, { label: 'Vessels', c: 180, w: 620 }],
   MR: [{ label: 'Standard', c: 118, w: 236 }, { label: 'High contrast', c: 120, w: 150 }, { label: 'Fluid', c: 185, w: 140 }, { label: 'Dark detail', c: 60, w: 120 }],

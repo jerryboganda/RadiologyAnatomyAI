@@ -8,7 +8,7 @@
  "minutes": 5,
  "age": "Older adult",
  "history": "A 68-year-old with high blood pressure noticed at breakfast that the right arm and leg were weak. They speak and understand well, and they see both sides.",
- "ask": "Mark the fresh damage and name the part of the brain.",
+ "ask": "Mark the main abnormality on DWI slices 6 and 10 and describe its location.",
  "studies": [
   {
    "title": "Diffusion (DWI)",
@@ -75,7 +75,7 @@
     ]
    ],
    "f": [
-    4,
+    5,
     6
    ]
   },
@@ -182,7 +182,7 @@
     ]
    ],
    "f": [
-    7,
+    9,
     10
    ]
   }
@@ -197,7 +197,7 @@
    "ok": true
   },
   {
-   "t": "Older white spots around the ventricles on FLAIR",
+   "t": "Patchy high FLAIR signal in the white matter around both lateral ventricles",
    "ok": true
   },
   {
@@ -213,7 +213,7 @@
    "ok": false
   }
  ],
- "describe": "There is an area of high signal on the diffusion pictures in the left lentiform nucleus. It reaches the tissue next to the lateral ventricle. The ADC map is dark at the same place, and FLAIR is bright. Most of the cortex is spared. There are also older white matter changes around both ventricles. This is an acute infarct of the deep branches of the left middle cerebral artery.",
+ "describe": "There is restricted diffusion with high DWI signal and low ADC in the left lentiform nucleus extending into the corona radiata. The area is bright on FLAIR. Smaller DWI abnormalities extend towards the left insula and anterior temporal region. Most of the cortex is spared. There is no appreciable midline shift. Bilateral periventricular white matter changes suggest chronic small vessel disease. This is an acute infarct predominantly in the deep left middle cerebral artery territory.",
  "words": [
   {
    "t": "Left side",
@@ -225,21 +225,37 @@
    "t": "Deep grey nuclei",
    "any": [
     "lentiform",
+    "lenticular",
     "putamen",
     "basal ganglia",
     "deep grey",
-    "striat",
-    "striatocapsular",
-    "corona radiata"
+    "deep gray",
+    "striat"
    ]
   },
   {
    "t": "Restricted diffusion",
    "any": [
-    "diffusion",
-    "dwi",
-    "adc",
-    "restricted"
+    "restricted diffusion",
+    "diffusion restriction",
+    "restricting diffusion",
+    "restricts diffusion",
+    "low adc",
+    "reduced adc",
+    "decreased adc",
+    "dark adc",
+    "adc is low",
+    "adc is reduced",
+    "adc is dark",
+    "adc map is dark",
+    "adc drop",
+    "adc reduction",
+    "hypointense on adc",
+    "dark on adc",
+    "low signal on adc",
+    "dark on the adc",
+    "low signal on the adc",
+    "low apparent diffusion"
    ]
   },
   {
@@ -270,12 +286,12 @@
    "for": [
     "Deep grey nuclei",
     "Restricted diffusion",
-    "Cortex spared"
+    "Predominantly deep distribution"
    ]
   },
   {
    "t": "Lacunar infarct of one small artery",
-   "why": "A lacunar infarct is small, most often under 15 mm. This one is larger and covers the area of several small arteries, so look for a clot or a narrowing in the parent artery.",
+   "why": "A single perforator infarct is usually small and confined to one deep territory. The extent here and the additional peripheral foci argue against that pattern.",
    "for": [
     "Deep",
     "High blood pressure"
@@ -287,19 +303,18 @@
   },
   {
    "t": "Bleeding from high blood pressure",
-   "why": "It likes the same place. It would be dark on T2* pictures and bright on CT.",
+   "why": "Hypertensive bleeding can affect the basal ganglia and can restrict diffusion. Check for blood on non-contrast CT or blood-sensitive MRI.",
    "for": [
     "Same place",
     "High blood pressure"
    ],
    "against": [
-    "Even bright signal on DWI",
-    "Dark on ADC"
+    "Distribution along the left middle cerebral artery and its branches"
    ]
   },
   {
    "t": "Plaque of multiple sclerosis",
-   "why": "Plaques are small and oval, lie in the white matter and start in younger people over days.",
+   "why": "A first episode of multiple sclerosis is less likely at this age. The abrupt deficit and distribution in an arterial territory favour infarction.",
    "against": [
     "Age",
     "Grey nuclei",
@@ -311,7 +326,7 @@
   {
    "t": "Stroke unit now, pictures of the arteries of neck and brain, and ECG monitoring",
    "ok": true,
-   "why": "An infarct of this size in the deep nuclei often comes from a clot in the main artery. The source has to be found to prevent the next one."
+   "why": "Assess immediately for reperfusion, including urgent exclusion of bleeding. Check for a large artery blockage. Vascular imaging and heart rhythm monitoring also help identify the cause."
   },
   {
    "t": "Treat the blood pressure and send home",
@@ -319,7 +334,7 @@
   },
   {
    "t": "Operation to make room",
-   "why": "Small deep infarcts do not swell enough to need it."
+   "why": "There is no substantial mass effect or midline shift to justify decompression here."
   }
  ],
  "reveal": [
@@ -332,13 +347,13 @@
    "find": 1
   },
   {
-   "t": "The two bright spots at the back of the ventricles lie in the choroid plexus. They are on both sides and are a normal finding."
+   "t": "The paired bright foci in the atria of the lateral ventricles are in the choroid plexuses. Their symmetry and location favour an incidental finding."
   }
  ],
  "teach": [
   "Weak arm and leg with normal speech and vision points to a deep infarct.",
-  "Small deep infarct: one small artery. Larger deep infarct: look at the main artery.",
-  "Bright spots in the choroid plexus on DWI are common and harmless."
+  "A deep infarct may result from small vessel disease, embolism or disease of the parent artery. Size alone cannot establish the cause.",
+  "Check whether a bright focus lies within the ventricle or in the adjacent brain before calling it an infarct."
  ],
  "sources": [
   {
@@ -352,6 +367,10 @@
   {
    "text": "Stroke Imaging. StatPearls, NCBI Bookshelf",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK546635/"
+  },
+  {
+   "text": "Stroke and transient ischaemic attack in over 16s: diagnosis and initial management. NICE guideline NG128",
+   "url": "https://www.nice.org.uk/guidance/ng128"
   }
  ]
 }

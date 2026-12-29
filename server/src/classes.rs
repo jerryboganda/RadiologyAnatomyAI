@@ -29,10 +29,11 @@ fn clash(e: sqlx::Error, say: &str) -> Fail { if e.as_database_error().is_some_a
 /// Where a piece of set work opens. The same address the app builds for itself.
 fn href(class: &str, id: &str, mode: &str, regions: &Value, count: i32, to: Option<&str>) -> String {
     let r = regions.as_array().map(|l| l.iter().filter_map(Value::as_str).collect::<Vec<_>>().join(",")).unwrap_or_default();
+    match mode { "exam" => return format!("/practice/exams?task={class}.{id}"), "case" => return format!("/cases/{}", to.unwrap_or_default()), _ => {} }
     let q = match mode { "scan" => format!("mode=scan&scan={}&n={count}", to.unwrap_or("thorax")), "plate" => format!("mode=plate&plate={}", to.unwrap_or("119-1")), "mixed" => format!("mode=mixed&region={r}&n={count}"), _ => format!("region={r}&n={count}") };
     format!("/practice/run?{q}&task={class}.{id}")
 }
-async fn tell(db: &mut PgConnection, user: Uuid, title: &str, body: &str, href: &str) -> Res<()> {
+pub async fn tell(db: &mut PgConnection, user: Uuid, title: &str, body: &str, href: &str) -> Res<()> {
     sqlx::query("insert into notices (id, user_id, title, body, href) values ($1, $2, $3, $4, $5)").bind(Uuid::now_v7()).bind(user).bind(title).bind(body).bind(href).execute(db).await?; Ok(())
 }
 /// Learners in these classes, or invited to them, have something new to fetch.
@@ -81,7 +82,7 @@ pub async fn teach(db: &mut PgConnection, me: Uuid, t: &str, id: &str, v: Option
         ("task", None) => { sqlx::query("update tasks set gone_at = now() where class_id = $1 and id = $2 and gone_at is null").bind(class).bind(item).execute(&mut *db).await?; }
         ("task", Some(v)) => {
             let a: Task = read(v)?;
-            let to = match (a.mode.as_str(), a.to.as_deref()) { ("scan" | "plate", Some(r)) => key(r), ("3d" | "mixed", None) => true, _ => false };
+            let to = match (a.mode.as_str(), a.to.as_deref()) { ("scan" | "plate" | "case", Some(r)) => key(r), ("exam", Some(r)) => r != "daily" && crate::exams::MODES.iter().any(|m| m.id == r), ("3d" | "mixed", None) => true, _ => false };
             if !words(&a.title, 3, 90) || !to || !matches!(a.status.as_str(), "draft" | "open" | "closed") || !(1..=8).contains(&a.regions.len()) || !(1..=100).contains(&a.count) || shape::day(&a.due).is_none() { return Err(bad()) }
             let was: Option<String> = sqlx::query_scalar("select status from tasks where class_id = $1 and id = $2").bind(class).bind(item).fetch_optional(&mut *db).await?;
             if was.is_none() && sqlx::query_scalar::<_, i64>("select count(*) from tasks where class_id = $1 and gone_at is null").bind(class).fetch_one(&mut *db).await? >= TASKS { return Err(Fail::invalid(format!("A class can hold up to {TASKS} assignments."))) }
@@ -106,11 +107,27 @@ pub async fn hand_in(db: &mut PgConnection, me: Uuid, id: &str, v: &Value) -> Re
     let s: Value = sqlx::query_scalar("select body from records where user_id = $1 and kind = 'sessions' and id = $2").bind(me).bind(&h.session).fetch_optional(&mut *db).await?.ok_or_else(bad)?;
     let (ok, all) = (s["correct"].as_f64().unwrap_or(0.0), s["total"].as_f64().unwrap_or(0.0)); let items = s["items"].as_array().cloned().unwrap_or_default();
     if items.is_empty() || all < 1.0 || h.score < 0 || f64::from(h.score) > (100.0 * ok / all).round() { return Err(bad()) }
+    if class.is_empty() || task.is_empty() { return Err(bad()) }
+    keep(db, me, id, h.score, items.iter().map(|i| json!({ "n": i["answer"], "ok": i["ok"] })).collect(), &format!("/practice/results/{}", h.session)).await
+}
+/// Files a result under set work, `class/id`, when it is still open. `items` are the questions with their names. Otherwise the learner is told, with the way to their own result.
+pub async fn keep(db: &mut PgConnection, me: Uuid, id: &str, score: i32, kept: Vec<Value>, back: &str) -> Res<bool> {
+    let (class, task) = id.split_once('/').ok_or_else(bad)?;
     let m: Option<String> = sqlx::query_scalar("select m.id from members m join classes c on c.id = m.class_id join tasks t on t.class_id = c.id where c.id = $1 and t.id = $2 and m.user_id = $3 and t.status = 'open' and m.gone_at is null and c.gone_at is null and t.gone_at is null").bind(class).bind(task).bind(me).fetch_optional(&mut *db).await?;
-    let Some(m) = m else { tell(db, me, "Not handed in", "This work was closed before you finished. The result is kept in your own practice.", &format!("/practice/results/{}", h.session)).await?; return Ok(false) };
-    let kept: Vec<Value> = items.iter().map(|i| json!({ "n": i["answer"], "ok": i["ok"] })).collect();
-    sqlx::query("insert into results (class_id, task_id, member_id, score, items) values ($1, $2, $3, $4, $5) on conflict (class_id, task_id, member_id) do update set score = excluded.score, items = excluded.items, at = now()").bind(class).bind(task).bind(m).bind(h.score).bind(Value::Array(kept)).execute(db).await?;
+    let Some(m) = m else { tell(db, me, "Not handed in", "This work was closed before you finished. The result is kept in your own practice.", back).await?; return Ok(false) };
+    sqlx::query("insert into results (class_id, task_id, member_id, score, items) values ($1, $2, $3, $4, $5) on conflict (class_id, task_id, member_id) do update set score = excluded.score, items = excluded.items, at = now()").bind(class).bind(task).bind(m).bind(score).bind(Value::Array(kept)).execute(db).await?;
     Ok(true)
+}
+/// The kind and length of an exam a teacher set, for a learner of that class.
+pub async fn exam(db: &mut PgConnection, me: Uuid, id: &str) -> Res<(String, usize)> {
+    let (class, task) = id.split_once('/').ok_or_else(bad)?;
+    let (mode, n): (String, i32) = sqlx::query_as("select t.ref, t.count from members m join classes c on c.id = m.class_id join tasks t on t.class_id = c.id where c.id = $1 and t.id = $2 and m.user_id = $3 and t.mode = 'exam' and t.status = 'open' and m.gone_at is null and c.gone_at is null and t.gone_at is null").bind(class).bind(task).bind(me).fetch_optional(db).await?.ok_or_else(|| Fail::invalid("This work is closed, or it was not set for you."))?;
+    Ok((mode, n.max(1) as usize))
+}
+/// A case somebody finished counts for every class that set it.
+pub async fn case_read(db: &mut PgConnection, me: Uuid, case: &str, score: i32, steps: Vec<Value>) -> Res<()> {
+    let l: Vec<(String, String)> = sqlx::query_as("select t.class_id, t.id from members m join classes c on c.id = m.class_id join tasks t on t.class_id = c.id where m.user_id = $1 and t.mode = 'case' and t.ref = $2 and t.status = 'open' and m.gone_at is null and c.gone_at is null and t.gone_at is null").bind(me).bind(case).fetch_all(&mut *db).await?;
+    for (class, task) in l { keep(&mut *db, me, &format!("{class}/{task}"), score, steps.clone(), "/cases").await?; } Ok(())
 }
 
 #[derive(Serialize)] struct Student { id: String, name: String, email: String, mastery: Value, last: i64, streak: u32 }

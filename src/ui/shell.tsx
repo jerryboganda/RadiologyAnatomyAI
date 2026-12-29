@@ -1,5 +1,5 @@
 import { A, useBeforeLeave, useLocation } from '@solidjs/router'
-import { Activity, BarChart3, Bell, BookCheck, Boxes, ClipboardList, Compass, CreditCard, FileClock, GraduationCap, Images, LogOut, Moon, PersonStanding, ScanLine, Search, Settings2, Sun, Target, UserPlus, UserRound, Users } from 'lucide-solid'
+import { Activity, BarChart3, Bell, BookCheck, Boxes, ClipboardList, Compass, CreditCard, FileClock, GraduationCap, Images, LifeBuoy, LogOut, Moon, PersonStanding, ScanLine, Search, Settings2, Sun, Target, UserPlus, UserRound, Users } from 'lucide-solid'
 import { createEffect, createMemo, ErrorBoundary, lazy, onCleanup, onMount, type ParentProps, Show, Suspense } from 'solid-js'
 import { atlas } from '../engine/atlas'
 import { api, guest } from '../lib/api'
@@ -7,8 +7,9 @@ import { bodyReady } from '../lib/body'
 import { db, write, type Role, myNotices } from '../lib/db'
 import { lens, watchFps } from '../lib/glass'
 import { isDark, setSettings } from '../lib/settings'
-import { bindRouter, go, HOME, palette, setPalette, setTutorOpen, setVoiceOpen, tutorOpen, voiceOpen } from '../lib/ui'
+import { bindRouter, go, HOME, palette, setPalette, setTutorOpen, setVoiceOpen, sitting, tutorOpen, voiceOpen } from '../lib/ui'
 import { engine, stageHost, startAtlas } from '../lib/view'
+import { here, report, ReportDialog } from './report'
 import { ago, attempt, Avatar, Btn, Glide, type GlideItem, IconBtn, Menu, Tips, Toasts } from './kit'
 
 const Palette = lazy(() => import('./palette')), Tutor = lazy(() => import('../tutor/Tutor'))
@@ -72,7 +73,7 @@ function Bar() {
         ...(myNotices().length ? ['line' as const, { label: 'Mark all as read', disabled: !unread(), on: () => write((d) => { for (const n of myNotices(d)) n.read = true }) }] : []), { label: 'Notification settings', icon: () => <Settings2 />, href: '/account/notifications' },
       ]} />
       <Menu label="Account" trigger={(t) => <button type="button" {...t} class="icon-btn" aria-label={`Account, ${db.me.name}`}><Avatar name={db.me.name} size={30} color={db.me.avatar} /></button>} items={() => [
-        ...(guest() ? [{ label: 'Create a free account', icon: () => <UserPlus />, href: '/signin?new=1' }] : []), { label: 'Profile', icon: () => <UserRound />, href: '/account/profile' }, ...(db.role === 'learner' && !guest() ? [{ label: 'Plan and billing', icon: () => <CreditCard />, href: '/account/plan' }] : []), { label: 'Settings', icon: () => <Settings2 />, href: '/account/settings' }, 'line',
+        ...(guest() ? [{ label: 'Create a free account', icon: () => <UserPlus />, href: '/signin?new=1' }] : []), { label: 'Profile', icon: () => <UserRound />, href: '/account/profile' }, ...(db.role === 'learner' && !guest() ? [{ label: 'Plan and billing', icon: () => <CreditCard />, href: '/account/plan' }] : []), { label: 'Settings', icon: () => <Settings2 />, href: '/account/settings' }, ...(__PREVIEW__ ? [] : [{ label: 'Write to us', icon: () => <LifeBuoy />, on: () => report('help', here()) }]), 'line',
         { label: isDark() ? 'Use light look' : 'Use dark look', icon: () => (isDark() ? <Sun /> : <Moon />), on: () => setSettings('theme', isDark() ? 'light' : 'dark') }, 'line',
         { label: guest() ? 'Leave' : 'Sign out', icon: () => <LogOut />, on: () => void attempt(() => api.account.signOut()).then((ok) => ok && go('/welcome')) },
       ]} />
@@ -84,6 +85,7 @@ function Keys() {
   onMount(() => {
     const f = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable
+      if (sitting()) return
       if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); if (db.signedIn) setPalette(true); return }
       if (typing || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || !db.signedIn) return
       if (e.key === 't' || e.key === 'T') setTutorOpen(!tutorOpen()); else if (e.key === 'Escape' && tutorOpen()) setTutorOpen(false); else if (__PREVIEW__ && (e.key === 'v' || e.key === 'V')) setVoiceOpen(!voiceOpen())
@@ -99,7 +101,7 @@ export function Shell(p: ParentProps) {
   bindRouter()
   const l = useLocation()
   const bare = createMemo(() => !db.signedIn || /^\/(welcome|signin|start)/.test(l.pathname))
-  const quiet = createMemo(() => /^\/practice\/(run|cards)/.test(l.pathname) && !l.search.includes('all=1'))
+  const quiet = createMemo(() => sitting() || (/^\/practice\/(run|cards)/.test(l.pathname) && !l.search.includes('all=1')))
   let main: HTMLDivElement | undefined
   useBeforeLeave(() => { setPalette(false) })
   createEffect((was: string | undefined) => { const now = l.pathname; if (was && was !== now) { scrollTo(0, 0); queueMicrotask(() => { if (!document.activeElement || document.activeElement === document.body) main?.focus({ preventScroll: true }) }) } return now })
@@ -113,6 +115,6 @@ export function Shell(p: ParentProps) {
     <Suspense><Show when={db.signedIn && !bare()}><Tutor /></Show></Suspense>
     <Suspense><Show when={__PREVIEW__ && voiceOpen()}><Voice /></Show></Suspense>
     <Suspense><Preview /></Suspense>
-    <Toasts /><Tips /><Keys />
+    <Show when={!__PREVIEW__}><ReportDialog /></Show><Toasts /><Tips /><Keys />
   </div>
 }

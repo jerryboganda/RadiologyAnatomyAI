@@ -13,14 +13,17 @@ import type { AuthorDoor, AuthorRow, Draft, MediaRow, Past, Saved as Kept } from
 import { type CaseDoor, type Room, setCases } from './cases'
 import { AI, type Clash, seals, setClash } from './checked'
 import { setClock } from './clock'
+import type { ExamDoor, Item, Shelf, Sitting, Stats } from './exams'
 import { ApiError, DOWN, OFFLINE } from './fault'
 import type { FilmMeta } from './film'
-import { addDays, iso } from './plan'
+import { addDays, iso, type PlanTask } from './plan'
 import { labelTitle, scanInfo } from './scans'
-import type { Audit, ReviewItem, Role, User } from './shapes'
+import type { Audit, Report, ReviewItem, Role, User } from './shapes'
 
 /** Somebody looking around without an account. Their work stays in this browser until they make one. */
 export const [guest, setGuest] = createSignal(false)
+/** Only invited people may come in, so there is no looking around either. */
+export const [closed, setClosed] = createSignal(false)
 const GUEST = 'strata.guest', LATER = 'strata.unsent', VISITS = 'strata.cases'
 let who = '', rev = 0, seen = 0, fresh = 0
 const keep = (k: string, v: unknown) => { try { if (v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)) } catch { /* private mode: memory only */ } }
@@ -107,8 +110,8 @@ async function enter(s: Saved, first = false) {
 /** Called once before the first screen. False when the server could not be reached. */
 export async function boot(): Promise<boolean> {
   try {
-    const sent = Date.now(), { user: s, content, now } = (await call<{ user: Saved | null; content?: Content; now: number }>('/session'))!; setClock(now, sent); show(content)
-    if (s) { const l = kept<{ who: string; key: string; changes: Change[] }>(LATER); if (l?.who === s.id) { stack(later, l.changes); laterKey = l.key } fill(s); drain(); claim(visits()) } else { const g = kept<DB>(GUEST); if (g?.v === db.v) { setGuest(true); setDb(reconcile({ ...g, hidden: [...db.hidden], study: { ...g.study, days: freshDays(g) } })) } }
+    const sent = Date.now(), { user: s, content, now, closed: shut } = (await call<{ user: Saved | null; content?: Content; now: number; closed?: boolean }>('/session'))!; setClock(now, sent); setClosed(!!shut); show(content)
+    if (s) { const l = kept<{ who: string; key: string; changes: Change[] }>(LATER); if (l?.who === s.id) { stack(later, l.changes); laterKey = l.key } fill(s); drain(); claim(visits()) } else if (!shut) { const g = kept<DB>(GUEST); if (g?.v === db.v) { setGuest(true); setDb(reconcile({ ...g, hidden: [...db.hidden], study: { ...g.study, days: freshDays(g) } })) } }
     return true
   } catch { return false }
 }
@@ -146,6 +149,8 @@ const refresh = () => (guest() || !who || performance.now() - fresh < 3000 ? Pro
 if (!__PREVIEW__) document.addEventListener('visibilitychange', () => { if (!document.hidden && who && performance.now() - fresh > 30_000) void refresh().catch(() => {}) })
 
 async function bytes(path: string) { const r = await fetch(`/api${path}`).catch(() => { throw new ApiError(OFFLINE, 'offline') }); if (!r.ok || !r.body) throw new ApiError(DOWN, 'server'); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) }
+/** What was done anyway is ticked off in today's plan. */
+const tickOff = (s: DB, f: (t: PlanTask) => boolean) => { const t = s.study.days.find((d) => d.date === iso(new Date()))?.tasks.find((t) => !t.done && f(t)); if (t) t.done = true }
 /** The server marks a case and writes the result. A visitor's result stays in this browser until there is an account. */
 const door: CaseDoor = {
   async start(id, o = {}) { const v = visits()[id], r = (await call<Room>(`/cases/${encodeURIComponent(id)}/start`, { ...o, ...(guest() && v && !v.done && !o.again ? { resume: v.key } : {}) }))!; if (guest()) keep(VISITS, { ...visits(), [id]: { key: r.attempt, done: r.stage === 'done' } }); return r },
@@ -153,10 +158,17 @@ const door: CaseDoor = {
   async decide(r, a) {
     const x = (await call<Room>(`/attempts/${r.attempt}/decide`, a))!, d = x.done!, today = iso(new Date())
     if (guest()) keep(VISITS, { ...visits(), [r.id]: { key: r.attempt, done: true } })
-    if (x.n) through.run((s) => { if (!s.study.active.includes(today)) s.study.active.unshift(today); if (guest() && x.counts) { s.cases[r.id] = { at: Date.now(), score: d.score.total }; s.cards = [...s.cards.filter((c) => !d.cards.some((k) => k.id === c.id)), ...d.cards] } })
+    if (x.n) through.run((s) => { if (!s.study.active.includes(today)) s.study.active.unshift(today); tickOff(s, (t) => t.href === `/cases/${r.id}`); if (guest() && x.counts) { s.cases[r.id] = { at: Date.now(), score: d.score.total }; s.cards = [...s.cards.filter((c) => !d.cards.some((k) => k.id === c.id)), ...d.cards] } })
     if (!guest() && x.counts) void pull().catch(() => {}); return x
   },
   outlines: (r, study) => bytes(`/attempts/${r.attempt}/labels/${study}`), about: async (media) => (await call<FilmMeta>(`/media/${encodeURIComponent(media)}/about`))!,
+}
+/** The server chooses the questions, keeps the time and marks. When an exam is over, its cards and class results are there already. */
+const sit = (id: string) => `/exams/${encodeURIComponent(id)}`
+const exams: ExamDoor = {
+  list: async () => (await call<Shelf>('/exams'))!, start: async (a) => (await call<Sitting>('/exams', a))!, read: async (id) => (await call<Sitting>(sit(id)))!, answer: async (id, a) => (await call<Item>(`${sit(id)}/answer`, a))!, stats: async () => (await call<Stats>('/exams/stats'))!,
+  async finish(id) { const x = (await call<Sitting>(`${sit(id)}/finish`, {}))!, today = iso(new Date()); through.run((s) => { if (!s.study.active.includes(today)) s.study.active.unshift(today); tickOff(s, (t) => t.kind === 'exam' && t.href.split(/[?&]/).includes(`mode=${x.mode}`)) }); void pull().catch(() => {}); return x },
+  async drop(id) { await call(`${sit(id)}/drop`, {}) },
 }
 /** Writing cases. Saving is not queued with a learner's own records, because a working copy belongs to all reviewers and has its own order. */
 const desk = (id: string) => `/author/cases/${encodeURIComponent(id)}`, film = (id: string) => `/author/media/${encodeURIComponent(id)}`
@@ -192,7 +204,7 @@ export const live = {
     async leave(id: string) { await turn(() => call('/classes/leave', { id })); await pull() },
     async nudge(id: string, students: string[], task?: string) { return (await turn(() => call<{ sent: number }>('/classes/nudge', { class: id, students, task })))!.sent },
   },
-  cases: door, author,
+  cases: door, author, exams,
   /** Earlier work on an item, and drafts that were set aside. */
   async versions(id: string) { return (await turn(() => call<Version[]>(`/reviews/versions?id=${encodeURIComponent(id)}`))) ?? [] },
   /** Who is signed in, so that a list can tell which row is theirs. */
@@ -201,6 +213,12 @@ export const live = {
     /** Answers with a link to hand over, because Strata cannot send email yet. */
     async invite(p: { name: string; email: string; role: Role }) { const { link } = (await turn(() => call<{ link: string }>('/admin/invite', { name: p.name, mail: p.email, role: p.role })))!; await STAFF.users!().catch(() => {}); return link },
     async again(u: { id: string; name: string }) { return (await turn(() => call<{ link: string }>('/admin/invite-again', { id: u.id })))!.link },
+  },
+  /** Mistakes people find, and questions. Nobody needs an account to write. */
+  reports: {
+    async send(r: { about: string; title: string; href: string; text: string; mail?: string }) { await call('/reports', r) },
+    list: async () => (await call<Report[]>('/reports')) ?? [],
+    async close(id: string, answer: string) { await call(`/reports/${id}/close`, { answer }) },
   },
   account: {
     async signUp(p: { name: string; mail: string; pass: string; code?: string }) { await enter((await call<Saved>('/auth/sign-up', p))!, true) },
