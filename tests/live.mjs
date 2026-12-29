@@ -146,7 +146,7 @@ const PARTS = {
     // coming back to the tab after a while asks for news
     await x.p.evaluate(() => { const n = performance.now.bind(performance); performance.now = () => n() + 40_000; document.dispatchEvent(new Event('visibilitychange')) }); await until(() => caught); await x.p.getByRole('checkbox').first().click(); const on = () => x.p.getByRole('checkbox').first().getAttribute('aria-checked'); const seen = []; const watch = setInterval(async () => { seen.push(await on().catch(() => null)) }, 40); await x.p.waitForTimeout(200); hold(); await x.p.waitForTimeout(1500); clearInterval(watch)
     say(t, caught > 0 && !seen.includes('false') && (await on()) === 'true', `a tick stays while an older answer arrives (${caught} held)`)
-    let n = -1; await until(async () => { const was = n; n = asked; await x.p.waitForTimeout(1500); return !open && was === asked }) /* on a slow line the last answer comes late */; n = asked; await x.p.waitForTimeout(4000); say(t, asked === n, `a quiet page asks for nothing more (${asked} asked)`)
+    let n = -1; await until(async () => { const was = n; n = asked; await x.p.waitForTimeout(3000); return !open && was === asked }) /* on a slow line the last answer comes late */; n = asked; await x.p.waitForTimeout(4000); say(t, asked === n, `a quiet page asks for nothing more (${asked} asked)`)
   },
   // every learner page, on a new account: opens, one heading, no errors, nothing from elsewhere, no preview wording
   async pagesA(t) { await pages(t, ['/', '/plan', '/atlas', '/atlas?s=supraspinatus-muscle', '/scans', '/scans/thorax', '/my-scans', '/plates', '/plates/119-1', '/library', '/library/supraspinatus-muscle', '/learn', '/physiology', '/physiology/action-potential', '/physiology/pv-loop']) },
@@ -347,6 +347,9 @@ const PARTS = {
   },
 }
 const t0 = Date.now()
-await Promise.all(Object.entries(PARTS).filter(([k]) => (only.length ? only.includes(k) : k !== 'door')).map(async ([k, f]) => { try { await f(k) } catch (e) { say(k, false, e.message.split('\n').slice(0, 6).join(' | ')) } }))
+// two parts change the library or read the mailbox of the test server, so they need a new one
+const NEW = ['review', 'reset']
+if (process.env.STRATA_URL) for (const k of NEW) if (!only.length || only.includes(k)) console.log(`skip ${k}: only on a new test server`)
+await Promise.all(Object.entries(PARTS).filter(([k]) => (only.length ? only.includes(k) : k !== 'door') && !(process.env.STRATA_URL && NEW.includes(k))).map(async ([k, f]) => { try { await f(k) } catch (e) { say(k, false, e.message.split('\n').slice(0, 6).join(' | ')) } }))
 if (CODE) for (const x of made) { const s = await x.p.evaluate(async () => { const id = (await (await fetch('/api/state')).json()).id; return (await fetch('/api/auth/delete', { method: 'POST', headers: { 'x-strata': '1', 'x-strata-user': id, 'content-type': 'application/json' }, body: '{"confirm":"delete"}' })).status }).catch((e) => e.message); say('end', s === 204, `the test account is deleted (${s})`) }
 await b.close(); console.log(`${bad ? `${bad} FAILED` : 'all passed'} in ${((Date.now() - t0) / 1000).toFixed(0)} s`); process.exit(bad ? 1 : 0)
