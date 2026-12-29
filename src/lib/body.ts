@@ -30,6 +30,8 @@ export const BANDS = [
   { id: 'bone', label: 'Skeleton', token: '--tissue-bone' },
 ] as const
 export const PEEL_MAX = 7
+/** The layer the scrubber stands on: a whole number is the middle of its block. */
+export const bandAt = (peel: number) => Math.min(PEEL_MAX, Math.max(0, Math.floor(peel + 0.5)))
 
 export const SYSTEMS: { id: string; label: string; sys: Sys[]; token: string }[] = [
   { id: 'skeleton', label: 'Bones', sys: ['bone'], token: '--tissue-bone' },

@@ -3,7 +3,7 @@ import { ArrowLeftRight, Bookmark, Camera, Copy, Ellipsis, EyeOff, Focus, FlipHo
 import { createEffect, createMemo, createSignal, For, on, onCleanup, onMount, Show, untrack } from 'solid-js'
 import { ACTIONS, atlas, freshView } from '../engine/atlas'
 import { api } from '../lib/api'
-import { attachmentsOf, B, BANDS, bodyReady, fullName, type Region, REGIONS, regionLabel, SYSTEMS, topicOf, topics } from '../lib/body'
+import { bandAt, attachmentsOf, B, BANDS, bodyReady, fullName, type Region, REGIONS, regionLabel, SYSTEMS, topicOf, topics } from '../lib/body'
 import { db, newId } from '../lib/db'
 import { lens } from '../lib/glass'
 import { secret, setContext, setTitle, tutorOpen, voiceOpen } from '../lib/ui'
@@ -111,7 +111,7 @@ export default function Atlas() {
       <Menu label="More" items={more} trigger={(t) => <IconBtn {...t} label="More"><Ellipsis /></IconBtn>} />
     </div>
     <div class="labels" aria-hidden="true" classList={{ secret: secret() }}><div ref={hov} class="hov" classList={{ on: hovId() >= 0 && !av.selected.includes(hovId()) }}>{hovId() >= 0 && B[hovId()] ? fullName(B[hovId()]!) : ''}</div><Show when={av.selected.length}><div ref={pin} class="pin"><span>{fullName(B[av.selected[0]!]!)}</span></div></Show></div>
-    <p class="vh" aria-live="polite">{secret() ? 'A structure is highlighted' : sel() ? `${sel()!.name} selected` : `${BANDS[Math.min(7, Math.floor(av.peel))]!.label}, ${av.region === 'all' ? 'whole body' : regionLabel(av.region as Region)}`}</p>
+    <p class="vh" aria-live="polite">{secret() ? 'A structure is highlighted' : sel() ? `${sel()!.name} selected` : `${BANDS[bandAt(av.peel)]!.label}, ${av.region === 'all' ? 'whole body' : regionLabel(av.region as Region)}`}</p>
     <Show when={!secret() && !(small() && (tutorOpen() || voiceOpen()))}><Inspector onClose={() => change((v) => { v.selected = [] })} /></Show>
     <Dialog open={saving()} onClose={() => setSaving(false)} title="Save this view" footer={<><Btn onClick={() => setSaving(false)}>Cancel</Btn><Btn kind="primary" busy={busy()} onClick={save}>Save view</Btn></>}>
       <Field id="vn" label="Name" error={verr()} hint="Find it again under More, or share its link."><input id="vn" class="input" value={vname()} aria-invalid={!!verr()} aria-describedby={verr() ? 'vn-e' : 'vn-h'} maxlength="60" onInput={(e) => { setVname(e.currentTarget.value); setVerr('') }} onKeyDown={(e) => e.key === 'Enter' && void save()} /></Field>

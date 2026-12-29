@@ -234,7 +234,13 @@ const PARTS = {
     // tools by keyboard
     await x.p.locator('.pane canvas').first().focus(); await x.p.keyboard.press('w'); await x.p.locator('[aria-label="Brightness and contrast"][aria-pressed=true]').waitFor(); await x.p.keyboard.press('Escape'); await x.p.locator('[aria-label="Browse"][aria-pressed=true]').waitFor(); say(t, true, 'tools answer to the keyboard')
     if (CODE) return console.log(`skip ${t}: a closed server has no visitors`)
-    const v = await person(t); await v.go('/welcome'); await v.btn('Look around first').click(); await v.at(/atlas/); await look(v, 'glioma'); await wrong(v); await v.p.getByRole('radio', { name: 'Meningioma' }).check(); await v.btn('Commit to it').click(); await v.p.locator('.case-sc').waitFor(); await v.go('/practice/cards?all=1'); await v.p.locator('.res-l li').nth(2).waitFor(); say(t, true, 'a visitor gets cards too')
+    const v = await person(t); await v.go('/welcome')
+    // the body opens itself down to the skeleton, and the handle can stand on every layer
+    const core = v.p.getByRole('slider', { name: /^Depth/ }), on = () => core.evaluate((e) => { const h = e.querySelector('.core-h i').getBoundingClientRect(), r = e.getBoundingClientRect(); return `${e.getAttribute('aria-valuetext')} ${Math.floor(((h.top + h.height / 2 - r.top) / r.height) * 8)}` })
+    const end = await until(async () => (await on()) === 'Skeleton 7'), at = await core.boundingBox(), names = ['Skin', 'Fascia', 'Superficial muscles', 'Deep muscles', 'Vessels', 'Nerves', 'Organs', 'Skeleton'], off = []
+    for (const [i, n] of names.entries()) { await v.p.mouse.click(at.x + at.width / 2, at.y + (at.height * (i + 0.5)) / 8); if (!(await until(async () => (await on()) === `${n} ${i}`))) off.push(`${n}: ${await on()}`) }
+    say(t, end && !off.length, `the depth scrubber reaches all eight layers (${off.join(', ') || 'by itself and by hand'})`)
+    await v.btn('Look around first').click(); await v.at(/atlas/); await look(v, 'glioma'); await wrong(v); await v.p.getByRole('radio', { name: 'Meningioma' }).check(); await v.btn('Commit to it').click(); await v.p.locator('.case-sc').waitFor(); await v.go('/practice/cards?all=1'); await v.p.locator('.res-l li').nth(2).waitFor(); say(t, true, 'a visitor gets cards too')
     await v.go('/account/profile'); await v.p.getByRole('link', { name: 'Create a free account' }).first().click(); await v.p.fill('#si-name', 'Vera Case'); await v.p.fill('#si-mail', `vcase.${run}@example.edu`); await v.p.fill('#si-pass', PASS); await v.btn('Create account').click(); await v.at(/start/); const kept = await until(async () => { const o = (await v.state()).own; return o?.cases?.glioma && Object.keys(o.cards).length === 3 && o }); say(t, !!kept, 'the case and its cards move into the new account')
   },
   // a trainee reads a chest X-ray, gets it marked and sees the miss come back, on a computer whose clock is ten minutes behind
