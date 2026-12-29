@@ -41,8 +41,10 @@ export const told = <T extends { kind: Ruler }>(e: { marks: T[]; say: (t: T) => 
 export const inside = (p: P2[], [x, y]: P2) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i]!, b = p[j]!; if (a[1] > y !== b[1] > y && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c } return c }
 export const middle = (p: P2[]): P2 => { const x = p.map((q) => q[0]), y = p.map((q) => q[1]); return [(Math.min(...x) + Math.max(...x)) / 2, (Math.min(...y) + Math.max(...y)) / 2] }
 
-/** Windows worth having on a picture. A CT keeps its usual ones; anything else is seen from its own starting point. */
+/** Only a series keeps the numbers of the scanner. A CT saved as a picture has 256 shades of grey, and those are not Hounsfield units. */
+export const inHU = (m: Pick<FilmMeta, 'mod' | 'ext'>) => m.mod === 'CT' && m.ext === 'gz'
+/** Windows worth having on a picture. A CT series keeps its usual ones; anything else is seen from its own starting point. */
 export function windowsOf(m: FilmMeta, start: Win = m.win, ct: { label: string; c: number; w: number }[] = []): { label: string; c: number; w: number }[] {
   const { c, w } = start, own = [{ label: 'Standard', c, w }]
-  return m.mod === 'CT' && ct.length ? [...own, ...ct] : [...own, { label: 'High contrast', c, w: w * 0.55 }, { label: 'Low contrast', c, w: w * 1.6 }, { label: 'Dark areas', c: c - w * 0.27, w: w * 0.5 }, { label: 'Bright areas', c: c + w * 0.27, w: w * 0.5 }]
+  return inHU(m) && ct.length ? [...own, ...ct] : [...own, { label: 'High contrast', c, w: w * 0.55 }, { label: 'Low contrast', c, w: w * 1.6 }, { label: 'Dark areas', c: c - w * 0.27, w: w * 0.5 }, { label: 'Bright areas', c: c + w * 0.27, w: w * 0.5 }]
 }

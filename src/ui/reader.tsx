@@ -6,7 +6,7 @@ import type { FilmEngine, FilmTool } from '../engine/film'
 import type { Pane as View, ScanEngine } from '../engine/scan'
 import { api } from '../lib/api'
 import type { Mark, Room, Study } from '../lib/cases'
-import { told, windowsOf } from '../lib/film'
+import { inHU, told, windowsOf } from '../lib/film'
 import { PRESETS, SLABS } from '../lib/scans'
 import { attempt, Btn, Glide, IconBtn, Menu, type MenuItem, Slider } from './kit'
 import { FilmHost, ScanHost } from './scanhost'
@@ -26,7 +26,7 @@ const invert = (b: Box) => { if (!b.film) return; b.film.inv = !b.film.inv; b.se
 
 /** Says on the picture what was lost on the way to the screen, and what a measurement means here. */
 function Notes(p: { b: Box }) {
-  const m = () => p.b.s.media!.meta, l = createMemo(() => [m().was && `Made smaller from ${m().was![0]} × ${m().was![1]} points`, m().lossy && 'Compressed', ...(RULERS.some((r) => r.t === p.b.st.tool) || p.b.st.marks ? [!m().mm ? 'No scale is known, so lengths are in points' : m().detector && 'Measured on the detector: the body part itself is a little smaller'] : [])].filter(Boolean).join('. '))
+  const m = () => p.b.s.media!.meta, l = createMemo(() => [m().was && `Made smaller from ${m().was![0]} × ${m().was![1]} points`, m().lossy && 'Compressed', ...(RULERS.some((r) => r.t === p.b.st.tool) || p.b.st.marks ? [!m().mm ? 'No scale is known, so lengths are in points' : m().detector && 'Measured on the detector: the body part itself is a little smaller', m().mod === 'CT' && !inHU(m()) && 'Values are shades of this picture, not HU'] : [])].filter(Boolean).join('. '))
   return <Show when={l()}><p class="film-n tiny">{l()}.</p></Show>
 }
 function Pane(p: { room: Room; k: number; two: boolean; on: boolean; act: () => void; mark?: Mark; onMark: (m: Mark) => void; lit?: Lit; hold: (b: Box) => void }) {
@@ -34,7 +34,7 @@ function Pane(p: { room: Room; k: number; two: boolean; on: boolean; act: () => 
   const [drawn, setDrawn] = createSignal(false); p.hold(b)
   const film = (e: FilmEngine) => {
     b.film = e; e.onFrame = () => set({ f: e.f, playing: e.playing }); e.onWindow = () => set('preset', ''); e.onMarks = () => set({ marks: e.marks.length, said: told(e) }); e.onLoad = (n) => set('have', n)
-    e.onProbe = (v) => set('probe', !v ? '' : v.v.length > 1 ? `Colour ${v.v.join(', ')}` : `${s.media!.meta.mod === 'CT' ? `${Math.round(v.v[0]!)} HU` : `Value ${Math.round(v.v[0]!)}`}`); e.onTap = (t) => p.onMark({ study: p.k, f: t.f, x: t.x, y: t.y })
+    e.onProbe = (v) => set('probe', !v ? '' : v.v.length > 1 ? `Colour ${v.v.join(', ')}` : `${inHU(s.media!.meta) ? `${Math.round(v.v[0]!)} HU` : `Value ${Math.round(v.v[0]!)}`}`); e.onTap = (t) => p.onMark({ study: p.k, f: t.f, x: t.x, y: t.y })
     set({ ok: true, f: e.f, preset: 'Standard', playing: false, inv: false, marks: 0 }); choose(b, st.tool)
   }
   const cover = (e: ScanEngine) => { e.hidden = new Set(e.data!.meta.labels.map((l) => l.l)); e.sel = 0; e.setColours(0); e.palette() }
