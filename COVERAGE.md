@@ -84,7 +84,7 @@ On a slow line (1.6 Mbit/s, 150 ms, nothing stored yet) the first page was there
 
 ## Known limits
 
-- Firefox on a computer without a graphics card stands still while it draws the 3D body (seen on GitHub's machines). Chrome, Edge and WebKit work there. Firefox with a graphics card passes every part.
+- Firefox stood still on GitHub's Linux machines, which have no graphics card. Chrome, Edge and WebKit work there. On Windows, Firefox passes every part with a graphics card, and without one it draws about 25 frames a second.
 - The files of the three Pro scans can be fetched by anybody who knows their address, and lie in the public repository. Sell cases, exams and tools instead.
 - Email addresses are not verified until email is connected.
 - Results of anatomy quizzes are marked in the browser. Exams and cases are marked on the server.
