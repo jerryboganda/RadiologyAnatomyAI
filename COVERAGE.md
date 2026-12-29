@@ -59,7 +59,7 @@ No radiologist has checked anything yet. The owner decided on 29 December that a
 
 `check` on GitHub runs the engine, unit, server and browser tests (19 parts against the real server) for every push, and the Windows app on `main`. The same browser parts run against staging before a release, and the harmless ones against the public address after it.
 
-Other browsers: every part except the two that need a new server also passed in Firefox and in WebKit, the engine of Safari, and `check` runs the most used parts in Edge, Firefox and WebKit. 57 screens were opened at phone (390 x 844) and tablet (820 x 1180) size without anything too wide or broken. An automatic check of access (axe, WCAG 2.2 A and AA) on 32 screens in dark and light found two faults; both are corrected.
+Other browsers: every part except the two that need a new server also passed in Firefox and in WebKit, the engine of Safari, and `check` runs the most used parts in Edge and WebKit. 57 screens were opened at phone (390 x 844) and tablet (820 x 1180) size without anything too wide or broken. An automatic check of access (axe, WCAG 2.2 A and AA) on 32 screens in dark and light found two faults; both are corrected.
 
 On a slow line (1.6 Mbit/s, 150 ms, nothing stored yet) the first page was there after 2.9 s, the list of cases after 2.1 s and a chest X-ray ready to read after 7.5 s. Signing up, making the plan, opening a case and answering it were done with the keyboard alone.
 
@@ -84,6 +84,7 @@ On a slow line (1.6 Mbit/s, 150 ms, nothing stored yet) the first page was there
 
 ## Known limits
 
+- Firefox on a computer without a graphics card stands still while it draws the 3D body (seen on GitHub's machines). Chrome, Edge and WebKit work there. Firefox with a graphics card passes every part.
 - The files of the three Pro scans can be fetched by anybody who knows their address, and lie in the public repository. Sell cases, exams and tools instead.
 - Email addresses are not verified until email is connected.
 - Results of anatomy quizzes are marked in the browser. Exams and cases are marked on the server.

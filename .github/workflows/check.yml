@@ -94,13 +94,14 @@ jobs:
         with: { name: "shots-${{ matrix.part }}", path: shots, retention-days: 3, if-no-files-found: ignore }
 
   # The other browsers people use. Chrome above does every part; these do the ones that draw, play, print and sign in.
+  # Firefox is not here: without a graphics card it stands still while it draws the body. It is tested on a PC with one, with BROWSER=firefox.
   browsers:
     needs: [web, binary]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      matrix: { browser: [msedge, firefox, webkit] }
+      matrix: { browser: [msedge, webkit] }
     env: { WAIT: 45000, SOFT_GL: 1, PG_BIN: /usr/lib/postgresql/16/bin, STRATA_BIN: "${{ github.workspace }}/bin/strata-server", SHOTS: "${{ github.workspace }}/shots", BROWSER: "${{ matrix.browser }}" }
     steps:
       - uses: actions/checkout@v7
