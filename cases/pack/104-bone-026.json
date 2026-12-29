@@ -1,0 +1,183 @@
+{
+ "id": "bone-026",
+ "title": "A slip on a wet floor",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Emergency",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "An adult slipped on a wet floor and landed on the bottom. Walking hurts, but the person can walk. Observations are stable and there are no clinical signs of bleeding.",
+ "ask": "Trace the big ring, the two small rings and both hips. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Pelvis, front view",
+   "media": "bone-026"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The main ring of the pelvis is smooth and unbroken",
+   "ok": true
+  },
+  {
+   "t": "The joint at the front of the pelvis is narrow",
+   "ok": true
+  },
+  {
+   "t": "A step in the upper pubic bone on the right",
+   "ok": false
+  },
+  {
+   "t": "One sacroiliac joint is wide",
+   "ok": false
+  }
+ ],
+ "describe": "The main pelvic ring and both obturator rings are unbroken. The sacroiliac joints and the joint at the front are not wide. Both hips are in place, and no fracture of the femoral necks is visible. The dark shape low in the middle is gas in the rectum. Normal pelvis X-ray.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break",
+    "rings are unbroken",
+    "ring is intact",
+    "rings are intact",
+    "unbroken"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "not wide",
+    "sacroiliac joints are normal",
+    "symphysis is normal",
+    "hips are in place",
+    "no diastasis",
+    "no widening",
+    "joint spaces are normal",
+    "hips are located",
+    "both hips are normal"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal pelvis",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right pelvis",
+    "normal left pelvis",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal pelvis X-ray",
+   "ok": true,
+   "why": "Rings, joints and hips are normal.",
+   "for": [
+    "Smooth rings",
+    "Joints not wide"
+   ]
+  },
+  {
+   "t": "Fracture of the pubic bone",
+   "why": "No break is visible in the pubic bones. Look carefully for an associated posterior injury if a pubic fracture is seen.",
+   "for": [
+    "Pain after a fall"
+   ],
+   "against": [
+    "Smooth rings"
+   ]
+  },
+  {
+   "t": "Fracture of the neck of the femur",
+   "why": "The curves of both femoral necks are smooth. A fracture that has not moved can still be hidden.",
+   "for": [
+    "Pain after a fall"
+   ],
+   "against": [
+    "Smooth curves"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Open book injury",
+   "why": "The joint at the front would be wide. It needs great force, not a slip.",
+   "against": [
+    "Narrow joint at the front"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no visible fracture. If focal pain or difficulty bearing weight raises concern for a hidden fracture, arrange urgent assessment and further imaging",
+   "ok": true,
+   "why": "A pelvic film can miss sacral and hip fractures. For suspected hip fracture despite adequate negative films, use MRI or CT if MRI is contraindicated or unavailable within 24 hours."
+  },
+  {
+   "t": "Put on a pelvic binder",
+   "why": "There is no clinical suggestion of major pelvic bleeding or visible disruption of the ring. Low-energy falls can still cause fractures."
+  },
+  {
+   "t": "Arrange CT with contrast for bleeding",
+   "why": "The history and observations do not suggest major bleeding. A pelvic X-ray alone cannot exclude it."
+  }
+ ],
+ "teach": [
+  "Think in rings: one big ring and two small ones. If you find one break, look for the second.",
+  "Compare the curved lines of the sacrum on both sides. A broken line can be the only sign.",
+  "Gas in the bowel makes dark areas that can look like holes in the bone. Follow their edge beyond the bone."
+ ],
+ "links": [
+  {
+   "t": "Hip bone",
+   "href": "/library/hip-bone"
+  },
+  {
+   "t": "Sacrum",
+   "href": "/library/sacrum"
+  },
+  {
+   "t": "Normal pelvis CT",
+   "href": "/scans/pelvis"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Pelvic Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK430734/"
+  },
+  {
+   "text": "Femoral Neck Fractures. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK537347/"
+  },
+  {
+   "text": "NICE CG124, recommendation 1.1.1 on occult hip fracture",
+   "url": "https://www.nice.org.uk/guidance/cg124/resources/hip-fracture-management-pdf-35109449902789"
+  }
+ ]
+}

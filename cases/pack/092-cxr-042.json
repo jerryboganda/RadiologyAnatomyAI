@@ -1,0 +1,196 @@
+{
+ "id": "cxr-042",
+ "title": "A colleague has tuberculosis",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 36-year-old shared an office with someone who has tuberculosis of the lung. A blood test for tuberculosis infection is positive. The person feels well.",
+ "ask": "Search the tops of both lungs, behind the ribs and the clavicles. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-042"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Both tops of the lungs are clear",
+   "ok": true
+  },
+  {
+   "t": "The two hila look alike",
+   "ok": true
+  },
+  {
+   "t": "A cavity in the right upper zone",
+   "ok": false
+  },
+  {
+   "t": "Fluid on the left",
+   "ok": false
+  }
+ ],
+ "describe": "Both apices are clear. No cavity, focal consolidation or enlarged hilar nodes are visible. Both angles are sharp. Heart size is normal. The gas under the left dome appears to be in the stomach. Normal chest X-ray. No radiographic evidence of active pulmonary tuberculosis.",
+ "words": [
+  {
+   "t": "The tops of the lungs",
+   "any": [
+    "tops of the lungs are clear",
+    "apices are clear",
+    "clear apices",
+    "upper zones are clear",
+    "upper lobes are clear",
+    "no apical opacity",
+    "no apical change",
+    "apices clear",
+    "normal apices",
+    "no upper zone abnormality"
+   ]
+  },
+  {
+   "t": "No active disease",
+   "any": [
+    "no evidence of active",
+    "no radiographic evidence of active",
+    "no signs of active",
+    "no active tb",
+    "no active tuberculosis",
+    "no active pulmonary",
+    "no features of active",
+    "no radiological evidence of active",
+    "no evidence of pulmonary tb",
+    "no visible evidence of active"
+   ]
+  },
+  {
+   "t": "The pleura",
+   "any": [
+    "no pneumothorax",
+    "no effusion",
+    "no pleural effusion",
+    "angles are sharp",
+    "sharp angles",
+    "costophrenic angles are sharp",
+    "costophrenic angles are clear",
+    "angles are clear"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal chest",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal cxr",
+    "no acute cardiopulmonary",
+    "no acute chest",
+    "chest is normal"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal chest X-ray",
+   "ok": true,
+   "why": "No sign of active tuberculosis is visible.",
+   "for": [
+    "Clear tops",
+    "No cavity",
+    "No fluid"
+   ]
+  },
+  {
+   "t": "Active tuberculosis of the upper lobe",
+   "why": "It often shows patchy white areas or cavities in the upper zones.",
+   "for": [
+    "Contact with tuberculosis",
+    "Positive blood test"
+   ],
+   "against": [
+    "Clear tops"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Healed tuberculosis",
+   "why": "Previous tuberculosis can leave scars, calcified nodules or upward hilar displacement. None is evident here.",
+   "for": [
+    "Positive blood test"
+   ],
+   "against": [
+    "No scars",
+    "Hila in place"
+   ]
+  },
+  {
+   "t": "Free gas under the diaphragm",
+   "why": "The gas follows the stomach contents beneath the left dome. There is no convincing free gas.",
+   "for": [
+    "Dark crescent on the left"
+   ],
+   "against": [
+    "Nothing above the liver"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no X-ray signs of active pulmonary tuberculosis. Complete the clinical assessment and discuss preventive treatment once active disease is excluded",
+   "ok": true,
+   "why": "A positive blood test indicates likely infection. It cannot distinguish active from latent infection. Review symptoms, examination and immune status and obtain sputum tests if indicated."
+  },
+  {
+   "t": "Isolate the person and start treatment with four drugs",
+   "why": "There are no symptoms and no signs of active disease."
+  },
+  {
+   "t": "Tell the person that there is no infection",
+   "why": "The film only looks for active or old disease. The blood test says that the body has met the germ."
+  }
+ ],
+ "teach": [
+  "Compare the left top with the right top. The first rib and the clavicle hide small shadows.",
+  "The film cannot tell latent infection from no infection.",
+  "New symptoms such as persistent cough, fever or weight loss need prompt assessment for active tuberculosis, including sputum testing when indicated."
+ ],
+ "links": [
+  {
+   "t": "Right lung, upper lobe",
+   "href": "/library/superior-lobe-of-right-lung"
+  },
+  {
+   "t": "Normal chest CT",
+   "href": "/scans/thorax"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Latent Tuberculosis. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK599527/"
+  },
+  {
+   "text": "Tuberculosis Overview. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/"
+  },
+  {
+   "text": "Clinical and Laboratory Diagnosis for Tuberculosis. CDC",
+   "url": "https://www.cdc.gov/tb/hcp/testing-diagnosis/clinical-and-laboratory-diagnosis.html"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "Right foot, oblique",
+ "meta": {
+  "w": 1077,
+  "h": 2029,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "X-ray of normal right foot by oblique projection",
+  "author": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest: None Mikael Häggström, M.D.",
+  "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_right_foot_by_oblique_projection.jpg",
+  "licence": "CC0 1.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

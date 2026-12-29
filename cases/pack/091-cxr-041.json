@@ -1,0 +1,204 @@
+{
+ "id": "cxr-041",
+ "title": "Tall, slim and tired",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A tall, slim 41-year-old feels tired after a busy month and wants a check. The person has never smoked.",
+ "ask": "Judge how full the lungs are and the shape of the diaphragm. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-041"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Both sides of the diaphragm are curved",
+   "ok": true
+  },
+  {
+   "t": "Vessels run out into the outer lung on both sides",
+   "ok": true
+  },
+  {
+   "t": "The diaphragm is flat",
+   "ok": false
+  },
+  {
+   "t": "Part of a lung has no vessels in it",
+   "ok": false
+  }
+ ],
+ "describe": "The lungs are long and well filled, but both sides of the diaphragm keep their curve and vessels are spread evenly. That fits a deep breath in a slim person. The lungs are clear, the angles are sharp, and the heart is of normal size. Normal chest X-ray.",
+ "words": [
+  {
+   "t": "The diaphragm",
+   "any": [
+    "keep their curve",
+    "curved diaphragm",
+    "diaphragm is curved",
+    "diaphragms are curved",
+    "diaphragms are domed",
+    "domed diaphragm",
+    "not flat",
+    "no flattening",
+    "normal diaphragmatic contour",
+    "normal diaphragm",
+    "diaphragm is normal",
+    "diaphragms are normal",
+    "diaphragms retain",
+    "diaphragmatic domes are normal"
+   ]
+  },
+  {
+   "t": "The lungs",
+   "any": [
+    "lungs are clear",
+    "clear lungs",
+    "lungs clear",
+    "both lungs are clear",
+    "no consolidation",
+    "no opacity",
+    "no focal opacity",
+    "no focal consolidation",
+    "no airspace opacity",
+    "no infiltrate",
+    "lung fields are clear",
+    "clear lung fields"
+   ]
+  },
+  {
+   "t": "The heart",
+   "any": [
+    "heart is not enlarged",
+    "heart size is normal",
+    "normal heart",
+    "heart is normal",
+    "no cardiomegaly",
+    "heart normal",
+    "normal cardiac size",
+    "heart is of normal size",
+    "cardiac size is normal",
+    "normal cardiac silhouette",
+    "heart is normal in size"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal chest",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal cxr",
+    "no acute cardiopulmonary",
+    "no acute chest",
+    "chest is normal"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal chest X-ray after a deep breath in",
+   "ok": true,
+   "why": "Long lungs alone are not disease. The curve of the diaphragm and the vessels are normal.",
+   "for": [
+    "Curved diaphragm",
+    "Even vessels"
+   ]
+  },
+  {
+   "t": "Emphysema",
+   "why": "It flattens the diaphragm and thins out the vessels, and it is unusual at this age in someone who never smoked.",
+   "for": [
+    "Long, dark lungs"
+   ],
+   "against": [
+    "Curved diaphragm",
+    "Even vessels",
+    "Never smoked"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Pneumothorax on both sides",
+   "why": "Peripheral vessels are visible on both sides and there is no convincing pleural line.",
+   "for": [
+    "Dark lungs"
+   ],
+   "against": [
+    "No pleural line"
+   ]
+  },
+  {
+   "t": "Asthma attack",
+   "why": "A film cannot show or rule out asthma, and nothing in the story points to an attack.",
+   "for": [
+    "Long lungs"
+   ],
+   "against": [
+    "No wheeze or breathlessness"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report a normal film, and say that it does not explain the tiredness",
+   "ok": true,
+   "why": "The cause has to be looked for with the story, the examination and simple tests."
+  },
+  {
+   "t": "Report emphysema and arrange CT",
+   "why": "The signs of emphysema are missing."
+  },
+  {
+   "t": "Repeat the film with a smaller breath",
+   "why": "The film is good as it is. A small breath would make it harder to read."
+  }
+ ],
+ "teach": [
+  "As a rough guide, the fifth to seventh anterior rib should meet the diaphragm in the midclavicular line on a well-inspired adult film.",
+  "Look for low, flattened diaphragms and reduced peripheral markings before suggesting emphysema. Rib count alone is unreliable.",
+  "Body build and exposure affect how dark the lungs look. Compare both sides and check the vessels."
+ ],
+ "links": [
+  {
+   "t": "Diaphragm",
+   "href": "/library/diaphragm"
+  },
+  {
+   "t": "Right lung",
+   "href": "/library/right-lung"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Chronic Obstructive Pulmonary Disease (COPD). StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/"
+  },
+  {
+   "text": "Chest X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003804.htm"
+  },
+  {
+   "text": "Inspiration and lung volume. Radiology Masterclass",
+   "url": "https://www.radiologymasterclass.co.uk/tutorials/chest/chest_quality/chest_xray_quality_inspiration"
+  }
+ ]
+}

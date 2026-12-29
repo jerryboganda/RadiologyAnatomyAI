@@ -1,0 +1,27 @@
+{
+ "name": "Left elbow, front",
+ "meta": {
+  "w": 849,
+  "h": 1138,
+  "n": 1,
+  "ch": 3,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "X-ray of normal elbow by anteroposterior projection",
+  "author": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest: None Mikael Häggström, M.D.",
+  "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_elbow_by_anteroposterior_projection.jpg",
+  "licence": "CC0 1.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

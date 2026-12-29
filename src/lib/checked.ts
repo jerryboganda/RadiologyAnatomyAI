@@ -3,7 +3,7 @@ import { createSignal } from 'solid-js'
 import ai from '../content/checks.json'
 
 export type Cite = { text: string; url?: string }
-export type Seal = { by: 'radiologist' | 'ai'; name: string; at: number }
+export type Seal = { by: 'radiologist' | 'ai'; name: string; at: number | string }
 type Checks = { name: string; items: Record<string, { sum: string; at: string; sources?: Cite[] } | undefined> }
 /** The second reader's results, made by `tests/checks.test.ts`, which also refuses a check whose words have changed since. */
 export const AI = ai as Checks

@@ -1,0 +1,27 @@
+{
+ "name": "Pelvis, front",
+ "meta": {
+  "w": 1271,
+  "h": 880,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "X-ray of the pelvis of a 22 months old male - anteroposterior",
+  "author": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest: None Mikael Häggström, M.D.Consent note: Written informed consent was obtained from the individual, including online publication.",
+  "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_the_pelvis_of_a_22_months_old_male_-_anteroposterior.jpg",
+  "licence": "CC0 1.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}

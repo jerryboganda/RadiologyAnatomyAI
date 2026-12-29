@@ -1,0 +1,27 @@
+{
+ "name": "Right hip, front",
+ "meta": {
+  "w": 1263,
+  "h": 1071,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "X-ray of a normal hip",
+  "author": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest: None Mikael Häggström, M.D.Consent note: Written informed consent was obtained from the individual, including online publication.",
+  "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_hip.jpg",
+  "licence": "CC0 1.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

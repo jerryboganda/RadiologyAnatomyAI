@@ -1,0 +1,185 @@
+{
+ "id": "cxr-037",
+ "title": "Burning pain under the ribs",
+ "region": "thorax",
+ "modality": "X-ray",
+ "specialty": "Chest",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Adult",
+ "history": "A 39-year-old has had burning pain under the ribs for two days. The film was taken standing.",
+ "ask": "Look above and below the diaphragm. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Chest X-ray, front view",
+   "media": "cxr-037"
+  }
+ ],
+ "signs": [
+  {
+   "t": "A round gas shadow lies under the left side of the diaphragm",
+   "ok": true
+  },
+  {
+   "t": "No gas lies between the liver and the right side of the diaphragm",
+   "ok": true
+  },
+  {
+   "t": "A dark crescent under the right side of the diaphragm",
+   "ok": false
+  },
+  {
+   "t": "A fluid level behind the heart",
+   "ok": false
+  }
+ ],
+ "describe": "The large round gas shadow under the left dome is air in the stomach. No free gas is visible under either side of the diaphragm. Both lungs are clear, the angles are sharp and the heart is of normal size. Normal chest X-ray.",
+ "words": [
+  {
+   "t": "The gas on the left",
+   "any": [
+    "stomach",
+    "gastric"
+   ]
+  },
+  {
+   "t": "No free gas",
+   "any": [
+    "no free gas",
+    "no free air",
+    "no pneumoperitoneum",
+    "no subdiaphragmatic free gas",
+    "no subdiaphragmatic air",
+    "no subdiaphragmatic gas",
+    "no free intraperitoneal gas",
+    "no free intraperitoneal air",
+    "no gas under the right",
+    "no evidence of perforation on this film"
+   ]
+  },
+  {
+   "t": "The lungs",
+   "any": [
+    "lungs are clear",
+    "clear lungs",
+    "lungs clear",
+    "both lungs are clear",
+    "no consolidation",
+    "no opacity",
+    "no focal opacity",
+    "no focal consolidation",
+    "no airspace opacity",
+    "no infiltrate",
+    "lung fields are clear",
+    "clear lung fields"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal chest",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal cxr",
+    "no acute cardiopulmonary",
+    "no acute chest",
+    "chest is normal"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal chest X-ray with air in the stomach",
+   "ok": true,
+   "why": "The gas has the round shape of the stomach and a wall of its own. The space above the liver is clear.",
+   "for": [
+    "Round gas shadow on the left",
+    "Nothing above the liver"
+   ]
+  },
+  {
+   "t": "Free gas from a hole in the bowel",
+   "why": "Free gas on a standing film makes a thin dark crescent just under the diaphragm. It is easiest to see on the right, above the liver.",
+   "for": [
+    "Pain in the upper abdomen",
+    "Gas under the left dome"
+   ],
+   "against": [
+    "No crescent on the right",
+    "The gas has a stomach wall"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Hiatus hernia",
+   "why": "A large hiatus hernia may show gas or a fluid level behind the heart. The visible gas here is below the diaphragm.",
+   "against": [
+    "The gas lies below the diaphragm"
+   ]
+  },
+  {
+   "t": "Pneumonia at the left base",
+   "why": "The lung above the left dome is clear.",
+   "against": [
+    "Clear lung base"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no visible free gas. If perforation is suspected, seek urgent surgical assessment and prompt CT if stable",
+   "ok": true,
+   "why": "A standing film finds many leaks but not all. CT finds smaller amounts of gas."
+  },
+  {
+   "t": "Call the surgeons for free gas under the left dome",
+   "why": "This gas lies inside the stomach."
+  },
+  {
+   "t": "Tell the team that a perforation is ruled out",
+   "why": "A normal film cannot do that. The examination and, if needed, CT decide."
+  }
+ ],
+ "teach": [
+  "Look above the liver for free gas. On the left, air in the stomach gets in the way.",
+  "If an erect film is used, sitting or standing helps free gas rise. Do not delay urgent care to obtain it.",
+  "A normal film does not rule out a perforation."
+ ],
+ "links": [
+  {
+   "t": "Stomach",
+   "href": "/library/stomach"
+  },
+  {
+   "t": "Diaphragm",
+   "href": "/library/diaphragm"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Perforated and bleeding peptic ulcer. WSES guidelines",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6947898/"
+  },
+  {
+   "text": "Chest X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003804.htm"
+  },
+  {
+   "text": "Free gas mimics, normal stomach bubble. Radiology Masterclass",
+   "url": "https://www.radiologymasterclass.co.uk/tutorials/abdo/abdomen_x-ray_abnormalities/pathology_bowel_gas_perforation_pitfalls"
+  }
+ ]
+}

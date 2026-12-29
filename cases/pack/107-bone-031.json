@@ -1,0 +1,197 @@
+{
+ "id": "bone-031",
+ "title": "A kick on the shin",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Children",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Child",
+ "history": "A child of primary school age was kicked on the right shin during a game. Walking hurts a little.",
+ "ask": "Follow the tibia and the fibula from knee to ankle. Then name the gaps. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Right lower leg, front view",
+   "media": "bone-031-ap"
+  },
+  {
+   "title": "Right lower leg, side view",
+   "media": "bone-031-lat"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Dark gaps cross both ends of the tibia and the fibula",
+   "ok": true
+  },
+  {
+   "t": "Both shafts have a smooth outline",
+   "ok": true
+  },
+  {
+   "t": "A spiral line in the lower tibia",
+   "ok": false
+  },
+  {
+   "t": "A bend in the fibula",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture is visible in the tibia or fibula. Both shafts are smooth. The growth plates are open, with no obvious displacement. The knee and ankle appear aligned on these views. Normal lower leg X-ray for this age.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break",
+    "no evidence of fracture",
+    "no visible break"
+   ]
+  },
+  {
+   "t": "The growth plates",
+   "any": [
+    "growth plate",
+    "growth plates",
+    "physis",
+    "physes",
+    "open physes",
+    "epiphyseal plates",
+    "open growth plates"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal lower leg",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right lower leg",
+    "normal left lower leg",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal lower leg with open growth plates",
+   "ok": true,
+   "why": "The gaps are even and lie at both ends of the bones.",
+   "for": [
+    "Even gaps",
+    "Smooth shafts"
+   ]
+  },
+  {
+   "t": "Fracture through the growth plate at the ankle",
+   "why": "No displacement or focal widening is evident. A growth plate injury can be invisible on X-ray.",
+   "for": [
+    "Injury",
+    "Gap at the ankle"
+   ],
+   "against": [
+    "Even gap",
+    "End in line"
+   ]
+  },
+  {
+   "t": "Spiral fracture of the tibia",
+   "why": "No oblique line runs through the shaft on either view. A hairline can be hidden at first.",
+   "for": [
+    "Pain on walking"
+   ],
+   "against": [
+    "Smooth shaft"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Bone infection",
+   "why": "The pain followed a direct blow. Infection is less likely, but fever may be absent and early films may be normal.",
+   "against": [
+    "Clear story of a kick",
+    "No change in the bone"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no visible fracture. Reassess promptly for focal tenderness or a persistent limp and consider repeat films if a fracture is still suspected",
+   "ok": true,
+   "why": "A fine fracture may show later as new bone forms. Fever, increasing pain or inability to bear weight needs urgent review."
+  },
+  {
+   "t": "Put both legs in plaster",
+   "why": "There is no fracture."
+  },
+  {
+   "t": "Tell the parents that the gaps are cracks and must be fixed",
+   "why": "They are growth plates, and they close when growth ends."
+  }
+ ],
+ "teach": [
+  "Growth plates close at different ages in different bones. Open plates are expected here.",
+  "Trace each cortex on both views. A hairline fracture may show on only one view or be hidden on both.",
+  "If the injuries do not fit the history, raise the concern promptly with a senior clinician and follow local safeguarding procedures."
+ ],
+ "links": [
+  {
+   "t": "Tibia",
+   "href": "/library/tibia"
+  },
+  {
+   "t": "Fibula",
+   "href": "/library/fibula"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Salter-Harris Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK430688/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  },
+  {
+   "text": "The limping or non-weight bearing child. Royal Children’s Hospital Melbourne",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/child_with_limp/"
+  }
+ ]
+}

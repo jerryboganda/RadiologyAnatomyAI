@@ -1,0 +1,30 @@
+{
+ "name": "Chest CT, axial, lung window",
+ "meta": {
+  "w": 940,
+  "h": 576,
+  "n": 1,
+  "ch": 1,
+  "ext": "webp",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "CT",
+  "mm": [
+   0.375,
+   0.375
+  ]
+ },
+ "source": {
+  "title": "TotalSegmentator CT, case s0310",
+  "author": "Wasserthal J and colleagues, University Hospital Basel, TotalSegmentator",
+  "url": "https://zenodo.org/records/10047263",
+  "licence": "CC BY 4.0",
+  "note": "One slice of the scan, made larger. Contrast set for lungs.",
+  "checked": "2026-12-29"
+ }
+}

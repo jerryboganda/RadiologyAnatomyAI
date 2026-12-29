@@ -1,0 +1,27 @@
+{
+ "name": "Right shoulder, Y view",
+ "meta": {
+  "w": 1546,
+  "h": 2269,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "Y-projection X-ray of a normal shoulder",
+  "author": "Mikael Häggström",
+  "url": "https://commons.wikimedia.org/wiki/File:Y-projection_X-ray_of_a_normal_shoulder.jpg",
+  "licence": "CC0 1.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

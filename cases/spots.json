@@ -1,0 +1,2742 @@
+{
+ "name": "GPT-6.3 Astra",
+ "items": [
+  {
+   "id": "acromion",
+   "media": "bone-014-ap",
+   "title": "Right shoulder X-ray, front view",
+   "at": [
+    580,
+    232
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Acromion",
+    "Lateral end of the clavicle",
+    "Coracoid process",
+    "Upper rim of the glenoid",
+    "Greater tubercle of the humerus"
+   ],
+   "note": "The acromion is the outer end of the spine of the scapula and forms the roof over the rotator cuff.",
+   "slug": "scapula",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "bd55d70e524af0a0"
+  },
+  {
+   "id": "amygdala",
+   "media": "an-brain-6",
+   "title": "Brain MRI, T1, coronal",
+   "at": [
+    312,
+    628
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right amygdala",
+    "Right hippocampus",
+    "Right putamen",
+    "Right insula",
+    "Right caudate nucleus"
+   ],
+   "note": "It lies in front of the hippocampus, at the tip of the temporal horn.",
+   "slug": "amygdala",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "010a610cbf91d0b4"
+  },
+  {
+   "id": "aortic-arch-ct",
+   "media": "an-chest-3",
+   "title": "Chest CT, axial",
+   "at": [
+    546,
+    266
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Aortic arch",
+    "Pulmonary trunk",
+    "Superior vena cava",
+    "Left brachiocephalic vein",
+    "Left pulmonary artery"
+   ],
+   "note": "The arch passes from front right to back left, beside the trachea. The fat below it, above the left pulmonary artery, is the aortopulmonary window.",
+   "slug": "aortic-arch",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "edc22699c73af1e5"
+  },
+  {
+   "id": "aortic-root",
+   "media": "an-chest-5",
+   "title": "Chest CT, axial",
+   "at": [
+    502,
+    218
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Aortic root",
+    "Left atrium",
+    "Superior vena cava",
+    "Pulmonary trunk",
+    "Right atrial appendage"
+   ],
+   "note": "The aortic root lies in the middle of the heart: behind the outflow tract of the right ventricle and in front of the left atrium.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "a7a5aa52c96c8a59"
+  },
+  {
+   "id": "ascending-aorta",
+   "media": "an-chest-4",
+   "title": "Chest CT, axial",
+   "at": [
+    490,
+    206
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Ascending aorta",
+    "Pulmonary trunk",
+    "Superior vena cava",
+    "Right atrium",
+    "Descending aorta"
+   ],
+   "note": "At this level the ascending aorta lies between the superior vena cava on its right and the pulmonary trunk on its left.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "c78b4e2f4ff8520a"
+  },
+  {
+   "id": "bladder-ct",
+   "media": "an-pelvis-2",
+   "title": "Pelvis CT, axial",
+   "at": [
+    502,
+    342
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Urinary bladder",
+    "Rectum",
+    "Prostate",
+    "Sigmoid colon",
+    "Seminal vesicle"
+   ],
+   "note": "The bladder lies behind the pubic bones. The urine here is close to the density of water, with no visible contrast.",
+   "slug": "urinary-bladder",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "5b933050a2421390"
+  },
+  {
+   "id": "body-s1",
+   "media": "an-spine-1",
+   "title": "Lumbar spine MRI, T2, sagittal",
+   "at": [
+    188,
+    776
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Body of S1",
+    "Body of L5",
+    "Body of S2",
+    "Body of L4",
+    "Disc between L5 and S1"
+   ],
+   "note": "S1 is the uppermost segment of the sacrum. The front edge of its upper surface forms the sacral promontory.",
+   "slug": "sacrum",
+   "region": "back",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "14a8b34454cbf584"
+  },
+  {
+   "id": "calcaneus",
+   "media": "bone-019-lat",
+   "title": "Left ankle X-ray, side view",
+   "at": [
+    640,
+    1250
+   ],
+   "q": "Which bone is marked?",
+   "opts": [
+    "Calcaneus",
+    "Talus",
+    "Cuboid",
+    "Navicular",
+    "Posterior malleolus"
+   ],
+   "note": "It is the largest bone of the foot. After a fall from a height, look for a fracture here and also in the spine.",
+   "slug": "calcaneus",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "68f05f24108b9c71"
+  },
+  {
+   "id": "capitate",
+   "media": "bone-016-pa",
+   "title": "Left wrist X-ray, front view",
+   "at": [
+    385,
+    500
+   ],
+   "q": "Which bone is marked?",
+   "opts": [
+    "Capitate",
+    "Hamate",
+    "Lunate",
+    "Trapezoid",
+    "Scaphoid"
+   ],
+   "note": "It is the largest carpal bone and lies in the middle. Its head sits in the cup of the lunate and scaphoid.",
+   "slug": "",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "f2f4d78d4db52c84"
+  },
+  {
+   "id": "capitellum",
+   "media": "bone-018-ap",
+   "title": "Left elbow X-ray, front view",
+   "at": [
+    505,
+    490
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Capitellum",
+    "Trochlea",
+    "Head of the radius",
+    "Medial epicondyle",
+    "Coronoid process"
+   ],
+   "note": "The capitellum is the rounded part of the humerus that meets the radial head. On a well-positioned adult elbow film, a line through the centre of the radial neck should pass through the capitellum.",
+   "slug": "humerus",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "1b25eb1d2fc30d68"
+  },
+  {
+   "id": "caudate",
+   "media": "an-brain-1",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    388,
+    358
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Head of the right caudate nucleus",
+    "Right putamen",
+    "Right thalamus",
+    "Right globus pallidus",
+    "Right insula"
+   ],
+   "note": "The caudate head bulges into the frontal horn of the lateral ventricle. The anterior limb of the internal capsule separates it from the putamen.",
+   "slug": "caudate-nucleus",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "2b41d78ab2307d16"
+  },
+  {
+   "id": "clavicle-ct",
+   "media": "an-chest-1",
+   "title": "Chest CT, axial",
+   "at": [
+    674,
+    230
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left clavicle",
+    "Left first rib",
+    "Left coracoid process",
+    "Left acromion",
+    "Manubrium of the sternum"
+   ],
+   "note": "The left clavicle lies in front of the first rib. The subclavian vein passes between these bones.",
+   "slug": "clavicle",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "ac3daa70a965d274"
+  },
+  {
+   "id": "coeliac-trunk-ct",
+   "media": "an-abdomen-1",
+   "title": "Abdomen CT, axial",
+   "at": [
+    570,
+    290
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Coeliac trunk",
+    "Superior mesenteric artery",
+    "Left renal artery",
+    "Left gastric vein",
+    "Portal vein"
+   ],
+   "note": "It is the first large branch at the front of the abdominal aorta, near T12 and L1. It divides into the left gastric, splenic and common hepatic arteries.",
+   "slug": "coeliac-trunk",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "c6df420232d1cc8d"
+  },
+  {
+   "id": "coracoid",
+   "media": "bone-014-ap",
+   "title": "Right shoulder X-ray, front view",
+   "at": [
+    870,
+    372
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Coracoid process",
+    "Acromion",
+    "Lateral end of the clavicle",
+    "Lesser tubercle of the humerus",
+    "Lower rim of the glenoid"
+   ],
+   "note": "The coracoid process projects forwards from the scapula. In a common type of anterior shoulder dislocation, the humeral head lies below the coracoid.",
+   "slug": "scapula",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "6ce014e3bb538ea0"
+  },
+  {
+   "id": "coracoid-cxr",
+   "media": "cxr-036",
+   "title": "Chest X-ray, front view",
+   "at": [
+    112,
+    250
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right coracoid process",
+    "Right acromion",
+    "Head of the right humerus",
+    "Right first rib",
+    "Medial end of the right clavicle"
+   ],
+   "note": "On a front view the coracoid process points at the viewer and looks like a ring. It is not a nodule.",
+   "slug": "scapula",
+   "region": "thorax",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "4bfb499f76e07679"
+  },
+  {
+   "id": "csf",
+   "media": "an-spine-1",
+   "title": "Lumbar spine MRI, T2, sagittal",
+   "at": [
+    220,
+    602
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Cerebrospinal fluid in the thecal sac",
+    "Epidural fat",
+    "Spinal cord",
+    "Posterior longitudinal ligament",
+    "Intervertebral disc"
+   ],
+   "note": "Fluid is bright on T2. A lumbar puncture is done below the end of the cord, at this level or one above.",
+   "slug": "",
+   "region": "back",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "f63fef5d07fefb7e"
+  },
+  {
+   "id": "cuboid",
+   "media": "bone-030-obl",
+   "title": "Right foot X-ray, oblique view",
+   "at": [
+    380,
+    690
+   ],
+   "q": "Which bone is marked?",
+   "opts": [
+    "Cuboid",
+    "Lateral cuneiform",
+    "Navicular",
+    "Calcaneus",
+    "Base of the fifth metatarsal"
+   ],
+   "note": "It lies on the outer side, between the calcaneus and the fourth and fifth metatarsals. The oblique view shows it best.",
+   "slug": "",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "9681e04e7ed893c5"
+  },
+  {
+   "id": "descending-aorta",
+   "media": "an-chest-4",
+   "title": "Chest CT, axial",
+   "at": [
+    554,
+    342
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Descending aorta",
+    "Azygos vein",
+    "Left inferior pulmonary vein",
+    "Oesophagus",
+    "Left pulmonary artery"
+   ],
+   "note": "It runs down on the left side of the spine, behind the left bronchus and the left atrium.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "24d174e230d25e2d"
+  },
+  {
+   "id": "descending-colon",
+   "media": "an-abdomen-4",
+   "title": "Abdomen CT, axial",
+   "at": [
+    770,
+    286
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Descending colon",
+    "Jejunum",
+    "Sigmoid colon",
+    "Ascending colon",
+    "Spleen"
+   ],
+   "note": "The descending colon runs down the left side of the abdomen. Here it lies beside the small bowel and contains stool mixed with small bubbles of gas.",
+   "slug": "",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "102a1582923b9742"
+  },
+  {
+   "id": "disc-l4-l5",
+   "media": "an-spine-1",
+   "title": "Lumbar spine MRI, T2, sagittal",
+   "at": [
+    158,
+    610
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Disc between L4 and L5",
+    "Disc between L5 and S1",
+    "Disc between L3 and L4",
+    "Body of L5",
+    "Disc between L2 and L3"
+   ],
+   "note": "Assuming five lumbar vertebrae, the lowest full disc above the sacrum is L5–S1. The next one up is L4–L5. Most lumbar disc herniations occur at these two levels.",
+   "slug": "disc-l4-l5",
+   "region": "back",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "7352165e64b21847"
+  },
+  {
+   "id": "disc-l5-s1",
+   "media": "an-spine-1",
+   "title": "Lumbar spine MRI, T2, sagittal",
+   "at": [
+    158,
+    730
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Disc between L5 and S1",
+    "Disc between L4 and L5",
+    "Disc between S1 and S2",
+    "Body of S1",
+    "Disc between L3 and L4"
+   ],
+   "note": "With the usual vertebral numbering, L5–S1 is the lowest mobile disc. The short dark line below it is the remnant of the S1–S2 disc.",
+   "slug": "",
+   "region": "back",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "3f8806c53d50e99c"
+  },
+  {
+   "id": "duodenum-ct",
+   "media": "an-abdomen-4",
+   "title": "Abdomen CT, axial",
+   "at": [
+    414,
+    266
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Duodenum",
+    "Jejunum",
+    "Head of the pancreas",
+    "Hepatic flexure of the colon",
+    "Right ureter"
+   ],
+   "note": "It runs down beside the head of the pancreas and then turns to the left, in front of the inferior vena cava and the aorta.",
+   "slug": "duodenum",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "148cb81eb872690f"
+  },
+  {
+   "id": "femoral-artery-ct",
+   "media": "an-pelvis-2",
+   "title": "Pelvis CT, axial",
+   "at": [
+    302,
+    222
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right common femoral artery",
+    "Right common femoral vein",
+    "Right inferior epigastric artery",
+    "Right obturator artery",
+    "Right spermatic cord"
+   ],
+   "note": "From the outer side to the inner side come nerve, artery and vein. The artery is brighter here because the contrast reached it first.",
+   "slug": "femoral-artery",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "6b6d048b74e9d67e"
+  },
+  {
+   "id": "femoral-head-ct",
+   "media": "an-pelvis-2",
+   "title": "Pelvis CT, axial",
+   "at": [
+    262,
+    362
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Head of the right femur",
+    "Greater trochanter of the right femur",
+    "Right ischial tuberosity",
+    "Right superior pubic ramus",
+    "Lesser trochanter of the right femur"
+   ],
+   "note": "The round head sits in the acetabulum. The front and the back wall of the socket are seen on each side of it.",
+   "slug": "femur",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "0c999cdae4719a25"
+  },
+  {
+   "id": "fifth-base",
+   "media": "bone-030-obl",
+   "title": "Right foot X-ray, oblique view",
+   "at": [
+    215,
+    770
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Base of the fifth metatarsal",
+    "Cuboid",
+    "Base of the first metatarsal",
+    "Lateral cuneiform",
+    "Base of the fourth metatarsal"
+   ],
+   "note": "Fibularis brevis attaches to the tuberosity at the base of the fifth metatarsal. In children the normal apophysis usually runs parallel to the shaft. An avulsion fracture often runs across it.",
+   "slug": "",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "654dbb3ab5bea74a"
+  },
+  {
+   "id": "fourth-ventricle",
+   "media": "an-brain-3",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    432,
+    662
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Fourth ventricle",
+    "Third ventricle",
+    "Cerebral aqueduct",
+    "Prepontine cistern",
+    "Quadrigeminal cistern"
+   ],
+   "note": "It lies between the pons in front and the cerebellum behind. If it is pushed aside, look for a mass or swelling in the back of the skull.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "1d8d8869c03f51b8"
+  },
+  {
+   "id": "gallbladder-ct",
+   "media": "an-abdomen-4",
+   "title": "Abdomen CT, axial",
+   "at": [
+    402,
+    182
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Gallbladder",
+    "Hepatic flexure of the colon",
+    "Second part of the duodenum",
+    "Right kidney",
+    "Cyst of the pancreas"
+   ],
+   "note": "Bile is darker than the liver. The gallbladder lies under the liver, between the right lobe and segment 4.",
+   "slug": "gallbladder",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "cd68f2a95f3b8afd"
+  },
+  {
+   "id": "gastric-bubble",
+   "media": "cxr-036",
+   "title": "Chest X-ray, front view",
+   "at": [
+    740,
+    860
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Air in the stomach",
+    "Free gas in the peritoneal cavity",
+    "Splenic flexure of the colon",
+    "Lower lobe of the left lung",
+    "Hiatus hernia"
+   ],
+   "note": "The gastric air bubble lies just below the left hemidiaphragm. Here the gas sits above a horizontal fluid level in the stomach.",
+   "slug": "stomach",
+   "region": "thorax",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "64592b69734f1e01"
+  },
+  {
+   "id": "genu",
+   "media": "an-brain-1",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    432,
+    292
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Genu of the corpus callosum",
+    "Splenium of the corpus callosum",
+    "Fornix",
+    "Anterior commissure",
+    "Septum pellucidum"
+   ],
+   "note": "It is the bend at the front of the corpus callosum and joins the frontal lobes.",
+   "slug": "corpus-callosum",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "2ba031f177a1cc58"
+  },
+  {
+   "id": "gluteus-medius",
+   "media": "an-pelvis-1",
+   "title": "Pelvis CT, axial",
+   "at": [
+    174,
+    402
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right gluteus medius",
+    "Right gluteus maximus",
+    "Right iliacus",
+    "Right erector spinae",
+    "Right piriformis"
+   ],
+   "note": "It covers the outer side of the iliac bone. Gluteus maximus lies further back and closer to the skin.",
+   "slug": "gluteus-medius",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "2df8fb20ac738b6c"
+  },
+  {
+   "id": "greater-trochanter",
+   "media": "bone-026",
+   "title": "Pelvis X-ray, front view",
+   "at": [
+    190,
+    1230
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Greater trochanter of the right femur",
+    "Lesser trochanter of the right femur",
+    "Head of the right femur",
+    "Right ischial tuberosity",
+    "Right anterior superior iliac spine"
+   ],
+   "note": "Gluteus medius and minimus end here.",
+   "slug": "femur",
+   "region": "pelvis",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "c7dfc4aee98c687c"
+  },
+  {
+   "id": "greater-trochanter-ct",
+   "media": "an-pelvis-3",
+   "title": "Pelvis CT, axial",
+   "at": [
+    834,
+    446
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Greater trochanter of the left femur",
+    "Lesser trochanter of the left femur",
+    "Head of the left femur",
+    "Left ischial tuberosity",
+    "Left superior pubic ramus"
+   ],
+   "note": "It is the large bump on the outer side of the femur. Gluteus medius and minimus end on it.",
+   "slug": "femur",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "1686a546582bed08"
+  },
+  {
+   "id": "greater-tubercle",
+   "media": "bone-014-ap",
+   "title": "Right shoulder X-ray, front view",
+   "at": [
+    350,
+    560
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Greater tubercle of the humerus",
+    "Lesser tubercle of the humerus",
+    "Acromion",
+    "Surgical neck of the humerus",
+    "Coracoid process"
+   ],
+   "note": "Supraspinatus, infraspinatus and teres minor end here. It can break when the shoulder dislocates forward.",
+   "slug": "humerus",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "1b2ec57b99e7bc79"
+  },
+  {
+   "id": "head-of-fibula",
+   "media": "bone-027-ap",
+   "title": "Left knee X-ray, front view",
+   "at": [
+    930,
+    850
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Head of the fibula",
+    "Lateral tibial plateau",
+    "Lateral femoral condyle",
+    "Tibial tuberosity",
+    "Patella"
+   ],
+   "note": "The common fibular nerve winds round the bone just below it.",
+   "slug": "fibula",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "cb32e34d51688e53"
+  },
+  {
+   "id": "hippocampus-cor",
+   "media": "an-brain-5",
+   "title": "Brain MRI, T1, coronal",
+   "at": [
+    302,
+    592
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right hippocampus",
+    "Right thalamus",
+    "Right insula",
+    "Right putamen",
+    "Right fusiform gyrus"
+   ],
+   "note": "The coronal plane is best for the hippocampus. Compare the two sides for size and signal, for example in epilepsy.",
+   "slug": "hippocampus",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "c97ebb2d819da8c0"
+  },
+  {
+   "id": "hook-hamate",
+   "media": "bone-016-pa",
+   "title": "Left wrist X-ray, front view",
+   "at": [
+    266,
+    440
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Hook of the hamate",
+    "Pisiform",
+    "Base of the fifth metacarpal",
+    "Triquetrum",
+    "Trapezoid"
+   ],
+   "note": "Seen from the end, the hook looks like a ring over the hamate. If the ring is missing, look for a fracture of the hook.",
+   "slug": "",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "1533b490c5e4647d"
+  },
+  {
+   "id": "iliacus",
+   "media": "an-pelvis-1",
+   "title": "Pelvis CT, axial",
+   "at": [
+    274,
+    370
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right iliacus",
+    "Right gluteus medius",
+    "Right psoas major",
+    "Right piriformis",
+    "Right obturator internus"
+   ],
+   "note": "The iliacus fills the inner side of the iliac bone. It joins the psoas and both end on the lesser trochanter.",
+   "slug": "",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "ec348f966a5a692c"
+  },
+  {
+   "id": "insula",
+   "media": "an-brain-1",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    228,
+    452
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right insula",
+    "Right claustrum",
+    "Right putamen",
+    "Right superior temporal gyrus",
+    "Right inferior frontal gyrus"
+   ],
+   "note": "The insula lies deep in the lateral fissure. Blurring of the boundary between grey and white matter here can be an early sign of a middle cerebral artery stroke.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "16883420683f50c4"
+  },
+  {
+   "id": "intercondylar-eminence",
+   "media": "bone-027-ap",
+   "title": "Left knee X-ray, front view",
+   "at": [
+    585,
+    650
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Intercondylar eminence",
+    "Tibial tuberosity",
+    "Intercondylar notch of the femur",
+    "Medial tibial plateau",
+    "Lower pole of the patella"
+   ],
+   "note": "The anterior cruciate ligament attaches just in front of the intercondylar eminence. In children it can pull off a fragment of bone at its attachment.",
+   "slug": "tibia",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "8c52bf5dda2d09fa"
+  },
+  {
+   "id": "internal-capsule",
+   "media": "an-brain-1",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    382,
+    442
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Genu of the right internal capsule",
+    "Right external capsule",
+    "Right globus pallidus",
+    "Right thalamus",
+    "Fornix"
+   ],
+   "note": "The genu is the bend between the anterior and posterior limbs of the internal capsule. It carries motor fibres from the cortex towards the cranial nerve nuclei.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "8eaaf098ec48dc13"
+  },
+  {
+   "id": "ischial-tuberosity",
+   "media": "an-pelvis-3",
+   "title": "Pelvis CT, axial",
+   "at": [
+    638,
+    466
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left ischial tuberosity",
+    "Left greater trochanter",
+    "Left inferior pubic ramus",
+    "Left lesser trochanter",
+    "Coccyx"
+   ],
+   "note": "The hamstring tendons attach to the ischial tuberosity. In young athletes a sudden pull can tear off a fragment of bone here.",
+   "slug": "hip-bone",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "981f3d068d63048c"
+  },
+  {
+   "id": "ischial-tuberosity-xr",
+   "media": "bone-026",
+   "title": "Pelvis X-ray, front view",
+   "at": [
+    770,
+    1470
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Right ischial tuberosity",
+    "Lesser trochanter of the right femur",
+    "Right superior pubic ramus",
+    "Right ischial spine",
+    "Right acetabulum"
+   ],
+   "note": "The hamstrings start here.",
+   "slug": "hip-bone",
+   "region": "pelvis",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "fe93f6e6140f9fcc"
+  },
+  {
+   "id": "ischioanal-fossa",
+   "media": "an-pelvis-3",
+   "title": "Pelvis CT, axial",
+   "at": [
+    422,
+    470
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right ischioanal fossa",
+    "Right obturator foramen",
+    "Rectum",
+    "Mesorectum",
+    "Greater sciatic foramen"
+   ],
+   "note": "This wedge of fat lies between the anal canal and the obturator internus. An abscess beside the anus can spread here.",
+   "slug": "",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "9832a8c317c83aa6"
+  },
+  {
+   "id": "ivc-abdomen",
+   "media": "an-abdomen-3",
+   "title": "Abdomen CT, axial",
+   "at": [
+    486,
+    282
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Inferior vena cava",
+    "Abdominal aorta",
+    "Second part of the duodenum",
+    "Portal vein",
+    "Right psoas major"
+   ],
+   "note": "It lies on the right of the aorta, in front of the spine. At this level the renal veins enter it.",
+   "slug": "",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "233b5e8186847f80"
+  },
+  {
+   "id": "ivc-chest",
+   "media": "an-chest-7",
+   "title": "Chest CT, axial",
+   "at": [
+    446,
+    290
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Inferior vena cava",
+    "Azygos vein",
+    "Oesophagus",
+    "Caudate lobe of the liver",
+    "Right inferior pulmonary vein"
+   ],
+   "note": "The inferior vena cava carries blood from below the diaphragm to the right atrium. It contains little contrast at this stage of the scan.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "735636d0a0cc6710"
+  },
+  {
+   "id": "lateral-condyle",
+   "media": "bone-027-ap",
+   "title": "Left knee X-ray, front view",
+   "at": [
+    790,
+    550
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Lateral condyle of the femur",
+    "Medial condyle of the femur",
+    "Lateral tibial plateau",
+    "Head of the fibula",
+    "Intercondylar eminence"
+   ],
+   "note": "The fibula shows which side is lateral.",
+   "slug": "femur",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "3883780764bb9911"
+  },
+  {
+   "id": "lateral-malleolus",
+   "media": "bone-019-ap",
+   "title": "Left ankle X-ray, front view",
+   "at": [
+    590,
+    1220
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Lateral malleolus",
+    "Medial malleolus",
+    "Dome of the talus",
+    "Posterior malleolus",
+    "Calcaneus"
+   ],
+   "note": "It is the lower end of the fibula and reaches lower than the medial malleolus.",
+   "slug": "fibula",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "4e48fba761b0d56d"
+  },
+  {
+   "id": "lateral-ventricle",
+   "media": "an-brain-5",
+   "title": "Brain MRI, T1, coronal",
+   "at": [
+    388,
+    402
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Body of the right lateral ventricle",
+    "Third ventricle",
+    "Temporal horn of the right lateral ventricle",
+    "Fourth ventricle",
+    "Cavum septi pellucidi"
+   ],
+   "note": "The body of the lateral ventricle lies below the corpus callosum. Ventricular size varies between people and tends to increase with age.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "368af262bad94ab8"
+  },
+  {
+   "id": "left-atrium",
+   "media": "an-chest-6",
+   "title": "Chest CT, axial",
+   "at": [
+    502,
+    282
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left atrium",
+    "Right atrium",
+    "Left ventricle",
+    "Coronary sinus",
+    "Right pulmonary artery"
+   ],
+   "note": "It is the chamber furthest back, just in front of the oesophagus and the spine. The pulmonary veins enter it.",
+   "slug": "left-atrium",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "cc25fe83da8a3116"
+  },
+  {
+   "id": "left-common-carotid",
+   "media": "an-chest-2",
+   "title": "Chest CT, axial",
+   "at": [
+    546,
+    262
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left common carotid artery",
+    "Left subclavian artery",
+    "Brachiocephalic trunk",
+    "Left vertebral artery",
+    "Left internal jugular vein"
+   ],
+   "note": "It is the second branch of the arch. It lies between the brachiocephalic trunk in front and the left subclavian artery behind.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "74ce26756cd88a75"
+  },
+  {
+   "id": "left-hilum",
+   "media": "cxr-036",
+   "title": "Chest X-ray, front view",
+   "at": [
+    665,
+    452
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left hilum",
+    "Aortic knuckle",
+    "Left atrial appendage",
+    "Left first rib",
+    "Azygos vein"
+   ],
+   "note": "The shadow of the hilum comes mostly from the pulmonary arteries and veins. The left hilum is normally a little higher than the right one.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "9601d59d4636fca4"
+  },
+  {
+   "id": "left-kidney-coronal",
+   "media": "an-abdomen-6",
+   "title": "Abdomen CT, coronal",
+   "at": [
+    686,
+    302
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left kidney",
+    "Spleen",
+    "Left suprarenal gland",
+    "Descending colon",
+    "Left psoas major"
+   ],
+   "note": "The left kidney usually lies a little higher than the right one, below the spleen.",
+   "slug": "kidney",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "95df3d38b73a0961"
+  },
+  {
+   "id": "left-lower-lobe",
+   "media": "an-lung-1",
+   "title": "Chest CT, axial, lung window",
+   "at": [
+    674,
+    390
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Lower lobe of the left lung",
+    "Upper division of the left upper lobe",
+    "Lingula",
+    "Lower lobe of the right lung",
+    "Middle lobe of the right lung"
+   ],
+   "note": "The left lower lobe lies behind the left oblique fissure. The ring is in the back of the left lung.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "f5946457e6d0bb0c"
+  },
+  {
+   "id": "left-main-bronchus",
+   "media": "an-chest-4",
+   "title": "Chest CT, axial",
+   "at": [
+    566,
+    302
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left main bronchus",
+    "Oesophagus",
+    "Bronchus intermedius",
+    "Trachea",
+    "Right upper lobe bronchus"
+   ],
+   "note": "It is longer and lies flatter than the right main bronchus. The left pulmonary artery arches over it.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "42c27eeb69a1c2dd"
+  },
+  {
+   "id": "left-renal-vein",
+   "media": "an-abdomen-2",
+   "title": "Abdomen CT, axial",
+   "at": [
+    594,
+    306
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left renal vein",
+    "Splenic vein",
+    "Left renal artery",
+    "Superior mesenteric vein",
+    "Third part of the duodenum"
+   ],
+   "note": "It crosses to the inferior vena cava between the aorta behind and the superior mesenteric artery in front.",
+   "slug": "",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "040fab86cabc6ada"
+  },
+  {
+   "id": "left-subclavian",
+   "media": "an-chest-2",
+   "title": "Chest CT, axial",
+   "at": [
+    558,
+    294
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left subclavian artery",
+    "Left common carotid artery",
+    "Brachiocephalic trunk",
+    "Hemiazygos vein",
+    "Left superior intercostal vein"
+   ],
+   "note": "It is the third branch of the arch and lies furthest back, against the left lung.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "90ca57903d473787"
+  },
+  {
+   "id": "left-ventricle-border",
+   "media": "cxr-036",
+   "title": "Chest X-ray, front view",
+   "at": [
+    771,
+    700
+   ],
+   "q": "Which chamber or vessel forms the border that is marked?",
+   "opts": [
+    "Left ventricle",
+    "Right ventricle",
+    "Left atrium",
+    "Pulmonary trunk",
+    "Descending aorta"
+   ],
+   "note": "The left ventricle forms the lower part of the left heart border. The right ventricle lies mainly in front of it.",
+   "slug": "left-ventricle",
+   "region": "thorax",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "d8a7a735f8f3fe9d"
+  },
+  {
+   "id": "left-ventricle-ct",
+   "media": "an-chest-7",
+   "title": "Chest CT, axial",
+   "at": [
+    650,
+    214
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left ventricle",
+    "Right ventricle",
+    "Left atrium",
+    "Descending aorta",
+    "Coronary sinus"
+   ],
+   "note": "It has the thickest wall and forms the left border and the apex of the heart.",
+   "slug": "left-ventricle",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "a7c3d9a4d6b6cedc"
+  },
+  {
+   "id": "lesser-trochanter",
+   "media": "bone-026",
+   "title": "Pelvis X-ray, front view",
+   "at": [
+    478,
+    1490
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Lesser trochanter of the right femur",
+    "Greater trochanter of the right femur",
+    "Right ischial tuberosity",
+    "Neck of the right femur",
+    "Right inferior pubic ramus"
+   ],
+   "note": "Iliopsoas attaches to the lesser trochanter. In an adult, an isolated fracture here after little or no trauma can indicate an underlying bone lesion, including a metastasis.",
+   "slug": "femur",
+   "region": "pelvis",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "01f4e6fc1e55d497"
+  },
+  {
+   "id": "lingula",
+   "media": "an-lung-2",
+   "title": "Chest CT, axial, lung window",
+   "at": [
+    738,
+    202
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Lingula",
+    "Middle lobe",
+    "Lower lobe of the left lung",
+    "Apical segment of the left upper lobe",
+    "Lower lobe of the right lung"
+   ],
+   "note": "The lingula is the lower front part of the left upper lobe. It lies beside the left border of the heart.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "0ad1e6a28c239a81"
+  },
+  {
+   "id": "lunate",
+   "media": "bone-016-pa",
+   "title": "Left wrist X-ray, front view",
+   "at": [
+    350,
+    660
+   ],
+   "q": "Which bone is marked?",
+   "opts": [
+    "Lunate",
+    "Scaphoid",
+    "Triquetrum",
+    "Capitate",
+    "Pisiform"
+   ],
+   "note": "It has four sides on this view. If it looks like a triangle, think of a dislocation.",
+   "slug": "",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "010100016fd3dc7f"
+  },
+  {
+   "id": "manubrium",
+   "media": "an-chest-3",
+   "title": "Chest CT, axial",
+   "at": [
+    510,
+    154
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Manubrium of the sternum",
+    "Xiphoid process",
+    "Medial end of the right clavicle",
+    "First costal cartilage",
+    "Vertebral body"
+   ],
+   "note": "The manubrium is the wide upper part of the sternum. It joins the body of the sternum at the sternal angle, near the level of the carina.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "f3bee9deab013b04"
+  },
+  {
+   "id": "mcp",
+   "media": "an-brain-3",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    338,
+    642
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right middle cerebellar peduncle",
+    "Right cerebral peduncle",
+    "Right superior cerebellar peduncle",
+    "Right temporal lobe",
+    "Right tonsil of the cerebellum"
+   ],
+   "note": "It is the thick band of white matter between the pons and the cerebellum.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "940b8d6ed3a46a65"
+  },
+  {
+   "id": "medial-epicondyle",
+   "media": "bone-018-ap",
+   "title": "Left elbow X-ray, front view",
+   "at": [
+    155,
+    330
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Medial epicondyle",
+    "Lateral epicondyle",
+    "Trochlea",
+    "Capitellum",
+    "Olecranon"
+   ],
+   "note": "Several forearm flexors share a tendon that attaches here. The ulnar nerve runs behind the medial epicondyle. In children a fragment can break away and become trapped in the joint.",
+   "slug": "humerus",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "37036106d03f041d"
+  },
+  {
+   "id": "medial-sesamoid",
+   "media": "bone-017-ap",
+   "title": "Right foot X-ray, front view",
+   "at": [
+    200,
+    710
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Medial sesamoid of the big toe",
+    "Lateral sesamoid of the big toe",
+    "Loose piece of a fracture",
+    "Medial cuneiform",
+    "Bone island of the first metatarsal"
+   ],
+   "note": "Two sesamoids lie within the tendons of flexor hallucis brevis beneath the first metatarsal head. The medial sesamoid sometimes develops in two parts with smooth, rounded edges.",
+   "slug": "",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "4d272a56ab5b9610"
+  },
+  {
+   "id": "medulla",
+   "media": "an-brain-7",
+   "title": "Brain MRI, T1, sagittal",
+   "at": [
+    638,
+    802
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Medulla oblongata",
+    "Pons",
+    "Midbrain",
+    "Tonsil of the cerebellum",
+    "Cervical spinal cord"
+   ],
+   "note": "It joins the pons to the spinal cord and ends at the foramen magnum.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "577d3df30d170039"
+  },
+  {
+   "id": "navicular",
+   "media": "bone-017-ap",
+   "title": "Right foot X-ray, front view",
+   "at": [
+    330,
+    1660
+   ],
+   "q": "Which bone is marked?",
+   "opts": [
+    "Navicular",
+    "Medial cuneiform",
+    "Cuboid",
+    "Talus",
+    "Calcaneus"
+   ],
+   "note": "It lies between the head of the talus and the three cuneiforms. Runners can get a stress fracture here.",
+   "slug": "",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "6bb6f7207f9d629f"
+  },
+  {
+   "id": "obturator-foramen",
+   "media": "bone-026",
+   "title": "Pelvis X-ray, front view",
+   "at": [
+    840,
+    1330
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right obturator foramen",
+    "Right greater sciatic foramen",
+    "Acetabular fossa",
+    "Right sacral foramen",
+    "Right hip joint"
+   ],
+   "note": "The obturator membrane covers most of the foramen, leaving a small canal for the obturator nerve and vessels. Pelvic rotation can make the two foramina look different in shape.",
+   "slug": "hip-bone",
+   "region": "pelvis",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "dcd3331c34d9b828"
+  },
+  {
+   "id": "obturator-internus",
+   "media": "an-pelvis-2",
+   "title": "Pelvis CT, axial",
+   "at": [
+    386,
+    370
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right obturator internus",
+    "Right gluteus maximus",
+    "Right pectineus",
+    "Right iliopsoas",
+    "Wall of the bladder"
+   ],
+   "note": "It lines the inner side of the pelvis beside the acetabulum and leaves through the lesser sciatic foramen.",
+   "slug": "",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "1fd3e1bf83dc46fa"
+  },
+  {
+   "id": "oesophagus-ct",
+   "media": "an-chest-2",
+   "title": "Chest CT, axial",
+   "at": [
+    538,
+    286
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Oesophagus",
+    "Trachea",
+    "Thoracic duct",
+    "Azygos vein",
+    "Left main bronchus"
+   ],
+   "note": "It lies between the trachea and the spine, here a little to the left. A small bubble of air inside it is normal.",
+   "slug": "oesophagus",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "d99e8f0a208d4681"
+  },
+  {
+   "id": "olecranon",
+   "media": "bone-018-lat",
+   "title": "Left elbow X-ray, side view",
+   "at": [
+    790,
+    950
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Olecranon",
+    "Coronoid process",
+    "Head of the radius",
+    "Medial epicondyle",
+    "Trochlea"
+   ],
+   "note": "It is the upper end of the ulna. Triceps ends on it, so a broken piece can be pulled up.",
+   "slug": "ulna",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "cd06adc4fb3e7390"
+  },
+  {
+   "id": "optic-chiasm",
+   "media": "an-brain-7",
+   "title": "Brain MRI, T1, sagittal",
+   "at": [
+    418,
+    622
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Optic chiasm",
+    "Pituitary gland",
+    "Anterior commissure",
+    "Mamillary body",
+    "Third ventricle"
+   ],
+   "note": "The optic chiasm lies above the pituitary gland. A large pituitary tumour can compress it and cause loss of the outer half of the visual field in each eye.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "674c09aeeecc28b4"
+  },
+  {
+   "id": "pallidum",
+   "media": "an-brain-6",
+   "title": "Brain MRI, T1, coronal",
+   "at": [
+    338,
+    522
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right globus pallidus",
+    "Right putamen",
+    "Right thalamus",
+    "Right caudate nucleus",
+    "Right claustrum"
+   ],
+   "note": "It is the inner part of the lentiform nucleus. Carbon monoxide poisoning often damages it on both sides.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "e9ded1d501c4fc4a"
+  },
+  {
+   "id": "pancreatic-head",
+   "media": "an-abdomen-3",
+   "title": "Abdomen CT, axial",
+   "at": [
+    486,
+    230
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Head of the pancreas",
+    "Second part of the duodenum",
+    "Caudate lobe of the liver",
+    "Inferior vena cava",
+    "Gallbladder"
+   ],
+   "note": "It lies between the duodenum on its right and the superior mesenteric vein on its left, in front of the inferior vena cava.",
+   "slug": "pancreas",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "18775e59e0a00c53"
+  },
+  {
+   "id": "peduncle",
+   "media": "an-brain-2",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    382,
+    518
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right cerebral peduncle",
+    "Right middle cerebellar peduncle",
+    "Right thalamus",
+    "Pons",
+    "Right hippocampus"
+   ],
+   "note": "The two peduncles form the front of the midbrain and carry the motor fibres. The interpeduncular cistern lies between them.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "b18ee7c38b02a39b"
+  },
+  {
+   "id": "pituitary",
+   "media": "an-brain-7",
+   "title": "Brain MRI, T1, sagittal",
+   "at": [
+    432,
+    678
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Pituitary gland",
+    "Optic chiasm",
+    "Mamillary body",
+    "Pineal gland",
+    "Clivus"
+   ],
+   "note": "It lies in the sella, above the sphenoid sinus. Its back part is often bright on T1, and this is normal.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "b330322dd64dbe40"
+  },
+  {
+   "id": "pons-ax",
+   "media": "an-brain-3",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    432,
+    582
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Pons",
+    "Midbrain",
+    "Medulla oblongata",
+    "Vermis of the cerebellum",
+    "Clivus"
+   ],
+   "note": "It lies in front of the fourth ventricle. The basilar artery runs along its front surface.",
+   "slug": "pons",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "d66598f0a3be0f6a"
+  },
+  {
+   "id": "pons-sag",
+   "media": "an-brain-7",
+   "title": "Brain MRI, T1, sagittal",
+   "at": [
+    548,
+    678
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Pons",
+    "Medulla oblongata",
+    "Midbrain",
+    "Pituitary gland",
+    "Vermis of the cerebellum"
+   ],
+   "note": "In the midline the pons is the bulge in front of the fourth ventricle, between the midbrain and the medulla.",
+   "slug": "pons",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "53acecb807d81ae3"
+  },
+  {
+   "id": "precentral",
+   "media": "an-brain-4",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    238,
+    528
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right precentral gyrus",
+    "Right postcentral gyrus",
+    "Right superior frontal gyrus",
+    "Right superior parietal lobule",
+    "Right middle temporal gyrus"
+   ],
+   "note": "The motor area for the hand makes a knob that bulges back into the central sulcus. The precentral gyrus lies in front of this sulcus.",
+   "slug": "precentral-gyrus",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "8d15c0dab4cd9ffc"
+  },
+  {
+   "id": "prostate-ct",
+   "media": "an-pelvis-3",
+   "title": "Pelvis CT, axial",
+   "at": [
+    490,
+    374
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Prostate",
+    "Urinary bladder",
+    "Rectum",
+    "Seminal vesicle",
+    "Pubic symphysis"
+   ],
+   "note": "It lies below the bladder, behind the pubic symphysis and in front of the rectum. Small calcifications in it are common.",
+   "slug": "prostate",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "33435ed7b110f685"
+  },
+  {
+   "id": "psoas-axial",
+   "media": "an-abdomen-5",
+   "title": "Abdomen CT, axial",
+   "at": [
+    630,
+    354
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Left psoas major",
+    "Left quadratus lumborum",
+    "Left iliacus",
+    "Left erector spinae",
+    "Left external oblique"
+   ],
+   "note": "It lies beside the lumbar vertebrae. The ureter runs down on its front surface.",
+   "slug": "psoas-major",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "7e30521691aff672"
+  },
+  {
+   "id": "psoas-coronal",
+   "media": "an-abdomen-6",
+   "title": "Abdomen CT, coronal",
+   "at": [
+    374,
+    478
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right psoas major",
+    "Right quadratus lumborum",
+    "Right kidney",
+    "Right crus of the diaphragm",
+    "Right erector spinae"
+   ],
+   "note": "In the coronal plane the psoas runs down and out from the lumbar spine towards the lesser trochanter.",
+   "slug": "psoas-major",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "2eeceafa182e3eb6"
+  },
+  {
+   "id": "pulmonary-trunk",
+   "media": "an-chest-4",
+   "title": "Chest CT, axial",
+   "at": [
+    562,
+    202
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Pulmonary trunk",
+    "Ascending aorta",
+    "Superior vena cava",
+    "Left atrial appendage",
+    "Descending aorta"
+   ],
+   "note": "The pulmonary trunk lies to the left of the ascending aorta here. It divides into the right and left pulmonary arteries.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "b06b8123d4e265d1"
+  },
+  {
+   "id": "putamen",
+   "media": "an-brain-1",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    312,
+    392
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right putamen",
+    "Right globus pallidus",
+    "Head of the right caudate nucleus",
+    "Right thalamus",
+    "Right claustrum"
+   ],
+   "note": "It is the outer part of the lentiform nucleus. Bleeding from high blood pressure is most common here.",
+   "slug": "putamen",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "aa1ceb42f11491d8"
+  },
+  {
+   "id": "radial-head",
+   "media": "bone-018-ap",
+   "title": "Left elbow X-ray, front view",
+   "at": [
+    475,
+    615
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Head of the radius",
+    "Capitellum",
+    "Coronoid process",
+    "Olecranon",
+    "Radial tuberosity"
+   ],
+   "note": "Radial head fractures are the most common elbow fractures in adults.",
+   "slug": "radius",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "55d92aa13cfe6e31"
+  },
+  {
+   "id": "rectum",
+   "media": "an-pelvis-2",
+   "title": "Pelvis CT, axial",
+   "at": [
+    474,
+    486
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Rectum",
+    "Sigmoid colon",
+    "Urinary bladder",
+    "Ileum",
+    "Anal canal"
+   ],
+   "note": "It lies in front of the sacrum and coccyx, inside the fat of the mesorectum.",
+   "slug": "",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "116edf0376bcc448"
+  },
+  {
+   "id": "rectus",
+   "media": "an-abdomen-5",
+   "title": "Abdomen CT, axial",
+   "at": [
+    442,
+    114
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right rectus abdominis",
+    "Right external oblique",
+    "Right transversus abdominis",
+    "Transverse colon",
+    "Greater omentum"
+   ],
+   "note": "The two recti lie beside the midline and are joined by the linea alba.",
+   "slug": "rectus-abdominis",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "8028666d5009f3d8"
+  },
+  {
+   "id": "right-atrium",
+   "media": "an-chest-6",
+   "title": "Chest CT, axial",
+   "at": [
+    434,
+    218
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right atrium",
+    "Left atrium",
+    "Right ventricle",
+    "Inferior vena cava",
+    "Ascending aorta"
+   ],
+   "note": "The right atrium forms the right heart border. Contrast arriving from the superior vena cava can mix unevenly with blood from the inferior vena cava.",
+   "slug": "right-atrium",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "f0439020c250aa01"
+  },
+  {
+   "id": "right-brachiocephalic-vein",
+   "media": "an-chest-2",
+   "title": "Chest CT, axial",
+   "at": [
+    458,
+    230
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right brachiocephalic vein",
+    "Brachiocephalic trunk",
+    "Right subclavian artery",
+    "Thymus",
+    "Azygos vein"
+   ],
+   "note": "The right brachiocephalic vein looks grey because it contains little contrast. The bright vein crossing in front of the arteries carries contrast from the left side.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "30191c807ed99e18"
+  },
+  {
+   "id": "right-common-iliac",
+   "media": "an-abdomen-5",
+   "title": "Abdomen CT, axial",
+   "at": [
+    482,
+    262
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right common iliac artery",
+    "Left common iliac artery",
+    "Inferior vena cava",
+    "Superior mesenteric artery",
+    "Right gonadal artery"
+   ],
+   "note": "The aorta usually divides near L4. The right common iliac artery crosses in front of the left common iliac vein near the start of the inferior vena cava.",
+   "slug": "",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "d9c55d5843bbf634"
+  },
+  {
+   "id": "right-crus",
+   "media": "an-abdomen-2",
+   "title": "Abdomen CT, axial",
+   "at": [
+    470,
+    354
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right crus of the diaphragm",
+    "Right suprarenal gland",
+    "Right psoas major",
+    "Azygos vein",
+    "Enlarged lymph node"
+   ],
+   "note": "The crura are bands of muscle in front of the upper lumbar spine, on both sides of the aorta. A thick crus can look like a node; follow it up and down.",
+   "slug": "diaphragm",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "8ff938388199ddf0"
+  },
+  {
+   "id": "right-diaphragm",
+   "media": "cxr-036",
+   "title": "Chest X-ray, front view",
+   "at": [
+    320,
+    794
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right dome of the diaphragm",
+    "Horizontal fissure",
+    "Left dome of the diaphragm",
+    "Lower edge of the liver",
+    "Right tenth rib"
+   ],
+   "note": "The right dome of the diaphragm usually sits slightly higher than the left. The liver lies immediately below it.",
+   "slug": "diaphragm",
+   "region": "thorax",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "e16d7d8620ed53bf"
+  },
+  {
+   "id": "right-lower-lobe",
+   "media": "an-lung-2",
+   "title": "Chest CT, axial, lung window",
+   "at": [
+    282,
+    334
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Lower lobe of the right lung",
+    "Middle lobe",
+    "Upper lobe of the right lung",
+    "Lower lobe of the left lung",
+    "Lingula"
+   ],
+   "note": "Behind the oblique fissure lies the lower lobe. The side comes from the picture: the right side of the patient is on the left of the screen.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "dcf296f605dbc75a"
+  },
+  {
+   "id": "right-pulmonary-artery",
+   "media": "an-chest-4",
+   "title": "Chest CT, axial",
+   "at": [
+    474,
+    270
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right pulmonary artery",
+    "Right superior pulmonary vein",
+    "Superior vena cava",
+    "Left atrium",
+    "Azygos arch"
+   ],
+   "note": "The right pulmonary artery runs behind the ascending aorta and superior vena cava and in front of the right main bronchus.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "217d0d4aec0c7b68"
+  },
+  {
+   "id": "right-renal-vein",
+   "media": "an-abdomen-3",
+   "title": "Abdomen CT, axial",
+   "at": [
+    418,
+    310
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right renal vein",
+    "Right ureter",
+    "Right crus of the diaphragm",
+    "Second part of the duodenum",
+    "Right gonadal vein"
+   ],
+   "note": "It is short and runs straight from the kidney to the inferior vena cava. The right renal artery passes behind the cava.",
+   "slug": "",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "e1067ffc8396206a"
+  },
+  {
+   "id": "right-ventricle-ct",
+   "media": "an-chest-7",
+   "title": "Chest CT, axial",
+   "at": [
+    498,
+    194
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right ventricle",
+    "Left ventricle",
+    "Right atrium",
+    "Left atrium",
+    "Pericardial fluid"
+   ],
+   "note": "The right ventricle lies just behind the sternum. The interventricular septum separates it from the thicker-walled left ventricle.",
+   "slug": "right-ventricle",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "7ea107b23b9da8ec"
+  },
+  {
+   "id": "rvot",
+   "media": "an-chest-6",
+   "title": "Chest CT, axial",
+   "at": [
+    562,
+    162
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right ventricular outflow tract",
+    "Left ventricle",
+    "Right atrial appendage",
+    "Left atrial appendage",
+    "Ascending aorta"
+   ],
+   "note": "It is the part of the right ventricle that leads up to the pulmonary valve. It lies in front, just behind the sternum.",
+   "slug": "right-ventricle",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "33a567ff1227f6c9"
+  },
+  {
+   "id": "scaphoid",
+   "media": "bone-016-pa",
+   "title": "Left wrist X-ray, front view",
+   "at": [
+    480,
+    580
+   ],
+   "q": "Which bone is marked?",
+   "opts": [
+    "Scaphoid",
+    "Lunate",
+    "Trapezium",
+    "Capitate",
+    "Triquetrum"
+   ],
+   "note": "It lies on the thumb side and bridges both rows. It is the carpal bone that breaks most often, and its first films can look normal.",
+   "slug": "scaphoid",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "58fb514334bbd644"
+  },
+  {
+   "id": "scapular-spine",
+   "media": "an-chest-1",
+   "title": "Chest CT, axial",
+   "at": [
+    278,
+    470
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Spine of the right scapula",
+    "Right coracoid process",
+    "Right clavicle",
+    "Posterior part of the right second rib",
+    "Head of the right humerus"
+   ],
+   "note": "The spine of the scapula is a ridge on the back of the shoulder blade. It separates the supraspinous and infraspinous fossae and extends outwards to form the acromion.",
+   "slug": "scapula",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "0e509f1a0bbe7496"
+  },
+  {
+   "id": "septum",
+   "media": "an-chest-7",
+   "title": "Chest CT, axial",
+   "at": [
+    590,
+    210
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Interventricular septum",
+    "Anterior papillary muscle",
+    "Lateral wall of the left ventricle",
+    "Interatrial septum",
+    "Pericardium"
+   ],
+   "note": "The septum separates the ventricles and normally bows towards the right ventricle. It can flatten when the right ventricle is under increased pressure or holds too much blood.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "9cb27b6a09eac274"
+  },
+  {
+   "id": "si-joint",
+   "media": "an-pelvis-1",
+   "title": "Pelvis CT, axial",
+   "at": [
+    366,
+    446
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right sacroiliac joint",
+    "Right hip joint",
+    "Right sacral foramen",
+    "Facet joint of L5 and S1",
+    "Fracture of the iliac bone"
+   ],
+   "note": "The right sacroiliac joint appears as a thin oblique line between the sacrum and ilium. Sacroiliitis can cause small erosions and increased bone density along the joint.",
+   "slug": "",
+   "region": "pelvis",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "d3f2000dc4acb2a2"
+  },
+  {
+   "id": "sma",
+   "media": "an-abdomen-2",
+   "title": "Abdomen CT, axial",
+   "at": [
+    566,
+    266
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Superior mesenteric artery",
+    "Coeliac trunk",
+    "Inferior mesenteric artery",
+    "Splenic artery",
+    "Gastroduodenal artery"
+   ],
+   "note": "The superior mesenteric artery arises from the front of the aorta just below the coeliac trunk. Here it lies in front of the left renal vein.",
+   "slug": "superior-mesenteric-artery",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "7e29ec041bb7250f"
+  },
+  {
+   "id": "smv",
+   "media": "an-abdomen-3",
+   "title": "Abdomen CT, axial",
+   "at": [
+    546,
+    222
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Superior mesenteric vein",
+    "Superior mesenteric artery",
+    "Inferior mesenteric vein",
+    "Common hepatic artery",
+    "Left renal vein"
+   ],
+   "note": "Here the superior mesenteric vein is wider than the superior mesenteric artery and lies to its right. A reversed arrangement can occur with bowel malrotation or as a normal variant.",
+   "slug": "",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "cb5f6bb0b14416a8"
+  },
+  {
+   "id": "spinous-process",
+   "media": "an-spine-1",
+   "title": "Lumbar spine MRI, T2, sagittal",
+   "at": [
+    296,
+    586
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Spinous process",
+    "Pedicle",
+    "Transverse process",
+    "Body of a vertebra",
+    "Inferior articular process"
+   ],
+   "note": "In the midline the spinous processes are seen behind the canal. Pedicles and joints are seen on slices further to the side.",
+   "slug": "",
+   "region": "back",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "b641ebfaf9b90b3c"
+  },
+  {
+   "id": "spleen-ct",
+   "media": "an-abdomen-1",
+   "title": "Abdomen CT, axial",
+   "at": [
+    782,
+    382
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Spleen",
+    "Left kidney",
+    "Stomach",
+    "Left lobe of the liver",
+    "Splenic flexure of the colon"
+   ],
+   "note": "It lies under the left ribs, beside the stomach. Early after contrast its normal pattern can be striped; later it is even, as here.",
+   "slug": "spleen",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "23b250f94cf544b8"
+  },
+  {
+   "id": "splenium",
+   "media": "an-brain-7",
+   "title": "Brain MRI, T1, sagittal",
+   "at": [
+    628,
+    452
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Splenium of the corpus callosum",
+    "Genu of the corpus callosum",
+    "Fornix",
+    "Pineal gland",
+    "Cingulate gyrus"
+   ],
+   "note": "It is the thick back end of the corpus callosum.",
+   "slug": "corpus-callosum",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "821c8f8f2a3ab99c"
+  },
+  {
+   "id": "stomach-ct",
+   "media": "an-abdomen-2",
+   "title": "Abdomen CT, axial",
+   "at": [
+    602,
+    166
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Stomach",
+    "Transverse colon",
+    "Gallbladder",
+    "Second part of the duodenum",
+    "Jejunum"
+   ],
+   "note": "The stomach lies in front of the pancreas. With the patient lying on their back, gas collects in front of the fluid.",
+   "slug": "stomach",
+   "region": "abdomen",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "633cd368d4e51a1d"
+  },
+  {
+   "id": "superior-ramus",
+   "media": "bone-026",
+   "title": "Pelvis X-ray, front view",
+   "at": [
+    885,
+    1225
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Right superior pubic ramus",
+    "Right inferior pubic ramus",
+    "Right ischial tuberosity",
+    "Pubic symphysis",
+    "Right ischial spine"
+   ],
+   "note": "The pelvis forms a ring. If a pubic ramus is fractured, check the rest of the ring for another injury, especially the sacrum and sacroiliac joints.",
+   "slug": "hip-bone",
+   "region": "pelvis",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "61d004fa876f3e2d"
+  },
+  {
+   "id": "svc",
+   "media": "an-chest-3",
+   "title": "Chest CT, axial",
+   "at": [
+    474,
+    238
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Superior vena cava",
+    "Ascending aorta",
+    "Azygos vein",
+    "Right pulmonary artery",
+    "Left brachiocephalic vein"
+   ],
+   "note": "It runs down on the right side of the aorta and in front of the trachea and right bronchus.",
+   "slug": "",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "aefd0487708499de"
+  },
+  {
+   "id": "talar-dome",
+   "media": "bone-019-ap",
+   "title": "Left ankle X-ray, front view",
+   "at": [
+    320,
+    1140
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Dome of the talus",
+    "Lower end of the tibia",
+    "Calcaneus",
+    "Navicular",
+    "Medial malleolus"
+   ],
+   "note": "The dome is the smooth upper surface of the talus beneath the tibia. A defect in this surface after a sprain can indicate an injury to the cartilage and underlying bone.",
+   "slug": "talus",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "ec58a1fede8e0ef0"
+  },
+  {
+   "id": "talus-lat",
+   "media": "bone-019-lat",
+   "title": "Left ankle X-ray, side view",
+   "at": [
+    400,
+    960
+   ],
+   "q": "Which bone is marked?",
+   "opts": [
+    "Talus",
+    "Calcaneus",
+    "Navicular",
+    "Lower end of the tibia",
+    "Cuboid"
+   ],
+   "note": "No muscle ends on the talus. Its blood supply is easily cut by a fracture of its neck.",
+   "slug": "talus",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "c14762f0444c5e2a"
+  },
+  {
+   "id": "tectum",
+   "media": "an-brain-7",
+   "title": "Brain MRI, T1, sagittal",
+   "at": [
+    592,
+    538
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Tectum of the midbrain",
+    "Splenium of the corpus callosum",
+    "Pons",
+    "Thalamus",
+    "Vermis of the cerebellum"
+   ],
+   "note": "The tectum, or quadrigeminal plate, lies behind the aqueduct. A mass here can block the aqueduct.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "4b22f028c35d4d69"
+  },
+  {
+   "id": "temporal-lobe",
+   "media": "an-brain-3",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    252,
+    428
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right temporal lobe",
+    "Right frontal lobe",
+    "Right cerebellar hemisphere",
+    "Right occipital lobe",
+    "Pons"
+   ],
+   "note": "At this low level the brain in front of the cerebellum, in the middle fossa, is temporal lobe.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "40fd283a26de8db0"
+  },
+  {
+   "id": "thalamus",
+   "media": "an-brain-1",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    382,
+    532
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Right thalamus",
+    "Right putamen",
+    "Head of the right caudate nucleus",
+    "Right hippocampus",
+    "Midbrain"
+   ],
+   "note": "The thalami lie on either side of the third ventricle. The posterior limb of the internal capsule runs along the outer side of each thalamus.",
+   "slug": "thalamus",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "9d61283c1f3c22ef"
+  },
+  {
+   "id": "third-ventricle",
+   "media": "an-brain-1",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    432,
+    532
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Third ventricle",
+    "Fourth ventricle",
+    "Front horn of the lateral ventricle",
+    "Cerebral aqueduct",
+    "Interhemispheric fissure"
+   ],
+   "note": "This thin slit lies between the two thalami. It empties through the aqueduct into the fourth ventricle.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "61b2a0b23a47b9b9"
+  },
+  {
+   "id": "tibial-tuberosity",
+   "media": "bone-027-lat",
+   "title": "Left knee X-ray, side view",
+   "at": [
+    605,
+    1180
+   ],
+   "q": "Which part is marked?",
+   "opts": [
+    "Tibial tuberosity",
+    "Head of the fibula",
+    "Intercondylar eminence",
+    "Lower pole of the patella",
+    "Medial tibial plateau"
+   ],
+   "note": "The patellar tendon attaches to the tibial tuberosity. Pain here in active adolescents can be due to Osgood–Schlatter disease.",
+   "slug": "tibia",
+   "region": "lower-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "482ec017e254d8cd"
+  },
+  {
+   "id": "trachea-ct",
+   "media": "an-chest-3",
+   "title": "Chest CT, axial",
+   "at": [
+    490,
+    286
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Trachea",
+    "Oesophagus",
+    "Right main bronchus",
+    "Left main bronchus",
+    "Right upper lobe bronchus"
+   ],
+   "note": "It is a single round air tube in front of the oesophagus. It divides lower down, at the carina.",
+   "slug": "trachea",
+   "region": "thorax",
+   "modality": "CT",
+   "seen": "2026-12-29",
+   "sum": "e962322a61236d6f"
+  },
+  {
+   "id": "trapezium",
+   "media": "bone-016-pa",
+   "title": "Left wrist X-ray, front view",
+   "at": [
+    600,
+    480
+   ],
+   "q": "Which bone is marked?",
+   "opts": [
+    "Trapezium",
+    "Trapezoid",
+    "Scaphoid",
+    "Base of the first metacarpal",
+    "Capitate"
+   ],
+   "note": "It carries the thumb. The joint between it and the first metacarpal is a common place for osteoarthritis.",
+   "slug": "",
+   "region": "upper-limb",
+   "modality": "X-ray",
+   "seen": "2026-12-29",
+   "sum": "62b3b944927459b5"
+  },
+  {
+   "id": "vermis",
+   "media": "an-brain-2",
+   "title": "Brain MRI, T1, axial",
+   "at": [
+    432,
+    742
+   ],
+   "q": "Which structure is marked?",
+   "opts": [
+    "Vermis of the cerebellum",
+    "Tonsil of the cerebellum",
+    "Occipital lobe",
+    "Pons",
+    "Pineal gland"
+   ],
+   "note": "The vermis is the midline part of the cerebellum, between its two hemispheres.",
+   "slug": "",
+   "region": "head",
+   "modality": "MRI",
+   "seen": "2026-12-29",
+   "sum": "42dec57839f1817d"
+  }
+ ]
+}

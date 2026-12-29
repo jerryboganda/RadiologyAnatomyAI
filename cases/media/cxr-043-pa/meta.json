@@ -1,0 +1,27 @@
+{
+ "name": "Chest X-ray, front",
+ "meta": {
+  "w": 1929,
+  "h": 2207,
+  "n": 1,
+  "ch": 1,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "X-ray",
+  "lossy": true
+ },
+ "source": {
+  "title": "Normal posteroanterior (PA) chest radiograph (X-ray)",
+  "author": "Mikael Häggström",
+  "url": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+  "licence": "CC0 1.0",
+  "note": "",
+  "checked": "2026-12-29"
+ }
+}

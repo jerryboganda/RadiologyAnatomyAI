@@ -21,12 +21,12 @@ fn mode(id: &str) -> Option<&'static Mode> { MODES.iter().find(|m| m.id == id) }
 fn none(n: &u64) -> bool { *n == 0 }
 impl Given { fn any(&self) -> bool { self.normal.is_some() || self.pick.is_some() || !self.said.is_empty() } }
 
-/// A place on a normal picture, with five names. The first name is the right one.
-#[derive(Deserialize, Clone)] pub struct Spot { id: String, pub media: String, title: String, at: [f64; 2], #[serde(default)] f: u32, q: String, opts: Vec<String>, #[serde(default)] note: String, #[serde(default)] slug: String, region: String, modality: String, #[serde(default)] seen: bool }
+/// A place on a picture, with five names. The first name is the right one. `seen` is the day on which the second reader passed it, and `by` is that reader.
+#[derive(Deserialize, Clone)] pub struct Spot { id: String, pub media: String, title: String, at: [f64; 2], #[serde(default)] f: u32, q: String, opts: Vec<String>, #[serde(default)] note: String, #[serde(default)] slug: String, region: String, modality: String, #[serde(default)] seen: String, #[serde(skip)] by: String }
 /// Pictures the second reader has passed. The file is small and read when it is needed, so new ones need no restart.
 pub fn spots(dir: &FsPath) -> HashMap<String, Spot> {
-    #[derive(Deserialize)] struct File { items: Vec<Spot> }
-    std::fs::read_to_string(dir.join("spots.json")).ok().and_then(|t| serde_json::from_str::<File>(&t).map_err(|e| tracing::error!(error = %e, "spots.json")).ok()).map(|f| f.items.into_iter().filter(|s| s.seen && s.opts.len() > 1).map(|s| (s.id.clone(), s)).collect()).unwrap_or_default()
+    #[derive(Deserialize)] struct File { #[serde(default)] name: String, items: Vec<Spot> }
+    std::fs::read_to_string(dir.join("spots.json")).ok().and_then(|t| serde_json::from_str::<File>(&t).map_err(|e| tracing::error!(error = %e, "spots.json")).ok()).map(|f| f.items.into_iter().filter(|s| !s.seen.is_empty() && s.opts.len() > 1).map(|s| (s.id.clone(), Spot { by: f.name.clone(), ..s })).collect()).unwrap_or_default()
 }
 
 /// The kind of finding a case is about, for results by finding.
@@ -81,7 +81,7 @@ fn item(e: &Exam, i: usize, b: &Books) -> Value {
     if a.k == Kind::Spot {
         let Some(s) = b.spots.get(&a.id) else { v["gone"] = json!(true); return v }; let (o, film) = (order(e, i, 0, s.opts.len()), b.films.iter().find(|m| m.0 == s.media));
         v["q"] = json!(s.q); v["modality"] = json!(s.modality); v["at"] = json!({ "f": s.f, "x": s.at[0], "y": s.at[1] }); v["studies"] = json!([{ "title": s.title, "media": film.map(|m| json!({ "id": m.0, "meta": m.1 })) }]); if e.done { v["studies"][0]["media"]["source"] = json!(film.map(|m| &m.2)) } v["opts"] = json!(o.iter().map(|k| s.opts[*k].as_str()).collect::<Vec<_>>());
-        if e.done { v["key"] = json!({ "pick": o.iter().position(|k| *k == 0), "note": s.note, "slug": s.slug }) } return v
+        if e.done { v["key"] = json!({ "pick": o.iter().position(|k| *k == 0), "id": s.id, "note": s.note, "slug": s.slug, "seal": { "by": "ai", "name": s.by, "at": s.seen } }) } return v
     }
     let Some(d) = b.docs.get(&(a.id.clone(), a.n)) else { v["gone"] = json!(true); return v }; let (dx, next) = (order(e, i, 0, d.dx.len()), order(e, i, 1, d.next.len())); let at = |l: &[Choice], o: &[usize]| right(l).and_then(|r| o.iter().position(|k| *k == r));
     for (k, x) in [("modality", json!(d.modality)), ("age", json!(d.age)), ("history", json!(d.history)), ("studies", json!(cases::studies(d, &b.films, e.done)))] { v[k] = x }

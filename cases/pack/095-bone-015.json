@@ -1,0 +1,192 @@
+{
+ "id": "bone-015",
+ "title": "A hand in a closing door",
+ "region": "upper-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Core",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 31-year-old caught the left hand in a heavy door. The palm and the thumb hurt.",
+ "ask": "Three views. Follow the outline of every bone. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Left hand, front view",
+   "media": "bone-015-pa"
+  },
+  {
+   "title": "Left hand, oblique view",
+   "media": "bone-015-obl"
+  },
+  {
+   "title": "Left hand, side view",
+   "media": "bone-015-lat"
+  }
+ ],
+ "signs": [
+  {
+   "t": "Small round bones lie next to the thumb joint",
+   "ok": true
+  },
+  {
+   "t": "The outline of all five metacarpals is smooth",
+   "ok": true
+  },
+  {
+   "t": "A break in the neck of the fifth metacarpal",
+   "ok": false
+  },
+  {
+   "t": "A finger joint is out of place",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture is visible on the three views, and all joints are aligned. The small round bones with a smooth edge next to the thumb joint are sesamoid bones. The soft tissues look normal. Normal left hand X-ray.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent"
+   ]
+  },
+  {
+   "t": "The sesamoids",
+   "any": [
+    "sesamoid"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal hand",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right hand",
+    "normal left hand",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal X-ray with sesamoid bones",
+   "ok": true,
+   "why": "Sesamoids are round, have a smooth white edge, and lie in the tendons in front of the thumb joint.",
+   "for": [
+    "Smooth round edge",
+    "Typical place"
+   ]
+  },
+  {
+   "t": "Chip fracture at the thumb joint",
+   "why": "A fresh fragment often has a sharp edge and may match a defect in the adjacent bone. Neither feature is evident here.",
+   "for": [
+    "Pain in the thumb",
+    "Small bone near the joint"
+   ],
+   "against": [
+    "Round with a smooth edge",
+    "No gap in the bone"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fracture of the fifth metacarpal",
+   "why": "Its outline is smooth on all views.",
+   "for": [
+    "Crushed hand"
+   ],
+   "against": [
+    "Smooth outline"
+   ]
+  },
+  {
+   "t": "Dislocated finger joint",
+   "why": "All joint surfaces face each other.",
+   "against": [
+    "Joints aligned"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no fracture. Treat as a bruise and check again if pain or weakness goes on",
+   "ok": true,
+   "why": "The clinician still has to test tendons, nerves and blood flow."
+  },
+  {
+   "t": "Put the thumb in a cast for a chip fracture",
+   "why": "The small bones are normal sesamoids."
+  },
+  {
+   "t": "Remove the loose pieces next to the thumb",
+   "why": "They are part of normal anatomy."
+  }
+ ],
+ "teach": [
+  "Most people have two sesamoids at the thumb. Others can lie at the index and the little finger.",
+  "Side views overlap the fingers. Ask for a film of one finger if one finger hurts.",
+  "A smooth white rim favours a normal sesamoid or an old fragment. A sharp edge without a rim suggests a recent fracture."
+ ],
+ "links": [
+  {
+   "t": "Scaphoid",
+   "href": "/library/scaphoid"
+  },
+  {
+   "t": "Median nerve",
+   "href": "/library/median-nerve"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Metacarpal Fracture. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK551532/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  },
+  {
+   "text": "Prevalence and variation of sesamoid bones in the hand. Chen and colleagues",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4565393/"
+  }
+ ]
+}

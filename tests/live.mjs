@@ -11,7 +11,10 @@ import { join } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
 
 const URL0 = process.env.STRATA_URL ?? 'http://127.0.0.1:5191', PASS = 'a quiet anatomy room', run = Date.now().toString(36), only = process.argv.slice(2)
-const b = await chromium.launch({ channel: 'chrome', headless: true, args: process.env.SOFT_GL ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] })
+// Some networks cut Chrome's encrypted handshake (it is offered in the DNS record), so a test of the public address does without it; that is a limit of the network, not of the site.
+const args = [...(process.env.SOFT_GL ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist']), ...((process.env.STRATA_URL ?? '').startsWith('https:') ? ['--disable-features=UseDnsHttpsSvcb,EncryptedClientHello'] : [])]
+const start = () => chromium.launch({ channel: 'chrome', headless: true, args, timeout: 90_000 })
+const b = await start().catch(start) // a busy build machine now and then fails to start Chrome the first time
 const [w, h] = (process.env.SIZE ?? '1280x820').split('x').map(Number), SIZE = { width: w, height: h }
 let bad = 0; const CODE = process.env.STRATA_CODE ?? '', made = []
 const say = (part, ok, what) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${part}: ${what}`) }
@@ -146,7 +149,7 @@ const PARTS = {
     // coming back to the tab after a while asks for news
     await x.p.evaluate(() => { const n = performance.now.bind(performance); performance.now = () => n() + 40_000; document.dispatchEvent(new Event('visibilitychange')) }); await until(() => caught); await x.p.getByRole('checkbox').first().click(); const on = () => x.p.getByRole('checkbox').first().getAttribute('aria-checked'); const seen = []; const watch = setInterval(async () => { seen.push(await on().catch(() => null)) }, 40); await x.p.waitForTimeout(200); hold(); await x.p.waitForTimeout(1500); clearInterval(watch)
     say(t, caught > 0 && !seen.includes('false') && (await on()) === 'true', `a tick stays while an older answer arrives (${caught} held)`)
-    let n = -1; await until(async () => { const was = n; n = asked; await x.p.waitForTimeout(1500); return !open && was === asked }) /* on a slow line the last answer comes late */; n = asked; await x.p.waitForTimeout(4000); say(t, asked === n, `a quiet page asks for nothing more (${asked} asked)`)
+    let n = -1; await until(async () => { const was = n; n = asked; await x.p.waitForTimeout(3000); return !open && was === asked }) /* on a slow line the last answer comes late */; n = asked; await x.p.waitForTimeout(4000); say(t, asked === n, `a quiet page asks for nothing more (${asked} asked)`)
   },
   // every learner page, on a new account: opens, one heading, no errors, nothing from elsewhere, no preview wording
   async pagesA(t) { await pages(t, ['/', '/plan', '/atlas', '/atlas?s=supraspinatus-muscle', '/scans', '/scans/thorax', '/my-scans', '/plates', '/plates/119-1', '/library', '/library/supraspinatus-muscle', '/learn', '/physiology', '/physiology/action-potential', '/physiology/pv-loop']) },
@@ -266,6 +269,9 @@ const PARTS = {
     await x.go('/practice/exams?tab=results'); await x.p.getByText(/Right over \d+ questions/).waitFor(); await x.p.getByText('of normal ones called normal').or(x.p.getByText('of abnormal examinations found')).first().waitFor(); await shot(x, 'stats'); say(t, true, 'results by finding, part and kind of picture')
     // the daily five, once
     await x.go('/practice/exams'); await x.p.getByRole('button', { name: 'Five for today' }).click(); await x.at(/exams\/[0-9a-f-]{36}/); const day = x.p.url(); await pic(); await x.go('/practice/exams'); await x.p.getByRole('button', { name: 'Five for today' }).click(); await x.at(/exams\/[0-9a-f-]{36}/); say(t, x.p.url().split('?')[0] === day.split('?')[0], 'the five of today come once')
+    // a marked place on a normal picture
+    const six = await begin('Name the structure', 10); await pic(); const asked = await raw(six); say(t, !/"(key|note|slug|seal|source)"\s*:/.test(asked) && JSON.parse(asked).items.every((i) => i.opts.length === 5 && i.at), 'a marked place comes with five names and nothing that tells'); await x.p.locator('input[name=pick]').first().check(); await shot(x, 'spot')
+    await x.btn('Hand in', { exact: true }).click(); await x.p.getByRole('dialog').getByRole('button', { name: 'Hand in' }).click(); await x.p.locator('.res-n').waitFor(); await x.p.locator('.res-l button').first().click(); await x.p.getByText('Reviewed by AI').waitFor(); await shot(x, 'spot-answer'); say(t, JSON.parse(await raw(six)).items.every((i) => i.key.note && i.opts[i.key.pick]), 'and is explained afterwards')
     // a teacher sets an exam and a case
     const T = await person(t); await signUp(T, 'Tess Teacher', mail('tess')); role(mail('tess'), 'educator'); await T.go('/teach'); await T.btn('New class').click(); await T.p.fill('#kl-n', 'Radiology 1'); await T.btn('Make the class').click(); await T.at(/\/teach\/k\w+$/); const url = new URL(T.p.url()).pathname, code = (await T.state()).classes[0].code
     await x.go('/account/profile'); await x.p.fill('#ac-k', code); await x.p.press('#ac-k', 'Enter'); await x.btn('Leave', { exact: true }).waitFor()
@@ -347,6 +353,9 @@ const PARTS = {
   },
 }
 const t0 = Date.now()
-await Promise.all(Object.entries(PARTS).filter(([k]) => (only.length ? only.includes(k) : k !== 'door')).map(async ([k, f]) => { try { await f(k) } catch (e) { say(k, false, e.message.split('\n').slice(0, 6).join(' | ')) } }))
+// two parts change the library or read the mailbox of the test server, so they need a new one
+const NEW = ['review', 'reset']
+if (process.env.STRATA_URL) for (const k of NEW) if (!only.length || only.includes(k)) console.log(`skip ${k}: only on a new test server`)
+await Promise.all(Object.entries(PARTS).filter(([k]) => (only.length ? only.includes(k) : k !== 'door') && !(process.env.STRATA_URL && NEW.includes(k))).map(async ([k, f]) => { try { await f(k) } catch (e) { say(k, false, e.message.split('\n').slice(0, 6).join(' | ')) } }))
 if (CODE) for (const x of made) { const s = await x.p.evaluate(async () => { const id = (await (await fetch('/api/state')).json()).id; return (await fetch('/api/auth/delete', { method: 'POST', headers: { 'x-strata': '1', 'x-strata-user': id, 'content-type': 'application/json' }, body: '{"confirm":"delete"}' })).status }).catch((e) => e.message); say('end', s === 204, `the test account is deleted (${s})`) }
 await b.close(); console.log(`${bad ? `${bad} FAILED` : 'all passed'} in ${((Date.now() - t0) / 1000).toFixed(0)} s`); process.exit(bad ? 1 : 0)

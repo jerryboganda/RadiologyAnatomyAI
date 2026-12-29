@@ -1,0 +1,196 @@
+{
+ "id": "bone-017",
+ "title": "A stumble off the kerb",
+ "region": "lower-limb",
+ "modality": "X-ray",
+ "specialty": "Bones and joints",
+ "level": "Advanced",
+ "minutes": 4,
+ "age": "Young adult",
+ "history": "A 31-year-old stumbled off the kerb. The middle of the right foot hurts, but the person can walk.",
+ "ask": "Three views, the side view while standing. Check how the metatarsals line up with the bones behind them. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "Right foot, front view",
+   "media": "bone-017-ap"
+  },
+  {
+   "title": "Right foot, oblique view",
+   "media": "bone-017-obl"
+  },
+  {
+   "title": "Right foot, side view, standing",
+   "media": "bone-017-lat"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The inner edge of the second metatarsal lines up with the middle cuneiform",
+   "ok": true
+  },
+  {
+   "t": "Two small round bones lie under the head of the first metatarsal",
+   "ok": true
+  },
+  {
+   "t": "A wide gap between the first and second metatarsal",
+   "ok": false
+  },
+  {
+   "t": "A break at the base of the fifth metatarsal",
+   "ok": false
+  }
+ ],
+ "describe": "No fracture is visible. The bases of the metatarsals are aligned with the bones behind them, and the gap between the first and second metatarsal is not wide. The two small bones under the big toe joint are sesamoids. Normal right foot X-ray.",
+ "words": [
+  {
+   "t": "No fracture",
+   "any": [
+    "no fracture",
+    "no acute fracture",
+    "no visible fracture",
+    "no break",
+    "no bony injury",
+    "no fractures",
+    "without fracture",
+    "cortex is intact",
+    "no cortical break"
+   ]
+  },
+  {
+   "t": "The joints",
+   "any": [
+    "normal alignment",
+    "alignment is normal",
+    "normally aligned",
+    "well aligned",
+    "aligned",
+    "no dislocation",
+    "no subluxation",
+    "joint spaces are normal",
+    "normal joint space",
+    "congruent",
+    "line up",
+    "lines up",
+    "gap is not wide",
+    "no widening",
+    "no diastasis"
+   ]
+  },
+  {
+   "t": "The sesamoids",
+   "any": [
+    "sesamoid"
+   ]
+  },
+  {
+   "t": "The conclusion",
+   "any": [
+    "normal foot",
+    "normal x ray",
+    "normal radiograph",
+    "normal film",
+    "film is normal",
+    "x ray is normal",
+    "radiograph is normal",
+    "nothing abnormal",
+    "no abnormality",
+    "no acute abnormality",
+    "no significant abnormality",
+    "no acute findings",
+    "unremarkable",
+    "normal for age",
+    "within normal limits",
+    "normal right foot",
+    "normal left foot",
+    "no acute osseous abnormality",
+    "no acute bony injury"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "Normal right foot X-ray",
+   "ok": true,
+   "why": "Bones and joint lines are normal on three views, one of them standing.",
+   "for": [
+    "Metatarsals in line",
+    "Smooth outlines"
+   ]
+  },
+  {
+   "t": "Lisfranc injury",
+   "why": "There is no step or widening here. A subtle Lisfranc ligament injury can still be present.",
+   "for": [
+    "Pain in the middle of the foot"
+   ],
+   "against": [
+    "Metatarsals in line",
+    "Gap not wide"
+   ],
+   "keep": true
+  },
+  {
+   "t": "Fracture of the base of the fifth metatarsal",
+   "why": "The outline of the base is smooth.",
+   "for": [
+    "Twisted foot"
+   ],
+   "against": [
+    "Smooth base"
+   ]
+  },
+  {
+   "t": "Fracture of a sesamoid bone",
+   "why": "No fracture line is visible in the sesamoids. They partly overlap the metatarsal head.",
+   "against": [
+    "Smooth edges"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Report no visible fracture. If a Lisfranc injury is suspected, immobilise the foot, avoid weight bearing and seek urgent orthopaedic review",
+   "ok": true,
+   "why": "Standing views of both feet can show widening if tolerated. CT can reveal small fractures and MRI can show ligament injury."
+  },
+  {
+   "t": "Tell the person that a ligament injury is ruled out",
+   "why": "X-ray does not show ligaments."
+  },
+  {
+   "t": "Put a plaster on for a fracture of the sesamoid",
+   "why": "The sesamoids are normal."
+  }
+ ],
+ "teach": [
+  "Check one line on the front view and one on the oblique view: second metatarsal with the middle cuneiform, fourth metatarsal with the cuboid.",
+  "A film while standing shows gaps that open only under load.",
+  "A bruise on the sole after an injury is a warning sign for the middle of the foot."
+ ],
+ "links": [
+  {
+   "t": "Talus",
+   "href": "/library/talus"
+  },
+  {
+   "t": "Calcaneus",
+   "href": "/library/calcaneus"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Lisfranc Dislocation. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448147/"
+  },
+  {
+   "text": "Extremity X-ray. MedlinePlus, US National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003461.htm"
+  },
+  {
+   "text": "Lisfranc injuries. Australian Family Physician, RACGP",
+   "url": "https://www.racgp.org.au/afp/2017/march/lisfranc-injuries"
+  }
+ ]
+}
