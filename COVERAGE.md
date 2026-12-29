@@ -68,7 +68,7 @@ On a slow line (1.6 Mbit/s, 150 ms, nothing stored yet) the first page was there
 
 ## Windows and Mac apps
 
-`desktop/` is a Tauri 2 app. GitHub builds the Windows app and tries it on every push to `main`. The Mac app builds on request and has not been tried by a person. Neither is signed, and there is no automatic update.
+`desktop/` is a Tauri 2 app. GitHub builds the Windows app and tries it on every push to `main`. The Mac app is built on request (`[mac]` in the message of a commit): GitHub takes it out of its installer, starts it, and its window has to open with the first page. Nobody has tried it by hand. Neither is signed, and there is no automatic update.
 
 ## Not connected
 
