@@ -1,0 +1,27 @@
+{
+ "name": "CT of the head without contrast",
+ "meta": {
+  "w": 350,
+  "h": 468,
+  "n": 41,
+  "ch": 1,
+  "ext": "webp",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "CT",
+  "dz": 4
+ },
+ "source": {
+  "title": "CT of a normal brain, axial 1 to 41",
+  "author": "Mikael Häggström, M.D.",
+  "url": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_brain,_axial_1.png",
+  "licence": "CC0 1.0",
+  "note": "41 pictures, 4 mm apart, put together as a stack from bottom to top. The small guide picture and its letters were cut away. The author gives it as normal.",
+  "checked": "2026-12-29"
+ }
+}

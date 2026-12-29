@@ -16,8 +16,8 @@ The first administrator signs up, then `docker exec strata-web strata-server rol
 | Part | What works |
 |---|---|
 | First page and plan | At sign-up: student, trainee by year, consultant or teacher, the exam and its date, subspecialties. A student, a trainee and a consultant get clearly different first pages, plans and search results |
-| Reading cases | 111 cases: 64 X-ray, 16 ultrasound, 13 CT, 8 MRI, 6 mammography, 2 nuclear medicine, 2 fluoroscopy; 29 of them are normal studies. Look, mark, describe, choose the diagnosis and the next step, compare with the expected answer. Misses come back as cards. A visitor can start without an account when the site is open, and keeps the work after signing up |
-| Viewer | X-ray, CT, MRI, ultrasound, mammography, fluoroscopy and nuclear medicine pictures, single or as a stack: window by dragging, presets, value under the pointer, length, angle, area, cine, linked planes, thick slabs (MIP, MinIP, mean), two studies side by side, key pictures, keyboard, two fingers |
+| Reading cases | 113 cases: 64 X-ray, 16 ultrasound, 14 CT, 8 MRI, 6 mammography, 2 nuclear medicine, 2 fluoroscopy, 1 PET-CT; 30 of them are normal studies. Look, mark, describe, choose the diagnosis and the next step, compare with the expected answer. Misses come back as cards. A visitor can start without an account when the site is open, and keeps the work after signing up |
+| Viewer | X-ray, CT, MRI, ultrasound, mammography, fluoroscopy, nuclear medicine and PET-CT pictures, single or as a stack: window by dragging, presets, value under the pointer, length, angle, area, cine, linked planes, thick slabs (MIP, MinIP, mean), two studies side by side, key pictures, keyboard, two fingers |
 | Practice exams | Anatomy spotting (126 pictures), normal or abnormal, rapid reporting, single best answer, short cases, long cases, spoken exam, daily five minutes. The server picks, keeps the time and marks; answers cannot be read early or changed late. Results by subspecialty, kind of picture and finding, sensitivity and specificity, time, confidence |
 | Reading guides | 66 pages: search orders, differential diagnoses, normal values, report templates, scoring systems in our own words, physics and safety |
 | Teachers | Classes, codes, set work of every kind including cases and exams, results, weak points of the class |
@@ -29,7 +29,7 @@ The formats of FRCR, EDiR and ABR were read on their official pages on 29 Decemb
 
 No radiologist has checked anything yet. The owner decided on 29 December that a second AI model reads everything before it is published. Each item says "Reviewed by AI, not by a radiologist", with the day. A radiologist can sign an item later, and then their name stands there instead.
 
-- Read by the second AI: 111 cases, 126 anatomy pictures of the exams, 66 guides, 123 texts and 21 lessons. Not read by it: the landmarks on 13 dissection plates, which AI placed, and the outlines on the scans, which come from the source studies. Both say "not checked yet" on the screen.
+- Read by the second AI: 113 cases, 126 anatomy pictures of the exams, 66 guides, 123 texts and 21 lessons. Not read by it: the landmarks on 13 dissection plates, which AI placed, and the outlines on the scans, which come from the source studies. Both say "not checked yet" on the screen.
 - A check holds only for the exact words that were read: one changed letter removes it (`tests/checks.test.ts`, and the server for cases).
 - Unchecked cases stay out of exams, scores and learning paths. This is tested on the server.
 - Every picture has its author, address and licence, shown after the answer and on Credits. Without them the server does not show it.

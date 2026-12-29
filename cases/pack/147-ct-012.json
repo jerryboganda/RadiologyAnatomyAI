@@ -1,0 +1,235 @@
+{
+ "id": "ct-012",
+ "title": "A hard landing",
+ "region": "head",
+ "modality": "CT",
+ "specialty": "Emergency",
+ "level": "Core",
+ "minutes": 6,
+ "age": "Young adult",
+ "history": "An 18-year-old hit their head when a motocross jump went wrong. The CT was done without contrast.",
+ "ask": "Scroll through the whole head. Look for bleeding, assess the ventricles and basal cisterns and consider how well you can see the skull in this window. What do you report?",
+ "normal": true,
+ "studies": [
+  {
+   "title": "CT of the head without contrast, axial",
+   "media": "ct-012"
+  }
+ ],
+ "signs": [
+  {
+   "t": "The basal cisterns are open and dark",
+   "ok": true
+  },
+  {
+   "t": "The ventricles are small and lie in the middle",
+   "ok": true
+  },
+  {
+   "t": "Grey and white matter can be told apart on both sides",
+   "ok": true
+  },
+  {
+   "t": "A white, lens-shaped collection lies under the skull",
+   "ok": false
+  },
+  {
+   "t": "White blood fills the grooves of the brain",
+   "ok": false
+  }
+ ],
+ "describe": "No bleeding is visible inside the skull on these images. The ventricles are normal in size and the basal cisterns are open. The sulci are normal for age. There is no midline shift. Grey-white differentiation is preserved on both sides. Small bright foci in the atria of both lateral ventricles are typical of choroid plexus calcification. No fracture is apparent, but these brain-window images can miss a fine fracture or a thin collection of blood. Review thin sections in a bone window and wider soft-tissue windows for small collections.",
+ "words": [
+  {
+   "t": "No bleeding",
+   "any": [
+    "no bleeding",
+    "no haemorrhage",
+    "no hemorrhage",
+    "no blood",
+    "no haematoma",
+    "no hematoma",
+    "no bleed",
+    "no intracranial haemorrhage",
+    "no acute intracranial haemorrhage",
+    "no intracranial bleeding",
+    "no acute bleeding",
+    "no intracranial blood",
+    "no intracranial hemorrhage",
+    "no acute intracranial hemorrhage"
+   ]
+  },
+  {
+   "t": "No shift of the midline",
+   "any": [
+    "no midline shift",
+    "midline is not shifted",
+    "midline not shifted",
+    "no shift",
+    "midline is central",
+    "midline central",
+    "no mass effect"
+   ]
+  },
+  {
+   "t": "Normal ventricular size or open basal cisterns",
+   "any": [
+    "ventricles are normal",
+    "normal ventricles",
+    "normal ventricular size",
+    "ventricles normal",
+    "ventricles are small",
+    "cisterns are open",
+    "cisterns are patent",
+    "open basal cisterns",
+    "patent basal cisterns",
+    "cisterns patent",
+    "cisterns open",
+    "no hydrocephalus"
+   ]
+  },
+  {
+   "t": "Grey and white matter are separate",
+   "any": [
+    "grey white differentiation is preserved",
+    "preserved grey white",
+    "grey white differentiation preserved",
+    "normal grey white",
+    "grey and white matter are distinct",
+    "grey and white matter are separate",
+    "grey white differentiation is maintained",
+    "grey white distinction is preserved",
+    "gray white differentiation is preserved",
+    "preserved gray white",
+    "normal gray white",
+    "gray white differentiation preserved",
+    "grey white differentiation is intact",
+    "grey white differentiation maintained",
+    "grey white differentiation intact",
+    "grey white matter differentiation is preserved",
+    "preserved differentiation between grey and white",
+    "grey white distinction preserved"
+   ]
+  },
+  {
+   "t": "No visible fracture or need for bone windows",
+   "any": [
+    "no fracture",
+    "no skull fracture",
+    "no visible fracture",
+    "no obvious fracture",
+    "no calvarial fracture",
+    "no definite fracture",
+    "bone window needed",
+    "bone windows needed",
+    "review bone windows",
+    "check bone windows",
+    "bone windows are needed",
+    "review in bone windows",
+    "cannot exclude a fracture",
+    "cannot exclude fracture"
+   ]
+  }
+ ],
+ "dx": [
+  {
+   "t": "No acute intracranial injury visible on these images",
+   "ok": true,
+   "why": "No blood, no swelling and no shift are visible. This does not exclude concussion, which is a clinical diagnosis.",
+   "for": [
+    "Open cisterns",
+    "Midline in place",
+    "Dark, thin grooves up to the top slices"
+   ]
+  },
+  {
+   "t": "Epidural haematoma",
+   "why": "It is a white, lens-shaped collection between bone and brain, often beside a fracture.",
+   "against": [
+    "No collection under the skull"
+   ]
+  },
+  {
+   "t": "Traumatic subarachnoid haemorrhage",
+   "why": "Fresh blood makes grooves or cisterns white.",
+   "against": [
+    "Grooves and cisterns are dark"
+   ]
+  },
+  {
+   "t": "Bleeding into both ventricles",
+   "why": "The small bright foci lie in the expected position of the choroid plexus on both sides. Ventricular blood can layer in the occipital horns or form a clot.",
+   "for": [
+    "White dots in the back of both lateral ventricles"
+   ],
+   "against": [
+    "Small, sharply defined foci in both ventricular atria",
+    "No level"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "t": "Review the full CT in wider and bone windows before finalising the report, then assess the need for observation clinically",
+   "ok": true,
+   "why": "Check for thin collections and skull fractures. Base observation on the examination, symptoms, other risks and whether safe supervision is available."
+  },
+  {
+   "t": "Repeat the CT with contrast now",
+   "why": "Contrast adds nothing to the search for fresh blood after an injury."
+  },
+  {
+   "t": "Ask for a neurosurgeon now",
+   "why": "There is no surgical lesion visible here. Seek urgent neurosurgical advice if the clinical findings warrant it, for example if consciousness deteriorates."
+  }
+ ],
+ "reveal": [
+  {
+   "t": "Start at the bottom. The dark star of the basal cisterns is open."
+  },
+  {
+   "t": "In the middle, the lateral ventricles are small and equal. The two white dots at the back are calcium in the choroid plexus."
+  },
+  {
+   "t": "At the top, the grooves reach the bone on both sides. No white rim lies between brain and skull."
+  }
+ ],
+ "teach": [
+  "Use the same order each time: blood, brain, ventricles, cisterns, bone.",
+  "Look at every head after an injury in three windows: brain, a wider one for thin blood along the skull, and bone.",
+  "Calcium in the choroid plexus and the pineal gland is common in adults. It is sharp, very white and lies in the expected place.",
+  "A normal CT does not exclude concussion or small shearing injuries."
+ ],
+ "links": [
+  {
+   "t": "Bleeding in the head",
+   "href": "/guides/diff-brain-bleed"
+  }
+ ],
+ "sources": [
+  {
+   "text": "Head injury: assessment and early management. NICE guideline NG232",
+   "url": "https://www.nice.org.uk/guidance/ng232"
+  },
+  {
+   "text": "Epidural Hematoma. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK518982/"
+  },
+  {
+   "text": "Neuroanatomy, Choroid Plexus. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538156/"
+  },
+  {
+   "text": "Diffuse Axonal Injury. StatPearls, NCBI Bookshelf",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448102/"
+  },
+  {
+   "text": "Imaging of Intracranial Hemorrhage",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5307932/"
+  },
+  {
+   "text": "Intracranial calcifications on CT: an updated review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738489/"
+  }
+ ]
+}

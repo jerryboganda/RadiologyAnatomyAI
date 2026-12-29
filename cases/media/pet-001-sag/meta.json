@@ -1,0 +1,27 @@
+{
+ "name": "PET-CT with FDG, one sagittal slice",
+ "meta": {
+  "w": 636,
+  "h": 1096,
+  "n": 1,
+  "ch": 3,
+  "ext": "jpg",
+  "base": 0,
+  "k": 1,
+  "win": {
+   "c": 128,
+   "w": 256
+  },
+  "inv": false,
+  "mod": "PET-CT",
+  "lossy": true
+ },
+ "source": {
+  "title": "Grossgefaessvaskulitis 83W - CT PET-CT - 001",
+  "author": "Hellerhoff",
+  "url": "https://commons.wikimedia.org/wiki/File:Grossgefaessvaskulitis_83W_-_CT_PET-CT_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "note": "One part of the original",
+  "checked": "2026-12-29"
+ }
+}
